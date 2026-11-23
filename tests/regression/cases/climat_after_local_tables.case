@@ -1,0 +1,11 @@
+# Two BUFR decoded one after the other in the same bufrtotac run (-I list): first an EDZW
+# ISXD38 that uses local tables (master table version 31, local table 8, centre 78), then a
+# LFPW ISCN01 CLIMAT with master table version 13 and NO local tables (42 CLIMAT reports).
+# Up to 0.40.2 bufrdeco kept the local tables path of the previous BUFR when the next one did
+# not use local tables, so the tables were mixed and the second BUFR failed with
+# "descriptor '006001' not found in table B": its 42 CLIMAT reports were silently lost.
+# Expected: the AAXX line of the first BUFR and the 42 CLIMAT lines of the second one.
+# INPUT is required by run.sh but, as -I is given, the list is what bufrtotac decodes.
+INPUT=20261005092156_ISCN01_LFPW_050900.bufr
+ARGS="-I tests/regression/inputs/climat_after_local_tables.list"
+GOLDEN=climat_after_local_tables.tac

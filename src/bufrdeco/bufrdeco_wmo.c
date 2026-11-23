@@ -165,12 +165,17 @@ int get_wmo_tablenames ( struct bufrdeco *b )
   // if Z version for a subcentre is not found, then 0 is used as version, and then the file named local/tableB_LOCAL_XX_Y_0.csv is searched. 
   // If not found, then local tables are not use 
   // note that some local tables may not exist, but if at least one exist, then local tables are used, and the missing ones are not used but with the same format as WMO tables.
+
+  // Always clean the local tables path. Struct b->tables is kept between two calls to bufrdeco_reset(),
+  // so if this BUFR does not use local tables, the local paths of the previous BUFR must not remain,
+  // otherwise its local tables are mixed with the master tables of this one
+  b->tables->b.local_path[0] = '\0';
+  b->tables->c.local_path[0] = '\0';
+  b->tables->d.local_path[0] = '\0';
+
   if ( (b->mask & BUFRDECO_LOCAL_TABLES) && b->sec1.master_local != 0 )
     {
-      // clean local tables path, and set new ones
-      b->tables->b.local_path[0] = '\0';
-      b->tables->c.local_path[0] = '\0';
-      b->tables->d.local_path[0] = '\0';
+      // set the new local tables paths
       char local_path[BUFRDECO_PATH_LENGTH];
 
       // local table B
