@@ -1,0 +1,8 @@
+# CLIMAT from EGRR (10 subsets) with the reference period coded with two digits: 61 and 90.
+# Up to 0.40.3 the two-digit years of the reference (normal) period (61, 90, 91, 20) were rejected as 'Bad year of
+# reference period' by climat_parse_x04(), which skipped the normal-period handling: with -p 0 no TAC at all, and with
+# -p 1 the normals overwrote the monthly values of section 1 and section 2 ('222') was missing.
+# Expected: every CLIMAT report has its section 2, and strict and permissive modes give the same TAC (same golden file).
+INPUT=20230201103524_ISCA01_EGRR_011019.bufr
+ARGS=
+GOLDEN=20230201103524_ISCA01_EGRR_011019.bufr.tac

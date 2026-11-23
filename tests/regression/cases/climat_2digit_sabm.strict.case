@@ -1,0 +1,4 @@
+# Same input as climat_2digit_sabm, in strict mode (-p 0). Must give exactly the same TAC as the permissive mode.
+INPUT=20231103154136_ISCI01_SABM_031538.bufr
+ARGS="-p 0"
+GOLDEN=20231103154136_ISCI01_SABM_031538.bufr.tac

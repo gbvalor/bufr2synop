@@ -485,9 +485,10 @@ int climat_parse_x04 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
               return 1;
             }
         }
-      else if ( s->ival < 1800 || s->ival > 2050 )
+      else if ( ( s->ival < 0 || s->ival > 99 ) && ( s->ival < 1800 || s->ival > 2050 ) )
         {
-          // Following years are begin/end of reference (normal) periods, e.g. 1961 or 1990
+          // Following years are begin/end of reference (normal) periods. Some centres (e.g. EGRR, LTAA, SABM) code
+          // them with two digits (61, 90, 91, 20), others with four (1961, 1990). Only the last two digits are used below
           bufr2tac_set_error ( s, 2, "climat_parse_x04()", "Bad year of reference period" );
           return 1;
         }
