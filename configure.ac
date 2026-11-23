@@ -10,7 +10,7 @@
 #  configure.ac for bufr2synop project
 #
 
-AC_INIT([bufr2synop],[0.40.3])
+AC_INIT([bufr2synop],[0.40.4])
 AC_CONFIG_SRCDIR([src/apps/bufrtotac.c])
 AM_INIT_AUTOMAKE
 
