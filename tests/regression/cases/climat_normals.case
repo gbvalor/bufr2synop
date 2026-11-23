@@ -1,0 +1,9 @@
+# CLIMAT with reference period 1961-1990 (LEMM, 64 subsets). The normals must go to
+# section 2 ('222 06190 ...') and must NOT overwrite the monthly values of section 1.
+# Up to 0.40.1 the years 1961/1990 of the reference period failed the year check
+# (2000..2050) in climat_parse_x04(), which skipped the normal-period handling.
+# This file also has 4 subsets with 'Day = 0' (day of occurrence of the highest daily
+# precipitation when it did not rain in the month), which must be accepted as 'no day'.
+INPUT=20261005100824_ISCA01_LEMM_051000.bufr
+ARGS=
+GOLDEN=20261005100824_ISCA01_LEMM_051000.bufr.tac

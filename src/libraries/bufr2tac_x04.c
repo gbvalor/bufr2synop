@@ -476,9 +476,19 @@ int climat_parse_x04 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
           return 0;
         }
 #ifdef BUFR2TAC_CHECK_LIMITS
-      else if ( s->ival < 2000 || s->ival > 2050 )
+      else if ( c->e.YYYY[0] == '\0' )
         {
-          bufr2tac_set_error ( s, 2, "climat_parse_x04()", "Bad year" );
+          // First year of the subset: year of the report
+          if ( s->ival < 2000 || s->ival > 2050 )
+            {
+              bufr2tac_set_error ( s, 2, "climat_parse_x04()", "Bad year" );
+              return 1;
+            }
+        }
+      else if ( s->ival < 1800 || s->ival > 2050 )
+        {
+          // Following years are begin/end of reference (normal) periods, e.g. 1961 or 1990
+          bufr2tac_set_error ( s, 2, "climat_parse_x04()", "Bad year of reference period" );
           return 1;
         }
 #endif
@@ -524,6 +534,12 @@ int climat_parse_x04 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
           return 0;
         }
 #ifdef BUFR2TAC_CHECK_LIMITS
+      if ( s->ival == 0 )
+        {
+          // In a CLIMAT this is the day of occurrence of an extreme, not a day of the report.
+          // Day 0 means 'no day' (e.g. highest daily precipitation = 0.0 when it did not rain in the month)
+          return 0;
+        }
       if ( s->ival < 1 || s->ival > 31 )
         {
           bufr2tac_set_error ( s, 2, "climat_parse_x04()", "Bad day of month" );

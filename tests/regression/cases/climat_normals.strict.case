@@ -1,0 +1,7 @@
+# Same input as climat_normals, in strict mode (-p 0). It must give exactly the same TAC
+# as the permissive mode (same golden file). Up to 0.40.1 strict mode produced no TAC at
+# all for these subsets, because of the 'Bad year' errors of the reference period years
+# and the 'Bad day of month' error of 'Day = 0'.
+INPUT=20261005100824_ISCA01_LEMM_051000.bufr
+ARGS="-p 0"
+GOLDEN=20261005100824_ISCA01_LEMM_051000.bufr.tac
