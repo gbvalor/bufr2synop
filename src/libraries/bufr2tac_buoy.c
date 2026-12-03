@@ -53,7 +53,7 @@ int buoy_YYYYMMDDHHmm_to_JMMYYGGgg ( struct buoy_chunks *b )
   memset ( &tim, 0, sizeof ( struct tm ) );
   strptime ( aux, "%Y%m%d%H%M", &tim );
 
-  t = mktime ( &tim );
+  t = timegm ( &tim ); // the BUFR date is UTC: mktime() would shift it by the local offset
   gmtime_r ( &t, &tim );
   snprintf ( b->s0.YY, sizeof(b->s0.YY), "%02d", tim.tm_mday );
   snprintf ( b->s0.GG, sizeof(b->s0.GG), "%02d", tim.tm_hour );
