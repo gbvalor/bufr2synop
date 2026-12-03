@@ -1,0 +1,6 @@
+# SHIP (BBXX, FM-13) coded with sequence 308014 (synoptic reports from sea stations suitable for VOS
+# observation data), category 1. Before 0.40.5 only 308009 was recognised as a ship sequence, so
+# these reports (e.g. Hong Kong VHHH and Meteo-France LFPW ship-hourly via WIS2) gave no TAC at all.
+INPUT=20261202002032_ISSC01_VHHH_020000_BBB_8377.bufr
+ARGS=""
+GOLDEN=ship_308014.tac

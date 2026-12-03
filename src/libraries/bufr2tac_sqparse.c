@@ -97,9 +97,10 @@ int parse_subset_sequence ( struct metreport *m, struct bufr_subset_sequence_dat
           // though it contains 307090/301092.
           strcpy ( st->type_report,"OOXX" );  // FM-14 synop-mobil
         }
-      else if ( find_descriptor ( kdtlst, nlst, 308009 ) )
+      else if ( find_descriptor ( kdtlst, nlst, 308009 ) ||
+                find_descriptor ( kdtlst, nlst, 308014 ) )
         {
-          strcpy ( st->type_report,"BBXX" );  // FM-13 ship
+          strcpy ( st->type_report,"BBXX" );  // FM-13 ship (308014: VOS observation data)
         }
       else if ( find_descriptor_interval ( kdtlst, nlst, 307079, 307086 ) ||
                 find_descriptor ( kdtlst, nlst,307091 ) ||
@@ -122,6 +123,7 @@ int parse_subset_sequence ( struct metreport *m, struct bufr_subset_sequence_dat
       if ( find_descriptor_interval ( kdtlst, nlst, 308004, 308005 ) ||
            find_descriptor ( kdtlst, nlst,301093 ) ||
            find_descriptor ( kdtlst, nlst,308009 ) || 
+           find_descriptor ( kdtlst, nlst,308014 ) ||  // VOS observation data
            find_descriptor ( kdtlst, nlst,1011 ) )
         {
           strcpy ( st->type_report,"BBXX" );  // FM-13 ship
