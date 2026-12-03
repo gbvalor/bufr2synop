@@ -185,10 +185,12 @@ int bufrdeco_reset(struct bufrdeco* b)
     struct bufr_tables_cache ch;
     FILE *out, *err;
     uint32_t mask;
+    char tables_dir[BUFRDECO_PATH_LENGTH];
     bufrdeco_assert(b != NULL);
 
     // save the data we do not reset
     memcpy(&ch, &b->cache, sizeof(struct bufr_tables_cache));
+    strncpy_safe(tables_dir, b->bufrtables_dir, BUFRDECO_PATH_LENGTH);
     tb = b->tables;
     mask = b->mask;
     out = b->out;
@@ -206,6 +208,9 @@ int bufrdeco_reset(struct bufrdeco* b)
     b->mask = mask;
     b->tables = tb;
     memcpy(&b->cache, &ch, sizeof(struct bufr_tables_cache));
+    // the tables dir set by the caller (bufrdeco_set_tables_dir(), -t) is kept for the next BUFR,
+    // otherwise from the second BUFR on the default dirs (installed tables, if any) would be used
+    strncpy_safe(b->bufrtables_dir, tables_dir, BUFRDECO_PATH_LENGTH);
 
     // allocate memory for expanded tree of descriptors
     if (bufrdeco_init_expanded_tree(&b->tree)) {
