@@ -238,8 +238,35 @@ static void test_nh_first_only(void)
   CHECK_STR(syn.s1.Nh, "/", "missing Nh of 3 02 004 not filled by a later layer");
 }
 
+/*
+ * 0 20 011 = 9 is the sky obscured (9 of code table 2700). 10 (sky partially obscured), 11-13
+ * (scattered, broken, few) and 14 (reserved) have no figure in code table 2700, so they are /.
+ */
+static void test_cloud_amount_without_figure(void)
+{
+  static struct synop_chunks syn;
+  static struct bufr2tac_subset_state st;
+  static const int v[] = {10, 11, 12, 13, 14};
+  size_t i;
+
+  bufr2tac_clean_synop_chunks(&syn);
+  memset(&st, 0, sizeof(st));
+  feed20(&syn, &st, 11, 9.0);
+  CHECK_STR(syn.s1.Nh, "9", "9: sky obscured");
+  for (i = 0; i < sizeof(v) / sizeof(v[0]); i++) {
+    bufr2tac_clean_synop_chunks(&syn);
+    memset(&st, 0, sizeof(st));
+    feed20(&syn, &st, 11, v[i]);
+    CHECK_STR(syn.s1.Nh, "/", "10-14: Nh = /");
+    st.clayer = 1;
+    feed20(&syn, &st, 11, v[i]);
+    CHECK_STR(syn.s3.nub[0].Ns, "/", "10-14: Ns = /");
+  }
+}
+
 int main(void)
 {
+  test_cloud_amount_without_figure();
   test_nh_first_only();
   test_dangerous_phenomena();
   test_region_iv_0CsDLDMDH();

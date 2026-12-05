@@ -518,27 +518,30 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
             }
             if (s->ival <= 8) {
                 snprintf(syn->s1.Nh, sizeof(syn->s1.Nh), "%1d", abs(s->ival) % 10);
-            } else if (s->ival <= 10) {
+            } else if (s->ival == 9) {
                 snprintf(syn->s1.Nh, sizeof(syn->s1.Nh), "9");
-            } else if (s->ival == 15) {
+            } else {
+                // 10 (sky partially obscured), 11-13 (scattered, broken, few), 14 and 15 have no figure in code table 2700
                 snprintf(syn->s1.Nh, sizeof(syn->s1.Nh), "/");
             }
             syn->mask |= SYNOP_SEC1;
         } else if (s->clayer < 0) {
             if (s->ival <= 8) {
                 snprintf(syn->s4.N1, sizeof(syn->s4.N1), "%1d", abs(s->ival) % 10);
-            } else if (s->ival <= 10) {
+            } else if (s->ival == 9) {
                 snprintf(syn->s4.N1, sizeof(syn->s4.N1), "9");
-            } else if (s->ival == 15) {
+            } else {
+                // 10 (sky partially obscured), 11-13 (scattered, broken, few), 14 and 15 have no figure in code table 2700
                 snprintf(syn->s4.N1, sizeof(syn->s4.N1), "/");
             }
             syn->mask |= SYNOP_SEC4;
         } else if (s->clayer < 5) {
             if (s->ival <= 8) {
                 snprintf(syn->s3.nub[s->clayer - 1].Ns, sizeof(syn->s3.nub[s->clayer - 1].Ns), "%1d", s->ival);
-            } else if (s->ival <= 10) {
+            } else if (s->ival == 9) {
                 snprintf(syn->s3.nub[s->clayer - 1].Ns, sizeof(syn->s3.nub[s->clayer - 1].Ns), "9");
-            } else if (s->ival == 15) {
+            } else {
+                // 10 (sky partially obscured), 11-13 (scattered, broken, few), 14 and 15 have no figure in code table 2700
                 snprintf(syn->s3.nub[s->clayer - 1].Ns, sizeof(syn->s3.nub[s->clayer - 1].Ns), "/");
             }
             syn->mask |= SYNOP_SEC3;
@@ -1134,9 +1137,10 @@ int temp_parse_x20(struct temp_chunks* t, struct bufr2tac_subset_state* s)
         }
         if (s->ival <= 8) {
             snprintf(t->b.s8.Nh, sizeof(t->b.s8.Nh), "%1d", abs(s->ival) % 10);
-        } else if (s->ival <= 10) {
+        } else if (s->ival == 9) {
             snprintf(t->b.s8.Nh, sizeof(t->b.s8.Nh), "9");
-        } else if (s->ival == 15) {
+        } else {
+            // 10 (sky partially obscured), 11-13 (scattered, broken, few), 14 and 15 have no figure in code table 2700
             snprintf(t->b.s8.Nh, sizeof(t->b.s8.Nh), "/");
         }
         t->b.mask |= TEMP_SEC_8;

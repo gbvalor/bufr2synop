@@ -752,8 +752,9 @@ size_t print_synop_sec4 ( char **sec4, size_t lmax, struct synop_chunks *syn )
       // in case we finally write nothing in this section
       size_t used0 = used;
 
-      // printf N1C1H1H1Ct
-      if ( syn->s4.N1[0] || syn->s4.C1[0] || syn->s4.H1H1[0] || syn->s4.Ct[0] )
+      // printf N1C1H1H1Ct, only if any of them is known, not to print a group /////
+      if ( ( syn->s4.N1[0] && syn->s4.N1[0] != '/' ) || ( syn->s4.C1[0] && syn->s4.C1[0] != '/' ) ||
+           ( syn->s4.H1H1[0] && syn->s4.H1H1[0] != '/' ) || ( syn->s4.Ct[0] && syn->s4.Ct[0] != '/' ) )
         {
           if ( syn->s4.N1[0] == 0 )
             {
