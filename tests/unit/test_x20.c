@@ -214,8 +214,33 @@ static void test_dangerous_phenomena(void)
   CHECK(valid_d9(&syn, g) == 0, "Region I: no 93200 when hail did not occur");
 }
 
+/*
+ * Nh comes only from the first 0 20 011, the one of sequence 3 02 004 (B/C1.4.4.3). Later layers coded
+ * with 0 08 002 = 7 or 8, or missing, must not change it, and a missing Nh stays unknown.
+ */
+static void test_nh_first_only(void)
+{
+  static struct synop_chunks syn;
+  static struct bufr2tac_subset_state st;
+
+  bufr2tac_clean_synop_chunks(&syn);
+  memset(&st, 0, sizeof(st));
+  st.clayer = 7;
+  feed20(&syn, &st, 11, 5.0);
+  st.clayer = 8;
+  feed20(&syn, &st, 11, 2.0);
+  CHECK_STR(syn.s1.Nh, "5", "Nh of 3 02 004 kept after a middle layer");
+
+  bufr2tac_clean_synop_chunks(&syn);
+  memset(&st, 0, sizeof(st));
+  feed20(&syn, &st, 11, MISSING20);
+  feed20(&syn, &st, 11, 8.0);
+  CHECK_STR(syn.s1.Nh, "/", "missing Nh of 3 02 004 not filled by a later layer");
+}
+
 int main(void)
 {
+  test_nh_first_only();
   test_dangerous_phenomena();
   test_region_iv_0CsDLDMDH();
   test_m_to_RR();

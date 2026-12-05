@@ -504,9 +504,18 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
 
     case 11: // 0 20 011 . Cloud amount
         if (s->a->mask & DESCRIPTOR_VALUE_MISSING) {
+            // A missing Nh of sequence 3 02 004 is kept as unknown, so that later layers do not fill it
+            if ((s->clayer == 0 || s->clayer == 5 || s->clayer == 7 || s->clayer == 8 || s->clayer == 62) &&
+                syn->s1.Nh[0] == 0) {
+                strcpy(syn->s1.Nh, "/");
+            }
             return 0;
         }
         if (s->clayer == 0 || s->clayer == 5 || s->clayer == 7 || s->clayer == 8 || s->clayer == 62) {
+            // Only the first one, from sequence 3 02 004: some centres code later layers with 0 08 002 = 7 or 8
+            if (syn->s1.Nh[0]) {
+                return 0;
+            }
             if (s->ival <= 8) {
                 snprintf(syn->s1.Nh, sizeof(syn->s1.Nh), "%1d", abs(s->ival) % 10);
             } else if (s->ival <= 10) {
