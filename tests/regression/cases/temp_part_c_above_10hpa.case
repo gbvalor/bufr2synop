@@ -1,0 +1,7 @@
+# TEMP Part C (TTCC) from a US sounding whose BUFR also flags 7 hPa as a
+# standard level. Part C has only 70, 50, 30, 20 and 10 hPa (Regulation
+# 35.2.2.1): the 7 hPa level must not be in section 2, and Id must be 1
+# (10 hPa is the last standard level with wind), not 0.
+INPUT=20261204125726_IUSX00_KWBC_041200_BBB_5fd0.bufr
+ARGS=""
+GOLDEN=temp_part_c_above_10hpa.tac

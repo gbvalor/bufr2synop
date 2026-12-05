@@ -379,8 +379,10 @@ int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r)
             wind_to_dndnfnfnfn(t->a.s2.lev0.dndnfnfnfn, sizeof(t->a.s2.lev0.dndnfnfnfn), d->dd, d->ff); // dndnfnfnfn
         }
 
-        // standard level
-        if (d->flags & TEMP_POINT_MASK_STANDARD_LEVEL) {
+        // standard level. Part C has only 70, 50, 30, 20 and 10 hPa (Regulation 35.2.2.1), but some
+        // BUFR also flag 7, 5, 3, 2 and 1 hPa as standard levels. These were coded as PnPn 07 ... 01
+        // and, with wind, gave Id = 0
+        if ((d->flags & TEMP_POINT_MASK_STANDARD_LEVEL) && d->p >= 999.5) {
             ix = (int)(d->p * 0.01 + 0.5); // hPa
             if (is_over_100) {
                 // Part C levels (70, 50, 30, 20, 10 hPa) are coded in whole hPa, so its first figure is
