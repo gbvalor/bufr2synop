@@ -1590,13 +1590,14 @@ size_t print_temp_wigos_id(char** wid, size_t lmax, struct temp_chunks* t);
 int temp_std_pressure(double p);
 
 /*!
-  \fn int parse_temp_raw_data(struct temp_chunks *t, struct temp_raw_data *r)
+  \fn int parse_temp_raw_data(struct temp_chunks *t, struct temp_raw_data *r, struct bufr2tac_error_stack *e)
   \brief Parse raw temperature/humidity data from TEMP
   \param [out] t Pointer to temp_chunks structure to fill
   \param [in] r Pointer to temp_raw_data structure with raw data
+  \param [in,out] e Pointer to the error stack for the warnings about levels not coded. It can be NULL
   \return 0 on success, 1 on error
 */
-int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r);
+int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r, struct bufr2tac_error_stack* e);
 
 /*!
   \fn int parse_temp_raw_wind_shear_data(struct temp_chunks *t, struct temp_raw_wind_shear_data *w)

@@ -102,8 +102,59 @@ static void test_temp_std_pressure(void)
   CHECK(temp_std_pressure(700.0) == 0, "7 hPa is not a standard level");
 }
 
+/*
+ * parse_temp_raw_data() must check the size of its arrays before writing on
+ * them. Before, the point next to the last one that fits was written out of the
+ * array, on the counter of the next section, and the whole sounding was
+ * rejected. Now the levels that fit are coded and a warning is pushed.
+ */
+static void test_parse_temp_raw_data_array_limits(void)
+{
+  static struct temp_raw_data r;
+  static struct bufr2tac_error_stack e;
+  size_t i;
+
+  /* 17 points flagged as standard level at 850 hPa: std[] of Part A has 16 */
+  memset(&r, 0, sizeof(r));
+  memset(&t, 0, sizeof(t));
+  memset(&e, 0, sizeof(e));
+  for (i = 0; i < TEMP_NSTAND_MAX + 1; i++) {
+    r.raw[i].flags = TEMP_POINT_MASK_STANDARD_LEVEL;
+    r.raw[i].p = 85000.0;
+    r.raw[i].h = 1500.0;
+    r.raw[i].T = r.raw[i].Td = r.raw[i].dd = r.raw[i].ff = MISSING_REAL;
+  }
+  r.n = TEMP_NSTAND_MAX + 1;
+  CHECK(parse_temp_raw_data(&t, &r, &e) == 0, "too many standard levels is not an error");
+  CHECK(t.a.s2.n == TEMP_NSTAND_MAX, "the standard levels that fit are coded");
+  CHECK(t.a.s3.n == 0, "section 3 of Part A not overwritten");
+  CHECK(e.ne == 1 && e.err[0].severity == 1, "one warning about the standard levels");
+  CHECK(strstr(e.err[0].description, "standard levels") != NULL, "warning text");
+
+  /* 257 significant temperature levels: th[] of Part B has 256 */
+  memset(&r, 0, sizeof(r));
+  memset(&t, 0, sizeof(t));
+  memset(&e, 0, sizeof(e));
+  for (i = 0; i < TEMP_NMAX_POINTS + 1; i++) {
+    r.raw[i].flags = TEMP_POINT_MASK_SIGNIFICANT_TEMPERATURE_LEVEL;
+    r.raw[i].p = 90000.0 - 100.0 * i;
+    r.raw[i].T = 280.0;
+    r.raw[i].Td = r.raw[i].dd = r.raw[i].ff = MISSING_REAL;
+  }
+  r.n = TEMP_NMAX_POINTS + 1;
+  CHECK(parse_temp_raw_data(&t, &r, &e) == 0, "too many significant levels is not an error");
+  CHECK(t.b.s5.n == TEMP_NMAX_POINTS, "the significant levels that fit are coded");
+  CHECK(t.b.s6.n == 0, "section 6 of Part B not overwritten");
+  CHECK(e.ne == 1 && e.err[0].severity == 1, "one warning about the significant levels");
+
+  /* Without error stack there is no warning, but the levels are coded */
+  memset(&t, 0, sizeof(t));
+  CHECK(parse_temp_raw_data(&t, &r, NULL) == 0 && t.b.s5.n == TEMP_NMAX_POINTS, "NULL error stack");
+}
+
 int main(void)
 {
+  test_parse_temp_raw_data_array_limits();
   test_temp_std_pressure();
   test_temp_std_levels_with_wind();
   test_c_sec2_no_wind_group_above_id();

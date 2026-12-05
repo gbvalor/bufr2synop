@@ -324,8 +324,8 @@ int parse_subset_as_temp(struct metreport* m, struct bufr2tac_subset_state* s, s
     // print_temp_raw_wind_shear_data ( w );
 
     // Finally parse raw data to fill all needed points for a TEMP
-    if (parse_temp_raw_data(t, r)) {
-        snprintf(err, ERR_SIZE, "bufr2tac: parse_temp_raw_data(): Too much significant points");
+    if (parse_temp_raw_data(t, r, &s->e)) {
+        snprintf(err, ERR_SIZE, "bufr2tac: parse_temp_raw_data(): Cannot parse the sounding data");
         free((void*)(r));
         free((void*)(w));
         return 1;
@@ -362,13 +362,45 @@ int temp_std_pressure(double p)
     return 0;
 }
 
+// Bits of the arrays of a TEMP that got more levels than they can store
+#define TEMP_LOST_STANDARD (1)
+#define TEMP_LOST_TROPOPAUSE (2)
+#define TEMP_LOST_MAXIMUM_WIND (4)
+#define TEMP_LOST_SIGNIFICANT_TH (8)
+#define TEMP_LOST_SIGNIFICANT_WIND (16)
+
 /*!
-  \fn int parse_temp_raw_data ( struct temp_chunks *t, struct temp_raw_data *r )
-  \brief parse a struct \ref temp_raw_data to fill chunks in a struct \ref temp_chunks
+  \fn static int temp_level_fits ( int *lost, int bit, size_t n, size_t nmax )
+  \brief Checks if one more level fits in an array of a TEMP
+  \param [in,out] lost Bit mask of arrays that got more levels than they can store
+  \param [in] bit The bit of this array in lost
+  \param [in] n Current number of levels in the array
+  \param [in] nmax Size of the array
+  \return 1 if the level fits, 0 otherwise (and bit is set in lost)
 */
-int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r)
+static int temp_level_fits(int* lost, int bit, size_t n, size_t nmax)
 {
-    int ix, is_over_100, std_p;
+    if (n < nmax) {
+        return 1;
+    }
+    *lost |= bit;
+    return 0;
+}
+
+/*!
+  \fn int parse_temp_raw_data ( struct temp_chunks *t, struct temp_raw_data *r, struct bufr2tac_error_stack *e )
+  \brief parse a struct \ref temp_raw_data to fill chunks in a struct \ref temp_chunks
+  \param [out] t Pointer to struct \ref temp_chunks where to set the results
+  \param [in] r Pointer to struct \ref temp_raw_data with the sounding points
+  \param [in,out] e Pointer to the error stack where to push the warnings. It can be NULL
+  \return 0 if success, 1 if error
+
+  The levels that do not fit in the arrays of \ref temp_chunks are not coded, and a warning is pushed in e
+  for each array.
+*/
+int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r, struct bufr2tac_error_stack* e)
+{
+    int ix, is_over_100, std_p, lost = 0;
     size_t i, j, isa = 0, isc = 0, ita = 0, itc = 0; // level counters
     size_t iwxa = 0, iwxc = 0, itb = 0, itd = 0;
     size_t iwd = 0, iwb = 0;
@@ -409,7 +441,11 @@ int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r)
         // Id = 4 in Part C. So only the standard isobaric surfaces are accepted, and PnPn, the part and
         // the units of hnhnhn are taken from the standard pressure, not from the measured one (850.6 hPa
         // gave PnPn 85, but 70.9 hPa gave 71)
-        if ((d->flags & TEMP_POINT_MASK_STANDARD_LEVEL) && (std_p = temp_std_pressure(d->p)) > 0) {
+        // The array limits are checked before writing on them. Before, they were checked after, so the
+        // level next to the last one was written out of the array (on the next section) and the whole
+        // sounding was rejected. Now the levels that do not fit are not coded and a warning is set
+        if ((d->flags & TEMP_POINT_MASK_STANDARD_LEVEL) && (std_p = temp_std_pressure(d->p)) > 0
+            && temp_level_fits(&lost, TEMP_LOST_STANDARD, std_p < 100 ? isc : isa, TEMP_NSTAND_MAX)) {
             int is_std_c = (std_p < 100); // Part C
             ix = std_p; // hPa
             if (is_std_c) {
@@ -476,7 +512,8 @@ int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r)
         }
 
         // Tropopause level
-        if (d->flags & TEMP_POINT_MASK_TROPOPAUSE_LEVEL) {
+        if ((d->flags & TEMP_POINT_MASK_TROPOPAUSE_LEVEL)
+            && temp_level_fits(&lost, TEMP_LOST_TROPOPAUSE, is_over_100 ? itc : ita, TEMP_NTROP_MAX)) {
             if (is_over_100) {
                 ix = (int)(d->p * 0.1 + 0.5);
                 if (ix == 1000)
@@ -505,7 +542,8 @@ int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r)
         }
 
         // Max wind level
-        if (d->flags & TEMP_POINT_MASK_MAXIMUM_WIND_LEVEL) {
+        if ((d->flags & TEMP_POINT_MASK_MAXIMUM_WIND_LEVEL)
+            && temp_level_fits(&lost, TEMP_LOST_MAXIMUM_WIND, is_over_100 ? iwxc : iwxa, TEMP_NMAXWIND_MAX)) {
             if (is_over_100) {
                 ix = (int)(d->p * 0.1 + 0.5);
                 if (ix == 1000)
@@ -543,7 +581,8 @@ int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r)
         }
 
         // Significant TH points
-        if (d->flags & (TEMP_POINT_MASK_SIGNIFICANT_TEMPERATURE_LEVEL | TEMP_POINT_MASK_SIGNIFICANT_HUMIDITY_LEVEL)) {
+        if ((d->flags & (TEMP_POINT_MASK_SIGNIFICANT_TEMPERATURE_LEVEL | TEMP_POINT_MASK_SIGNIFICANT_HUMIDITY_LEVEL))
+            && temp_level_fits(&lost, TEMP_LOST_SIGNIFICANT_TH, is_over_100 ? itd : itb, TEMP_NMAX_POINTS)) {
             if (is_over_100) {
                 snprintf(t->d.s5.th[itd].nini, sizeof(t->d.s5.th[itd].nini), "%d%d", ((int)itd) % 9 + 1, ((int)itd) % 9 + 1);
                 ix = (int)(d->p * 0.1 + 0.5);
@@ -576,7 +615,8 @@ int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r)
         }
 
         // Significant wind points
-        if (d->flags & TEMP_POINT_MASK_SIGNIFICANT_WIND_LEVEL) {
+        if ((d->flags & TEMP_POINT_MASK_SIGNIFICANT_WIND_LEVEL)
+            && temp_level_fits(&lost, TEMP_LOST_SIGNIFICANT_WIND, is_over_100 ? iwd : iwb, TEMP_NMAX_POINTS)) {
             if (is_over_100) {
                 snprintf(t->d.s6.wd[iwd].nini, sizeof(t->d.s6.wd[iwd].nini), "%d%d", ((int)iwd) % 9 + 1, ((int)iwd) % 9 + 1);
                 ix = (int)(d->p * 0.1 + 0.5);
@@ -639,6 +679,29 @@ int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r)
     }
     if (iwd) {
         t->d.mask |= TEMP_SEC_6;
+    }
+
+    if (lost) {
+        static const struct {
+            int bit;
+            const char* name;
+            int nmax;
+        } arr[] = {
+            { TEMP_LOST_STANDARD, "standard", TEMP_NSTAND_MAX },
+            { TEMP_LOST_TROPOPAUSE, "tropopause", TEMP_NTROP_MAX },
+            { TEMP_LOST_MAXIMUM_WIND, "maximum wind", TEMP_NMAXWIND_MAX },
+            { TEMP_LOST_SIGNIFICANT_TH, "significant temperature", TEMP_NMAX_POINTS },
+            { TEMP_LOST_SIGNIFICANT_WIND, "significant wind", TEMP_NMAX_POINTS },
+        };
+        char msg[128];
+
+        for (i = 0; i < sizeof(arr) / sizeof(arr[0]); i++) {
+            if (lost & arr[i].bit) {
+                snprintf(msg, sizeof(msg), "parse_temp_raw_data(): Too many %s levels, only the first %d of each part are coded",
+                    arr[i].name, arr[i].nmax);
+                bufr2tac_push_error(e, 1, msg);
+            }
+        }
     }
 
     return 0;
