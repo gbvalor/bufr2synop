@@ -731,7 +731,7 @@ size_t print_synop_sec4 ( char **sec4, size_t lmax, struct synop_chunks *syn )
   char *c = *sec4;
   size_t used = 0;
 
-  if ( syn->mask & SYNOP_SEC5 )
+  if ( syn->mask & SYNOP_SEC4 ) // clouds with base below station level (0 08 002 = 10, 11), not SYNOP_SEC5
     {
       used += snprintf ( c + used, lmax - used, " 444" );
 
