@@ -1,0 +1,6 @@
+# SHIP with wawa = 00 (0 20 003 = 100) and W1W2 missing: group 7wawaWa1Wa2 is
+# included as 700// (Note to Regulation 12.2.6.2) and ix = 7, not 5, as the
+# group is included using code table 4680 (code table 1860).
+INPUT=20261204124445_ISSD02_ENMI_041200_CCA.bufr
+ARGS=""
+GOLDEN=ship_wawa_00.tac

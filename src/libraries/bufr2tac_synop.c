@@ -76,6 +76,42 @@ char* guess_WMO_region_synop(struct synop_chunks* syn)
 }
 
 /*!
+  \fn int synop_omit_7wwW1W2 ( struct synop_chunks *syn )
+  \brief Omits the group 7wwW1W2 or 7wawaWa1Wa2 of a SYNOP if the weather has no significance
+  \param [in,out] syn Pointer to struct \ref synop_chunks with the parsed results
+  \return 1 if the group is omitted, 0 otherwise
+
+  ww 00-03 and W1, W2 0-2 represent phenomena without significance (Regulation 12.2.6.2). The same is
+  taken for wawa 00-03 (code table 4680), but of Wa1, Wa2 (code table 4531, ix = 7) only 0 has no
+  significance, as 1 and 2 are reduced visibility and blowing phenomena, not states of the sky as in code
+  table 4561. When the group is omitted ix is set to 2 for a manned station and to 5 for an automatic one
+  (code table 1860).
+*/
+int synop_omit_7wwW1W2(struct synop_chunks* syn)
+{
+    // highest W1, W2 without significance. Before, Wa1, Wa2 = 1 and 2 were also taken as without significance
+    const char* wmax = (syn->s1.ix[0] == '7') ? "0" : "2";
+
+    if ((syn->s1.ww[0] || syn->s1.W1[0] || syn->s1.W2[0]) &&
+        (syn->s1.ww[0] == 0 || syn->s1.ww[0] == '/' || (strcmp(syn->s1.ww, "04") < 0)) &&
+        (syn->s1.W1[0] == 0 || syn->s1.W1[0] == '/' || (strcmp(syn->s1.W1, wmax) <= 0)) &&
+        (syn->s1.W2[0] == 0 || syn->s1.W2[0] == '/' || (strcmp(syn->s1.W2, wmax) <= 0))) {
+        syn->s1.ww[0] = 0;
+        syn->s1.W1[0] = 0;
+        syn->s1.W2[0] = 0;
+        // Before, only ix = 1 was changed (to 2). An automatic station with ix = 4 or 7 kept it with no
+        // 7wawaWa1Wa2 group, when ix = 5 means "omitted, no significant phenomenon"
+        if (syn->s1.ix[0] == '1') {
+            syn->s1.ix[0] = '2';
+        } else if (syn->s1.ix[0] == '4' || syn->s1.ix[0] == '7') {
+            syn->s1.ix[0] = '5';
+        }
+        return 1;
+    }
+    return 0;
+}
+
+/*!
   \fn int parse_subset_as_synop (struct metreport *m, struct bufr2tac_subset_state *s, struct bufr_subset_sequence_data *sq, char *err )
   \brief parses a subset sequence as an Land fixed SYNOP FM-12, SHIP FM-13 or SYNOP-mobil FM-14 report
   \param [in,out] m Pointer to a struct \ref metreport where set some results
@@ -272,18 +308,24 @@ int parse_subset_as_synop(struct metreport* m, struct bufr2tac_subset_state* s, 
         syn->s1.ir[0] = '0';
     }
 
-    // Supress 7wwW1W2 if no significant weather
-    if ((syn->s1.ww[0] || syn->s1.W1[0] || syn->s1.W2[0]) && 
-        (syn->s1.ww[0] == 0 || syn->s1.ww[0] == '/' || (strcmp(syn->s1.ww, "04") < 0)) && 
-        (syn->s1.W1[0] == 0 || syn->s1.W1[0] == '/' || (strcmp(syn->s1.W1, "3") < 0)) && 
-        (syn->s1.W2[0] == 0 || syn->s1.W2[0] == '/' || (strcmp(syn->s1.W2, "3") < 0))) {
-            syn->s1.ww[0] = 0;
-            syn->s1.W1[0] = 0;
-            syn->s1.W2[0] = 0;
-            s->mask |= (SUBSET_MASK_HAVE_NO_SIGNIFICANT_WW | SUBSET_MASK_HAVE_NO_SIGNIFICANT_W1 | SUBSET_MASK_HAVE_NO_SIGNIFICANT_W2);
-            if (syn->s1.ix[0] == '1') {
-                syn->s1.ix[0] = '2';
-            }
+    // Supress 7wwW1W2 if no significant weather. Not in SHIP reports, where all present and past weather,
+    // including phenomena without significance, shall be reported (Note to Regulation 12.2.6.2)
+    if (s->mask & SUBSET_MASK_HAVE_WEATHER_OMITTED) {
+        // 0 20 003 = 508 or 509: the BUFR states that present and past weather are omitted
+        syn->s1.ww[0] = 0;
+        syn->s1.W1[0] = 0;
+        syn->s1.W2[0] = 0;
+    } else if (strcmp(s->type_report, "BBXX") && synop_omit_7wwW1W2(syn)) {
+        s->mask |= (SUBSET_MASK_HAVE_NO_SIGNIFICANT_WW | SUBSET_MASK_HAVE_NO_SIGNIFICANT_W1 | SUBSET_MASK_HAVE_NO_SIGNIFICANT_W2);
+    }
+    // ix must say that the group is included when it is (code table 1860). Before, a SHIP or a SYNOP with
+    // the group could keep ix = 2 or 5 ("omitted, no significant phenomenon") from wawa or Wa = 0
+    if (syn->s1.ww[0] || syn->s1.W1[0] || syn->s1.W2[0]) {
+        if (syn->s1.ix[0] == '2' || syn->s1.ix[0] == '3') {
+            syn->s1.ix[0] = '1';
+        } else if (syn->s1.ix[0] == '5' || syn->s1.ix[0] == '6') {
+            syn->s1.ix[0] = '7';
+        }
     }
 
     // adjust iw

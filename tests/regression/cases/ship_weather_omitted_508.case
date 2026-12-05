@@ -1,0 +1,6 @@
+# SHIP with 0 20 003 = 508 (no significant phenomenon, present and past weather
+# omitted) and W1W2 = 10 (Wa = 0): the BUFR states that the group is omitted,
+# so there is no 7wwW1W2 group and ix = 2.
+INPUT=20261204121025_ISSI01_PANC_040000_BBB_51ca.bufr
+ARGS=""
+GOLDEN=ship_weather_omitted_508.tac

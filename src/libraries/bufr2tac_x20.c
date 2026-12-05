@@ -357,6 +357,12 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
                 syn->mask |= SYNOP_SEC1;
             } else if (s->ival == 100) {
                 strcpy(syn->s1.ix, "5");
+                // wawa = 00 (code table 4680). Before, ww was left empty and printed as // when the group
+                // 7wawaWa1Wa2 is included because of Wa1Wa2 or in a SHIP. It does not overwrite a ww already
+                // set, as some national sequences give the present weather of every minute
+                if (syn->s1.ww[0] == 0) {
+                    strcpy(syn->s1.ww, "00");
+                }
                 syn->mask |= SYNOP_SEC1;
                 s->mask |= SUBSET_MASK_HAVE_NO_SIGNIFICANT_WW;
             } else if (s->ival < 200) {
@@ -368,6 +374,8 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
                 snprintf(syn->s1.ww, sizeof(syn->s1.ww), "%02d", s->ival % 100);
                 syn->mask |= SYNOP_SEC1;
             } else if (s->ival == 508) {
+                // present and past weather omitted as stated by the BUFR, even if W1, W2 are given
+                s->mask |= SUBSET_MASK_HAVE_WEATHER_OMITTED;
                 if (syn->s1.ix[0] == '/' && ((s->mask & SUBSET_MASK_HAVE_TYPE_STATION) == 0)) {
                     strcpy(syn->s1.ix, "5");
                 } else if (s->type == 0 || s->type == 2) {
@@ -375,6 +383,8 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
                 }
                 s->mask |= (SUBSET_MASK_HAVE_NO_SIGNIFICANT_WW | SUBSET_MASK_HAVE_NO_SIGNIFICANT_W1 | SUBSET_MASK_HAVE_NO_SIGNIFICANT_W2);
             } else if (s->ival == 509) {
+                // present and past weather omitted as stated by the BUFR, even if W1, W2 are given
+                s->mask |= SUBSET_MASK_HAVE_WEATHER_OMITTED;
                 if (syn->s1.ix[0] == '/' && ((s->mask & SUBSET_MASK_HAVE_TYPE_STATION) == 0)) {
                     strcpy(syn->s1.ix, "6");
                 } else if (s->type == 0 || s->type == 2) {
@@ -415,6 +425,11 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
                     strcpy(syn->s1.ix, "5");
                 }
             }
+            // Wa = 0 (code table 4531). Before, W1 was left empty and printed as / when the group
+            // 7wawaWa1Wa2 is included
+            if (syn->s1.W1[0] == 0) {
+                strcpy(syn->s1.W1, "0");
+            }
             s->mask |= SUBSET_MASK_HAVE_NO_SIGNIFICANT_W1;
         } else {
             if (syn->s1.ix[0] == '/' && ((s->mask & SUBSET_MASK_HAVE_TYPE_STATION) == 0)) {
@@ -451,6 +466,11 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
                 } else if (s->type == 0) {
                     strcpy(syn->s1.ix, "5");
                 }
+            }
+            // Wa = 0 (code table 4531). Before, W2 was left empty and printed as / when the group
+            // 7wawaWa1Wa2 is included
+            if (syn->s1.W2[0] == 0) {
+                strcpy(syn->s1.W2, "0");
             }
             s->mask |= SUBSET_MASK_HAVE_NO_SIGNIFICANT_W2;
         } else {

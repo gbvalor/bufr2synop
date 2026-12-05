@@ -203,6 +203,11 @@ extern "C" {
  */
 #define SUBSET_MASK_HAVE_WMO_ID (8 * 131072)
 
+/*! \def SUBSET_MASK_HAVE_WEATHER_OMITTED
+ *  \brief Bit mask to mark if the present weather (0 20 003) is 508 or 509, present and past weather omitted
+ */
+#define SUBSET_MASK_HAVE_WEATHER_OMITTED (16 * 131072)
+
 
 /*! \def BUFR2TAC_ERROR_STACK_DIM
  *  \brief set de dimension of a struct \ref bufr2tac_error_stack
@@ -598,6 +603,14 @@ char* get_ecmwf_tablename(char* target, char type, const char* bufrtables_dir, c
 */
 int parse_subset_as_buoy(struct metreport* m, struct bufr2tac_subset_state* s, struct bufr_subset_sequence_data* sq,
     char* err);
+
+/*!
+  \fn int synop_omit_7wwW1W2(struct synop_chunks *syn)
+  \brief Omits the group 7wwW1W2 or 7wawaWa1Wa2 of a SYNOP if the weather has no significance, adjusting ix
+  \param [in,out] syn Pointer to struct \ref synop_chunks with the parsed results
+  \return 1 if the group is omitted, 0 otherwise
+*/
+int synop_omit_7wwW1W2(struct synop_chunks* syn);
 
 /*!
   \fn int parse_subset_as_synop(struct metreport *m, struct bufr2tac_subset_state *s, struct bufr_subset_sequence_data *sq, char *err)

@@ -1,0 +1,6 @@
+# SHIP with weather without significance (ww = 02, W1W2 = 00): group 7wwW1W2
+# is included anyway, as all weather shall be reported in SHIP messages (Note
+# to Regulation 12.2.6.2), with ix = 1.
+INPUT=20261204122921_ISSD02_RJTD_041200.bufr
+ARGS=""
+GOLDEN=ship_7wwW1W2_without_significance.tac
