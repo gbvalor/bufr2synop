@@ -24,55 +24,47 @@
 #include "bufr2tac.h"
 
 /*!
-  \fn char * secs_to_tt(char *tt, int secs)
-  \brief Get tt code from seconds
+  \fn int iw_is_knots ( const char *iw )
+  \brief Check if the indicator iw (code table 1855) gives the wind speed in knots
+  \param [in] iw The iw string
+  \return 1 if iw = 3 or 4 (knots), 0 otherwise (0 or 1 m/s, or still not known)
+
+  When iw is still not known the speed is left in m/s, because then iw is set to 1
+  at the end of the parse (see parse_subset_as_synop() and parse_subset_as_buoy())
+*/
+int iw_is_knots ( const char *iw )
+{
+  return ( iw[0] == '3' || iw[0] == '4' ) ? 1 : 0;
+}
+
+/*!
+  \fn char * secs_to_tt(char *tt, size_t lmax, int secs)
+  \brief Get tt code (code table 4077) from seconds
   \param [out] tt Pointer to string with the resulting table code
   \param [in] lmax Maximum length of target buffer
-  \param [in] secs Seconds value
+  \param [in] secs Seconds value (time displacement, the sign is ignored)
   \return Pointer to tt string
+
+  00-60 are steps of 6 minutes up to exactly 6 hours, then 61 = 6 to 7 h, ...,
+  66 = 11 to 12 h, 67 = 12 to 18 h and 68 = more than 18 h. As 60 is exactly 6 h
+  and 68 is "more than 18 h", each range includes its upper limit.
 */
 char * secs_to_tt ( char *tt, size_t lmax, int secs )
 {
-  int i;
+  int t = abs ( secs );
 
-  if ( secs < 0 )
+  // The limits are compared in seconds. Before, the tenths of hour (t / 360) were compared
+  // with 700, 800 ... so any period from 6 to 70 hours was coded as 61
+  if ( t <= 6 * 3600 )
     {
-      i = ( -secs ) / 360;
+      snprintf ( tt, lmax, "%02d", t / 360 );
     }
-  else
+  else if ( t <= 12 * 3600 )
     {
-      i = ( secs ) / 360;
+      // 61 to 66, one hour ranges
+      snprintf ( tt, lmax, "%02d", 60 + ( t - 6 * 3600 + 3599 ) / 3600 );
     }
-
-  if ( i <= 60 )
-    {
-      snprintf ( tt, lmax, "%02d", i );
-    }
-  else if ( i < 700 )
-    {
-      snprintf ( tt, lmax, "61" );
-    }
-  else if ( i < 800 )
-    {
-      snprintf ( tt, lmax, "62" );
-    }
-  else if ( i < 900 )
-    {
-      snprintf ( tt, lmax, "63" );
-    }
-  else if ( i < 1000 )
-    {
-      snprintf ( tt, lmax, "64" );
-    }
-  else if ( i < 1100 )
-    {
-      snprintf ( tt, lmax, "65" );
-    }
-  else if ( i < 1200 )
-    {
-      snprintf ( tt, lmax, "66" );
-    }
-  else if ( i < 1800 )
+  else if ( t <= 18 * 3600 )
     {
       snprintf ( tt, lmax, "67" );
     }
@@ -238,7 +230,8 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
           return 1;
       }
 #endif
-      if ( syn->s0.iw[0] == '4' )
+      // iw = 3 (estimated) is in knots too, not only iw = 4. Before only 4 was converted
+      if ( iw_is_knots ( syn->s0.iw ) )
         {
           s->val *= 1.94384449;
         }
@@ -279,7 +272,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
             }
           snprintf ( syn->s3.d9.misc[syn->s3.d9.n].SpSp, sizeof(syn->s3.d9.misc[syn->s3.d9.n].SpSp), "910" );
           s->SnSn = 910;
-          if ( syn->s0.iw[0] == '4' )
+          if ( iw_is_knots ( syn->s0.iw ) )
             {
               s->val *= 1.94384449; // original value was in m/s. So it change to knots
             }
@@ -308,7 +301,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
               syn->s5.d9.n++;
               snprintf ( syn->s5.d9.misc[syn->s5.d9.n].SpSp, sizeof(syn->s5.d9.misc[syn->s5.d9.n].SpSp), "911" );
               s->SnSn = 911;
-              if ( syn->s0.iw[0] == '4' )
+              if ( iw_is_knots ( syn->s0.iw ) )
                 {
                   s->val *= 1.94384449;
                 }
@@ -333,7 +326,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
               syn->s3.d9.n++;
               snprintf ( syn->s3.d9.misc[syn->s3.d9.n].SpSp, sizeof(syn->s3.d9.misc[syn->s3.d9.n].SpSp), "911" );
               s->SnSn = 911;
-              if ( syn->s0.iw[0] == '4' )
+              if ( iw_is_knots ( syn->s0.iw ) )
                 {
                   s->val *= 1.94384449;
                 }
@@ -372,7 +365,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
           return 1;
       }
 #endif
-      if ( syn->s0.iw[0] == '4' )
+      if ( iw_is_knots ( syn->s0.iw ) )
         {
           s->val *= 1.94384449;
         }
@@ -398,13 +391,15 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
 
     case 84: // 0 11 084 . Wind speed in knots
 #ifdef BUFR2TAC_CHECK_LIMITS
-      if ( s->val < 0.0 || s->val > (BUFR2TAC_MAX_WIND_SPEED / 1.94384449) ) {
+      // the limit is in m/s, so to knots it is multiplied. Before it was divided (77 kt for 150 m/s)
+      if ( s->val < 0.0 || s->val > (BUFR2TAC_MAX_WIND_SPEED * 1.94384449) ) {
           if (BUFR2TAC_DEBUG_LEVEL > 0)
               bufr2tac_set_error(s, 2, "syn_parse_x11()", "Bad wind speed in knots");
           return 1;
       }
 #endif
-      if ( syn->s0.iw[0] == '1' )
+      // iw = 0 (estimated) or not known is in m/s too, not only iw = 1. Before only 1 was converted
+      if ( iw_is_knots ( syn->s0.iw ) == 0 )
         {
           s->val /= 1.94384449; // original values in knots. passed to m/s
         }
@@ -426,7 +421,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
           return 0;
         }
 #ifdef BUFR2TAC_CHECK_LIMITS
-      if ( s->val < 0.0 || s->val > (BUFR2TAC_MAX_WIND_SPEED / 1.94384449) ) {
+      if ( s->val < 0.0 || s->val > (BUFR2TAC_MAX_WIND_SPEED * 1.94384449) ) {
           if (BUFR2TAC_DEBUG_LEVEL > 0)
               bufr2tac_set_error(s, 2, "syn_parse_x11()", "Bad max wind speed in knots");
           return 1;
@@ -435,7 +430,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       if ( s->itval == -600 )
         {
           snprintf ( syn->s3.d9.misc[syn->s3.d9.n].SpSp, sizeof(syn->s3.d9.misc[syn->s3.d9.n].SpSp), "910" );
-          if ( syn->s0.iw[0] == '1' )
+          if ( iw_is_knots ( syn->s0.iw ) == 0 )
             {
               s->val /= 1.94384449; // original values in knots. passed to m/s
             }
@@ -461,7 +456,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
               secs_to_tt ( syn->s5.d9.misc[syn->s5.d9.n].spsp, sizeof(syn->s5.d9.misc[syn->s5.d9.n].spsp), s->itval );
               syn->s5.d9.n++;
               snprintf ( syn->s5.d9.misc[syn->s5.d9.n].SpSp, sizeof(syn->s5.d9.misc[syn->s5.d9.n].SpSp), "911" );
-              if ( syn->s0.iw[0] == '1' )
+              if ( iw_is_knots ( syn->s0.iw ) == 0 )
                 {
                   s->val /= 1.94384449;
                 }
@@ -485,7 +480,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
               secs_to_tt ( syn->s3.d9.misc[syn->s3.d9.n].spsp, sizeof(syn->s3.d9.misc[syn->s3.d9.n].spsp), s->itval );
               syn->s3.d9.n++;
               snprintf ( syn->s3.d9.misc[syn->s3.d9.n].SpSp, sizeof(syn->s3.d9.misc[syn->s3.d9.n].SpSp), "911" );
-              if ( syn->s0.iw[0] == '1' )
+              if ( iw_is_knots ( syn->s0.iw ) == 0 )
                 {
                   s->val /= 1.94384449;
                 }
@@ -547,7 +542,7 @@ int buoy_parse_x11 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
           return 1;
       }
 #endif
-      if ( b->s0.iw[0] == '4' )
+      if ( iw_is_knots ( b->s0.iw ) )
         {
           s->val *= 1.94384449; // convert from m/s to knots
         }
@@ -569,13 +564,13 @@ int buoy_parse_x11 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
 
     case 84: // 0 11 084  (wind in knots)
 #ifdef BUFR2TAC_CHECK_LIMITS
-      if ( s->val < 0.0 || s->val > (BUFR2TAC_MAX_WIND_SPEED / 1.94384449) ) {
+      if ( s->val < 0.0 || s->val > (BUFR2TAC_MAX_WIND_SPEED * 1.94384449) ) {
           if (BUFR2TAC_DEBUG_LEVEL > 0)
               bufr2tac_set_error(s, 2, "buoy_parse_x11()", "Bad wind speed in knots");
           return 1;
       }
 #endif
-      if ( b->s0.iw[0] == '1' )
+      if ( iw_is_knots ( b->s0.iw ) == 0 )
         {
           s->val /= 1.94384449;
         }
@@ -624,7 +619,7 @@ int climat_parse_x11 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
           return 1;
       }
 #endif
-      if ( c->s4.iw[0] == '4' )
+      if ( iw_is_knots ( c->s4.iw ) )
         {
           snprintf ( c->s4.fxfxfx, sizeof(c->s4.fxfxfx), "%03d", ( int ) ( s->val * 10.0 * 1.94384449 + 0.5 ) );
         }
@@ -701,7 +696,7 @@ int temp_parse_x11 ( const struct temp_chunks *t, struct bufr2tac_subset_state *
 #ifdef BUFR2TAC_CHECK_LIMITS
               if ( s->val < 0.0 || s->val > BUFR2TAC_MAX_WIND_SPEED ) {
                   if (BUFR2TAC_DEBUG_LEVEL > 0)
-                      bufr2tac_set_error(s, 2, "temp_parse_x11()", "Bad wind speed in knots");
+                      bufr2tac_set_error(s, 2, "temp_parse_x11()", "Bad wind speed");
                   return 1;
               }
 #endif

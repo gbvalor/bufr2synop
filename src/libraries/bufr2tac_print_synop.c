@@ -401,7 +401,9 @@ size_t print_synop_sec2 ( char **sec2, size_t lmax, const struct synop_chunks *s
             }
         }
 
-      if ( syn->s2.HwaHwaHwa[0] )
+      // 70HwaHwaHwa is not reported with a calm sea (1PwaPwaHwaHwa = 10000), Regulation 12.3.3.5 (a)
+      if ( syn->s2.HwaHwaHwa[0] &&
+           ( strcmp ( syn->s2.PwaPwa, "00" ) || strcmp ( syn->s2.HwaHwa, "00" ) ) )
         {
           used += snprintf ( c + used, lmax - used, " 70%s", syn->s2.HwaHwaHwa );
         }
@@ -562,15 +564,17 @@ size_t print_synop_sec3 ( char **sec3, size_t lmax, struct synop_chunks *syn )
         }
 
       // print 55507
+      // the 24-hour supplementary group is 5F24F24F24F24, not 4FFFF (Regulation 12.4.7.1.2 (g))
       if ( syn->s3.FFFF507[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 55507 4%s", syn->s3.FFFF507 );
+          used += snprintf ( c + used, lmax - used, " 55507 5%s", syn->s3.FFFF507 );
         }
 
-      // print 55507
+      // print 55508
+      // the 24-hour supplementary group is 5F24F24F24F24, not 4FFFF (Regulation 12.4.7.1.2 (h))
       if ( syn->s3.FFFF508[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 55508 4%s", syn->s3.FFFF508 );
+          used += snprintf ( c + used, lmax - used, " 55508 5%s", syn->s3.FFFF508 );
         }
 
       // print 56DlDmDh
@@ -731,7 +735,7 @@ size_t print_synop_sec4 ( char **sec4, size_t lmax, struct synop_chunks *syn )
   char *c = *sec4;
   size_t used = 0;
 
-  if ( syn->mask & SYNOP_SEC5 )
+  if ( syn->mask & SYNOP_SEC4 ) // clouds with base below station level (0 08 002 = 10, 11), not SYNOP_SEC5
     {
       used += snprintf ( c + used, lmax - used, " 444" );
 

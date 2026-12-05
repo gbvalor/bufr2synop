@@ -929,6 +929,16 @@ char* m_to_9h(char* target, size_t lmax, double h);
 char* m_to_RR(char* target, size_t lmax, double m);
 
 /*!
+  \fn char * m_to_HwHw(char *target, size_t lmax, double h)
+  \brief Convert a wave height in meters to the HwHw format (units of 0.5 m)
+  \param [out] target Buffer where to write HwHw string
+  \param [in] lmax Maximum size of target buffer
+  \param [in] h Wave height in meters
+  \return Pointer to target string
+*/
+char* m_to_HwHw(char* target, size_t lmax, double h);
+
+/*!
   \fn char * pascal_to_ppp(char *target, size_t lmax, double P)
   \brief Convert pressure from Pascals to ppp format (tenths of hPa)
   \param [out] target Buffer where to write ppp string
@@ -987,6 +997,14 @@ char* prec_to_RRR(char* target, size_t lmax, double r);
   \return Pointer to target string
 */
 char* prec_to_RRRR24(char* target, size_t lmax, double r);
+
+/*!
+  \fn int iw_is_knots(const char *iw)
+  \brief Check if the indicator iw (code table 1855) gives the wind speed in knots
+  \param [in] iw The iw string
+  \return 1 if iw = 3 or 4 (knots), 0 otherwise
+*/
+int iw_is_knots(const char* iw);
 
 /*!
   \fn char * secs_to_tt(char *tt, size_t lmax, int secs)

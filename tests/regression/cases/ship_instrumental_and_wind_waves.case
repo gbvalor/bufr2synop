@@ -1,0 +1,6 @@
+# SHIP with instrumental wave height (0 22 021 = 2.8 m, period missing) and
+# wind waves (0 22 012 = 3 s, 0 22 022 = 0.5 m): 1//06 20301 ... 70028
+# (B/C10.6.2, B/C10.6.3 and Regulation 12.3.3).
+INPUT=20261204122921_ISSC01_RJTD_041200.bufr
+ARGS=""
+GOLDEN=ship_instrumental_and_wind_waves.tac

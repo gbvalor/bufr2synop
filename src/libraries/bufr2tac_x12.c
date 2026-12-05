@@ -182,7 +182,7 @@ char * kelvin_to_TTTa ( char *target, size_t lmax, double T )
 
 /*!
   \fn  char * dewpoint_depression_to_DnDn ( char * target, size_t lmax, double T, double Td )
-  \brief Set DnDn (dewpoint depression)
+  \brief Set DnDn (dewpoint depression, code table 0777)
   \param [out] target Pointer to string where result will be stored
   \param [in] lmax Maximum length of target buffer
   \param [in] T Temperature in Kelvin
@@ -211,11 +211,26 @@ char * dewpoint_depression_to_DnDn ( char * target, size_t lmax, double T, doubl
       return target;
     }
 
-  ix = ( int ) ( 10.0 * dpd );
+  // Code table 0777: 00-50 tenths of degree up to 5.0, 51-55 not used, 56-99 whole degrees
+  // from 6 to 49. Before, the tenths were truncated (5.4 from K gave 53) and 5.1-5.4 gave
+  // the unused 51-54, and 49.5-50 the three figures 100
+  ix = ( int ) ( 10.0 * dpd + 0.5 ); // tenths, rounded
 
-  if ( ix >= 55 )
+  if ( ix > 50 )
     {
-      ix = 50 + ( ix + 5 ) / 10;
+      ix = ( int ) ( dpd + 0.5 ); // whole degrees, rounded
+      if ( ix <= 5 )
+        {
+          ix = 50; // 5.1 to 5.4 is nearer to 5 than to 6
+        }
+      else if ( ix > 49 )
+        {
+          ix = 99;
+        }
+      else
+        {
+          ix += 50;
+        }
     }
   snprintf ( target, lmax, "%02d", ix );
 

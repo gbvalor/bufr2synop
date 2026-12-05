@@ -130,11 +130,15 @@ char* m_to_9h(char* target, size_t lmax, double h)
 
 /*!
   \fn char * m_to_hh ( char *target, size_t lmax, double h )
-  \brief converts the altitude of cloud layer into hh string code
+  \brief converts the altitude of cloud layer into hh string code (code table 1677)
   \param [out] target The resulting hh coded string
   \param [in] lmax Maximum length of target string
   \param [in] h The altitude in meters
   \return Pointer to the target string
+
+  00-50 in steps of 30 m up to 1500 m, 51-55 not used, 56-80 in steps of 300 m from
+  1800 to 9000 m, 81-88 in steps of 1500 m from 10500 to 21000 m and 89 more than
+  21000 m. A value between two heights of the table is coded with the lower one.
 */
 char* m_to_hh(char* target, size_t lmax, double h)
 {
@@ -146,10 +150,12 @@ char* m_to_hh(char* target, size_t lmax, double h)
         if (ih < 1800) {
             strcpy(target, "50");
         } else {
-            snprintf(target, lmax, "%2d", (ih / 300) + 50);
+            snprintf(target, lmax, "%02d", (ih / 300) + 50);
         }
     } else if (ih <= 21000) {
-        snprintf(target, lmax, "%2d", (ih / 500) + 50);
+        // steps of 1500 m from 9000 m (80). Before, (ih / 500) + 50 gave 68 to 92 for this range,
+        // codes of lower heights and of the 90-99 decile
+        snprintf(target, lmax, "%02d", 80 + (ih - 9000) / 1500);
     } else {
         strcpy(target, "89");
     }

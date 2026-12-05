@@ -1,0 +1,5 @@
+# SYNOP with clouds below the station level (0 08 002 = 10, 11) and no section 5
+# data: section 4 (444 N'C'H'H'Ct) must be printed anyway.
+INPUT=20261204122921_ISMD11_OKPR_041200_CCB.bufr
+ARGS=""
+GOLDEN=synop_sec4_without_sec5.tac

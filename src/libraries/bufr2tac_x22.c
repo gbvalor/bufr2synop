@@ -23,6 +23,28 @@
 */
 #include "bufr2tac.h"
 
+/*!
+  \fn char * m_to_HwHw ( char *target, size_t lmax, double h )
+  \brief Convert a wave height in meters to the HwHw format (units of 0.5 m)
+  \param [out] target Buffer where to write HwHw string
+  \param [in] lmax Maximum size of target buffer
+  \param [in] h Wave height in meters
+  \return Pointer to target string
+
+  Used for HwaHwa, HwHw, Hw1Hw1 and Hw2Hw2. The height is rounded to the nearest
+  half metre, so 1.3 m is 03 (1.5 m) and not 02 (1.0 m).
+*/
+char * m_to_HwHw ( char *target, size_t lmax, double h )
+{
+  int ih = ( int ) ( h * 2.0 + 0.5 );
+
+  if ( ih > 99 )
+    {
+      ih = 99;
+    }
+  snprintf ( target, lmax, "%02d", ih );
+  return target;
+}
 
 /*!
   \fn int syn_parse_x22 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
@@ -41,6 +63,11 @@ int syn_parse_x22 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
   switch ( s->a->desc.y )
     {
     case 1: // 0 22 001 Direction of waves
+    case 2: // 0 22 002 Direction of wind waves
+      // There is no TAC group for the direction of the instrumental or wind waves. Before,
+      // 0 22 001 filled dw1dw1, so the first swell went to dw2dw2 and the second one was lost
+      break;
+
     case 3: // 0 22 003 Direction of swell waves
       if ( syn->s2.dw1dw1[0] == 0 )
         {
@@ -53,18 +80,20 @@ int syn_parse_x22 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       syn->mask |= SYNOP_SEC2; // have sec2 data
       break;
 
-    case 11: // 0 22 011 wind period in seconds
-      if ( syn->s2.PwPw[0] == 0 )
+    // Instrumental waves (3 02 021) go to 1PwaPwaHwaHwa and 70HwaHwaHwa, wind waves
+    // (3 02 022) to 2PwPwHwHw. WMO-No. 306, B/C10.6.2, B/C10.6.3 and Regulation 12.3.3
+    case 11: // 0 22 011 Period of waves (instrumental) in seconds
+      if ( syn->s2.PwaPwa[0] == 0 )
         {
-          snprintf ( syn->s2.PwPw, sizeof(syn->s2.PwPw), "%02d", ( int ) ( s->val ) );
+          snprintf ( syn->s2.PwaPwa, sizeof(syn->s2.PwaPwa), "%02d", ( int ) ( s->val ) );
           syn->mask |= SYNOP_SEC2; // have sec2 data
         }
       break;
 
-    case 12: // 0 22 012 wind wave period in seconds
-      if ( syn->s2.PwaPwa[0] == 0 )
+    case 12: // 0 22 012 Period of wind waves in seconds
+      if ( syn->s2.PwPw[0] == 0 )
         {
-          snprintf ( syn->s2.PwaPwa, sizeof(syn->s2.PwaPwa), "%02d", ( int ) ( s->val ) );
+          snprintf ( syn->s2.PwPw, sizeof(syn->s2.PwPw), "%02d", ( int ) ( s->val ) );
           syn->mask |= SYNOP_SEC2; // have sec2 data
         }
       break;
@@ -81,18 +110,10 @@ int syn_parse_x22 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       syn->mask |= SYNOP_SEC2; // have sec2 data
       break;
 
-    case 21: // 0 22 021  wind wave heigh in m
-      if ( syn->s2.HwHw[0] == 0 )
-        {
-          snprintf ( syn->s2.HwHw, sizeof(syn->s2.HwHw), "%02d", ( int ) ( s->val * 2.0 + 0.01 ) );
-          syn->mask |= SYNOP_SEC2; // have sec2 data
-        }
-      break;
-
-    case 22: // 0 22 022 wind wave heigh in meters
+    case 21: // 0 22 021 Height of waves (instrumental) in meters
       if ( syn->s2.HwaHwa[0] == 0 )
         {
-          snprintf ( syn->s2.HwaHwa, sizeof(syn->s2.HwaHwa), "%02d", ( int ) ( s->val * 2.0 + 0.01 ) ); // 0.5 m units
+          m_to_HwHw ( syn->s2.HwaHwa, sizeof(syn->s2.HwaHwa), s->val ); // 0.5 m units
           syn->mask |= SYNOP_SEC2; // have sec2 data
         }
       if ( syn->s2.HwaHwaHwa[0] == 0 )
@@ -102,14 +123,22 @@ int syn_parse_x22 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
         }
       break;
 
+    case 22: // 0 22 022 Height of wind waves in meters
+      if ( syn->s2.HwHw[0] == 0 )
+        {
+          m_to_HwHw ( syn->s2.HwHw, sizeof(syn->s2.HwHw), s->val ); // 0.5 m units
+          syn->mask |= SYNOP_SEC2; // have sec2 data
+        }
+      break;
+
     case 23: // 0 22 023 swell wave heigh in meters
       if ( syn->s2.Hw1Hw1[0] == 0 )
         {
-          snprintf ( syn->s2.Hw1Hw1, sizeof(syn->s2.Hw1Hw1), "%02d", ( int ) ( s->val * 2.0 + 0.01 ) );
+          m_to_HwHw ( syn->s2.Hw1Hw1, sizeof(syn->s2.Hw1Hw1), s->val );
         }
       else if ( syn->s2.Hw2Hw2[0] == 0 )
         {
-          snprintf ( syn->s2.Hw2Hw2, sizeof(syn->s2.Hw2Hw2), "%02d", ( int ) ( s->val * 2.0 + 0.01 ) );
+          m_to_HwHw ( syn->s2.Hw2Hw2, sizeof(syn->s2.Hw2Hw2), s->val );
         }
       syn->mask |= SYNOP_SEC2; // have sec2 data
       break;
