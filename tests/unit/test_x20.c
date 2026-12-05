@@ -106,8 +106,36 @@ static void test_m_to_RR(void)
   CHECK_STR(m_to_RR(b, sizeof(b), 0.500), "98", "more than 400 mm, not 99");
 }
 
+/*
+ * Region IV, group 0CsDLDMDH: 0 20 055 (state of sky in tropics) gives Cs and
+ * the directions of cloud drift DL, DM, DH already decoded go to their places.
+ */
+static void test_region_iv_0CsDLDMDH(void)
+{
+  static struct synop_chunks syn;
+  static struct bufr2tac_subset_state st;
+  static struct bufr_atom_data atom;
+
+  bufr2tac_clean_synop_chunks(&syn);
+  memset(&st, 0, sizeof(st));
+  memset(&atom, 0, sizeof(atom));
+  strcpy(syn.s0.A1, "4");
+  strcpy(syn.s3.Dl, "2");
+  strcpy(syn.s3.Dm, "4");
+  strcpy(syn.s3.Dh, "6");
+  atom.desc.x = 20;
+  atom.desc.y = 55;
+  atom.val = 3;
+  st.a = &atom;
+  st.val = 3;
+  st.ival = 3;
+  syn_parse_x20(&syn, &st);
+  CHECK_STR(syn.s3.XoXoXoXo, "3246", "Cs DL DM DH in their places");
+}
+
 int main(void)
 {
+  test_region_iv_0CsDLDMDH();
   test_m_to_RR();
   test_ix_weather_omitted();
   test_m_to_hh();

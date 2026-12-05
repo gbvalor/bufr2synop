@@ -861,15 +861,16 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
             } else {
                 syn->s3.XoXoXoXo[0] = '/';
             }
-            // then copy data direction of cloud drift from 3 02 047 if any
+            // then copy data direction of cloud drift from 3 02 047 if any, in group 0CsDLDMDH. Before, DL, DM
+            // and DH were all copied on the place of DL
             if (syn->s3.Dl[0]) {
                 syn->s3.XoXoXoXo[1] = syn->s3.Dl[0];
             }
             if (syn->s3.Dm[0]) {
-                syn->s3.XoXoXoXo[1] = syn->s3.Dm[0];
+                syn->s3.XoXoXoXo[2] = syn->s3.Dm[0];
             }
             if (syn->s3.Dh[0]) {
-                syn->s3.XoXoXoXo[1] = syn->s3.Dh[0];
+                syn->s3.XoXoXoXo[3] = syn->s3.Dh[0];
             }
             syn->mask |= SYNOP_SEC3;
         }
