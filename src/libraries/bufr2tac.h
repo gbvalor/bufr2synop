@@ -2179,6 +2179,16 @@ int climat_parse_x33(struct climat_chunks* c, struct bufr2tac_subset_state* s);
 int temp_parse_x01(struct temp_chunks* t, struct bufr2tac_subset_state* s);
 
 /*!
+  \fn char * wind_instrument_to_iw(char *iw, size_t lmax, int flags)
+  \brief Sets iw (code table 1855) from the type of instrumentation for wind measurement (flag table 0 02 002)
+  \param [in,out] iw Pointer to the iw string, left unchanged if there is no iw for flags
+  \param [in] lmax Maximum size of the iw buffer
+  \param [in] flags The value of 0 02 002
+  \return Pointer to the iw string
+*/
+char* wind_instrument_to_iw(char* iw, size_t lmax, int flags);
+
+/*!
   \fn char * radiosonde_to_rara(char *rara, size_t lmax, int bufr)
   \brief Converts the radiosonde type of BUFR (code table 0 02 011) to rara (code table 3685)
   \param [out] rara Pointer to target buffer for the resulting code

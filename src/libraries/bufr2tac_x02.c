@@ -24,6 +24,30 @@
 #include "bufr2tac.h"
 
 /*!
+  \fn char * wind_instrument_to_iw ( char *iw, size_t lmax, int flags )
+  \brief Sets iw (code table 1855) from the type of instrumentation for wind measurement (flag table 0 02 002)
+  \param [in,out] iw Pointer to the iw string, left unchanged if there is no iw for flags
+  \param [in] lmax Maximum size of the iw buffer
+  \param [in] flags The value of 0 02 002
+  \return Pointer to the iw string
+
+  Bit 1 (value 8) is certified instruments (anemometer) and bit 2 (value 4) is originally measured in
+  knots. So 0 is iw = 0, 8 is 1, 4 is 3 and 12 is 4. Speeds measured in km/h have no iw.
+*/
+char * wind_instrument_to_iw ( char *iw, size_t lmax, int flags )
+{
+  if ( flags == 0 )
+    snprintf ( iw, lmax, "0" ); // estimated, m/s
+  else if ( flags == 8 )
+    snprintf ( iw, lmax, "1" ); // anemometer, m/s
+  else if ( flags == 4 )
+    snprintf ( iw, lmax, "3" ); // estimated, knots
+  else if ( flags == 12 )
+    snprintf ( iw, lmax, "4" ); // anemometer, knots
+  return iw;
+}
+
+/*!
   \fn int syn_parse_x02 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
   \brief Parse a expanded descriptor with X = 02 (Instrumentation and station type)
   \param [in,out] syn Pointer to a struct \ref synop_chunks where to set the results
@@ -45,14 +69,7 @@ int syn_parse_x02(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
     case 2: // 0 02 002 . Type of instrumentation for wind measurement
         if (s->a->mask & DESCRIPTOR_VALUE_MISSING)
             return 0;
-        if (s->ival == 0)
-            strcpy(syn->s0.iw, "0");
-        else if (s->ival == 8)
-            strcpy(syn->s0.iw, "1");
-        else if (s->ival == 4)
-            strcpy(syn->s0.iw, "3");
-        else if (s->ival == 12)
-            strcpy(syn->s0.iw, "4");
+        wind_instrument_to_iw(syn->s0.iw, sizeof(syn->s0.iw), s->ival);
 
         /*
         if ( s->ival & 4 )
@@ -88,10 +105,8 @@ int buoy_parse_x02(struct buoy_chunks* b, struct bufr2tac_subset_state* s)
         break;
 
     case 2: // 0 02 002 . Type of instrumentation for wind measurement
-        if (s->ival & 4)
-            strcpy(b->s0.iw, "4");
-        else
-            strcpy(b->s0.iw, "1");
+        // As in SYNOP. Before, only the bit of knots was used, so estimated speeds were coded as anemometer
+        wind_instrument_to_iw(b->s0.iw, sizeof(b->s0.iw), s->ival);
         break;
 
     case 31: // 0 02 031 . Duration and time of current measurement
@@ -148,10 +163,8 @@ int climat_parse_x02(struct climat_chunks* c, struct bufr2tac_subset_state* s)
         break;
 
     case 2: // 0 02 002 . Type of instrumentation for wind measurement
-        if (s->ival & 4)
-            strcpy(c->s4.iw, "4");
-        else
-            strcpy(c->s4.iw, "1");
+        // As in SYNOP. Before, only the bit of knots was used, so estimated speeds were coded as anemometer
+        wind_instrument_to_iw(c->s4.iw, sizeof(c->s4.iw), s->ival);
         break;
 
     case 51: // 0 02 051 . Observing method for extreme temperatures
