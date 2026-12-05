@@ -964,16 +964,7 @@ int climat_parse_x13 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
 
     case 52: // 0 13 052 . Highest daily amount of precipitation
       prec_to_RxRxRxRx ( c->s4.RxRxRxRx, sizeof(c->s4.RxRxRxRx), s->val );
-      if ( s->more_days == 0 )
-        {
-          snprintf ( c->s4.yr, sizeof(c->s4.yr), "%02d", s->day );
-        }
-      else
-        {
-          // 50 is added to the first day if it occurred on more than one day (Regulation 71.4.x). Before,
-          // % 50 removed it again
-          snprintf ( c->s4.yr, sizeof(c->s4.yr), "%02d", (s->day + 50) % 100 );
-        }
+      climat_day_of_occurrence ( c->s4.yr, sizeof(c->s4.yr), s );
       c->mask |= CLIMAT_SEC4;
       break;
 

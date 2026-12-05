@@ -75,6 +75,16 @@ static void test_climat_yr_more_days(void)
   st.more_days = 1;
   climat_parse_x13(&c, &st);
   CHECK_STR(c.s4.yr, "62", "on more than one day, 50 added");
+
+  st.more_days = -1; /* 0 08 053 missing */
+  climat_parse_x13(&c, &st);
+  CHECK_STR(c.s4.yr, "12", "qualifier missing, no 50 added");
+
+  st.more_days = 0; /* day 0: no day, as in a month without rain */
+  st.day = 0;
+  atom.val = st.val = 0.0;
+  climat_parse_x13(&c, &st);
+  CHECK_STR(c.s4.yr, "//", "day 0, no day");
 }
 
 int main(void)

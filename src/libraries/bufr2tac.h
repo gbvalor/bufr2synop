@@ -2004,6 +2004,16 @@ int climat_parse_x01(struct climat_chunks* c, struct bufr2tac_subset_state* s);
 int climat_parse_x02(struct climat_chunks* c, struct bufr2tac_subset_state* s);
 
 /*!
+  \fn char * climat_day_of_occurrence(char *target, size_t lmax, const struct bufr2tac_subset_state *s)
+  \brief Sets the day of occurrence of an extreme of section 4 of a CLIMAT, adding 50 if on more than one day
+  \param [out] target Buffer where to write the day
+  \param [in] lmax Maximum size of target buffer
+  \param [in] s Pointer to struct \ref bufr2tac_subset_state with the day and the day of occurrence qualifier
+  \return Pointer to target string
+*/
+char* climat_day_of_occurrence(char* target, size_t lmax, const struct bufr2tac_subset_state* s);
+
+/*!
   \fn int climat_parse_x04(struct climat_chunks *c, struct bufr2tac_subset_state *s)
   \brief Parse BUFR class 04 descriptors (location) for CLIMAT
   \param [in,out] c Pointer to climat_chunks structure to fill

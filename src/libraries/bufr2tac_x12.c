@@ -598,14 +598,7 @@ int climat_parse_x12 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
                   c->s4.sax[0] = aux[0];
                   memcpy ( c->s4.Tax, aux + 1, 4 );
                   //strcpy ( c->s4.Tax, aux + 1 );
-                  if ( s->more_days == 0 )
-                    {
-                      snprintf ( c->s4.yax, sizeof(c->s4.yax), "%02d", s->day );
-                    }
-                  else
-                    {
-                      snprintf ( c->s4.yax, sizeof(c->s4.yax), "%02d", ( s->day + 50 ) % 100 );
-                    }
+                  climat_day_of_occurrence ( c->s4.yax, sizeof(c->s4.yax), s );
                   c->mask |= CLIMAT_SEC4;
                 }
               else if ( BUFR2TAC_DEBUG_LEVEL > 0 )
@@ -619,14 +612,7 @@ int climat_parse_x12 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
                   c->s4.san[0] = aux[0];
                   memcpy ( c->s4.Tan, aux + 1, 4 );
                   //strcpy ( c->s4.Tan, aux + 1 );
-                  if ( s->more_days == 0 )
-                    {
-                      snprintf ( c->s4.yan, sizeof(c->s4.yan), "%02d", s->day );
-                    }
-                  else
-                    {
-                      snprintf ( c->s4.yan, sizeof(c->s4.yan), "%02d", ( s->day + 50 ) % 100 );
-                    }
+                  climat_day_of_occurrence ( c->s4.yan, sizeof(c->s4.yan), s );
                   c->mask |= CLIMAT_SEC4;
                 }
               else if ( BUFR2TAC_DEBUG_LEVEL > 0 )
@@ -743,14 +729,8 @@ int climat_parse_x12 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
           else if ( BUFR2TAC_DEBUG_LEVEL > 0 )
             bufr2tac_set_error ( s, 1, "climat_parse_x12()->kelvin_to_snTTT()", "Unspected parse problem" );
 
-          if ( s->isq_val == 0 )
-            {
-              snprintf ( c->s4.yx, sizeof(c->s4.yx), "%02d", s->day );
-            }
-          else
-            {
-              snprintf ( c->s4.yx, sizeof(c->s4.yx), "%02d", ( s->day + 50 ) % 100 );
-            }
+          // Before, it used isq_val, which other qualifiers also set, and added 50 when 0 08 053 was missing
+          climat_day_of_occurrence ( c->s4.yx, sizeof(c->s4.yx), s );
           c->mask |= CLIMAT_SEC4;
         }
       break;
@@ -767,14 +747,8 @@ int climat_parse_x12 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
           else if ( BUFR2TAC_DEBUG_LEVEL > 0 )
             bufr2tac_set_error ( s, 1, "climat_parse_x12()->kelvin_to_snTTT()", "Unspected parse problem" );
 
-          if ( s->isq_val == 0 )
-            {
-              snprintf ( c->s4.yn, sizeof(c->s4.yn), "%02d", s->day );
-            }
-          else
-            {
-              snprintf ( c->s4.yn, sizeof(c->s4.yn), "%02d", ( s->day + 50 ) % 100 );
-            }
+          // Before, it used isq_val, which other qualifiers also set, and added 50 when 0 08 053 was missing
+          climat_day_of_occurrence ( c->s4.yn, sizeof(c->s4.yn), s );
           c->mask |= CLIMAT_SEC4;
         }
       break;

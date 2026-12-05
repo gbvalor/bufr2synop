@@ -627,14 +627,8 @@ int climat_parse_x11 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
         {
           snprintf ( c->s4.fxfxfx, sizeof(c->s4.fxfxfx), "%03d", ( int ) ( s->val * 10.0 + 0.5 ) );
         }
-      if ( s->isq_val == 0 )
-        {
-          snprintf ( c->s4.yfx, sizeof(c->s4.yfx), "%02d", s->day );
-        }
-      else
-        {
-          snprintf ( c->s4.yfx, sizeof(c->s4.yfx), "%02d", (s->day + 50) % 100 );
-        }
+      // Before, it used isq_val, which other qualifiers also set, and added 50 when 0 08 053 was missing
+      climat_day_of_occurrence ( c->s4.yfx, sizeof(c->s4.yfx), s );
       c->mask |= CLIMAT_SEC4;
       break;
 
