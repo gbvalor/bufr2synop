@@ -34,8 +34,33 @@ static void test_dewpoint_depression_to_DnDn(void)
   CHECK_STR(dewpoint_depression_to_DnDn((char[8]){0}, 8, 288.15, MISSING_REAL), "//", "Td missing");
 }
 
+/*
+ * Region II, group 0EsnTgTg: the ground temperature (0 12 120) must give the
+ * group even if the state of the ground E (0 20 062) is not known, with E = /.
+ */
+static void test_region_ii_ground_temperature(void)
+{
+  static struct synop_chunks syn;
+  static struct bufr2tac_subset_state st;
+  static struct bufr_atom_data atom;
+
+  bufr2tac_clean_synop_chunks(&syn);
+  memset(&st, 0, sizeof(st));
+  memset(&atom, 0, sizeof(atom));
+  strcpy(syn.s0.A1, "2");
+  atom.desc.x = 12;
+  atom.desc.y = 120;
+  atom.val = 268.15; /* -5.0 C */
+  st.a = &atom;
+  st.val = atom.val;
+  syn_parse_x12(&syn, &st);
+  CHECK_STR(syn.s3.XoXoXoXo, "/105", "E unknown, sn = 1, TgTg = 05");
+  CHECK((syn.mask & SYNOP_SEC3) != 0, "section 3 set");
+}
+
 int main(void)
 {
+  test_region_ii_ground_temperature();
   test_dewpoint_depression_to_DnDn();
   return unit_result();
 }

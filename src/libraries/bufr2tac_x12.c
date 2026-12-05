@@ -422,6 +422,11 @@ int syn_parse_x12 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
         {
           if ( kelvin_to_snTT ( aux, sizeof(aux), s->val ) )
             {
+              if ( syn->s3.XoXoXoXo[0] == 0 )
+                {
+                  // E not known (yet). Before, it was left empty and the group 0EsnTgTg never printed
+                  syn->s3.XoXoXoXo[0] = '/';
+                }
               syn->s3.XoXoXoXo[1] = aux[0];
               syn->s3.XoXoXoXo[2] = aux[1];
               syn->s3.XoXoXoXo[3] = aux[2];
@@ -441,7 +446,10 @@ int syn_parse_x12 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
                 syn->s3.XoXoXoXo[0] = '/';
               else if ( syn->s3.E[0] )
                 syn->s3.XoXoXoXo[0] = syn->s3.E[0];
+              else
+                syn->s3.XoXoXoXo[0] = '/'; // E not known (yet). Before, it was left empty and the group never printed
               memcpy ( syn->s3.XoXoXoXo + 1, aux, 3 );
+              syn->mask |= SYNOP_SEC3; // Before, section 3 was not set
             }
           else if ( BUFR2TAC_DEBUG_LEVEL > 0 )
             bufr2tac_set_error ( s, 1, "syn_parse_x12()->kelvin_to_snTT()", "Unspected parse problem" );
