@@ -138,8 +138,45 @@ static void test_hour_rounded_as_GG(void)
   CHECK(hour_rounded(&syn) == 12, "hour_rounded at 11:31 as GG");
 }
 
+/*
+ * Region II (Vol. II, 2/12.4.1): the 24-hour amount goes to 6RRRtR of section 1. A 6, 12 or 18-hour
+ * amount there is kept, and one of another period (2 hours) is moved to section 3 if this is empty.
+ */
+static void test_region_ii_24h_RRR(void)
+{
+  static struct synop_chunks syn;
+
+  bufr2tac_clean_synop_chunks(&syn);
+  CHECK(region_ii_24h_RRR(&syn, 7.4) == 1, "empty section 1: set");
+  CHECK_STR(syn.s1.RRR, "007", "24 h in section 1");
+  CHECK_STR(syn.s1.tr, "4", "tR = 4");
+
+  bufr2tac_clean_synop_chunks(&syn);
+  strcpy(syn.s1.RRR, "005");
+  strcpy(syn.s1.tr, "2");
+  CHECK(region_ii_24h_RRR(&syn, 7.4) == 0, "12 h in section 1 is kept");
+  CHECK_STR(syn.s1.tr, "2", "still 12 h");
+
+  bufr2tac_clean_synop_chunks(&syn);
+  strcpy(syn.s1.RRR, "008");
+  strcpy(syn.s1.tr, "6");
+  CHECK(region_ii_24h_RRR(&syn, 21.4) == 1, "2 h in section 1 replaced");
+  CHECK_STR(syn.s1.RRR, "021", "24 h in section 1");
+  CHECK_STR(syn.s3.RRR, "008", "2 h moved to section 3");
+  CHECK_STR(syn.s3.tr, "6", "tR = 6 in section 3");
+
+  bufr2tac_clean_synop_chunks(&syn);
+  strcpy(syn.s1.RRR, "008");
+  strcpy(syn.s1.tr, "6");
+  strcpy(syn.s3.RRR, "003");
+  strcpy(syn.s3.tr, "7");
+  CHECK(region_ii_24h_RRR(&syn, 21.4) == 0, "section 3 busy: 2 h kept in section 1");
+  CHECK_STR(syn.s1.tr, "6", "still 2 h");
+}
+
 int main(void)
 {
+  test_region_ii_24h_RRR();
   test_hour_rounded_as_GG();
   test_precipitation_is_valid();
   test_trace_24_hours();

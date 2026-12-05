@@ -1017,6 +1017,15 @@ char* percent_to_okta(char* target, size_t lmax, double perc);
 int precipitation_is_valid(double r);
 
 /*!
+  \fn int region_ii_24h_RRR(struct synop_chunks* syn, double r)
+  \brief Puts a 24-hour precipitation in the group 6RRRtR of section 1 of a Region II report
+  \param [in,out] syn Pointer to the synop chunks
+  \param [in] r Precipitation in Kg/m2
+  \return 1 if the group of section 1 has been set, 0 otherwise
+*/
+int region_ii_24h_RRR(struct synop_chunks* syn, double r);
+
+/*!
   \fn char * prec_to_RRR(char *target, size_t lmax, double r)
   \brief Convert precipitation to RRR format (mm)
   \param [out] target Buffer where to write RRR string

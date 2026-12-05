@@ -37,6 +37,40 @@ int precipitation_is_valid ( double r )
 }
 
 /*!
+  \fn int region_ii_24h_RRR ( struct synop_chunks *syn, double r )
+  \brief Puts a 24-hour precipitation in the group 6RRRtR of section 1 of a Region II report
+  \param [in,out] syn Pointer to the synop chunks
+  \param [in] r Precipitation in Kg/m2
+  \return 1 if the group of section 1 has been set, 0 otherwise
+
+  In Region II the group 6RRRtR of section 1 reports the precipitation of the preceding 6, 12, 18 or 24
+  hours, at main and intermediate times (WMO-No. 306, Vol. II, Regulations 2/12.4.1 and 2/12.4.2). An
+  amount of 6, 12 or 18 hours already in section 1 is kept. An amount of another period is moved to the
+  group 6RRRtR of section 3 if this is empty, otherwise it is kept in section 1.
+*/
+int region_ii_24h_RRR ( struct synop_chunks *syn, double r )
+{
+  if ( syn->s1.RRR[0] && strchr ( "123", syn->s1.tr[0] ) != NULL )
+    {
+      return 0;
+    }
+  if ( syn->s1.RRR[0] && syn->s1.tr[0] != '4' )
+    {
+      if ( syn->s3.RRR[0] )
+        {
+          return 0;
+        }
+      syn->s3.tr[0] = syn->s1.tr[0];
+      memcpy ( syn->s3.RRR, syn->s1.RRR, sizeof ( syn->s3.RRR ) );
+      syn->mask |= SYNOP_SEC3;
+    }
+  syn->s1.tr[0] = '4'; // 24 hour
+  prec_to_RRR ( syn->s1.RRR, sizeof ( syn->s1.RRR ), r );
+  syn->mask |= SYNOP_SEC1;
+  return 1;
+}
+
+/*!
   \fn char * prec_to_RRR ( char *target, size_t lmax, double r )
   \brief Converts a precipitation in Kg/m2 into a RRR string
   \param [out] target Pointer to string where result will be stored
@@ -289,7 +323,15 @@ int syn_parse_x13 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
         }
       else if ( tpd == 7200 )
         {
-          if ( syn->s1.RRR[0] == 0 )
+          // In Region II the 2-hour amount goes to section 3 when section 1 has already the 24-hour one
+          // (WMO-No. 306, Vol. II, 2/12.4.1)
+          if ( strcmp ( "2", syn->s0.A1 ) == 0 && syn->s1.tr[0] == '4' && syn->s3.RRR[0] == 0 )
+            {
+              syn->s3.tr[0] = '6'; // 2 hour
+              prec_to_RRR ( syn->s3.RRR, sizeof(syn->s3.RRR), s->val );
+              syn->mask |= SYNOP_SEC3;
+            }
+          else if ( syn->s1.RRR[0] == 0 )
             {
               if ( strcmp ( "6", syn->s0.A1 ) )
                 {
@@ -529,6 +571,8 @@ int syn_parse_x13 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
             }
           else if ( strcmp ( "2", syn->s0.A1 ) == 0 )
             {
+              // In Region II the 24-hour amount may also go in 6RRRtR of section 1 at any time
+              region_ii_24h_RRR ( syn, s->val );
               prec_to_RRRR24 ( syn->s3.RRRR24, sizeof(syn->s3.RRRR24), s->val );
               syn->mask |= SYNOP_SEC3;
             }
@@ -831,6 +875,8 @@ int syn_parse_x13 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
         }
       else if ( strcmp ( "2", syn->s0.A1 ) == 0 )
         {
+          // In Region II the 24-hour amount may also go in 6RRRtR of section 1 at any time
+          region_ii_24h_RRR ( syn, s->val );
           prec_to_RRRR24 ( syn->s3.RRRR24, sizeof(syn->s3.RRRR24), s->val );
           syn->mask |= SYNOP_SEC3;
         }
