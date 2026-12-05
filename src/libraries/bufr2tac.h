@@ -2171,6 +2171,16 @@ int climat_parse_x33(struct climat_chunks* c, struct bufr2tac_subset_state* s);
 int temp_parse_x01(struct temp_chunks* t, struct bufr2tac_subset_state* s);
 
 /*!
+  \fn char * radiosonde_to_rara(char *rara, size_t lmax, int bufr)
+  \brief Converts the radiosonde type of BUFR (code table 0 02 011) to rara (code table 3685)
+  \param [out] rara Pointer to target buffer for the resulting code
+  \param [in] lmax Maximum size of the target buffer
+  \param [in] bufr The BUFR code figure
+  \return Pointer to the resulting rara string
+*/
+char* radiosonde_to_rara(char* rara, size_t lmax, int bufr);
+
+/*!
   \fn int temp_parse_x02(struct temp_chunks *t, struct bufr2tac_subset_state *s)
   \brief Parse BUFR class 02 descriptors (instrumentation) for TEMP
   \param [in,out] t Pointer to temp_chunks structure to fill
