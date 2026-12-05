@@ -198,6 +198,7 @@ int syn_parse_x04 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
           s->jtval = s->itval;
           s->jtmask = s->itmask;
           s->k_itval = s->i;
+          s->itmask = s->a->mask; // a missing displacement is not taken as a displacement of 0
           s->itval = 0;
           return 0;
         }
@@ -216,6 +217,7 @@ int syn_parse_x04 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
           s->jtval = s->itval;
           s->jtmask = s->itmask;
           s->k_itval = s->i;
+          s->itmask = s->a->mask; // a missing displacement is not taken as a displacement of 0
           s->itval = 0;
           return 0;
         }
@@ -234,6 +236,7 @@ int syn_parse_x04 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
           s->jtval = s->itval;
           s->jtmask = s->itmask;
           s->k_itval = s->i;
+          s->itmask = s->a->mask; // a missing displacement is not taken as a displacement of 0
           s->itval = 0;
           return 0;
         }
@@ -252,6 +255,7 @@ int syn_parse_x04 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
           s->jtval = s->itval;
           s->jtmask = s->itmask;
           s->k_itval = s->i;
+          s->itmask = s->a->mask; // a missing displacement is not taken as a displacement of 0
           s->itval = 0;
           return 0;
         }
