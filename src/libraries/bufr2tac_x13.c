@@ -64,10 +64,16 @@ char * prec_to_RRR ( char *target, size_t lmax, double r )
   \param [in] lmax Maximum length of target buffer
   \param [in] r Precipitation in Kg/m2
   \return Pointer to target string
+
+  0000 no precipitation, 0001-8898 in whole mm, 8899 for 8899 mm or more and 9999 for more than zero and
+  less than 1 mm.
 */
 char * prec_to_RRRR ( char *target, size_t lmax, double r )
 {
-  if ( r < 0.0 || ( r > 0.0 && r < 0.1 ) )
+  // 9999 is more than zero and less than 1 mm (code table 3596), also a trace (0 13 060 = -0.1). Before, only
+  // less than 0.1 mm gave 9999, so 0.1-0.4 mm gave 0000 (no precipitation) and 0.5-0.9 mm gave 0001 (1 mm).
+  // As 0 13 060 has a resolution of 0.1 mm, less than 0.95 is less than 1 mm
+  if ( r < 0.0 || ( r > 0.0 && r < 0.95 ) )
     {
       strcpy ( target,"9999" );
     }

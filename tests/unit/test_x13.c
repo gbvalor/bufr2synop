@@ -30,8 +30,27 @@ static void test_recent_snow_to_ss(void)
   CHECK_STR(recent_snow_to_ss(b, sizeof(b), 4.100), "98", "more than 4000 mm");
 }
 
+/*
+ * R1R1R1R1 of CLIMAT, code table 3596: 0000 no precipitation, then whole mm up
+ * to 8899 (8899 mm or more), and 9999 more than zero and less than 1 mm.
+ * 0 13 060 = -0.1 kg m-2 is a trace.
+ */
+static void test_prec_to_RRRR(void)
+{
+  char b[8];
+
+  CHECK_STR(prec_to_RRRR(b, sizeof(b), 0.0), "0000", "no precipitation");
+  CHECK_STR(prec_to_RRRR(b, sizeof(b), -0.1), "9999", "trace");
+  CHECK_STR(prec_to_RRRR(b, sizeof(b), 0.3), "9999", "0.3 mm, not 0000");
+  CHECK_STR(prec_to_RRRR(b, sizeof(b), 0.9), "9999", "0.9 mm, less than 1 mm");
+  CHECK_STR(prec_to_RRRR(b, sizeof(b), 1.0), "0001", "1 mm");
+  CHECK_STR(prec_to_RRRR(b, sizeof(b), 123.4), "0123", "123.4 mm");
+  CHECK_STR(prec_to_RRRR(b, sizeof(b), 9000.0), "8899", "8899 mm or more");
+}
+
 int main(void)
 {
+  test_prec_to_RRRR();
   test_recent_snow_to_ss();
   return unit_result();
 }

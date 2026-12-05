@@ -1012,6 +1012,16 @@ char* percent_to_okta(char* target, size_t lmax, double perc);
 char* prec_to_RRR(char* target, size_t lmax, double r);
 
 /*!
+  \fn char * prec_to_RRRR(char *target, size_t lmax, double r)
+  \brief Convert a monthly precipitation in kg m-2 to R1R1R1R1 of CLIMAT (code table 3596)
+  \param [out] target Buffer where to write R1R1R1R1 string
+  \param [in] lmax Maximum size of target buffer
+  \param [in] r Precipitation in kg m-2
+  \return Pointer to target string
+*/
+char* prec_to_RRRR(char* target, size_t lmax, double r);
+
+/*!
   \fn char * prec_to_RRRR24(char *target, size_t lmax, double r)
   \brief Convert 24-hour precipitation to RRRR24 format (mm)
   \param [out] target Buffer where to write RRRR24 string
