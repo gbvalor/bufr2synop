@@ -220,10 +220,14 @@ size_t print_synop_sec1 ( char **sec1, size_t lmax, struct synop_chunks *syn )
           used += snprintf ( c + used, lmax - used, " 7%s%s%s", syn->s1.ww, syn->s1.W1, syn->s1.W2 );
         }
 
-      if ( ( syn->s1.Nh[0] && syn->s1.Nh[0] != '0' && syn->s1.Nh[0] != '/' ) ||
+      // In SYNOP the group is omitted when N = 0 or 9 (Regulation 12.2.7.1), but not in SHIP. With N = /
+      // it is kept if there is any cloud datum, such as Nh from a ceilometer, not to lose it
+      if ( ( strcmp ( syn->s0.MiMi, "AA" ) || ( syn->s1.N[0] != '0' && syn->s1.N[0] != '9' ) ) &&
+           (
+           ( syn->s1.Nh[0] && syn->s1.Nh[0] != '0' && syn->s1.Nh[0] != '/' ) ||
            ( syn->s1.Cl[0] && syn->s1.Cl[0] != '0' && syn->s1.Cl[0] != '/' ) ||
            ( syn->s1.Cm[0] && syn->s1.Cm[0] != '0' && syn->s1.Cm[0] != '/' ) ||
-           ( syn->s1.Ch[0] && syn->s1.Ch[0] != '0' && syn->s1.Ch[0] != '/' ) )
+           ( syn->s1.Ch[0] && syn->s1.Ch[0] != '0' && syn->s1.Ch[0] != '/' ) ) )
         {
           if ( syn->s1.Nh[0] == 0 )
             {
