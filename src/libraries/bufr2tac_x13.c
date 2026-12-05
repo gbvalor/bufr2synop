@@ -970,7 +970,9 @@ int climat_parse_x13 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
         }
       else
         {
-          snprintf ( c->s4.yr, sizeof(c->s4.yr), "%02d", (s->day + 50) % 50 );
+          // 50 is added to the first day if it occurred on more than one day (Regulation 71.4.x). Before,
+          // % 50 removed it again
+          snprintf ( c->s4.yr, sizeof(c->s4.yr), "%02d", (s->day + 50) % 100 );
         }
       c->mask |= CLIMAT_SEC4;
       break;

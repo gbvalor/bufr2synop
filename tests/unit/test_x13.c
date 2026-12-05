@@ -48,8 +48,38 @@ static void test_prec_to_RRRR(void)
   CHECK_STR(prec_to_RRRR(b, sizeof(b), 9000.0), "8899", "8899 mm or more");
 }
 
+/*
+ * yr of CLIMAT group 4RxRxRxRxyryr: day of the highest daily precipitation,
+ * with 50 added when it occurred on more than one day (0 08 053 = 1).
+ */
+static void test_climat_yr_more_days(void)
+{
+  static struct climat_chunks c;
+  static struct bufr2tac_subset_state st;
+  static struct bufr_atom_data atom;
+
+  memset(&c, 0, sizeof(c));
+  memset(&st, 0, sizeof(st));
+  memset(&atom, 0, sizeof(atom));
+  atom.desc.x = 13;
+  atom.desc.y = 52; /* 0 13 052 highest daily amount of precipitation */
+  atom.val = 25.0;
+  st.a = &atom;
+  st.val = 25.0;
+  st.day = 12;
+
+  st.more_days = 0;
+  climat_parse_x13(&c, &st);
+  CHECK_STR(c.s4.yr, "12", "on one day only");
+
+  st.more_days = 1;
+  climat_parse_x13(&c, &st);
+  CHECK_STR(c.s4.yr, "62", "on more than one day, 50 added");
+}
+
 int main(void)
 {
+  test_climat_yr_more_days();
   test_prec_to_RRRR();
   test_recent_snow_to_ss();
   return unit_result();
