@@ -58,8 +58,50 @@ static void test_region_ii_ground_temperature(void)
   CHECK((syn.mask & SYNOP_SEC3) != 0, "section 3 set");
 }
 
+/* Feed 0 12 112 = 268.15 K (-5.0 C) after two 0 04 024 = jt, it hours, in region A1 at HH:00 */
+static const char *tn(const char *A1, const char *HH, int jt, int it)
+{
+  static struct synop_chunks syn;
+  static struct bufr2tac_subset_state st;
+  static struct bufr_atom_data atom;
+
+  bufr2tac_clean_synop_chunks(&syn);
+  memset(&st, 0, sizeof(st));
+  memset(&atom, 0, sizeof(atom));
+  strcpy(syn.s0.A1, A1);
+  strcpy(syn.e.YYYY, "2026");
+  strcpy(syn.e.MM, "12");
+  strcpy(syn.e.DD, "04");
+  strcpy(syn.e.HH, HH);
+  strcpy(syn.e.mm, "00");
+  st.jtval = jt * 3600;
+  st.k_jtval = 1;
+  st.itval = it * 3600;
+  st.k_itval = 2;
+  atom.desc.x = 12;
+  atom.desc.y = 112;
+  atom.val = 268.15;
+  st.a = &atom;
+  st.val = atom.val;
+  syn_parse_x12(&syn, &st);
+  return syn.s3.TnTnTn;
+}
+
+/*
+ * 2snTnTnTn: periods of 12 and 24 hours, and in Region IV of 18 hours at
+ * 0000 UTC (WMO-No. 306, Vol. II, 4/12.6).
+ */
+static void test_tn_periods(void)
+{
+  CHECK_STR(tn("6", "06", -12, 0), "050", "Region VI, 12 hours");
+  CHECK_STR(tn("4", "00", -18, 0), "050", "Region IV at 00 UTC, 18 hours");
+  CHECK_STR(tn("4", "12", -18, 0), "", "Region IV at 12 UTC, 18 hours: no");
+  CHECK_STR(tn("6", "00", -18, 0), "", "Region VI, 18 hours: no");
+}
+
 int main(void)
 {
+  test_tn_periods();
   test_region_ii_ground_temperature();
   test_dewpoint_depression_to_DnDn();
   return unit_result();

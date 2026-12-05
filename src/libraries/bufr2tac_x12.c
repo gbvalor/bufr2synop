@@ -348,9 +348,12 @@ int syn_parse_x12 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
 
     case 12: // 0 12 012 . Minimum temperature at heigh and over the period specified
     case 112: // 0 12 112 . Minimum temperature at heigh and over the period specified
+      // In Region IV the minimum temperature at 0000 UTC is of the previous 18 hours (WMO-No. 306, Vol. II,
+      // 4/12.6). Before, only 12 and 24 hours were accepted
       if ( syn->s3.TnTnTn[0] == 0 &&
            ( s->hsensor >= 1.0 || s->hsensor <= 0 ) &&
-           ( time_period_duration ( s ) % ( 12 * 3600 ) ) == 0 ) // only for 12 , 24 hours
+           ( ( time_period_duration ( s ) % ( 12 * 3600 ) ) == 0 || // only for 12 , 24 hours
+             ( strcmp ( "4", syn->s0.A1 ) == 0 && hour_rounded ( syn ) == 0 && time_period_duration ( s ) == 18 * 3600 ) ) )
         {
           if ( kelvin_to_snTTT ( aux, sizeof(aux), s->val ) )
             {
