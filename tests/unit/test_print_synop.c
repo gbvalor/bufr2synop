@@ -71,8 +71,26 @@ static void test_sec4_not_printed_without_data(void)
   CHECK(used == 0 && c == buf, "no 444 group without section 4 data");
 }
 
+/* Group 57CDaeC with C not known: C = /, and the group keeps its 5 figures. */
+static void test_sec3_57_without_C(void)
+{
+  static struct synop_chunks syn;
+  char buf[64];
+  char *c = buf;
+
+  bufr2tac_clean_synop_chunks(&syn);
+  syn.mask = SYNOP_SEC0 | SYNOP_SEC1 | SYNOP_SEC3;
+  strcpy(syn.s3.Da, "4");
+  strcpy(syn.s3.ec, "2");
+
+  buf[0] = '\0';
+  print_synop_sec3(&c, sizeof(buf), &syn);
+  CHECK_STR(buf, " 333 57/42", "57CDaeC with C = /");
+}
+
 int main(void)
 {
+  test_sec3_57_without_C();
   test_sec4_printed_without_sec5();
   test_sec4_not_printed_without_data();
   test_sec3_net_short_wave_and_direct_solar_radiation();
