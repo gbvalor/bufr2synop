@@ -41,22 +41,14 @@
 char * kelvin_to_snTTT ( char *target, size_t lmax, double T )
 {
   int ic;
-  double Tx = T;
 
-  if ( Tx > 15 && Tx < 34.0 ) // guess there is an scale error on coding , we better manage T * 10
-    {
-      Tx *= 10.0;
-    }
+  // Check if the temperature is within valid limits. A value out of them is not guessed: a temperature
+  // in degrees Celsius sent as kelvin would give a false one
+  check_temp_limits(T);
 
-  // Check if the temperature is within valid limits
-  check_temp_limits(Tx);
-
-  // tenths of degree (Celsius)
-  // Patch introduced on 22-Dec-2019 due to some roundings errors from India and Australia
-  // not converting properly from Kelvin to Celsius for Tmax and Tmin
-  // Changed '0.5' to '0.45'
-  //ic = ( int ) ( floor ( 10.0 * ( Tx - 273.15 ) + 0.5 ) );
-  ic = ( int ) ( floor ( 10.0 * ( Tx - 273.15 ) + 0.45 ) );
+  // tenths of degree (Celsius). 0.45 and not 0.5: a temperature given in tenths of kelvin, as 303.2 K for
+  // 30.0 C (303.15 K), gives 30.05 C, that must be 30.0 C (patch of 22-Dec-2019 for India and Australia)
+  ic = ( int ) ( floor ( 10.0 * ( T - 273.15 ) + 0.45 ) );
   if ( ic < 0 )
     {
       snprintf ( target, lmax, "1%03d",  -ic );

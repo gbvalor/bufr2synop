@@ -99,8 +99,23 @@ static void test_tn_periods(void)
   CHECK_STR(tn("6", "00", -18, 0), "", "Region VI, 18 hours: no");
 }
 
+/*
+ * snTTT in tenths of degree Celsius. A temperature in tenths of kelvin (303.2 K for 30.0 C) must give
+ * 30.0 and not 30.1, and a value out of the limits, such as 30 sent in degrees Celsius, gives nothing.
+ */
+static void test_kelvin_to_snTTT(void)
+{
+  char b[16];
+
+  CHECK_STR(kelvin_to_snTTT(b, sizeof(b), 289.15), "0160", "16.0 C");
+  CHECK_STR(kelvin_to_snTTT(b, sizeof(b), 303.2), "0300", "303.2 K is 30.0 C");
+  CHECK_STR(kelvin_to_snTTT(b, sizeof(b), 263.2), "1100", "263.2 K is -10.0 C");
+  CHECK(kelvin_to_snTTT(b, sizeof(b), 30.0) == NULL, "30 (degrees Celsius) rejected, not taken as 300 K");
+}
+
 int main(void)
 {
+  test_kelvin_to_snTTT();
   test_tn_periods();
   test_region_ii_ground_temperature();
   test_dewpoint_depression_to_DnDn();
