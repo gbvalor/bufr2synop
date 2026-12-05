@@ -34,13 +34,14 @@
 char * pascal_to_ppp ( char *target, size_t lmax, double P )
 {
   int ic;
+  // Rounded, not truncated, for pressures given with more resolution than 10 Pa (operator 2 07 YYY)
   if ( P > 0 )
     {
-      ic = ( int ) ( P * 0.1 );
+      ic = ( int ) ( P * 0.1 + 0.5 );
     }
   else
     {
-      ic = ( int ) ( -P * 0.1 );
+      ic = ( int ) ( -P * 0.1 + 0.5 );
     }
   snprintf ( target, lmax, "%03d", ic % 1000 );
   return target;
@@ -86,7 +87,8 @@ char * pascal_to_pnpnpn ( char *target, size_t lmax, double P )
 char * pascal_to_PPPP ( char *target, size_t lmax, double P )
 {
   int ic;
-  ic = ( int ) ( P * 0.1 );
+  // Rounded, not truncated, for pressures given with more resolution than 10 Pa (operator 2 07 YYY)
+  ic = ( int ) ( P * 0.1 + 0.5 );
   snprintf ( target, lmax, "%04d", ic % 10000 );
   return target;
 }
