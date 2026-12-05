@@ -24,6 +24,19 @@
 #include "bufr2tac.h"
 
 /*!
+  \fn int precipitation_is_valid ( double r )
+  \brief Checks if a precipitation in Kg/m2 is valid
+  \param [in] r Precipitation in Kg/m2
+  \return 1 if valid, 0 otherwise
+
+  A precipitation is valid if it is 0 or more, or a trace (-0.1, BUFR Table B, class 13, Note 1).
+*/
+int precipitation_is_valid ( double r )
+{
+  return ( r >= 0.0 || ( r > -0.11 && r < -0.09 ) ) ? 1 : 0;
+}
+
+/*!
   \fn char * prec_to_RRR ( char *target, size_t lmax, double r )
   \brief Converts a precipitation in Kg/m2 into a RRR string
   \param [out] target Pointer to string where result will be stored
@@ -245,10 +258,9 @@ int syn_parse_x13 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 11: // 0 13 011 . Total precipitation
-        if ( s->val < 0.0 )
+      if ( precipitation_is_valid ( s->val ) == 0 )
         {
-           if (s->val < -0.11 || s->val > -0.09)  
-             return 0; 
+          return 0;
         }
       tpd = time_period_duration ( s );
       hr = hour_rounded ( syn );
@@ -584,6 +596,11 @@ int syn_parse_x13 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 19: // 0 13 019 . Total precipitaction past 1 hour
+      // A trace (-0.1) is valid, any other negative value is not. Before, it was not checked
+      if ( precipitation_is_valid ( s->val ) == 0 )
+        {
+          return 0;
+        }
       //hr = hour_rounded ( syn );
       if ( syn->s3.RRR[0] == 0 )
         {
@@ -611,6 +628,11 @@ int syn_parse_x13 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 20: // 0 13 020 . Total precipitation past 3 hours
+      // A trace (-0.1) is valid, any other negative value is not. Before, it was not checked
+      if ( precipitation_is_valid ( s->val ) == 0 )
+        {
+          return 0;
+        }
       hr = hour_rounded ( syn );
       if ( ( hr % 3 ) == 0 )
         {
@@ -627,6 +649,11 @@ int syn_parse_x13 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 21: // 0 13 021 . Total precipitation past 6 hours
+      // A trace (-0.1) is valid, any other negative value is not. Before, it was not checked
+      if ( precipitation_is_valid ( s->val ) == 0 )
+        {
+          return 0;
+        }
       hr = hour_rounded ( syn );
       if ( strcmp ( "1", syn->s0.A1 ) == 0 )
         {
@@ -709,6 +736,11 @@ int syn_parse_x13 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 22: // 0 13 022 . Total precipitation past 12 hours
+      // A trace (-0.1) is valid, any other negative value is not. Before, it was not checked
+      if ( precipitation_is_valid ( s->val ) == 0 )
+        {
+          return 0;
+        }
       hr = hour_rounded ( syn );
       if ( strcmp ( "1", syn->s0.A1 ) == 0 )
         {
@@ -780,7 +812,8 @@ int syn_parse_x13 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 23: // 0 13 023 . Total precipitaction past 24 hours
-      if ( s->val < 0.0 )
+      // A trace (-0.1) is valid, as in 0 13 011. Before, it was rejected, so 7R24R24R24R24 was never 9999
+      if ( precipitation_is_valid ( s->val ) == 0 )
         {
           return 0;
         }

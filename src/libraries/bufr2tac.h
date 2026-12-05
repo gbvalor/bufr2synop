@@ -1009,6 +1009,14 @@ char* pascal_to_PPPP(char* target, size_t lmax, double P);
 char* percent_to_okta(char* target, size_t lmax, double perc);
 
 /*!
+  \fn int precipitation_is_valid(double r)
+  \brief Checks if a precipitation in Kg/m2 is valid, 0 or more or a trace (-0.1)
+  \param [in] r Precipitation in Kg/m2
+  \return 1 if valid, 0 otherwise
+*/
+int precipitation_is_valid(double r);
+
+/*!
   \fn char * prec_to_RRR(char *target, size_t lmax, double r)
   \brief Convert precipitation to RRR format (mm)
   \param [out] target Buffer where to write RRR string

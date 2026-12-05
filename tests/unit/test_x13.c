@@ -87,8 +87,41 @@ static void test_climat_yr_more_days(void)
   CHECK_STR(c.s4.yr, "//", "day 0, no day");
 }
 
+/* A precipitation is 0 or more, or a trace (-0.1, BUFR Table B, class 13, Note 1). */
+static void test_precipitation_is_valid(void)
+{
+  CHECK(precipitation_is_valid(0.0) == 1, "0 mm");
+  CHECK(precipitation_is_valid(12.3) == 1, "12.3 mm");
+  CHECK(precipitation_is_valid(-0.1) == 1, "trace");
+  CHECK(precipitation_is_valid(-0.2) == 0, "-0.2 not valid");
+}
+
+/* 0 13 023 = trace in Region II gives 7R24R24R24R24 = 79999. */
+static void test_trace_24_hours(void)
+{
+  static struct synop_chunks syn;
+  static struct bufr2tac_subset_state st;
+  static struct bufr_atom_data atom;
+
+  bufr2tac_clean_synop_chunks(&syn);
+  memset(&st, 0, sizeof(st));
+  memset(&atom, 0, sizeof(atom));
+  strcpy(syn.s0.A1, "2");
+  strcpy(syn.e.HH, "00");
+  strcpy(syn.e.mm, "00");
+  atom.desc.x = 13;
+  atom.desc.y = 23;
+  atom.val = -0.1;
+  st.a = &atom;
+  st.val = -0.1;
+  syn_parse_x13(&syn, &st);
+  CHECK_STR(syn.s3.RRRR24, "9999", "trace in 24 hours");
+}
+
 int main(void)
 {
+  test_precipitation_is_valid();
+  test_trace_24_hours();
   test_climat_yr_more_days();
   test_prec_to_RRRR();
   test_recent_snow_to_ss();
