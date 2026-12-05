@@ -1582,6 +1582,14 @@ size_t print_temp_wigos_id(char** wid, size_t lmax, struct temp_chunks* t);
 // TEMP raw data parsing functions
 
 /*!
+  \fn int temp_std_pressure(double p)
+  \brief Returns the standard isobaric surface (hPa) of Parts A and C of a TEMP report for a pressure (Pa)
+  \param [in] p Pressure in Pa
+  \return The pressure of the standard isobaric surface in hPa, or 0 if p is not a standard isobaric surface
+*/
+int temp_std_pressure(double p);
+
+/*!
   \fn int parse_temp_raw_data(struct temp_chunks *t, struct temp_raw_data *r)
   \brief Parse raw temperature/humidity data from TEMP
   \param [out] t Pointer to temp_chunks structure to fill

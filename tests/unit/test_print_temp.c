@@ -1,5 +1,5 @@
 /*
- * Unit tests for the TEMP printing functions (bufr2tac_print_temp.c).
+ * Unit tests for the TEMP functions (bufr2tac_temp.c, bufr2tac_print_temp.c).
  */
 #include "bufr2tac.h"
 #include "unit.h"
@@ -84,8 +84,27 @@ static void test_c_sec2_no_wind_group_above_id(void)
             "///// for a missing wind below the Id level");
 }
 
+/*
+ * Standard isobaric surfaces (Regulation 35.2.2.1). Some BUFR flag as standard
+ * level the nearest point of the sounding (850.6 hPa, 10.9 hPa), others flag
+ * levels that are not standard surfaces (900, 600, 40, 7 hPa).
+ */
+static void test_temp_std_pressure(void)
+{
+  CHECK(temp_std_pressure(100000.0) == 1000, "1000 hPa");
+  CHECK(temp_std_pressure(85060.0) == 850, "850.6 hPa is 850 hPa");
+  CHECK(temp_std_pressure(9910.0) == 100, "99.1 hPa is 100 hPa, Part A");
+  CHECK(temp_std_pressure(7090.0) == 70, "70.9 hPa is 70 hPa, not 71");
+  CHECK(temp_std_pressure(1090.0) == 10, "10.9 hPa is 10 hPa");
+  CHECK(temp_std_pressure(90000.0) == 0, "900 hPa is not a standard level");
+  CHECK(temp_std_pressure(93735.0) == 0, "937.35 hPa is not a standard level");
+  CHECK(temp_std_pressure(4000.0) == 0, "40 hPa is not a standard level");
+  CHECK(temp_std_pressure(700.0) == 0, "7 hPa is not a standard level");
+}
+
 int main(void)
 {
+  test_temp_std_pressure();
   test_temp_std_levels_with_wind();
   test_c_sec2_no_wind_group_above_id();
   return unit_result();

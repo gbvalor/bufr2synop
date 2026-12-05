@@ -339,12 +339,36 @@ int parse_subset_as_temp(struct metreport* m, struct bufr2tac_subset_state* s, s
 }
 
 /*!
+  \fn int temp_std_pressure ( double p )
+  \brief Returns the standard isobaric surface of Parts A and C of a TEMP report for a pressure
+  \param [in] p Pressure in Pa
+  \return The pressure of the standard isobaric surface in hPa, or 0 if p is not a standard isobaric surface
+
+  The standard isobaric surfaces are 1000, 925, 850, 700, 500, 400, 300, 250, 200, 150 and 100 hPa in
+  Part A, and 70, 50, 30, 20 and 10 hPa in Part C (Regulation 35.2.2.1). Some high resolution BUFR flag
+  as standard level the nearest point of the sounding, up to 0.9 hPa away (as 850.6 or 10.9 hPa), so a
+  difference of less than 1 hPa is accepted. Other levels, as 40 or 7 hPa, are at 2.5 hPa or more.
+*/
+int temp_std_pressure(double p)
+{
+    static const int std_hpa[] = { 1000, 925, 850, 700, 500, 400, 300, 250, 200, 150, 100, 70, 50, 30, 20, 10 };
+    size_t i;
+
+    for (i = 0; i < sizeof(std_hpa) / sizeof(std_hpa[0]); i++) {
+        if (fabs(p - std_hpa[i] * 100.0) < 100.0) {
+            return std_hpa[i];
+        }
+    }
+    return 0;
+}
+
+/*!
   \fn int parse_temp_raw_data ( struct temp_chunks *t, struct temp_raw_data *r )
   \brief parse a struct \ref temp_raw_data to fill chunks in a struct \ref temp_chunks
 */
 int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r)
 {
-    int ix, is_over_100;
+    int ix, is_over_100, std_p;
     size_t i, j, isa = 0, isc = 0, ita = 0, itc = 0; // level counters
     size_t iwxa = 0, iwxc = 0, itb = 0, itd = 0;
     size_t iwd = 0, iwb = 0;
@@ -381,10 +405,14 @@ int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r)
 
         // standard level. Part C has only 70, 50, 30, 20 and 10 hPa (Regulation 35.2.2.1), but some
         // BUFR also flag 7, 5, 3, 2 and 1 hPa as standard levels. These were coded as PnPn 07 ... 01
-        // and, with wind, gave Id = 0
-        if ((d->flags & TEMP_POINT_MASK_STANDARD_LEVEL) && d->p >= 999.5) {
-            ix = (int)(d->p * 0.01 + 0.5); // hPa
-            if (is_over_100) {
+        // and, with wind, gave Id = 0. Others flag 40, 900 or 600 hPa, which gave PnPn 40, 90 or 60 and
+        // Id = 4 in Part C. So only the standard isobaric surfaces are accepted, and PnPn, the part and
+        // the units of hnhnhn are taken from the standard pressure, not from the measured one (850.6 hPa
+        // gave PnPn 85, but 70.9 hPa gave 71)
+        if ((d->flags & TEMP_POINT_MASK_STANDARD_LEVEL) && (std_p = temp_std_pressure(d->p)) > 0) {
+            int is_std_c = (std_p < 100); // Part C
+            ix = std_p; // hPa
+            if (is_std_c) {
                 // Part C levels (70, 50, 30, 20, 10 hPa) are coded in whole hPa, so its first figure is
                 // also Id (code table 1734). Before, tens of hPa as in Part A gave 07, 05 ... and Id = 0
                 snprintf(t->c.s2.std[isc].PnPn, sizeof(t->c.s2.std[isc].PnPn), "%02d", ix % 100); // PnPn
@@ -393,14 +421,14 @@ int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r)
             }
 
             ix = (int)(d->h + 0.5);
-            if (d->p <= 50000.0) {
-                if (is_over_100) {
+            if (std_p <= 500) {
+                if (is_std_c) {
                     snprintf(t->c.s2.std[isc].hnhnhn, sizeof(t->c.s2.std[isc].hnhnhn), "%03d", ((ix + 5) / 10) % 1000);
                 } else {
                     snprintf(t->a.s2.std[isa].hnhnhn, sizeof(t->a.s2.std[isa].hnhnhn), "%03d", ((ix + 5) / 10) % 1000);
                 }
             } else {
-                if (is_over_100) {
+                if (is_std_c) {
                     snprintf(t->c.s2.std[isc].hnhnhn, sizeof(t->c.s2.std[isc].hnhnhn), "%03d", ix % 1000);
                 } else if (ix >= 0) {
                     snprintf(t->a.s2.std[isa].hnhnhn, sizeof(t->a.s2.std[isa].hnhnhn), "%03d", ix % 1000);
@@ -408,7 +436,7 @@ int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r)
                     snprintf(t->a.s2.std[isa].hnhnhn, sizeof(t->a.s2.std[isa].hnhnhn), "%03d", (-ix + 500) % 1000);
                 }
             }
-            if (is_over_100) {
+            if (is_std_c) {
                 kelvin_to_TTTa(t->c.s2.std[isc].TnTnTan, sizeof(t->c.s2.std[isc].TnTnTan), d->T); // TnTnTan
                 dewpoint_depression_to_DnDn(t->c.s2.std[isc].DnDn, sizeof(t->c.s2.std[isc].DnDn), d->T, d->Td); // DnDn
                 wind_to_dndnfnfnfn(t->c.s2.std[isc].dndnfnfnfn, sizeof(t->c.s2.std[isc].dndnfnfnfn), d->dd, d->ff); // dndnfnfnfn
