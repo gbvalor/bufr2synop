@@ -5,7 +5,33 @@
 #include "unit.h"
 
 /* Not declared in bufr2tac.h, but exported by libbufr2tac. */
+size_t print_synop_sec3(char **sec3, size_t lmax, struct synop_chunks *syn);
 size_t print_synop_sec4(char **sec4, size_t lmax, struct synop_chunks *syn);
+
+/*
+ * Groups 55407 and 55408 are followed by the supplementary group 4FFFF (hourly
+ * values, kJ m-2); groups 55507 and 55508 by 5F24F24F24F24 (24-hour values,
+ * J cm-2). WMO-No. 306, FM 12, Regulation 12.4.7.1.2 (e)-(h), in this order
+ * (12.4.7.1.3).
+ */
+static void test_sec3_net_short_wave_and_direct_solar_radiation(void)
+{
+  static struct synop_chunks syn;
+  char buf[128];
+  char *c = buf;
+
+  bufr2tac_clean_synop_chunks(&syn);
+  syn.mask = SYNOP_SEC0 | SYNOP_SEC1 | SYNOP_SEC3;
+  strcpy(syn.s3.FFFF407, "0123");
+  strcpy(syn.s3.FFFF408, "0456");
+  strcpy(syn.s3.FFFF507, "1234");
+  strcpy(syn.s3.FFFF508, "2345");
+
+  buf[0] = '\0';
+  print_synop_sec3(&c, sizeof(buf), &syn);
+  CHECK_STR(buf, " 333 55407 40123 55408 40456 55507 51234 55508 52345",
+            "55407/55408 followed by 4FFFF, 55507/55508 by 5F24F24F24F24");
+}
 
 /*
  * Section 4 (444 N'C'H'H'Ct) must be printed whenever section 4 data are
@@ -49,5 +75,6 @@ int main(void)
 {
   test_sec4_printed_without_sec5();
   test_sec4_not_printed_without_data();
+  test_sec3_net_short_wave_and_direct_solar_radiation();
   return unit_result();
 }

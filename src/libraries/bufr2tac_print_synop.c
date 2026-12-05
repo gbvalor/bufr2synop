@@ -562,15 +562,17 @@ size_t print_synop_sec3 ( char **sec3, size_t lmax, struct synop_chunks *syn )
         }
 
       // print 55507
+      // the 24-hour supplementary group is 5F24F24F24F24, not 4FFFF (Regulation 12.4.7.1.2 (g))
       if ( syn->s3.FFFF507[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 55507 4%s", syn->s3.FFFF507 );
+          used += snprintf ( c + used, lmax - used, " 55507 5%s", syn->s3.FFFF507 );
         }
 
-      // print 55507
+      // print 55508
+      // the 24-hour supplementary group is 5F24F24F24F24, not 4FFFF (Regulation 12.4.7.1.2 (h))
       if ( syn->s3.FFFF508[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 55508 4%s", syn->s3.FFFF508 );
+          used += snprintf ( c + used, lmax - used, " 55508 5%s", syn->s3.FFFF508 );
         }
 
       // print 56DlDmDh
