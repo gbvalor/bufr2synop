@@ -422,7 +422,9 @@ int print_buoy_report ( struct metreport *m )
       used += print_geo ( &c, lmax, m );
     }
 
-  print_buoy_sec0 ( &c, lmax, b );
+  // Before, the length of section 0 was not added to used and the whole lmax was given to it, so the
+  // following sections could write beyond the end of m->alphanum
+  used += print_buoy_sec0 ( &c, lmax - used, b );
 
   if ( b->mask & ( BUOY_SEC1 | BUOY_SEC2 | BUOY_SEC3 ) )
     {
@@ -434,7 +436,9 @@ int print_buoy_report ( struct metreport *m )
     }
   else
     {
-      c += snprintf ( c, lmax - used, " NIL" );
+      size_t n = snprintf ( c, lmax - used, " NIL" );
+      c += n;
+      used += n;
     }
   snprintf ( c, lmax - used - 1, "=" );
 
