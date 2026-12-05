@@ -645,11 +645,14 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
         break;
 
     case 21: // 0 20 021 . Type of precipitation
+        // A new group of 3 02 066 starts here. Before, SnSn kept the previous one, so 0 20 067 and 0 20 027
+        // could change a group which was not a frozen deposit
+        s->SnSn = 0;
         if (s->a->mask & DESCRIPTOR_VALUE_MISSING) {
             return 0;
         }
 
-        if (syn->s0.A1[0] == '6') // for Reg VI
+        if (syn->s0.A1[0] == '6' && syn->s3.d9.n < SYNOP_NMISC) // for Reg VI, if there is room for a group
         {
             // flag table width = 30 bits
             if (s->ival & (1 << (30 - 15)) && (s->ival & (1 << (30 - 16))) == 0 && (s->ival & (1 << (30 - 20))) == 0) {
@@ -681,11 +684,12 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
         break;
 
     case 23: // 0 20 023 . Other weather phenomena
+        s->SnSn = 0; // A new group of 3 02 066 starts here
         if (s->a->mask & DESCRIPTOR_VALUE_MISSING) {
             return 0;
         }
 
-        if (syn->s0.A1[0] == '6') // for Reg VI
+        if (syn->s0.A1[0] == '6' && syn->s3.d9.n < SYNOP_NMISC) // for Reg VI, if there is room for a group
         {
             // flag table width = 18 bits
             if (s->ival & (1 << (18 - 1))) {
@@ -741,11 +745,12 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
         break;
 
     case 25: // 0 20 025 . Obscuration
+        s->SnSn = 0; // A new group of 3 02 066 starts here
         if (s->a->mask & DESCRIPTOR_VALUE_MISSING) {
             return 0;
         }
 
-        if (syn->s0.A1[0] == '6') // for Reg VI
+        if (syn->s0.A1[0] == '6' && syn->s3.d9.n < SYNOP_NMISC) // for Reg VI, if there is room for a group
         {
             // flag table width = 21 bits
             if (s->ival & (1 << (21 - 1))) {
@@ -782,6 +787,10 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
                     syn->s3.d9.misc[syn->s3.d9.n - 1].SpSp[0] = 0;
                 }
             }
+            // Hailstones or frozen deposit not reported as observed. Before, the group was kept
+            if (s->SnSn == 932 || (s->SnSn >= 934 && s->SnSn <= 937)) {
+                syn->s3.d9.misc[syn->s3.d9.n - 1].SpSp[0] = 0;
+            }
             return 0;
         }
         if (syn->s0.A1[0] == '6') // for Reg VI
@@ -791,6 +800,14 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
                 if ((s->ival & (1 << (9 - 3))) == 0) {
                     syn->s3.d9.misc[syn->s3.d9.n - 1].SpSp[0] = 0; // No valid group
                 }
+            }
+        }
+        // Hailstones and frozen deposit are observed at the time of observation (bit 1) or in the period of
+        // past weather (bit 3), B/C1.9.6.1.4 and B/C1.9.6.1.5. Before, the group was kept with neither of them,
+        // and 93200 was reported when the phenomenon did not occur
+        if (s->SnSn == 932 || (s->SnSn >= 934 && s->SnSn <= 937)) {
+            if ((s->ival & ((1 << (9 - 1)) | (1 << (9 - 3)))) == 0) {
+                syn->s3.d9.misc[syn->s3.d9.n - 1].SpSp[0] = 0; // No valid group
             }
         }
         break;
@@ -908,16 +925,18 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
         break;
 
     case 66: // 0 20 066 . Max diameter of hailstones
+        s->SnSn = 0; // A new group of 3 02 066 starts here
         if (s->a->mask & DESCRIPTOR_VALUE_MISSING) {
             return 0;
         }
-        if (strcmp(syn->s0.A1, "1") == 0) // Only for Region I
-        {
+        // Region I, and Region VI with 3 02 066 (B/C1, TM 307086). Before, only Region I
+        if ((syn->s0.A1[0] == '1' || syn->s0.A1[0] == '6') && syn->s3.d9.n < SYNOP_NMISC) {
             m_to_RR(syn->s3.d9.misc[syn->s3.d9.n].spsp, sizeof(syn->s3.d9.misc[syn->s3.d9.n].spsp), s->val);
             strcpy(syn->s3.d9.misc[syn->s3.d9.n].SpSp, "932");
             s->SnSn = 932;
             // here we increase counter
             syn->s3.d9.n++;
+            syn->mask |= SYNOP_SEC3;
         }
         break;
 
@@ -925,9 +944,11 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
         if (s->a->mask & DESCRIPTOR_VALUE_MISSING) {
             return 0;
         }
-        if (strcmp(syn->s0.A1, "1") == 0) // Only for Region I
-        {
+        // RR of the group 934RR-937RR just set by 0 20 021. Before, it was set only in Region I, where there is
+        // no such group, on the last group whatever it was (as 932RR), and the groups 934-937 had no RR
+        if (s->SnSn >= 934 && s->SnSn <= 937) {
             m_to_RR(syn->s3.d9.misc[syn->s3.d9.n - 1].spsp, sizeof(syn->s3.d9.misc[syn->s3.d9.n - 1].spsp), s->val);
+            syn->mask |= SYNOP_SEC3;
         }
         break;
 

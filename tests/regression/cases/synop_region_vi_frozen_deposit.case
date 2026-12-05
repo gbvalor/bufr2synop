@@ -1,0 +1,7 @@
+# Region VI SYNOP with a compound frozen deposit (0 20 021 = glaze and rime,
+# 0 20 067 = 16 mm, 0 20 027 = at the time of observation) in sequence
+# 3 02 066: group 93616 (B/C1.9.6.1.5). Before, the group had no RR and
+# was never printed.
+INPUT=20261204124445_ISMD06_OKPR_041200_CCA.bufr
+ARGS=""
+GOLDEN=synop_region_vi_frozen_deposit.tac

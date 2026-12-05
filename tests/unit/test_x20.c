@@ -133,8 +133,90 @@ static void test_region_iv_0CsDLDMDH(void)
   CHECK_STR(syn.s3.XoXoXoXo, "3246", "Cs DL DM DH in their places");
 }
 
+#define MISSING20 (-999.0)
+
+/* Feed syn_parse_x20() with 0 20 y = val, keeping syn and the state; val < -900 means missing */
+static void feed20(struct synop_chunks *syn, struct bufr2tac_subset_state *st, int y, double val)
+{
+  static struct bufr_atom_data atom;
+
+  memset(&atom, 0, sizeof(atom));
+  atom.desc.x = 20;
+  atom.desc.y = y;
+  if (val < -900.0)
+    atom.mask |= DESCRIPTOR_VALUE_MISSING;
+  atom.val = val;
+  st->a = &atom;
+  st->val = val;
+  st->ival = (int)val;
+  syn_parse_x20(syn, st);
+}
+
+/* Number of valid groups 9SpSpspsp of section 3, the last one in g */
+static size_t valid_d9(const struct synop_chunks *syn, char *g)
+{
+  size_t i, n = 0;
+
+  g[0] = '\0';
+  for (i = 0; i < syn->s3.d9.n; i++)
+    if (syn->s3.d9.misc[i].SpSp[0] && syn->s3.d9.misc[i].spsp[0]) {
+      sprintf(g, "%s%s", syn->s3.d9.misc[i].SpSp, syn->s3.d9.misc[i].spsp);
+      n++;
+    }
+  return n;
+}
+
+/*
+ * Region VI, sequence 3 02 066 (B/C1.9.6.1.4 and B/C1.9.6.1.5): hailstones
+ * <0 20 066, 0 20 027> give 932RR and the frozen deposit <0 20 021, 0 20 067,
+ * 0 20 027> gives 934RR-937RR, only when 0 20 027 says that it was observed
+ * (bit 1, at the time of observation, or bit 3, in the period of past weather).
+ */
+static void test_dangerous_phenomena(void)
+{
+  static struct synop_chunks syn;
+  static struct bufr2tac_subset_state st;
+  char g[16];
+
+  /* Glaze of 4 mm at the time of observation, no hail */
+  bufr2tac_clean_synop_chunks(&syn);
+  memset(&st, 0, sizeof(st));
+  strcpy(syn.s0.A1, "6");
+  feed20(&syn, &st, 66, 0.0);
+  feed20(&syn, &st, 27, 0.0);          /* hail did not occur */
+  feed20(&syn, &st, 21, 1 << (30 - 15)); /* glaze */
+  feed20(&syn, &st, 67, 0.004);
+  feed20(&syn, &st, 27, 1 << (9 - 1));
+  CHECK(valid_d9(&syn, g) == 1, "Region VI: only one group");
+  CHECK_STR(g, "93404", "Region VI: glaze of 4 mm");
+
+  /* Hail of 12 mm in the period of past weather, no deposit */
+  bufr2tac_clean_synop_chunks(&syn);
+  memset(&st, 0, sizeof(st));
+  strcpy(syn.s0.A1, "6");
+  feed20(&syn, &st, 66, 0.012);
+  feed20(&syn, &st, 27, 1 << (9 - 3));
+  feed20(&syn, &st, 21, MISSING20);
+  feed20(&syn, &st, 67, MISSING20);
+  feed20(&syn, &st, 27, MISSING20);
+  CHECK(valid_d9(&syn, g) == 1, "Region VI: hail kept after a missing deposit");
+  CHECK_STR(g, "93212", "Region VI: hail of 12 mm");
+
+  /* Region I: 0 20 066 = 0 and 0 20 067 = 0, both not observed */
+  bufr2tac_clean_synop_chunks(&syn);
+  memset(&st, 0, sizeof(st));
+  strcpy(syn.s0.A1, "1");
+  feed20(&syn, &st, 66, 0.0);
+  feed20(&syn, &st, 27, 0.0);
+  feed20(&syn, &st, 21, MISSING20);
+  feed20(&syn, &st, 67, 0.0);
+  feed20(&syn, &st, 27, 0.0);
+  CHECK(valid_d9(&syn, g) == 0, "Region I: no 93200 when hail did not occur");
+}
+
 int main(void)
 {
+  test_dangerous_phenomena();
   test_region_iv_0CsDLDMDH();
   test_m_to_RR();
   test_ix_weather_omitted();

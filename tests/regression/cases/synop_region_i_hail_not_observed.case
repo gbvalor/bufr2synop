@@ -1,0 +1,6 @@
+# Region I SYNOP with 0 20 066 (hailstones) = 0 and 0 20 027 (phenomenon
+# occurrence) = 0: hail did not occur, so there is no group 932RR. Before,
+# 93200 was reported.
+INPUT=20261204120503_ISMX00_FYWW_041200_BBB_435f.bufr
+ARGS=""
+GOLDEN=synop_region_i_hail_not_observed.tac
