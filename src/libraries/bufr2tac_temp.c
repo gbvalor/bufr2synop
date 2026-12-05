@@ -382,11 +382,12 @@ int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r)
         // standard level
         if (d->flags & TEMP_POINT_MASK_STANDARD_LEVEL) {
             ix = (int)(d->p * 0.01 + 0.5); // hPa
-            ix = (ix / 10) % 100; // coded
             if (is_over_100) {
-                snprintf(t->c.s2.std[isc].PnPn, sizeof(t->c.s2.std[isc].PnPn), "%02d", ix); // PnPn
+                // Part C levels (70, 50, 30, 20, 10 hPa) are coded in whole hPa, so its first figure is
+                // also Id (code table 1734). Before, tens of hPa as in Part A gave 07, 05 ... and Id = 0
+                snprintf(t->c.s2.std[isc].PnPn, sizeof(t->c.s2.std[isc].PnPn), "%02d", ix % 100); // PnPn
             } else {
-                snprintf(t->a.s2.std[isa].PnPn, sizeof(t->a.s2.std[isa].PnPn), "%02d", ix); // PnPn
+                snprintf(t->a.s2.std[isa].PnPn, sizeof(t->a.s2.std[isa].PnPn), "%02d", (ix / 10) % 100); // PnPn, 1000 hPa = 00, 925 hPa = 92
             }
 
             ix = (int)(d->h + 0.5);
