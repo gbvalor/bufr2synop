@@ -118,8 +118,29 @@ static void test_trace_24_hours(void)
   CHECK_STR(syn.s3.RRRR24, "9999", "trace in 24 hours");
 }
 
+/* hour_rounded() gives the same hour as GG of the report, also at xx:30. */
+static void test_hour_rounded_as_GG(void)
+{
+  static struct synop_chunks syn;
+
+  bufr2tac_clean_synop_chunks(&syn);
+  strcpy(syn.e.YYYY, "2026");
+  strcpy(syn.e.MM, "12");
+  strcpy(syn.e.DD, "04");
+  strcpy(syn.e.HH, "11");
+  strcpy(syn.e.mm, "30");
+  synop_YYYYMMDDHHmm_to_YYGG(&syn);
+  CHECK_STR(syn.s0.GG, "11", "GG at 11:30");
+  CHECK(hour_rounded(&syn) == 11, "hour_rounded at 11:30 as GG");
+  strcpy(syn.e.mm, "31");
+  synop_YYYYMMDDHHmm_to_YYGG(&syn);
+  CHECK_STR(syn.s0.GG, "12", "GG at 11:31");
+  CHECK(hour_rounded(&syn) == 12, "hour_rounded at 11:31 as GG");
+}
+
 int main(void)
 {
+  test_hour_rounded_as_GG();
   test_precipitation_is_valid();
   test_trace_24_hours();
   test_climat_yr_more_days();

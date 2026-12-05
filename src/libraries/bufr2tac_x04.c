@@ -69,7 +69,7 @@ int time_period_duration ( const struct bufr2tac_subset_state *s )
 
 /*!
   \fn int hour_rounded( const struct synop_chunks *syn )
-  \brief Get the rounded hour from a date by adding 30 minutes
+  \brief Get the rounded hour from a date, as GG (xx:30 is rounded to xx)
   \param [in] syn Pointer to the \ref synop_chunks struct with extended date/time
   \return The rounded hour if >= 0, negative value if problems
 */
@@ -85,7 +85,9 @@ int hour_rounded ( const struct synop_chunks *syn )
     {
       strptime ( aux, "%Y%m%d%H%M", &tim );
       t = timegm ( &tim );
-      t += 1800;
+      // As GG in synop_YYYYMMDDHHmm_to_YYGG(), xx:30 is rounded to xx. Before, 1800 s were added and at xx:30
+      // the hour for the periods of precipitation was not the GG of the report
+      t += 1799;
       gmtime_r ( &t, &tim );
       return tim.tm_hour;
     }
