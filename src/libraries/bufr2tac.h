@@ -1346,6 +1346,16 @@ int print_temp_a(struct metreport* m);
 size_t print_temp_a_sec1(char** sec1, size_t lmax, const struct temp_chunks* t);
 
 /*!
+  \fn size_t temp_std_levels_with_wind(const struct temp_std_level_data *std, size_t n, char id)
+  \brief Returns how many standard isobaric surfaces get a wind group, as given by Id (code table 1734)
+  \param [in] std Array of standard isobaric surfaces, in ascending order with respect to altitude
+  \param [in] n Number of elements of std
+  \param [in] id Indicator Id
+  \return Wind groups are printed for std[0] ... std[result - 1]
+*/
+size_t temp_std_levels_with_wind(const struct temp_std_level_data* std, size_t n, char id);
+
+/*!
   \fn size_t print_temp_a_sec2(char **sec2, size_t lmax, const struct temp_chunks *t)
   \brief Print TEMP part A section 2
   \param [out] sec2 Pointer to string pointer where to write section 2

@@ -1,0 +1,5 @@
+# TEMP Part C (TTCC): no wind group for the standard levels above the last one
+# with wind, given by Id (Regulation 35.2.2.3 (b)). Id = 5: no wind at 30 hPa.
+INPUT=20261204010640_IUSX00_KWBC_032300_BBB_9d70.bufr
+ARGS=""
+GOLDEN=temp_part_c_no_wind_above_id.tac

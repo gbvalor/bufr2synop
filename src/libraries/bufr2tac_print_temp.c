@@ -202,6 +202,32 @@ size_t print_temp_a_sec1 ( char **sec1, size_t lmax, const struct temp_chunks *t
 
 
 /*!
+  \fn size_t temp_std_levels_with_wind ( const struct temp_std_level_data *std, size_t n, char id )
+  \brief Returns how many standard isobaric surfaces of section 2 get a wind group, as given by Id
+  \param [in] std Array of standard isobaric surfaces, in ascending order with respect to altitude
+  \param [in] n Number of elements of std
+  \param [in] id Indicator Id (code table 1734)
+  \return Wind groups are printed for std[0] ... std[result - 1]
+
+  The wind groups are included up to the last standard isobaric surface whose first PnPn figure is Id.
+  This also includes 100 hPa after 150 hPa and 200 hPa after 250 hPa, coded as /////, as the notes of
+  code table 1734 require. With Id = / there is no wind group for any standard isobaric surface.
+*/
+size_t temp_std_levels_with_wind ( const struct temp_std_level_data *std, size_t n, char id )
+{
+  size_t i, nw = 0;
+
+  if ( id == '/' || id == '\0' )
+    return 0;
+  for ( i = 0; i < n; i++ )
+    {
+      if ( std[i].PnPn[0] == id )
+        nw = i + 1;
+    }
+  return nw;
+}
+
+/*!
   \fn size_t print_temp_a_sec2 (char **sec2, size_t lmax, const struct temp_chunks *t)
   \brief Prints the section 2 of part A of a TEMP report
   \param [in,out] sec2 Pointer to the output buffer where section 2 will be written
@@ -213,6 +239,7 @@ size_t print_temp_a_sec1 ( char **sec1, size_t lmax, const struct temp_chunks *t
 size_t print_temp_a_sec2 ( char **sec2, size_t lmax, const struct temp_chunks *t )
 {
   size_t i;
+  size_t nw;
   size_t used = 0;
   char *c = *sec2;
 
@@ -221,11 +248,15 @@ size_t print_temp_a_sec2 ( char **sec2, size_t lmax, const struct temp_chunks *t
   used += snprintf ( c + used, lmax - used, " %s%s", t->a.s2.lev0.TnTnTan, t->a.s2.lev0.DnDn );
   used += snprintf ( c + used, lmax - used, " %s", t->a.s2.lev0.dndnfnfnfn );
 
+  nw = temp_std_levels_with_wind ( t->a.s2.std, t->a.s2.n, t->a.s1.id[0] );
   for ( i = 0; i < t->a.s2.n ; i++ )
     {
       used += snprintf ( c + used, lmax - used, " %s%s", t->a.s2.std[i].PnPn, t->a.s2.std[i].hnhnhn );
       used += snprintf ( c + used, lmax - used, " %s%s", t->a.s2.std[i].TnTnTan, t->a.s2.std[i].DnDn );
-      used += snprintf ( c + used, lmax - used, " %s", t->a.s2.std[i].dndnfnfnfn );
+      // No wind group above the last standard level given by Id (Regulation 35.2.2.3 (b)). Before,
+      // ///// was printed for these levels
+      if ( i < nw )
+        used += snprintf ( c + used, lmax - used, " %s", t->a.s2.std[i].dndnfnfnfn );
     }
 
   *sec2 = c + used;
@@ -701,14 +732,19 @@ size_t print_temp_c_sec1 ( char **sec1, size_t lmax, const struct temp_chunks *t
 size_t print_temp_c_sec2 ( char **sec2, size_t lmax, const struct temp_chunks *t )
 {
   size_t i;
+  size_t nw;
   size_t used = 0;
   char *c = *sec2;
 
+  nw = temp_std_levels_with_wind ( t->c.s2.std, t->c.s2.n, t->c.s1.id[0] );
   for ( i = 0; i < t->c.s2.n ; i++ )
     {
       used += snprintf ( c + used, lmax - used, " %s%s", t->c.s2.std[i].PnPn, t->c.s2.std[i].hnhnhn );
       used += snprintf ( c + used, lmax - used, " %s%s", t->c.s2.std[i].TnTnTan, t->c.s2.std[i].DnDn );
-      used += snprintf ( c + used, lmax - used, " %s", t->c.s2.std[i].dndnfnfnfn );
+      // No wind group above the last standard level given by Id (Regulation 35.2.2.3 (b)). Before,
+      // ///// was printed for these levels
+      if ( i < nw )
+        used += snprintf ( c + used, lmax - used, " %s", t->c.s2.std[i].dndnfnfnfn );
     }
 
   *sec2 = c + used;
