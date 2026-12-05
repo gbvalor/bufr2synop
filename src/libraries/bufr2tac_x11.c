@@ -24,55 +24,33 @@
 #include "bufr2tac.h"
 
 /*!
-  \fn char * secs_to_tt(char *tt, int secs)
-  \brief Get tt code from seconds
+  \fn char * secs_to_tt(char *tt, size_t lmax, int secs)
+  \brief Get tt code (code table 4077) from seconds
   \param [out] tt Pointer to string with the resulting table code
   \param [in] lmax Maximum length of target buffer
-  \param [in] secs Seconds value
+  \param [in] secs Seconds value (time displacement, the sign is ignored)
   \return Pointer to tt string
+
+  00-60 are steps of 6 minutes up to exactly 6 hours, then 61 = 6 to 7 h, ...,
+  66 = 11 to 12 h, 67 = 12 to 18 h and 68 = more than 18 h. As 60 is exactly 6 h
+  and 68 is "more than 18 h", each range includes its upper limit.
 */
 char * secs_to_tt ( char *tt, size_t lmax, int secs )
 {
-  int i;
+  int t = abs ( secs );
 
-  if ( secs < 0 )
+  // The limits are compared in seconds. Before, the tenths of hour (t / 360) were compared
+  // with 700, 800 ... so any period from 6 to 70 hours was coded as 61
+  if ( t <= 6 * 3600 )
     {
-      i = ( -secs ) / 360;
+      snprintf ( tt, lmax, "%02d", t / 360 );
     }
-  else
+  else if ( t <= 12 * 3600 )
     {
-      i = ( secs ) / 360;
+      // 61 to 66, one hour ranges
+      snprintf ( tt, lmax, "%02d", 60 + ( t - 6 * 3600 + 3599 ) / 3600 );
     }
-
-  if ( i <= 60 )
-    {
-      snprintf ( tt, lmax, "%02d", i );
-    }
-  else if ( i < 700 )
-    {
-      snprintf ( tt, lmax, "61" );
-    }
-  else if ( i < 800 )
-    {
-      snprintf ( tt, lmax, "62" );
-    }
-  else if ( i < 900 )
-    {
-      snprintf ( tt, lmax, "63" );
-    }
-  else if ( i < 1000 )
-    {
-      snprintf ( tt, lmax, "64" );
-    }
-  else if ( i < 1100 )
-    {
-      snprintf ( tt, lmax, "65" );
-    }
-  else if ( i < 1200 )
-    {
-      snprintf ( tt, lmax, "66" );
-    }
-  else if ( i < 1800 )
+  else if ( t <= 18 * 3600 )
     {
       snprintf ( tt, lmax, "67" );
     }
