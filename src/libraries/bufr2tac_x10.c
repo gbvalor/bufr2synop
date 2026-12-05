@@ -177,7 +177,8 @@ int syn_parse_x10 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 63: // 0 10 063 . Characteristic of pressure tendency
-      if ( s->ival > 9 || s->ival < 0)
+      // Code table 0200 has figures 0 to 8 only; 9 to 14 are reserved in BUFR
+      if ( s->ival > 8 || s->ival < 0)
         return 1;
       snprintf ( syn->s1.a, sizeof(syn->s1.a), "%1d",s->ival );
       syn->mask |= SYNOP_SEC1;
@@ -236,6 +237,9 @@ int buoy_parse_x10 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
       break;
 
     case 63: // 0 10 063 . Characteristic of pressure tendency
+      // Code table 0200 has figures 0 to 8 only; 9 to 14 are reserved in BUFR
+      if ( s->ival > 8 || s->ival < 0)
+        return 1;
       snprintf ( b->s1.a, sizeof(b->s1.a), "%1d",s->ival );
       b->mask |= BUOY_SEC1;
       break;
