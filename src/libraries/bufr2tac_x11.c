@@ -288,7 +288,9 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 41: // 0 11 041 . Max wind gust speed
-      if ( syn->s3.d9.n == SYNOP_NMISC )
+      // Up to 3 groups (907tt, 911ff and 00fff) are added, in section 3 or 5. Before, only one place in
+      // section 3 was checked
+      if ( ( syn->s3.d9.n + 3 ) > SYNOP_NMISC || ( syn->s5.d9.n + 3 ) > SYNOP_NMISC )
         {
           return 0; // No more groups space
         }
@@ -302,7 +304,8 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
 #endif
       if ( s->itval == -600 )
         {
-          if ( syn->mask & SUBSET_MASK_HAVE_GUST10 )
+          // SUBSET_MASK_* are flags of s->mask. Before, they were set and checked in syn->mask
+          if ( s->mask & SUBSET_MASK_HAVE_GUST10 )
             {
               break; // Already have gust for 10 minutes
             }
@@ -325,7 +328,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
               snprintf ( syn->s3.d9.misc[syn->s3.d9.n].spsp, sizeof(syn->s3.d9.misc[syn->s3.d9.n].spsp), "%03d", ( int ) ( s->val + 0.5 ) );
             }
           syn->s3.d9.n++;
-          syn->mask |= SUBSET_MASK_HAVE_GUST10;
+          s->mask |= SUBSET_MASK_HAVE_GUST10;
           syn->mask |= SYNOP_SEC3;
         }
       else if ( s->itval )
@@ -385,7 +388,8 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 42: // 0 11 042 . Max wind speed (10-minutes mean)
-      if ( syn->s3.d9.n == SYNOP_NMISC )
+      // Up to 3 groups (907tt, 912ff and 00fff). Before, only one place was checked
+      if ( ( syn->s3.d9.n + 3 ) > SYNOP_NMISC )
         {
           return 0;
         }
@@ -452,7 +456,8 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 86: // 0 11 086 . Max wind speed in knots
-      if ( syn->s3.d9.n == SYNOP_NMISC )
+      // Up to 3 groups (907tt, 911ff and 00fff), in section 3 or 5. Before, only one place in section 3 was checked
+      if ( ( syn->s3.d9.n + 3 ) > SYNOP_NMISC || ( syn->s5.d9.n + 3 ) > SYNOP_NMISC )
         {
           return 0;
         }
@@ -465,7 +470,13 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
 #endif
       if ( s->itval == -600 )
         {
+          // As 0 11 041. Before, a second gust for 10 minutes was added and SnSn was not set
+          if ( s->mask & SUBSET_MASK_HAVE_GUST10 )
+            {
+              break; // Already have gust for 10 minutes
+            }
           snprintf ( syn->s3.d9.misc[syn->s3.d9.n].SpSp, sizeof(syn->s3.d9.misc[syn->s3.d9.n].SpSp), "910" );
+          s->SnSn = 910;
           if ( iw_is_knots ( syn->s0.iw ) == 0 )
             {
               s->val /= 1.94384449; // original values in knots. passed to m/s
@@ -483,6 +494,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
             }
           syn->mask |= SYNOP_SEC3;
           syn->s3.d9.n++;
+          s->mask |= SUBSET_MASK_HAVE_GUST10;
         }
       else if ( s->itval )
         {
@@ -492,6 +504,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
               secs_to_tt ( syn->s5.d9.misc[syn->s5.d9.n].spsp, sizeof(syn->s5.d9.misc[syn->s5.d9.n].spsp), s->itval );
               syn->s5.d9.n++;
               snprintf ( syn->s5.d9.misc[syn->s5.d9.n].SpSp, sizeof(syn->s5.d9.misc[syn->s5.d9.n].SpSp), "911" );
+              s->SnSn = 911;
               if ( iw_is_knots ( syn->s0.iw ) == 0 )
                 {
                   s->val /= 1.94384449;
@@ -516,6 +529,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
               secs_to_tt ( syn->s3.d9.misc[syn->s3.d9.n].spsp, sizeof(syn->s3.d9.misc[syn->s3.d9.n].spsp), s->itval );
               syn->s3.d9.n++;
               snprintf ( syn->s3.d9.misc[syn->s3.d9.n].SpSp, sizeof(syn->s3.d9.misc[syn->s3.d9.n].SpSp), "911" );
+              s->SnSn = 911;
               if ( iw_is_knots ( syn->s0.iw ) == 0 )
                 {
                   s->val /= 1.94384449;

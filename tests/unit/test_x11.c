@@ -104,8 +104,40 @@ static void test_secs_to_tt(void)
   CHECK_STR(secs_to_tt(b, sizeof(b), -24 * 3600), "68", "24 hours");
 }
 
+/* Feed one more gust of 10 minutes (group 910ff), keeping syn and the state */
+static void feed_gust10(int y, double val)
+{
+  memset(&atom, 0, sizeof(atom));
+  atom.desc.x = 11;
+  atom.desc.y = y;
+  atom.val = val;
+  st.a = &atom;
+  st.val = val;
+  st.ival = (int)val;
+  st.itval = -600;
+  syn_parse_x11(&syn, &st);
+}
+
+/*
+ * Only one group 910ff, for the first gust of 10 minutes, whether it comes in
+ * m/s (0 11 041) or in knots (0 11 086), and SnSn is set to 910.
+ */
+static void test_one_gust_10_minutes(void)
+{
+  feed_wind("4", 86, 30.0);
+  CHECK(syn.s3.d9.n == 1, "0 11 086: one group");
+  CHECK_STR(syn.s3.d9.misc[0].SpSp, "910", "0 11 086: 910");
+  CHECK(st.SnSn == 910, "0 11 086: SnSn = 910");
+  feed_gust10(86, 35.0);
+  CHECK(syn.s3.d9.n == 1, "second 0 11 086 for 10 minutes: not added");
+  feed_gust10(41, 20.0);
+  CHECK(syn.s3.d9.n == 1, "0 11 041 after 0 11 086 for 10 minutes: not added");
+  CHECK_STR(syn.s3.d9.misc[0].spsp, "30", "first gust kept");
+}
+
 int main(void)
 {
+  test_one_gust_10_minutes();
   test_secs_to_tt();
   test_wind_speed_units();
   test_wind_speed_limit_in_knots();
