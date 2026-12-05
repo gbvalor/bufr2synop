@@ -24,6 +24,20 @@
 #include "bufr2tac.h"
 
 /*!
+  \fn int iw_is_knots ( const char *iw )
+  \brief Check if the indicator iw (code table 1855) gives the wind speed in knots
+  \param [in] iw The iw string
+  \return 1 if iw = 3 or 4 (knots), 0 otherwise (0 or 1 m/s, or still not known)
+
+  When iw is still not known the speed is left in m/s, because then iw is set to 1
+  at the end of the parse (see parse_subset_as_synop() and parse_subset_as_buoy())
+*/
+int iw_is_knots ( const char *iw )
+{
+  return ( iw[0] == '3' || iw[0] == '4' ) ? 1 : 0;
+}
+
+/*!
   \fn char * secs_to_tt(char *tt, size_t lmax, int secs)
   \brief Get tt code (code table 4077) from seconds
   \param [out] tt Pointer to string with the resulting table code
@@ -216,7 +230,8 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
           return 1;
       }
 #endif
-      if ( syn->s0.iw[0] == '4' )
+      // iw = 3 (estimated) is in knots too, not only iw = 4. Before only 4 was converted
+      if ( iw_is_knots ( syn->s0.iw ) )
         {
           s->val *= 1.94384449;
         }
@@ -257,7 +272,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
             }
           snprintf ( syn->s3.d9.misc[syn->s3.d9.n].SpSp, sizeof(syn->s3.d9.misc[syn->s3.d9.n].SpSp), "910" );
           s->SnSn = 910;
-          if ( syn->s0.iw[0] == '4' )
+          if ( iw_is_knots ( syn->s0.iw ) )
             {
               s->val *= 1.94384449; // original value was in m/s. So it change to knots
             }
@@ -286,7 +301,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
               syn->s5.d9.n++;
               snprintf ( syn->s5.d9.misc[syn->s5.d9.n].SpSp, sizeof(syn->s5.d9.misc[syn->s5.d9.n].SpSp), "911" );
               s->SnSn = 911;
-              if ( syn->s0.iw[0] == '4' )
+              if ( iw_is_knots ( syn->s0.iw ) )
                 {
                   s->val *= 1.94384449;
                 }
@@ -311,7 +326,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
               syn->s3.d9.n++;
               snprintf ( syn->s3.d9.misc[syn->s3.d9.n].SpSp, sizeof(syn->s3.d9.misc[syn->s3.d9.n].SpSp), "911" );
               s->SnSn = 911;
-              if ( syn->s0.iw[0] == '4' )
+              if ( iw_is_knots ( syn->s0.iw ) )
                 {
                   s->val *= 1.94384449;
                 }
@@ -350,7 +365,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
           return 1;
       }
 #endif
-      if ( syn->s0.iw[0] == '4' )
+      if ( iw_is_knots ( syn->s0.iw ) )
         {
           s->val *= 1.94384449;
         }
@@ -382,7 +397,8 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
           return 1;
       }
 #endif
-      if ( syn->s0.iw[0] == '1' )
+      // iw = 0 (estimated) or not known is in m/s too, not only iw = 1. Before only 1 was converted
+      if ( iw_is_knots ( syn->s0.iw ) == 0 )
         {
           s->val /= 1.94384449; // original values in knots. passed to m/s
         }
@@ -413,7 +429,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       if ( s->itval == -600 )
         {
           snprintf ( syn->s3.d9.misc[syn->s3.d9.n].SpSp, sizeof(syn->s3.d9.misc[syn->s3.d9.n].SpSp), "910" );
-          if ( syn->s0.iw[0] == '1' )
+          if ( iw_is_knots ( syn->s0.iw ) == 0 )
             {
               s->val /= 1.94384449; // original values in knots. passed to m/s
             }
@@ -439,7 +455,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
               secs_to_tt ( syn->s5.d9.misc[syn->s5.d9.n].spsp, sizeof(syn->s5.d9.misc[syn->s5.d9.n].spsp), s->itval );
               syn->s5.d9.n++;
               snprintf ( syn->s5.d9.misc[syn->s5.d9.n].SpSp, sizeof(syn->s5.d9.misc[syn->s5.d9.n].SpSp), "911" );
-              if ( syn->s0.iw[0] == '1' )
+              if ( iw_is_knots ( syn->s0.iw ) == 0 )
                 {
                   s->val /= 1.94384449;
                 }
@@ -463,7 +479,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
               secs_to_tt ( syn->s3.d9.misc[syn->s3.d9.n].spsp, sizeof(syn->s3.d9.misc[syn->s3.d9.n].spsp), s->itval );
               syn->s3.d9.n++;
               snprintf ( syn->s3.d9.misc[syn->s3.d9.n].SpSp, sizeof(syn->s3.d9.misc[syn->s3.d9.n].SpSp), "911" );
-              if ( syn->s0.iw[0] == '1' )
+              if ( iw_is_knots ( syn->s0.iw ) == 0 )
                 {
                   s->val /= 1.94384449;
                 }
@@ -525,7 +541,7 @@ int buoy_parse_x11 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
           return 1;
       }
 #endif
-      if ( b->s0.iw[0] == '4' )
+      if ( iw_is_knots ( b->s0.iw ) )
         {
           s->val *= 1.94384449; // convert from m/s to knots
         }
@@ -553,7 +569,7 @@ int buoy_parse_x11 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
           return 1;
       }
 #endif
-      if ( b->s0.iw[0] == '1' )
+      if ( iw_is_knots ( b->s0.iw ) == 0 )
         {
           s->val /= 1.94384449;
         }
@@ -602,7 +618,7 @@ int climat_parse_x11 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
           return 1;
       }
 #endif
-      if ( c->s4.iw[0] == '4' )
+      if ( iw_is_knots ( c->s4.iw ) )
         {
           snprintf ( c->s4.fxfxfx, sizeof(c->s4.fxfxfx), "%03d", ( int ) ( s->val * 10.0 * 1.94384449 + 0.5 ) );
         }
