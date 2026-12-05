@@ -1,3 +1,4 @@
+# ERROR: syn_parse_x10():  Descriptor: 0 10 062: "24-hour pressure change" = -10000.000000 . Bad 24-hour air pressure change
 # ERROR: syn_parse_x05():  Descriptor: 0 05 021: "Bearing or azimuth" = 486.770000 . Bad bearing
 # ERROR: syn_parse_x05():  Descriptor: 0 05 021: "Bearing or azimuth" = 509.000000 . Bad bearing
 # ERROR: syn_parse_x11():  Descriptor: 0 11 002: "Wind speed" = 241.100000 . Bad wind speed

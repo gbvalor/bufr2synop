@@ -157,7 +157,7 @@ int syn_parse_x10 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
 
     case 62: // 0 10 062 . 24-hour pressure change
 #ifdef BUFR2TAC_CHECK_LIMITS
-      if (fabs(s->val) > BUFR2TAC_MIN_AIR_PRESSURE_24H_CHANGE) {
+      if (fabs(s->val) > BUFR2TAC_MAX_AIR_PRESSURE_24H_CHANGE) {
           if (BUFR2TAC_DEBUG_LEVEL > 0)
               bufr2tac_set_error(s, 2, "syn_parse_x10()", "Bad 24-hour air pressure change");
           return 1;

@@ -274,7 +274,7 @@ extern "C" {
 #define BUFR2TAC_MIN_ALTITUDE -400 ///< Minimum valid altitude in meters
 #define BUFR2TAC_MAX_AIR_PRESSURE 110000.0 ///< Maximum valid air pressure in Pascal
 #define BUFR2TAC_MAX_AIR_PRESSURE_3H_CHANGE 5000.0 ///< Maximum valid 3-hour air pressure change in Pascal
-#define BUFR2TAC_MIN_AIR_PRESSURE_24H_CHANGE 20000.0 ///< Minimum valid 24-hour air pressure change in Pascal
+#define BUFR2TAC_MAX_AIR_PRESSURE_24H_CHANGE 9990.0 ///< Maximum valid 24-hour air pressure change in Pascal (p24p24p24 has three figures)
 #define BUFR2TAC_MAX_WIND_SPEED 150.0 ///< Maximum valid wind speed in m/s
 #define BUFR2TAC_MAX_AIR_TEMPERATURE (60.0 + 273.15) ///< Maximum valid air temperature in kelvin
 #define BUFR2TAC_MIN_AIR_TEMPERATURE (-100.0 + 273.15) ///< Minimum valid air temperature in kelvin
