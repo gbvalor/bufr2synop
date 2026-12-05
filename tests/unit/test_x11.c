@@ -65,6 +65,20 @@ static void test_wind_speed_units(void)
 }
 
 /*
+ * Speeds in knots (0 11 084, 0 11 086) must be checked against the maximum
+ * valid speed converted to knots (BUFR2TAC_MAX_WIND_SPEED is in m/s), not
+ * divided by the conversion factor (which gave 77 kt for 150 m/s).
+ */
+static void test_wind_speed_limit_in_knots(void)
+{
+  feed_wind("4", 84, 100.0);
+  CHECK_STR(syn.s1.ff, "99", "11084 100 kt accepted, ff = 99");
+  CHECK_STR(syn.s1.fff, "100", "11084 100 kt accepted, 00fff");
+  feed_wind("4", 86, 90.0);
+  CHECK_STR(syn.s3.d9.misc[0].spsp, "90", "11086 gust 90 kt accepted");
+}
+
+/*
  * tt, code table 4077: 00-60 in steps of 6 minutes up to exactly 6 hours, then
  * 61 = 6 to 7 h, ..., 66 = 11 to 12 h, 67 = 12 to 18 h, 68 = more than 18 h.
  * As 60 is exactly 6 h and 68 is "more than 18 h", each range includes its
@@ -94,5 +108,6 @@ int main(void)
 {
   test_secs_to_tt();
   test_wind_speed_units();
+  test_wind_speed_limit_in_knots();
   return unit_result();
 }

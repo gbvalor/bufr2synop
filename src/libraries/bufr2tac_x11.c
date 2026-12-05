@@ -391,7 +391,8 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
 
     case 84: // 0 11 084 . Wind speed in knots
 #ifdef BUFR2TAC_CHECK_LIMITS
-      if ( s->val < 0.0 || s->val > (BUFR2TAC_MAX_WIND_SPEED / 1.94384449) ) {
+      // the limit is in m/s, so to knots it is multiplied. Before it was divided (77 kt for 150 m/s)
+      if ( s->val < 0.0 || s->val > (BUFR2TAC_MAX_WIND_SPEED * 1.94384449) ) {
           if (BUFR2TAC_DEBUG_LEVEL > 0)
               bufr2tac_set_error(s, 2, "syn_parse_x11()", "Bad wind speed in knots");
           return 1;
@@ -420,7 +421,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
           return 0;
         }
 #ifdef BUFR2TAC_CHECK_LIMITS
-      if ( s->val < 0.0 || s->val > (BUFR2TAC_MAX_WIND_SPEED / 1.94384449) ) {
+      if ( s->val < 0.0 || s->val > (BUFR2TAC_MAX_WIND_SPEED * 1.94384449) ) {
           if (BUFR2TAC_DEBUG_LEVEL > 0)
               bufr2tac_set_error(s, 2, "syn_parse_x11()", "Bad max wind speed in knots");
           return 1;
@@ -563,7 +564,7 @@ int buoy_parse_x11 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
 
     case 84: // 0 11 084  (wind in knots)
 #ifdef BUFR2TAC_CHECK_LIMITS
-      if ( s->val < 0.0 || s->val > (BUFR2TAC_MAX_WIND_SPEED / 1.94384449) ) {
+      if ( s->val < 0.0 || s->val > (BUFR2TAC_MAX_WIND_SPEED * 1.94384449) ) {
           if (BUFR2TAC_DEBUG_LEVEL > 0)
               bufr2tac_set_error(s, 2, "buoy_parse_x11()", "Bad wind speed in knots");
           return 1;
@@ -695,7 +696,7 @@ int temp_parse_x11 ( const struct temp_chunks *t, struct bufr2tac_subset_state *
 #ifdef BUFR2TAC_CHECK_LIMITS
               if ( s->val < 0.0 || s->val > BUFR2TAC_MAX_WIND_SPEED ) {
                   if (BUFR2TAC_DEBUG_LEVEL > 0)
-                      bufr2tac_set_error(s, 2, "temp_parse_x11()", "Bad wind speed in knots");
+                      bufr2tac_set_error(s, 2, "temp_parse_x11()", "Bad wind speed");
                   return 1;
               }
 #endif
