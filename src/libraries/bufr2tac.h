@@ -909,6 +909,16 @@ char* m_to_h(char* target, size_t lmax, double h);
 char* m_to_hh(char* target, size_t lmax, double h);
 
 /*!
+  \fn char * m_to_H1H1(char *target, size_t lmax, double h)
+  \brief Convert the altitude of the top of clouds below the station from meters to H'H' (hundreds of meters)
+  \param [out] target Buffer where to write H'H' string
+  \param [in] lmax Maximum size of target buffer
+  \param [in] h Altitude in meters
+  \return Pointer to target string
+*/
+char* m_to_H1H1(char* target, size_t lmax, double h);
+
+/*!
   \fn char * m_to_9h(char *target, size_t lmax, double h)
   \brief Convert height from meters to 9h format (cloud height)
   \param [out] target Buffer where to write 9h string

@@ -163,6 +163,28 @@ char* m_to_hh(char* target, size_t lmax, double h)
 }
 
 /*!
+  \fn char * m_to_H1H1 ( char *target, size_t lmax, double h )
+  \brief converts the altitude of the upper surface of clouds below the station into H'H' string code
+  \param [out] target The resulting H'H' coded string
+  \param [in] lmax Maximum length of target string
+  \param [in] h The altitude above mean sea level in meters (0 20 014)
+  \return Pointer to the target string
+
+  H'H' is the altitude in hundreds of meters, with 99 for 9900 m or more (WMO-No. 306, FM 12,
+  section 4). It is not coded with code table 1677 as hshs.
+*/
+char* m_to_H1H1(char* target, size_t lmax, double h)
+{
+    int ih = (int)(h / 100.0 + 0.5);
+
+    if (ih > 99) {
+        ih = 99;
+    }
+    snprintf(target, lmax, "%02d", ih);
+    return target;
+}
+
+/*!
   \fn char * vism_to_VV ( char *target, size_t lmax, double V )
   \brief Convert horizontal visibilty in meters to a VV string
   \param [out] target The resulting VV string
@@ -574,7 +596,8 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
 #endif
         if (s->clayer < 0) // base below station level
         {
-            m_to_hh(syn->s4.H1H1, sizeof(syn->s4.H1H1), s->val);
+            // H'H' is in hundreds of meters. Before, m_to_hh() coded it with code table 1677 (steps of 30 m)
+            m_to_H1H1(syn->s4.H1H1, sizeof(syn->s4.H1H1), s->val);
             syn->mask |= SYNOP_SEC4;
         }
         break;

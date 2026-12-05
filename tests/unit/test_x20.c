@@ -28,8 +28,27 @@ static void test_m_to_hh(void)
   CHECK_STR(m_to_hh(b, sizeof(b), 22000.0), "89", "more than 21000 m");
 }
 
+/*
+ * H'H' (section 4, N'C'H'H'Ct): altitude of the upper surface of clouds below
+ * the station level in hundreds of meters, 99 = 9900 m or more. 0 20 014 is
+ * already the altitude above mean sea level.
+ */
+static void test_m_to_H1H1(void)
+{
+  char b[8];
+
+  CHECK_STR(m_to_H1H1(b, sizeof(b), 30.0), "00", "30 m");
+  CHECK_STR(m_to_H1H1(b, sizeof(b), 700.0), "07", "700 m, not 23 of code table 1677");
+  CHECK_STR(m_to_H1H1(b, sizeof(b), 740.0), "07", "740 m rounded to 700 m");
+  CHECK_STR(m_to_H1H1(b, sizeof(b), 750.0), "08", "750 m rounded to 800 m");
+  CHECK_STR(m_to_H1H1(b, sizeof(b), 2500.0), "25", "2500 m");
+  CHECK_STR(m_to_H1H1(b, sizeof(b), 9900.0), "99", "9900 m");
+  CHECK_STR(m_to_H1H1(b, sizeof(b), 12000.0), "99", "more than 9900 m");
+}
+
 int main(void)
 {
   test_m_to_hh();
+  test_m_to_H1H1();
   return unit_result();
 }
