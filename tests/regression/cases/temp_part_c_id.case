@@ -1,0 +1,5 @@
+# TEMP Part C (TTCC): standard levels coded in whole hPa (70, 50, 30, 20, 10)
+# and Id the tens of hPa figure of the last level with wind (code table 1734).
+INPUT=20261204124801_IUSX00_KWBC_041200_BBB_1f5b.bufr
+ARGS=""
+GOLDEN=temp_part_c_id.tac

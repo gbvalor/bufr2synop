@@ -1,0 +1,5 @@
+# SYNOP with 24-hour direct solar radiation: 55508 is followed by
+# 5F24F24F24F24, not 4FFFF (Regulation 12.4.7.1.2 (h)).
+INPUT=20261204120147_ISMX00_DNMM_041200_BBB_a905.bufr
+ARGS=""
+GOLDEN=synop_55508_24h_radiation.tac

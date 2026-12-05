@@ -1,0 +1,5 @@
+# SYNOP with a 12-hour maximum wind period: 907tt is 90766, code table 4077
+# (6 to 7 hours was used for any period over 6 hours).
+INPUT=20261204121601_ISMN01_BABJ_041200_BBB_0989.bufr
+ARGS=""
+GOLDEN=synop_tt_12_hours.tac

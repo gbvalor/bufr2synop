@@ -1,0 +1,5 @@
+# SYNOP with iw = 3 (estimated wind speed in knots, code table 1855): the wind
+# speed of 0 11 002 (m/s) must be converted to knots, as for iw = 4.
+INPUT=20261204121348_ISMB02_CWAO_041200.bufr
+ARGS=""
+GOLDEN=synop_iw3_wind_in_knots.tac
