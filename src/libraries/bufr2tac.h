@@ -929,6 +929,16 @@ char* m_to_9h(char* target, size_t lmax, double h);
 char* m_to_RR(char* target, size_t lmax, double m);
 
 /*!
+  \fn char * m_to_HwHw(char *target, size_t lmax, double h)
+  \brief Convert a wave height in meters to the HwHw format (units of 0.5 m)
+  \param [out] target Buffer where to write HwHw string
+  \param [in] lmax Maximum size of target buffer
+  \param [in] h Wave height in meters
+  \return Pointer to target string
+*/
+char* m_to_HwHw(char* target, size_t lmax, double h);
+
+/*!
   \fn char * pascal_to_ppp(char *target, size_t lmax, double P)
   \brief Convert pressure from Pascals to ppp format (tenths of hPa)
   \param [out] target Buffer where to write ppp string

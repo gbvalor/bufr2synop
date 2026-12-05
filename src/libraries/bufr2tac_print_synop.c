@@ -401,7 +401,9 @@ size_t print_synop_sec2 ( char **sec2, size_t lmax, const struct synop_chunks *s
             }
         }
 
-      if ( syn->s2.HwaHwaHwa[0] )
+      // 70HwaHwaHwa is not reported with a calm sea (1PwaPwaHwaHwa = 10000), Regulation 12.3.3.5 (a)
+      if ( syn->s2.HwaHwaHwa[0] &&
+           ( strcmp ( syn->s2.PwaPwa, "00" ) || strcmp ( syn->s2.HwaHwa, "00" ) ) )
         {
           used += snprintf ( c + used, lmax - used, " 70%s", syn->s2.HwaHwaHwa );
         }
