@@ -85,8 +85,30 @@ static void test_ix_weather_omitted(void)
   CHECK_STR(syn.s1.ix, "6", "automatic, 509: ix = 6");
 }
 
+/*
+ * RR, code table 3570 (group 932RR, diameter of hailstones or deposit):
+ * 00-55 = 0-55 mm, 56-90 = 60-400 mm in steps of 10 mm, 91-96 = 0.1-0.6 mm,
+ * 98 = more than 400 mm.
+ */
+static void test_m_to_RR(void)
+{
+  char b[8];
+
+  CHECK_STR(m_to_RR(b, sizeof(b), 0.0), "00", "0 mm");
+  CHECK_STR(m_to_RR(b, sizeof(b), 0.0003), "93", "0.3 mm, not 03 (3 mm)");
+  CHECK_STR(m_to_RR(b, sizeof(b), 0.0006), "96", "0.6 mm");
+  CHECK_STR(m_to_RR(b, sizeof(b), 0.001), "01", "1 mm");
+  CHECK_STR(m_to_RR(b, sizeof(b), 0.055), "55", "55 mm");
+  CHECK_STR(m_to_RR(b, sizeof(b), 0.057), "55", "57 mm -> 55 mm");
+  CHECK_STR(m_to_RR(b, sizeof(b), 0.059), "56", "59 mm -> 60 mm, not 55");
+  CHECK_STR(m_to_RR(b, sizeof(b), 0.124), "62", "124 mm -> 120 mm");
+  CHECK_STR(m_to_RR(b, sizeof(b), 0.400), "90", "400 mm");
+  CHECK_STR(m_to_RR(b, sizeof(b), 0.500), "98", "more than 400 mm, not 99");
+}
+
 int main(void)
 {
+  test_m_to_RR();
   test_ix_weather_omitted();
   test_m_to_hh();
   test_m_to_H1H1();

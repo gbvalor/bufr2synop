@@ -217,23 +217,28 @@ char* vism_to_VV(char* target, size_t lmax, double V)
   \param [in] lmax Maximum length of target string
   \param [in] m The distance/diameter (m)
   \return Pointer to the target string
+
+  00-55 for 0 to 55 mm, 56-90 in steps of 10 mm from 60 to 400 mm, 91-96 for 0.1 to 0.6 mm and 98 more
+  than 400 mm. A value between two values of the table is coded with the nearest one.
 */
 char* m_to_RR(char* target, size_t lmax, double m)
 {
     int ix;
-    ix = (int)(m * 1000.0 + 0.5);
+    ix = (int)(m * 1000.0 + 0.5); // mm
 
+    // Before, 98 was overwritten with 99 (missing else), 0.1-0.6 mm were coded as 01-06 (1-6 mm) instead of
+    // 91-96, and 56-400 mm were truncated to tens of mm
     if (m > 0.4) {
         strcpy(target, "98");
-    }
-    if (m > 0.0 && m < 0.00065) {
-        snprintf(target, lmax, "%02d", (int)(m * 10000.0 + 0.5));
-    } else if (ix <= 55) {
-        snprintf(target, lmax, "%02d", ix);
-    } else if (ix <= 400) {
-        snprintf(target, lmax, "%02d", (ix / 10) + 50);
+    } else if (m > 0.0 && m < 0.00065) {
+        ix = (int)(m * 10000.0 + 0.5); // tenths of mm
+        snprintf(target, lmax, "%02d", 90 + (ix < 1 ? 1 : ix));
+    } else if (ix <= 0) {
+        strcpy(target, "00");
+    } else if (ix < 58) {
+        snprintf(target, lmax, "%02d", ix > 55 ? 55 : ix);
     } else {
-        strcpy(target, "99");
+        snprintf(target, lmax, "%02d", 50 + (ix + 5) / 10);
     }
     return target;
 }
