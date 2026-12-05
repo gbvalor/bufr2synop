@@ -380,6 +380,9 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
                     strcpy(syn->s1.ix, "5");
                 } else if (s->type == 0 || s->type == 2) {
                     strcpy(syn->s1.ix, "5");
+                } else if (s->type == 1) {
+                    // manned station: ix = 2 (omitted, no significant phenomenon, code table 1860).
+                    strcpy(syn->s1.ix, "2");
                 }
                 s->mask |= (SUBSET_MASK_HAVE_NO_SIGNIFICANT_WW | SUBSET_MASK_HAVE_NO_SIGNIFICANT_W1 | SUBSET_MASK_HAVE_NO_SIGNIFICANT_W2);
             } else if (s->ival == 509) {
@@ -389,6 +392,9 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
                     strcpy(syn->s1.ix, "6");
                 } else if (s->type == 0 || s->type == 2) {
                     strcpy(syn->s1.ix, "6");
+                } else if (s->type == 1) {
+                    // manned station: ix = 3 (omitted, no observation, code table 1860). Before, ix was left as / and then set to 2 as for 508
+                    strcpy(syn->s1.ix, "3");
                 }
                 s->mask |= (SUBSET_MASK_HAVE_NO_SIGNIFICANT_WW | SUBSET_MASK_HAVE_NO_SIGNIFICANT_W1 | SUBSET_MASK_HAVE_NO_SIGNIFICANT_W2);
             }

@@ -46,8 +46,48 @@ static void test_m_to_H1H1(void)
   CHECK_STR(m_to_H1H1(b, sizeof(b), 12000.0), "99", "more than 9900 m");
 }
 
+/* Feed syn_parse_x20() with 0 20 003 = ww for a station of type (0 02 001) type */
+static void feed_ww(struct synop_chunks *syn, int type, int ww)
+{
+  static struct bufr2tac_subset_state st;
+  static struct bufr_atom_data atom;
+
+  bufr2tac_clean_synop_chunks(syn);
+  memset(&st, 0, sizeof(st));
+  memset(&atom, 0, sizeof(atom));
+  atom.desc.x = 20;
+  atom.desc.y = 3;
+  atom.val = ww;
+  st.a = &atom;
+  st.val = ww;
+  st.ival = ww;
+  st.type = type;
+  st.mask = SUBSET_MASK_HAVE_TYPE_STATION;
+  syn_parse_x20(syn, &st);
+}
+
+/*
+ * 0 20 003 = 508 (no significant phenomenon) and 509 (no observation), both
+ * with present and past weather omitted: ix = 2 and 3 in a manned station,
+ * 5 and 6 in an automatic one (code table 1860).
+ */
+static void test_ix_weather_omitted(void)
+{
+  static struct synop_chunks syn;
+
+  feed_ww(&syn, 1, 508);
+  CHECK_STR(syn.s1.ix, "2", "manned, 508: ix = 2");
+  feed_ww(&syn, 1, 509);
+  CHECK_STR(syn.s1.ix, "3", "manned, 509: ix = 3");
+  feed_ww(&syn, 0, 508);
+  CHECK_STR(syn.s1.ix, "5", "automatic, 508: ix = 5");
+  feed_ww(&syn, 0, 509);
+  CHECK_STR(syn.s1.ix, "6", "automatic, 509: ix = 6");
+}
+
 int main(void)
 {
+  test_ix_weather_omitted();
   test_m_to_hh();
   test_m_to_H1H1();
   return unit_result();
