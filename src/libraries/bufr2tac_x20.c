@@ -603,9 +603,12 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
             return 1;
         }
 #endif
-        if (s->clayer == 0 || s->clayer == 7 || s->clayer == 5 || s->clayer == 62) // first layer or low layer is for sec1
+        // Height of the lowest cloud for h, also when it is a middle cloud, 0 08 002 = 8 (B/C1.4.4.2 and B/C1.4.4.4).
+        // Only the first one, from sequence 3 02 004: some centres code later layers with 0 08 002 = 7 or 8
+        if (s->clayer == 0 || s->clayer == 7 || s->clayer == 8 || s->clayer == 5 || s->clayer == 62)
         {
-            m_to_h(syn->s1.h, sizeof(syn->s1.h), s->val);
+            if (syn->s1.h[0] == 0 || syn->s1.h[0] == '/')
+                m_to_h(syn->s1.h, sizeof(syn->s1.h), s->val);
         } else if (s->clayer > 0 && s->clayer < 5) {
             if (syn->s3.nub[s->clayer - 1].Ns[0]) {
                 m_to_hh(syn->s3.nub[s->clayer - 1].hshs, sizeof(syn->s3.nub[s->clayer - 1].hshs), s->val);
