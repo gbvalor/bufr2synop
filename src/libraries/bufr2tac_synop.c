@@ -296,8 +296,9 @@ int parse_subset_as_synop(struct metreport* m, struct bufr2tac_subset_state* s, 
     }
 
     /****** Second pass. Global results and consistence analysis ************/
-    // set ir
-    if (syn->s1.RRR[0] == 0 && syn->s3.RRR[0] == 0 && syn->s3.RRRR24[0] == 0) {
+    // set ir. It only tells where the groups 6RRRtR are (code table 1819). Before, a group 7R24R24R24R24
+    // without any 6RRRtR gave ir = 0
+    if (syn->s1.RRR[0] == 0 && syn->s3.RRR[0] == 0) {
         // no prec data case
         syn->s1.ir[0] = '4';
     } else if (syn->s1.RRR[0] == 0 && syn->s3.RRR[0] != 0) {

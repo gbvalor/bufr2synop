@@ -1,0 +1,6 @@
+# Region VI SYNOP with a trace of precipitation in 24 hours (group 79999)
+# and no group 6RRRtR (station 15217): iR = 4, because iR only tells where
+# the groups 6RRRtR are (code table 1819). Before, it was 0.
+INPUT=20261204061310_ISMD38_YRBK_040600.bufr
+ARGS=""
+GOLDEN=synop_ir_r24_only.tac
