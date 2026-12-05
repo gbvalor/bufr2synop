@@ -165,31 +165,43 @@ char * total_snow_depth_to_sss ( char *target, size_t lmax, double r )
   \param [in] lmax Maximum length of target buffer
   \param [in] r Recent snow depth in meters
   \return Pointer to target string
+
+  91-96 for 1 to 6 mm, 01-55 in steps of 10 mm up to 550 mm, 56-90 in steps of 100 mm from 600 to 4000 mm,
+  97 less than 1 mm and 98 more than 4000 mm. A depth between two values of the table is coded with the
+  nearest one.
 */
 char * recent_snow_to_ss ( char *target, size_t lmax, double r )
 {
   int i;
+
+  // 0 13 118 = -0.001 m is a little snow (less than 0.5 mm) and -0.002 m snow cover not continuous (Note 10
+  // of class 13 in BUFR Table B). Before, the sign was checked after rounding, so -0.001 m gave 00 (0 mm)
+  if ( r < 0.0 )
+    {
+      snprintf ( target, lmax, "97" );
+      return target;
+    }
   i = ( int ) ( r * 1000.0 + 0.5 ); // convert to mm
 
   if ( i == 0 )
     {
       snprintf ( target, lmax, "00" );
     }
-  else if ( i < 0 )
-    {
-      snprintf ( target, lmax, "97" );
-    }
   else if ( i < 7 )
     {
       snprintf ( target, lmax, "%02d", i + 90 );
     }
-  else if ( i < 600 )
+  else if ( i < 575 )
     {
-      snprintf ( target, lmax, "%02d", i / 10 );
+      // 01-55 in steps of 10 mm up to 550 mm, rounded to the nearest one. Before, i / 10 gave 00 (0 mm) for
+      // 7-9 mm and 56-59 (600-900 mm) for 560-599 mm
+      i = ( i + 5 ) / 10;
+      snprintf ( target, lmax, "%02d", i > 55 ? 55 : i );
     }
   else if ( i <= 4000 )
     {
-      snprintf ( target, lmax, "%02d", 50 + i/100 );
+      // 56-90 in steps of 100 mm from 600 to 4000 mm, rounded to the nearest one
+      snprintf ( target, lmax, "%02d", 50 + ( i + 50 ) / 100 );
     }
   else 
     {
