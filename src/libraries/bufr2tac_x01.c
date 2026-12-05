@@ -70,6 +70,18 @@ int syn_parse_x01(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
         snprintf(syn->s0.II, sizeof(syn->s0.II), "%02d", s->ival);
         break;
 
+    case 12: // 0 01 012 . Direction of motion of moving observing platform
+        // Ds of group 222Dsvs, 0 = stationary and 509 = unknown (BUFR Table B, class 01, note 14).
+        // Before, it was not decoded and Ds was always /
+        grad_to_D(syn->s2.Ds, sizeof(syn->s2.Ds), s->val);
+        break;
+
+    case 13: // 0 01 013 . Speed of motion of moving observing platform
+        // vs of group 222Dsvs is set at the end, when the units of iw are known. Before, it was not decoded
+        s->ship_speed = s->val;
+        s->mask |= SUBSET_MASK_HAVE_SHIP_SPEED;
+        break;
+
     case 2: // 0 01 002 . WMO station number
         snprintf(syn->s0.iii, sizeof(syn->s0.iii), "%03d", s->ival);
         s->mask |= SUBSET_MASK_HAVE_WMO_ID;

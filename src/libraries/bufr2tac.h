@@ -208,6 +208,12 @@ extern "C" {
  */
 #define SUBSET_MASK_HAVE_WEATHER_OMITTED (16 * 131072)
 
+/*!
+  \def SUBSET_MASK_HAVE_SHIP_SPEED
+  \brief Bit mask to mark a struct \ref bufr2tac_subset_state having the speed of the ship (0 01 013)
+*/
+#define SUBSET_MASK_HAVE_SHIP_SPEED (32 * 131072)
+
 
 /*! \def BUFR2TAC_ERROR_STACK_DIM
  *  \brief set de dimension of a struct \ref bufr2tac_error_stack
@@ -337,6 +343,7 @@ struct bufr2tac_subset_state {
     int mask; /*!< mask which contain several information from the subset data taken at the moment */
     int SnSn; /*!< Latest int value of Synop suplementary information */
     int tw1w2; /*!< Period for synop w1w2 (seconds) */
+    double ship_speed; /*!< Speed of motion of the ship (m/s), 0 01 013 */
     struct temp_raw_data* r; /*!< pointer to a struct where to set the data from a temp profile being parsed */
     struct temp_raw_wind_shear_data* w; /*!< pointer to a struct where to set the data from a temp profile being parsed */
 };
@@ -1038,6 +1045,17 @@ char* prec_to_RRRR24(char* target, size_t lmax, double r);
   \return 1 if iw = 3 or 4 (knots), 0 otherwise
 */
 int iw_is_knots(const char* iw);
+
+/*!
+  \fn char * ms_to_vs(char *vs, size_t lmax, double ms, const char *iw)
+  \brief Converts the speed of a ship in m/s to vs (code table 4451), in knots or km/h as given by iw
+  \param [out] vs Pointer to target buffer for the resulting code
+  \param [in] lmax Maximum size of the target buffer
+  \param [in] ms The speed (m/s)
+  \param [in] iw The wind speed indicator, code table 1855
+  \return Pointer to the resulting vs string
+*/
+char* ms_to_vs(char* vs, size_t lmax, double ms, const char* iw);
 
 /*!
   \fn char * secs_to_tt(char *tt, size_t lmax, int secs)

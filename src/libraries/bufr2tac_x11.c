@@ -38,6 +38,42 @@ int iw_is_knots ( const char *iw )
 }
 
 /*!
+  \fn char * ms_to_vs ( char *vs, size_t lmax, double ms, const char *iw )
+  \brief Converts the speed of a ship in m/s to vs (code table 4451)
+  \param [out] vs Pointer to target buffer for the resulting code
+  \param [in] lmax Maximum size of the target buffer
+  \param [in] ms The speed (m/s)
+  \param [in] iw The wind speed indicator (code table 1855)
+  \return Pointer to the resulting vs string
+
+  Code table 4451 has a column in knots and another one in km/h. The knots are used when
+  iw says that the wind speed is in knots, and the km/h otherwise.
+*/
+char * ms_to_vs ( char *vs, size_t lmax, double ms, const char *iw )
+{
+  // Upper limit of each figure 0-8 in km/h. Figure 9 is over 75 km/h
+  static const int kmh_max[] = { 0, 10, 19, 28, 37, 47, 56, 65, 75 };
+  int i, v;
+
+  if ( iw_is_knots ( iw ) )
+    {
+      v = ( int ) ( ms * 1.94384449 + 0.5 );
+      // 0 knot, then 1-5, 6-10, ..., 36-40 and over 40 knots
+      i = ( v <= 0 ) ? 0 : ( v + 4 ) / 5;
+      if ( i > 9 )
+        i = 9;
+    }
+  else
+    {
+      v = ( int ) ( ms * 3.6 + 0.5 );
+      for ( i = 0; i < 9 && v > kmh_max[i]; i++ )
+        ;
+    }
+  snprintf ( vs, lmax, "%d", i );
+  return vs;
+}
+
+/*!
   \fn char * secs_to_tt(char *tt, size_t lmax, int secs)
   \brief Get tt code (code table 4077) from seconds
   \param [out] tt Pointer to string with the resulting table code

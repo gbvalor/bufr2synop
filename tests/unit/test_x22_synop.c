@@ -113,8 +113,37 @@ static void test_calm_sea_no_group_70(void)
   CHECK_STR(sec2(), " 222// 10000", "no 70HwaHwaHwa with a calm sea");
 }
 
+/*
+ * vs, code table 4451: ship's speed in knots (0, 1-5, 6-10, ..., 36-40, over 40)
+ * or in km/h (0, 1-10, 11-19, 20-28, 29-37, 38-47, 48-56, 57-65, 66-75, over 75).
+ */
+static void test_ms_to_vs(void)
+{
+  char b[4];
+  CHECK_STR(ms_to_vs(b, sizeof(b), 0.0, "4"), "0", "stationary");
+  CHECK_STR(ms_to_vs(b, sizeof(b), 2.0, "4"), "1", "2 m/s = 4 knots");
+  CHECK_STR(ms_to_vs(b, sizeof(b), 7.0, "4"), "3", "7 m/s = 14 knots");
+  CHECK_STR(ms_to_vs(b, sizeof(b), 20.0, "3"), "8", "20 m/s = 39 knots");
+  CHECK_STR(ms_to_vs(b, sizeof(b), 25.0, "4"), "9", "25 m/s = 49 knots, over 40");
+  CHECK_STR(ms_to_vs(b, sizeof(b), 7.0, "1"), "3", "7 m/s = 25 km/h");
+  CHECK_STR(ms_to_vs(b, sizeof(b), 3.0, "1"), "2", "3 m/s = 11 km/h");
+  CHECK_STR(ms_to_vs(b, sizeof(b), 25.0, "1"), "9", "25 m/s = 90 km/h, over 75");
+}
+
+/* Ds, code table 0700: 0 01 012 = 0 is stationary and 509 is unknown (Ds = 9). */
+static void test_Ds(void)
+{
+  char b[4];
+  CHECK_STR(grad_to_D(b, sizeof(b), 0.0), "0", "stationary");
+  CHECK_STR(grad_to_D(b, sizeof(b), 135.0), "3", "SE");
+  CHECK_STR(grad_to_D(b, sizeof(b), 360.0), "8", "N");
+  CHECK_STR(grad_to_D(b, sizeof(b), 509.0), "9", "unknown");
+}
+
 int main(void)
 {
+  test_ms_to_vs();
+  test_Ds();
   test_m_to_HwHw();
   test_instrumental_waves();
   test_wind_waves();

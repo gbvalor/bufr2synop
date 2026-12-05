@@ -333,6 +333,11 @@ int parse_subset_as_synop(struct metreport* m, struct bufr2tac_subset_state* s, 
         syn->s0.iw[0] = '1';
     }
 
+    // vs of group 222Dsvs, in the units of iw
+    if (s->mask & SUBSET_MASK_HAVE_SHIP_SPEED) {
+        ms_to_vs(syn->s2.vs, sizeof(syn->s2.vs), s->ship_speed, syn->s0.iw);
+    }
+
     // adjust ix
     if (syn->s1.ix[0] == '/' /*&& syn->s1.ww[0] == 0*/) {
         if ((s->mask & SUBSET_MASK_HAVE_NO_SIGNIFICANT_WW) && (s->mask & SUBSET_MASK_HAVE_NO_SIGNIFICANT_W1) && (s->mask & SUBSET_MASK_HAVE_NO_SIGNIFICANT_W2)) {
