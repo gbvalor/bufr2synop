@@ -40,6 +40,9 @@ jobs:
       - name: Build
         run: make -C build0 -j"$(sysctl -n hw.ncpu 2>/dev/null || nproc)"
 
+      - name: Run unit tests
+        run: tests/unit/run.sh
+
       - name: Run regression suite
         run: tests/regression/run.sh
 
@@ -68,6 +71,9 @@ jobs:
 
       - name: Build
         run: cmake --build build -j"$(sysctl -n hw.ncpu 2>/dev/null || nproc)"
+
+      - name: Run unit tests
+        run: tests/unit/run.sh
 
       - name: Run regression suite
         run: tests/regression/run.sh

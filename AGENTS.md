@@ -11,7 +11,7 @@ BUOY (FM 18), TEMP/TEMP SHIP/TEMP MOBIL (FM 35/36/38), CLIMAT (FM 71). The conve
 guaranteed to match the original alphanumeric report byte-for-byte — some TAC code table values
 are ambiguous and depend on regional/national conventions that cannot be inferred from BUFR alone.
 
-Pure C (C99), GPLv2+. No test suite, no CI currently exists in the repository.
+Pure C (C99), GPLv2+. Tests: a regression suite and unit tests (see below), both run in CI.
 
 ## Build
 
@@ -51,6 +51,19 @@ tests/regression/run.sh --record   # re-record golden files after an intentional
 
 Runs automatically in CI (`.github/workflows/ci.yml`) against both build systems; run it manually
 too after local changes. See `tests/regression/README.md`.
+
+## Unit testing
+
+`tests/unit/run.sh` compiles every `tests/unit/test_*.c` against the already built libraries
+(CMake `build/` first, then autotools `build0/`; override with `BUFR2TAC_TEST_BUILD`) and runs
+it. Each test is a standalone program using the `CHECK`/`CHECK_STR` macros of
+`tests/unit/unit.h`. Use them for pure functions such as BUFR value → TAC code table
+conversions or the `print_*` functions, with expected values taken from WMO-No. 306, not from
+what the code currently produces. A bug fix should come with a test that fails before it.
+
+```
+tests/unit/run.sh
+```
 
 Version number is set in exactly two places that must stay in sync: `configure.ac` (`AC_INIT`)
 and `CMakeLists.txt` (`project(... VERSION ...)`).
