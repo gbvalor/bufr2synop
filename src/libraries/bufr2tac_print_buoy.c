@@ -369,6 +369,37 @@ size_t print_buoy_sec3 ( char **sec3, size_t lmax, const struct buoy_chunks *b )
 }
 
 /*!
+  \fn size_t print_buoy_sec4 ( char **sec4, size_t lmax, const struct buoy_chunks *b )
+  \brief Prints the section 4 of a buoy report
+  \param [in,out] sec4 Pointer to a pointer of string with the result
+  \param [in] lmax Maximum length permitted
+  \param [in] b Pointer to a struct \ref buoy_chunks where the parsed values are
+  \return Number of characters written
+
+  The groups are included as data are available (Regulation 18.6.1)
+*/
+size_t print_buoy_sec4 ( char **sec4, size_t lmax, const struct buoy_chunks *b )
+{
+  size_t used = 0;
+  char *c = *sec4;
+
+  if ( b->mask & BUOY_SEC4 )
+    {
+      used += snprintf_append ( c, used, lmax, " 444" );
+
+      // 2QNQLQAQz, Qz is not given in BUFR
+      if ( b->s4.QN[0] || b->s4.QL[0] || b->s4.QA[0] )
+        {
+          used += snprintf_append ( c, used, lmax, " 2%s%s%s/", b->s4.QN[0] ? b->s4.QN : "/",
+                                    b->s4.QL[0] ? b->s4.QL : "/", b->s4.QA[0] ? b->s4.QA : "/" );
+        }
+    }
+
+  *sec4 = c + used;
+  return used;
+}
+
+/*!
  *  \fn size_t print_buoy_wigos_id ( char **wid,  size_t lmax, const struct buoy_chunks *b )
  *  \brief Prints a WIGOS identifier in a buoy report
  *  \param [in,out] wid Pointer to the pointer where to print WIGOS ID
@@ -437,6 +468,8 @@ int print_buoy_report ( struct metreport *m )
       used += print_buoy_sec2 ( &c, lmax - used, b );
 
       used += print_buoy_sec3 ( &c, lmax - used, b );
+
+      used += print_buoy_sec4 ( &c, lmax - used, b );
     }
   else
     {

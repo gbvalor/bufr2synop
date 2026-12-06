@@ -1311,6 +1311,16 @@ size_t print_buoy_sec2(char** sec2, size_t lmax, const struct buoy_chunks* b);
 size_t print_buoy_sec3(char** sec3, size_t lmax, const struct buoy_chunks* b);
 
 /*!
+  \fn size_t print_buoy_sec4(char **sec4, size_t lmax, const struct buoy_chunks *b)
+  \brief Print BUOY section 4 (quality and engineering data)
+  \param [in,out] sec4 Pointer to output buffer pointer
+  \param [in] lmax Maximum length of output buffer
+  \param [in] b Pointer to buoy_chunks structure
+  \return Number of characters written
+*/
+size_t print_buoy_sec4(char** sec4, size_t lmax, const struct buoy_chunks* b);
+
+/*!
   \fn size_t print_buoy_wigos_id(char **wid, size_t lmax, const struct buoy_chunks *b)
   \brief Print WIGOS identifier for BUOY report
   \param [out] wid Pointer to string pointer where to write WIGOS ID
