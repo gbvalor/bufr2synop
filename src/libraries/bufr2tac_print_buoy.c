@@ -36,64 +36,64 @@ size_t print_buoy_sec0 ( char **sec0, size_t lmax, const struct buoy_chunks *b )
   size_t used = 0;
   char *c = *sec0;
 
-  used += snprintf ( c + used, lmax - used, "%s%s%s%s%s", b->e.YYYY, b->e.MM, b->e.DD, b->e.HH, b->e.mm );
+  used += snprintf_append ( c, used, lmax, "%s%s%s%s%s", b->e.YYYY, b->e.MM, b->e.DD, b->e.HH, b->e.mm );
 
   // Print type
-  used += snprintf ( c + used, lmax - used, " %s%s", b->s0.MiMi, b->s0.MjMj );
+  used += snprintf_append ( c, used, lmax, " %s%s", b->s0.MiMi, b->s0.MjMj );
 
   if ( b->s0.A1[0] && b->s0.bw[0] && b->s0.nbnbnb[0] )
     {
-      used += snprintf ( c + used, lmax - used, " %s%s%s", b->s0.A1, b->s0.bw, b->s0.nbnbnb );
+      used += snprintf_append ( c, used, lmax, " %s%s%s", b->s0.A1, b->s0.bw, b->s0.nbnbnb );
     }
   else if ( b->s0.D_D[0] )
     {
-      used += snprintf ( c + used, lmax - used, " %s", b->s0.D_D );
+      used += snprintf_append ( c, used, lmax, " %s", b->s0.D_D );
     }
 
 
-  used += snprintf ( c + used, lmax - used, " %s%s%s", b->s0.YY, b->s0.MM, b->s0.J );
+  used += snprintf_append ( c, used, lmax, " %s%s%s", b->s0.YY, b->s0.MM, b->s0.J );
 
   if ( b->s0.iw[0] )
     {
-      used += snprintf ( c + used, lmax - used, " %s%s%s", b->s0.GG, b->s0.gg, b->s0.iw );
+      used += snprintf_append ( c, used, lmax, " %s%s%s", b->s0.GG, b->s0.gg, b->s0.iw );
     }
   else
     {
-      used += snprintf ( c + used, lmax - used, " %s%s/", b->s0.GG, b->s0.gg );
+      used += snprintf_append ( c, used, lmax, " %s%s/", b->s0.GG, b->s0.gg );
     }
 
-  used += snprintf ( c + used, lmax - used, " %s%s", b->s0.Qc, b->s0.LaLaLaLaLa );
+  used += snprintf_append ( c, used, lmax, " %s%s", b->s0.Qc, b->s0.LaLaLaLaLa );
 
 
-  used += snprintf ( c + used, lmax - used, " %s", b->s0.LoLoLoLoLoLo );
+  used += snprintf_append ( c, used, lmax, " %s", b->s0.LoLoLoLoLoLo );
 
   if ( b->s0.QA[0] || b->s0.Ql[0] || b->s0.Qt[0] )
     {
       if ( b->s0.Ql[0] )
         {
-          used += snprintf ( c + used, lmax - used,  " 6%s", b->s0.Ql );
+          used += snprintf_append ( c, used, lmax,  " 6%s", b->s0.Ql );
         }
       else
         {
-          used += snprintf ( c + used, lmax - used, " 6/" );
+          used += snprintf_append ( c, used, lmax, " 6/" );
         }
 
       if ( b->s0.Qt[0] )
         {
-          used +=snprintf ( c + used, lmax - used, "%s", b->s0.Qt );
+          used += snprintf_append ( c, used, lmax, "%s", b->s0.Qt );
         }
       else
         {
-          used += snprintf ( c + used, lmax - used,  "/" );
+          used += snprintf_append ( c, used, lmax,  "/" );
         }
 
       if ( b->s0.QA[0] )
         {
-          used += snprintf ( c + used, lmax - used,  "%s/", b->s0.QA );
+          used += snprintf_append ( c, used, lmax,  "%s/", b->s0.QA );
         }
       else
         {
-          used += snprintf ( c + used, lmax - used, "//" );
+          used += snprintf_append ( c, used, lmax, "//" );
         }
     }
 
@@ -118,71 +118,71 @@ size_t print_buoy_sec1 ( char **sec1, size_t lmax, struct buoy_chunks *b )
   if ( b->mask & BUOY_SEC1 )
     {
       // 111QdQx
-      used += snprintf ( c + used, lmax - used," 111" );
+      used += snprintf_append ( c, used, lmax," 111" );
 
       if ( b->s1.Qd[0] )
         {
-          used += snprintf ( c + used, lmax - used,"%s", b->s1.Qd );
+          used += snprintf_append ( c, used, lmax,"%s", b->s1.Qd );
         }
       else
         {
-          used += snprintf ( c + used, lmax - used,"/" );
+          used += snprintf_append ( c, used, lmax,"/" );
         }
 
       if ( b->s1.Qx[0] )
         {
-          used += snprintf ( c + used, lmax - used,"%s", b->s1.Qx );
+          used += snprintf_append ( c, used, lmax,"%s", b->s1.Qx );
         }
       else
         {
-          used += snprintf ( c + used, lmax - used,"/" );
+          used += snprintf_append ( c, used, lmax,"/" );
         }
 
       // 0ddff
       if ( b->s1.dd[0] || b->s1.ff[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 0" );
+          used += snprintf_append ( c, used, lmax, " 0" );
           if ( b->s1.dd[0] )
             {
-              used += snprintf ( c + used, lmax - used, "%s", b->s1.dd );
+              used += snprintf_append ( c, used, lmax, "%s", b->s1.dd );
             }
           else
             {
-              used += snprintf ( c + used, lmax - used, "//" );
+              used += snprintf_append ( c, used, lmax, "//" );
             }
 
           if ( b->s1.ff[0] )
             {
-              used += snprintf ( c + used, lmax - used, "%s", b->s1.ff );
+              used += snprintf_append ( c, used, lmax, "%s", b->s1.ff );
             }
           else
             {
-              used += snprintf ( c + used, lmax - used, "//" );
+              used += snprintf_append ( c, used, lmax, "//" );
             }
         }
 
       // 1snTTT
       if ( b->s1.TTT[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 1%s%s", b->s1.sn1, b->s1.TTT );
+          used += snprintf_append ( c, used, lmax, " 1%s%s", b->s1.sn1, b->s1.TTT );
         }
 
       // 2snTdTdTd
       if ( b->s1.TdTdTd[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 2%s%s", b->s1.sn2, b->s1.TdTdTd );
+          used += snprintf_append ( c, used, lmax, " 2%s%s", b->s1.sn2, b->s1.TdTdTd );
         }
 
       // 3PoPoPoPo
       if ( b->s1.PoPoPoPo[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 3%s", b->s1.PoPoPoPo );
+          used += snprintf_append ( c, used, lmax, " 3%s", b->s1.PoPoPoPo );
         }
 
       // printf 4PPPP
       if ( b->s1.PPPP[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 4%s", b->s1.PPPP );
+          used += snprintf_append ( c, used, lmax, " 4%s", b->s1.PPPP );
         }
 
       // printf 5appp
@@ -196,7 +196,7 @@ size_t print_buoy_sec1 ( char **sec1, size_t lmax, struct buoy_chunks *b )
             {
               strcpy ( b->s1.ppp, "///" );
             }
-          used += snprintf ( c + used, lmax - used, " 5%s%s", b->s1.a, b->s1.ppp );
+          used += snprintf_append ( c, used, lmax, " 5%s%s", b->s1.a, b->s1.ppp );
         }
     }
 
@@ -220,65 +220,65 @@ size_t print_buoy_sec2 ( char **sec2, size_t lmax, const struct buoy_chunks *b )
   if ( b->mask & BUOY_SEC2 )
     {
       // 222QdQx
-      used += snprintf ( c + used, lmax - used," 222" );
+      used += snprintf_append ( c, used, lmax," 222" );
 
       if ( b->s2.Qd[0] )
         {
-          used += snprintf ( c + used, lmax - used,"%s", b->s2.Qd );
+          used += snprintf_append ( c, used, lmax,"%s", b->s2.Qd );
         }
       else
         {
-          used += snprintf ( c + used, lmax - used,"/" );
+          used += snprintf_append ( c, used, lmax,"/" );
         }
 
       if ( b->s2.Qx[0] )
         {
-          used += snprintf ( c + used, lmax - used,"%s", b->s2.Qx );
+          used += snprintf_append ( c, used, lmax,"%s", b->s2.Qx );
         }
       else
         {
-          used += snprintf ( c + used, lmax - used,"/" );
+          used += snprintf_append ( c, used, lmax,"/" );
         }
 
       // 0snTwTwTw
       if ( b->s2.TwTwTw[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 0%s%s", b->s2.sn, b->s2.TwTwTw );
+          used += snprintf_append ( c, used, lmax, " 0%s%s", b->s2.sn, b->s2.TwTwTw );
         }
 
       // 1PwaPwaHwaHwa
       if ( b->s2.PwaPwa[0] || b->s2.HwaHwa[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 1" );
+          used += snprintf_append ( c, used, lmax, " 1" );
           if ( b->s2.PwaPwa[0] )
             {
-              used += snprintf ( c + used, lmax - used,"%s", b->s2.PwaPwa );
+              used += snprintf_append ( c, used, lmax,"%s", b->s2.PwaPwa );
             }
           else
             {
-              used += snprintf ( c + used, lmax - used,"//" );
+              used += snprintf_append ( c, used, lmax,"//" );
             }
 
           if ( b->s2.HwaHwa[0] )
             {
-              used += snprintf ( c + used, lmax - used,"%s", b->s2.HwaHwa );
+              used += snprintf_append ( c, used, lmax,"%s", b->s2.HwaHwa );
             }
           else
             {
-              used += snprintf ( c + used, lmax - used,"//" );
+              used += snprintf_append ( c, used, lmax,"//" );
             }
         }
 
       // 20PwaPwaPwa
       if ( b->s2.PwaPwaPwa[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 20%s", b->s2.PwaPwaPwa );
+          used += snprintf_append ( c, used, lmax, " 20%s", b->s2.PwaPwaPwa );
         }
 
       // 21HwaHwaHwa
       if ( b->s2.HwaHwaHwa[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 21%s", b->s2.HwaHwaHwa );
+          used += snprintf_append ( c, used, lmax, " 21%s", b->s2.HwaHwaHwa );
         }
 
 
@@ -304,7 +304,7 @@ size_t print_buoy_sec3 ( char **sec3, size_t lmax, const struct buoy_chunks *b )
 
   if ( b->mask & BUOY_SEC3 )
     {
-      used += snprintf ( c + used, lmax - used, " 333%s%s", b->s3.Qd1, b->s3.Qd2 );
+      used += snprintf_append ( c, used, lmax, " 333%s%s", b->s3.Qd1, b->s3.Qd2 );
 
       // check if has 8887k2
       l = 0;
@@ -312,18 +312,18 @@ size_t print_buoy_sec3 ( char **sec3, size_t lmax, const struct buoy_chunks *b )
         {
           if ( l == 0 )
             {
-              used += snprintf ( c + used, lmax - used, " 8887%s", b->s3.k2 );
+              used += snprintf_append ( c, used, lmax, " 8887%s", b->s3.k2 );
             }
-          used += snprintf ( c + used, lmax - used,  " 2%s", b->s3.l1[l].zzzz );
+          used += snprintf_append ( c, used, lmax,  " 2%s", b->s3.l1[l].zzzz );
 
           if ( b->s3.l1[l].TTTT[0] )
             {
-              used += snprintf ( c + used, lmax - used,  " 3%s", b->s3.l1[l].TTTT );
+              used += snprintf_append ( c, used, lmax,  " 3%s", b->s3.l1[l].TTTT );
             }
 
           if ( b->s3.l1[l].SSSS[0] )
             {
-              used += snprintf ( c + used, lmax - used,  " 4%s", b->s3.l1[l].SSSS );
+              used += snprintf_append ( c, used, lmax,  " 4%s", b->s3.l1[l].SSSS );
             }
           l++;
         }
@@ -333,27 +333,27 @@ size_t print_buoy_sec3 ( char **sec3, size_t lmax, const struct buoy_chunks *b )
         {
           if ( l == 0 )
             {
-              used += snprintf ( c + used, lmax - used, " 66%s9%s", b->s3.k6, b->s3.k3 );
+              used += snprintf_append ( c, used, lmax, " 66%s9%s", b->s3.k6, b->s3.k3 );
             }
-          used += snprintf ( c + used, lmax - used,  " 2%s", b->s3.l2[l].zzzz );
+          used += snprintf_append ( c, used, lmax,  " 2%s", b->s3.l2[l].zzzz );
 
           if ( b->s3.l2[l].dd[0] || b->s3.l2[l].ccc[0] )
             {
               if ( b->s3.l2[l].dd[0] )
                 {
-                  used += snprintf ( c + used, lmax - used,  " %s", b->s3.l2[l].dd );
+                  used += snprintf_append ( c, used, lmax,  " %s", b->s3.l2[l].dd );
                 }
               else
                 {
-                  used += snprintf ( c + used, lmax - used,  " //" );
+                  used += snprintf_append ( c, used, lmax,  " //" );
                 }
               if ( b->s3.l2[l].ccc[0] )
                 {
-                  used += snprintf ( c + used, lmax - used,  "%s", b->s3.l2[l].ccc );
+                  used += snprintf_append ( c, used, lmax,  "%s", b->s3.l2[l].ccc );
                 }
               else
                 {
-                  used += snprintf ( c + used, lmax - used,  "///" );
+                  used += snprintf_append ( c, used, lmax,  "///" );
                 }
             }
           l++;
@@ -422,7 +422,9 @@ int print_buoy_report ( struct metreport *m )
       used += print_geo ( &c, lmax, m );
     }
 
-  print_buoy_sec0 ( &c, lmax, b );
+  // The length of section 0 is added to used, so that the following sections do not write beyond the end
+  // of m->alphanum
+  used += print_buoy_sec0 ( &c, lmax - used, b );
 
   if ( b->mask & ( BUOY_SEC1 | BUOY_SEC2 | BUOY_SEC3 ) )
     {
@@ -434,7 +436,9 @@ int print_buoy_report ( struct metreport *m )
     }
   else
     {
-      c += snprintf ( c, lmax - used, " NIL" );
+      size_t n = snprintf_append ( c, 0, lmax - used, " NIL" );
+      c += n;
+      used += n;
     }
   snprintf ( c, lmax - used - 1, "=" );
 

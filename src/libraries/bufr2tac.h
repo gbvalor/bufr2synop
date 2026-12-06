@@ -203,6 +203,17 @@ extern "C" {
  */
 #define SUBSET_MASK_HAVE_WMO_ID (8 * 131072)
 
+/*! \def SUBSET_MASK_HAVE_WEATHER_OMITTED
+ *  \brief Bit mask to mark if the present weather (0 20 003) is 508 or 509, present and past weather omitted
+ */
+#define SUBSET_MASK_HAVE_WEATHER_OMITTED (16 * 131072)
+
+/*!
+  \def SUBSET_MASK_HAVE_SHIP_SPEED
+  \brief Bit mask to mark a struct \ref bufr2tac_subset_state having the speed of the ship (0 01 013)
+*/
+#define SUBSET_MASK_HAVE_SHIP_SPEED (32 * 131072)
+
 
 /*! \def BUFR2TAC_ERROR_STACK_DIM
  *  \brief set de dimension of a struct \ref bufr2tac_error_stack
@@ -263,7 +274,7 @@ extern "C" {
 #define BUFR2TAC_MIN_ALTITUDE -400 ///< Minimum valid altitude in meters
 #define BUFR2TAC_MAX_AIR_PRESSURE 110000.0 ///< Maximum valid air pressure in Pascal
 #define BUFR2TAC_MAX_AIR_PRESSURE_3H_CHANGE 5000.0 ///< Maximum valid 3-hour air pressure change in Pascal
-#define BUFR2TAC_MIN_AIR_PRESSURE_24H_CHANGE 20000.0 ///< Minimum valid 24-hour air pressure change in Pascal
+#define BUFR2TAC_MAX_AIR_PRESSURE_24H_CHANGE 9990.0 ///< Maximum valid 24-hour air pressure change in Pascal (p24p24p24 has three figures)
 #define BUFR2TAC_MAX_WIND_SPEED 150.0 ///< Maximum valid wind speed in m/s
 #define BUFR2TAC_MAX_AIR_TEMPERATURE (60.0 + 273.15) ///< Maximum valid air temperature in kelvin
 #define BUFR2TAC_MIN_AIR_TEMPERATURE (-100.0 + 273.15) ///< Minimum valid air temperature in kelvin
@@ -332,6 +343,7 @@ struct bufr2tac_subset_state {
     int mask; /*!< mask which contain several information from the subset data taken at the moment */
     int SnSn; /*!< Latest int value of Synop suplementary information */
     int tw1w2; /*!< Period for synop w1w2 (seconds) */
+    double ship_speed; /*!< Speed of motion of the ship (m/s), 0 01 013 */
     struct temp_raw_data* r; /*!< pointer to a struct where to set the data from a temp profile being parsed */
     struct temp_raw_wind_shear_data* w; /*!< pointer to a struct where to set the data from a temp profile being parsed */
 };
@@ -598,6 +610,14 @@ char* get_ecmwf_tablename(char* target, char type, const char* bufrtables_dir, c
 */
 int parse_subset_as_buoy(struct metreport* m, struct bufr2tac_subset_state* s, struct bufr_subset_sequence_data* sq,
     char* err);
+
+/*!
+  \fn int synop_omit_7wwW1W2(struct synop_chunks *syn)
+  \brief Omits the group 7wwW1W2 or 7wawaWa1Wa2 of a SYNOP if the weather has no significance, adjusting ix
+  \param [in,out] syn Pointer to struct \ref synop_chunks with the parsed results
+  \return 1 if the group is omitted, 0 otherwise
+*/
+int synop_omit_7wwW1W2(struct synop_chunks* syn);
 
 /*!
   \fn int parse_subset_as_synop(struct metreport *m, struct bufr2tac_subset_state *s, struct bufr_subset_sequence_data *sq, char *err)
@@ -909,6 +929,16 @@ char* m_to_h(char* target, size_t lmax, double h);
 char* m_to_hh(char* target, size_t lmax, double h);
 
 /*!
+  \fn char * m_to_H1H1(char *target, size_t lmax, double h)
+  \brief Convert the altitude of the top of clouds below the station from meters to H'H' (hundreds of meters)
+  \param [out] target Buffer where to write H'H' string
+  \param [in] lmax Maximum size of target buffer
+  \param [in] h Altitude in meters
+  \return Pointer to target string
+*/
+char* m_to_H1H1(char* target, size_t lmax, double h);
+
+/*!
   \fn char * m_to_9h(char *target, size_t lmax, double h)
   \brief Convert height from meters to 9h format (cloud height)
   \param [out] target Buffer where to write 9h string
@@ -979,6 +1009,38 @@ char* pascal_to_PPPP(char* target, size_t lmax, double P);
 char* percent_to_okta(char* target, size_t lmax, double perc);
 
 /*!
+  \fn int precipitation_is_valid(double r)
+  \brief Checks if a precipitation in Kg/m2 is valid, 0 or more or a trace (-0.1)
+  \param [in] r Precipitation in Kg/m2
+  \return 1 if valid, 0 otherwise
+*/
+int precipitation_is_valid(double r);
+
+/*!
+  \fn size_t snprintf_append(char* buf, size_t used, size_t lmax, const char* fmt, ...)
+  \brief Appends a formatted string at buf + used, without going beyond lmax
+  \param [in,out] buf Pointer to the buffer
+  \param [in] used Number of chars already written in buf
+  \param [in] lmax Size of buf
+  \param [in] fmt Format string, as in printf()
+  \return The number of chars actually written
+*/
+size_t snprintf_append(char* buf, size_t used, size_t lmax, const char* fmt, ...)
+#if defined(__GNUC__) || defined(__clang__)
+    __attribute__((format(printf, 4, 5)))
+#endif
+    ;
+
+/*!
+  \fn int region_ii_24h_RRR(struct synop_chunks* syn, double r)
+  \brief Puts a 24-hour precipitation in the group 6RRRtR of section 1 of a Region II report
+  \param [in,out] syn Pointer to the synop chunks
+  \param [in] r Precipitation in Kg/m2
+  \return 1 if the group of section 1 has been set, 0 otherwise
+*/
+int region_ii_24h_RRR(struct synop_chunks* syn, double r);
+
+/*!
   \fn char * prec_to_RRR(char *target, size_t lmax, double r)
   \brief Convert precipitation to RRR format (mm)
   \param [out] target Buffer where to write RRR string
@@ -987,6 +1049,16 @@ char* percent_to_okta(char* target, size_t lmax, double perc);
   \return Pointer to target string
 */
 char* prec_to_RRR(char* target, size_t lmax, double r);
+
+/*!
+  \fn char * prec_to_RRRR(char *target, size_t lmax, double r)
+  \brief Convert a monthly precipitation in kg m-2 to R1R1R1R1 of CLIMAT (code table 3596)
+  \param [out] target Buffer where to write R1R1R1R1 string
+  \param [in] lmax Maximum size of target buffer
+  \param [in] r Precipitation in kg m-2
+  \return Pointer to target string
+*/
+char* prec_to_RRRR(char* target, size_t lmax, double r);
 
 /*!
   \fn char * prec_to_RRRR24(char *target, size_t lmax, double r)
@@ -1005,6 +1077,17 @@ char* prec_to_RRRR24(char* target, size_t lmax, double r);
   \return 1 if iw = 3 or 4 (knots), 0 otherwise
 */
 int iw_is_knots(const char* iw);
+
+/*!
+  \fn char * ms_to_vs(char *vs, size_t lmax, double ms, const char *iw)
+  \brief Converts the speed of a ship in m/s to vs (code table 4451), in knots or km/h as given by iw
+  \param [out] vs Pointer to target buffer for the resulting code
+  \param [in] lmax Maximum size of the target buffer
+  \param [in] ms The speed (m/s)
+  \param [in] iw The wind speed indicator, code table 1855
+  \return Pointer to the resulting vs string
+*/
+char* ms_to_vs(char* vs, size_t lmax, double ms, const char* iw);
 
 /*!
   \fn char * secs_to_tt(char *tt, size_t lmax, int secs)
@@ -1336,6 +1419,16 @@ int print_temp_a(struct metreport* m);
 size_t print_temp_a_sec1(char** sec1, size_t lmax, const struct temp_chunks* t);
 
 /*!
+  \fn size_t temp_std_levels_with_wind(const struct temp_std_level_data *std, size_t n, char id)
+  \brief Returns how many standard isobaric surfaces get a wind group, as given by Id (code table 1734)
+  \param [in] std Array of standard isobaric surfaces, in ascending order with respect to altitude
+  \param [in] n Number of elements of std
+  \param [in] id Indicator Id
+  \return Wind groups are printed for std[0] ... std[result - 1]
+*/
+size_t temp_std_levels_with_wind(const struct temp_std_level_data* std, size_t n, char id);
+
+/*!
   \fn size_t print_temp_a_sec2(char **sec2, size_t lmax, const struct temp_chunks *t)
   \brief Print TEMP part A section 2
   \param [out] sec2 Pointer to string pointer where to write section 2
@@ -1562,13 +1655,22 @@ size_t print_temp_wigos_id(char** wid, size_t lmax, struct temp_chunks* t);
 // TEMP raw data parsing functions
 
 /*!
-  \fn int parse_temp_raw_data(struct temp_chunks *t, struct temp_raw_data *r)
+  \fn int temp_std_pressure(double p)
+  \brief Returns the standard isobaric surface (hPa) of Parts A and C of a TEMP report for a pressure (Pa)
+  \param [in] p Pressure in Pa
+  \return The pressure of the standard isobaric surface in hPa, or 0 if p is not a standard isobaric surface
+*/
+int temp_std_pressure(double p);
+
+/*!
+  \fn int parse_temp_raw_data(struct temp_chunks *t, struct temp_raw_data *r, struct bufr2tac_error_stack *e)
   \brief Parse raw temperature/humidity data from TEMP
   \param [out] t Pointer to temp_chunks structure to fill
   \param [in] r Pointer to temp_raw_data structure with raw data
+  \param [in,out] e Pointer to the error stack for the warnings about levels not coded. It can be NULL
   \return 0 on success, 1 on error
 */
-int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r);
+int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r, struct bufr2tac_error_stack* e);
 
 /*!
   \fn int parse_temp_raw_wind_shear_data(struct temp_chunks *t, struct temp_raw_wind_shear_data *w)
@@ -1952,6 +2054,16 @@ int climat_parse_x01(struct climat_chunks* c, struct bufr2tac_subset_state* s);
 int climat_parse_x02(struct climat_chunks* c, struct bufr2tac_subset_state* s);
 
 /*!
+  \fn char * climat_day_of_occurrence(char *target, size_t lmax, const struct bufr2tac_subset_state *s)
+  \brief Sets the day of occurrence of an extreme of section 4 of a CLIMAT, adding 50 if on more than one day
+  \param [out] target Buffer where to write the day
+  \param [in] lmax Maximum size of target buffer
+  \param [in] s Pointer to struct \ref bufr2tac_subset_state with the day and the day of occurrence qualifier
+  \return Pointer to target string
+*/
+char* climat_day_of_occurrence(char* target, size_t lmax, const struct bufr2tac_subset_state* s);
+
+/*!
   \fn int climat_parse_x04(struct climat_chunks *c, struct bufr2tac_subset_state *s)
   \brief Parse BUFR class 04 descriptors (location) for CLIMAT
   \param [in,out] c Pointer to climat_chunks structure to fill
@@ -2089,6 +2201,26 @@ int climat_parse_x33(struct climat_chunks* c, struct bufr2tac_subset_state* s);
   \return 0 on success, 1 on error
 */
 int temp_parse_x01(struct temp_chunks* t, struct bufr2tac_subset_state* s);
+
+/*!
+  \fn char * wind_instrument_to_iw(char *iw, size_t lmax, int flags)
+  \brief Sets iw (code table 1855) from the type of instrumentation for wind measurement (flag table 0 02 002)
+  \param [in,out] iw Pointer to the iw string, left unchanged if there is no iw for flags
+  \param [in] lmax Maximum size of the iw buffer
+  \param [in] flags The value of 0 02 002
+  \return Pointer to the iw string
+*/
+char* wind_instrument_to_iw(char* iw, size_t lmax, int flags);
+
+/*!
+  \fn char * radiosonde_to_rara(char *rara, size_t lmax, int bufr)
+  \brief Converts the radiosonde type of BUFR (code table 0 02 011) to rara (code table 3685)
+  \param [out] rara Pointer to target buffer for the resulting code
+  \param [in] lmax Maximum size of the target buffer
+  \param [in] bufr The BUFR code figure
+  \return Pointer to the resulting rara string
+*/
+char* radiosonde_to_rara(char* rara, size_t lmax, int bufr);
 
 /*!
   \fn int temp_parse_x02(struct temp_chunks *t, struct bufr2tac_subset_state *s)

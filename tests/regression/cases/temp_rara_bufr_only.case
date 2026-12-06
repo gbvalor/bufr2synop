@@ -1,0 +1,6 @@
+# TEMP with radiosonde types 0 02 011 = 204-208, reserved for BUFR only in
+# common code table C-2: rara = // in group 31313. Before, the figure % 100
+# (04-08) was coded, which is another sounding system.
+INPUT=20261204014750_IUKN09_BABJ_040000.bufr
+ARGS=""
+GOLDEN=temp_rara_bufr_only.tac

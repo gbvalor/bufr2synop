@@ -1,0 +1,5 @@
+# TEMP part B with 0 02 003 = 8 (RASS), which has no figure in code table
+# 0265: a4 = /. Before, it was coded as 9 (reserved).
+INPUT=20261204010552_IUSX00_KWBC_032300_BBB_bf50.bufr
+ARGS=""
+GOLDEN=temp_a4_rass.tac

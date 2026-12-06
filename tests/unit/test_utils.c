@@ -1,0 +1,62 @@
+/*
+ * Unit tests for the utility routines (bufr2tac_utils.c).
+ */
+#include "bufr2tac.h"
+#include "unit.h"
+
+/* Not declared in bufr2tac.h, but exported by libbufr2tac. */
+size_t print_synop_sec1(char **sec1, size_t lmax, struct synop_chunks *syn);
+
+/*
+ * snprintf_append() never writes beyond lmax and returns the chars really
+ * written, so used never reaches lmax and lmax - used never goes round.
+ */
+static void test_snprintf_append(void)
+{
+  char b[16];
+  size_t used = 0;
+
+  memset(b, 'X', sizeof(b));
+  used += snprintf_append(b, used, 8, "%s", "12345");
+  CHECK(used == 5, "5 chars written");
+  used += snprintf_append(b, used, 8, "%s", "67890");
+  CHECK(used == 7, "truncated: only 2 more chars, room for the final 0");
+  CHECK_STR(b, "1234567", "buffer content");
+  CHECK(snprintf_append(b, used, 8, "%s", "abc") == 0, "full buffer: nothing written");
+  CHECK(b[8] == 'X', "nothing written beyond lmax");
+}
+
+/*
+ * A section printed in a buffer too small for it must stop at the end of
+ * the buffer, not write beyond it.
+ */
+static void test_section_in_small_buffer(void)
+{
+  static struct synop_chunks syn;
+  char b[32];
+  char *c = b;
+  size_t used;
+
+  bufr2tac_clean_synop_chunks(&syn);
+  syn.mask = SYNOP_SEC0 | SYNOP_SEC1;
+  strcpy(syn.s0.MiMi, "AA");
+  strcpy(syn.s0.MjMj, "XX");
+  strcpy(syn.s1.N, "8");
+  strcpy(syn.s1.dd, "27");
+  strcpy(syn.s1.ff, "05");
+  strcpy(syn.s1.TTT, "123");
+  strcpy(syn.s1.sn1, "0");
+  strcpy(syn.s1.TdTdTd, "100");
+  strcpy(syn.s1.sn2, "0");
+  memset(b, 'X', sizeof(b));
+  used = print_synop_sec1(&c, 10, &syn);
+  CHECK(used < 10, "used below lmax");
+  CHECK(b[10] == 'X', "nothing written beyond lmax");
+}
+
+int main(void)
+{
+  test_snprintf_append();
+  test_section_in_small_buffer();
+  return unit_result();
+}

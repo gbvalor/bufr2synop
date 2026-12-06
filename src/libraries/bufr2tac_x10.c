@@ -34,13 +34,14 @@
 char * pascal_to_ppp ( char *target, size_t lmax, double P )
 {
   int ic;
+  // Rounded, not truncated, for pressures given with more resolution than 10 Pa (operator 2 07 YYY)
   if ( P > 0 )
     {
-      ic = ( int ) ( P * 0.1 );
+      ic = ( int ) ( P * 0.1 + 0.5 );
     }
   else
     {
-      ic = ( int ) ( -P * 0.1 );
+      ic = ( int ) ( -P * 0.1 + 0.5 );
     }
   snprintf ( target, lmax, "%03d", ic % 1000 );
   return target;
@@ -86,7 +87,8 @@ char * pascal_to_pnpnpn ( char *target, size_t lmax, double P )
 char * pascal_to_PPPP ( char *target, size_t lmax, double P )
 {
   int ic;
-  ic = ( int ) ( P * 0.1 );
+  // Rounded, not truncated, for pressures given with more resolution than 10 Pa (operator 2 07 YYY)
+  ic = ( int ) ( P * 0.1 + 0.5 );
   snprintf ( target, lmax, "%04d", ic % 10000 );
   return target;
 }
@@ -155,7 +157,7 @@ int syn_parse_x10 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
 
     case 62: // 0 10 062 . 24-hour pressure change
 #ifdef BUFR2TAC_CHECK_LIMITS
-      if (fabs(s->val) > BUFR2TAC_MIN_AIR_PRESSURE_24H_CHANGE) {
+      if (fabs(s->val) > BUFR2TAC_MAX_AIR_PRESSURE_24H_CHANGE) {
           if (BUFR2TAC_DEBUG_LEVEL > 0)
               bufr2tac_set_error(s, 2, "syn_parse_x10()", "Bad 24-hour air pressure change");
           return 1;
@@ -175,7 +177,8 @@ int syn_parse_x10 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 63: // 0 10 063 . Characteristic of pressure tendency
-      if ( s->ival > 9 || s->ival < 0)
+      // Code table 0200 has figures 0 to 8 only; 9 to 14 are reserved in BUFR
+      if ( s->ival > 8 || s->ival < 0)
         return 1;
       snprintf ( syn->s1.a, sizeof(syn->s1.a), "%1d",s->ival );
       syn->mask |= SYNOP_SEC1;
@@ -234,6 +237,9 @@ int buoy_parse_x10 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
       break;
 
     case 63: // 0 10 063 . Characteristic of pressure tendency
+      // Code table 0200 has figures 0 to 8 only; 9 to 14 are reserved in BUFR
+      if ( s->ival > 8 || s->ival < 0)
+        return 1;
       snprintf ( b->s1.a, sizeof(b->s1.a), "%1d",s->ival );
       b->mask |= BUOY_SEC1;
       break;

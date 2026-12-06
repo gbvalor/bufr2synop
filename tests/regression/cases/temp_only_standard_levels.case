@@ -1,0 +1,7 @@
+# TEMP with levels that are not standard isobaric surfaces (900, 800, 600, 350,
+# 175, 125, 40 and 15 hPa) flagged as standard levels in 0 08 042: only the
+# standard surfaces of Regulation 35.2.2.1 go to section 2 of Parts A and C.
+# Before, the 17 levels of Part A were too many and no report was produced.
+INPUT=20261204014648_IUSA01_MXBA_032259_BBB_51a0.bufr
+ARGS=""
+GOLDEN=temp_only_standard_levels.tac

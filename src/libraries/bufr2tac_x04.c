@@ -69,7 +69,7 @@ int time_period_duration ( const struct bufr2tac_subset_state *s )
 
 /*!
   \fn int hour_rounded( const struct synop_chunks *syn )
-  \brief Get the rounded hour from a date by adding 30 minutes
+  \brief Get the rounded hour from a date, as GG (xx:30 is rounded to xx)
   \param [in] syn Pointer to the \ref synop_chunks struct with extended date/time
   \return The rounded hour if >= 0, negative value if problems
 */
@@ -85,7 +85,9 @@ int hour_rounded ( const struct synop_chunks *syn )
     {
       strptime ( aux, "%Y%m%d%H%M", &tim );
       t = timegm ( &tim );
-      t += 1800;
+      // As GG in synop_YYYYMMDDHHmm_to_YYGG(), xx:30 is rounded to xx, so that the hour for the periods of
+      // precipitation is the GG of the report
+      t += 1799;
       gmtime_r ( &t, &tim );
       return tim.tm_hour;
     }
@@ -196,6 +198,7 @@ int syn_parse_x04 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
           s->jtval = s->itval;
           s->jtmask = s->itmask;
           s->k_itval = s->i;
+          s->itmask = s->a->mask; // a missing displacement is not taken as a displacement of 0
           s->itval = 0;
           return 0;
         }
@@ -214,6 +217,7 @@ int syn_parse_x04 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
           s->jtval = s->itval;
           s->jtmask = s->itmask;
           s->k_itval = s->i;
+          s->itmask = s->a->mask; // a missing displacement is not taken as a displacement of 0
           s->itval = 0;
           return 0;
         }
@@ -232,6 +236,7 @@ int syn_parse_x04 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
           s->jtval = s->itval;
           s->jtmask = s->itmask;
           s->k_itval = s->i;
+          s->itmask = s->a->mask; // a missing displacement is not taken as a displacement of 0
           s->itval = 0;
           return 0;
         }
@@ -250,6 +255,7 @@ int syn_parse_x04 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
           s->jtval = s->itval;
           s->jtmask = s->itmask;
           s->k_itval = s->i;
+          s->itmask = s->a->mask; // a missing displacement is not taken as a displacement of 0
           s->itval = 0;
           return 0;
         }
@@ -454,6 +460,29 @@ int buoy_parse_x04 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
 }
 
 /*!
+  \fn char * climat_day_of_occurrence ( char *target, size_t lmax, const struct bufr2tac_subset_state *s )
+  \brief Sets the day of occurrence of an extreme of section 4 of a CLIMAT (yx, yn, yax, yan, yr, yfx)
+  \param [out] target Pointer to string where result will be stored
+  \param [in] lmax Maximum length of target buffer
+  \param [in] s Pointer to struct \ref bufr2tac_subset_state with the day and the day of occurrence qualifier
+  \return Pointer to target string
+
+  If the extreme occurred on more than one day (0 08 053 = 1), 50 is added to the first day (Regulation
+  71.6.1). If 0 08 053 is 0 or missing, the day is coded as it is. Day 0 ('no day', as the highest daily
+  precipitation of a month without rain) is coded as //.
+*/
+char * climat_day_of_occurrence ( char *target, size_t lmax, const struct bufr2tac_subset_state *s )
+{
+  if ( s->day == 0 )
+    {
+      snprintf ( target, lmax, "//" );
+      return target;
+    }
+  snprintf ( target, lmax, "%02d", ( s->more_days == 1 ) ? ( s->day + 50 ) % 100 : s->day );
+  return target;
+}
+
+/*!
   \fn int climat_parse_x04 ( struct climat_chunks *c, struct bufr2tac_subset_state *s )
   \brief Parse a expanded descriptor with X = 04 (Date and time)
   \param [in,out] c Pointer to a struct \ref climat_chunks where to set the results
@@ -534,13 +563,25 @@ int climat_parse_x04 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
         {
           return 0;
         }
-#ifdef BUFR2TAC_CHECK_LIMITS
+      // more_days is the 0 08 053 just before this day, if any, not the one of a previous extreme. A missing
+      // one (-1) is not more than one day
+      if ( s->a1->desc.x == 8 && s->a1->desc.y == 53 )
+        {
+          s->more_days = s->isq_val;
+        }
+      else
+        {
+          s->more_days = 0;
+        }
       if ( s->ival == 0 )
         {
           // In a CLIMAT this is the day of occurrence of an extreme, not a day of the report.
-          // Day 0 means 'no day' (e.g. highest daily precipitation = 0.0 when it did not rain in the month)
+          // Day 0 means 'no day' (e.g. highest daily precipitation = 0.0 when it did not rain in the month).
+          // It is kept in s->day, so the day of occurrence is coded as //, not the day of the previous extreme
+          s->day = 0;
           return 0;
         }
+#ifdef BUFR2TAC_CHECK_LIMITS
       if ( s->ival < 1 || s->ival > 31 )
         {
           bufr2tac_set_error ( s, 2, "climat_parse_x04()", "Bad day of month" );
@@ -550,10 +591,6 @@ int climat_parse_x04 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
       if ( c->e.DD[0] == 0 )
         {
           snprintf ( c->e.DD, sizeof(c->e.DD), "%02d", s->ival );
-        }
-      if ( s->a1->desc.x == 8 && s->a1->desc.y == 53 )
-        {
-          s->more_days = s->isq_val;
         }
       s->day = s->ival;
       s->mask |= SUBSET_MASK_HAVE_DAY;

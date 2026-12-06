@@ -1,0 +1,5 @@
+# TEMP Part A (TTAA): no wind group for the standard levels above the last one
+# with wind, given by Id (Regulation 35.2.2.3 (b)). Id = 8: no wind at 700 hPa.
+INPUT=20261204001138_IUKA09_BIRK_040000.bufr
+ARGS=""
+GOLDEN=temp_part_a_no_wind_above_id.tac

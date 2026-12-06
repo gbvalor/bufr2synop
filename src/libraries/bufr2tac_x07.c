@@ -47,12 +47,11 @@ char* grad_to_ec(char* target, size_t lmax, double grad)
         strncpy_safe(target, "4", lmax);
     } else if (grad < 25.0) {
         strncpy_safe(target, "3", lmax);
-    } else if (grad < 40.0) {
+    } else if (grad < 37.5) {
+        // Limits are halfway between the angles of code table 1004, as the others
         strncpy_safe(target, "2", lmax);
-    } else if (grad >= 45.0) {
-        strncpy_safe(target, "1", lmax);
     } else {
-        strncpy_safe(target, "0", lmax);
+        strncpy_safe(target, "1", lmax);
     }
     return target;
 }

@@ -1,0 +1,6 @@
+# SYNOP from a manned station (0 02 001 = 1) with 0 20 003 = 509 (no
+# observation, data not available, present and past weather omitted):
+# ix = 3, not 2 as when there is no significant phenomenon (code table 1860).
+INPUT=20261204121348_ISMA40_GMMA_041200.bufr
+ARGS=""
+GOLDEN=synop_manned_weather_not_observed.tac

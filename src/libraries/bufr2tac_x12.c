@@ -41,22 +41,14 @@
 char * kelvin_to_snTTT ( char *target, size_t lmax, double T )
 {
   int ic;
-  double Tx = T;
 
-  if ( Tx > 15 && Tx < 34.0 ) // guess there is an scale error on coding , we better manage T * 10
-    {
-      Tx *= 10.0;
-    }
+  // Check if the temperature is within valid limits. A value out of them is not guessed: a temperature
+  // in degrees Celsius sent as kelvin would give a false one
+  check_temp_limits(T);
 
-  // Check if the temperature is within valid limits
-  check_temp_limits(Tx);
-
-  // tenths of degree (Celsius)
-  // Patch introduced on 22-Dec-2019 due to some roundings errors from India and Australia
-  // not converting properly from Kelvin to Celsius for Tmax and Tmin
-  // Changed '0.5' to '0.45'
-  //ic = ( int ) ( floor ( 10.0 * ( Tx - 273.15 ) + 0.5 ) );
-  ic = ( int ) ( floor ( 10.0 * ( Tx - 273.15 ) + 0.45 ) );
+  // tenths of degree (Celsius). 0.45 and not 0.5: a temperature given in tenths of kelvin, as 303.2 K for
+  // 30.0 C (303.15 K), gives 30.05 C, that must be 30.0 C (patch of 22-Dec-2019 for India and Australia)
+  ic = ( int ) ( floor ( 10.0 * ( T - 273.15 ) + 0.45 ) );
   if ( ic < 0 )
     {
       snprintf ( target, lmax, "1%03d",  -ic );
@@ -200,9 +192,14 @@ char * dewpoint_depression_to_DnDn ( char * target, size_t lmax, double T, doubl
       return target;
     }
 
+  if ( dpd < -1.0 )
+    {
+      strcpy ( target, "//" ); // dew point well above the temperature: not valid
+      return target;
+    }
   if ( dpd < 0.0 )
     {
-      return NULL;
+      dpd = 0.0; // saturation, the dew point can not be above the temperature
     }
 
   if ( dpd > 50.0 )
@@ -212,8 +209,7 @@ char * dewpoint_depression_to_DnDn ( char * target, size_t lmax, double T, doubl
     }
 
   // Code table 0777: 00-50 tenths of degree up to 5.0, 51-55 not used, 56-99 whole degrees
-  // from 6 to 49. Before, the tenths were truncated (5.4 from K gave 53) and 5.1-5.4 gave
-  // the unused 51-54, and 49.5-50 the three figures 100
+  // from 6 to 49. Rounded, 5.1-5.4 are coded as 50 and not as the unused 51-54, and 49.5-50 as 99
   ix = ( int ) ( 10.0 * dpd + 0.5 ); // tenths, rounded
 
   if ( ix > 50 )
@@ -348,9 +344,12 @@ int syn_parse_x12 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
 
     case 12: // 0 12 012 . Minimum temperature at heigh and over the period specified
     case 112: // 0 12 112 . Minimum temperature at heigh and over the period specified
+      // In Region IV the minimum temperature at 0000 UTC is of the previous 18 hours (WMO-No. 306, Vol. II,
+      // 4/12.6)
       if ( syn->s3.TnTnTn[0] == 0 &&
            ( s->hsensor >= 1.0 || s->hsensor <= 0 ) &&
-           ( time_period_duration ( s ) % ( 12 * 3600 ) ) == 0 ) // only for 12 , 24 hours
+           ( ( time_period_duration ( s ) % ( 12 * 3600 ) ) == 0 || // only for 12 , 24 hours
+             ( strcmp ( "4", syn->s0.A1 ) == 0 && hour_rounded ( syn ) == 0 && time_period_duration ( s ) == 18 * 3600 ) ) )
         {
           if ( kelvin_to_snTTT ( aux, sizeof(aux), s->val ) )
             {
@@ -422,6 +421,11 @@ int syn_parse_x12 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
         {
           if ( kelvin_to_snTT ( aux, sizeof(aux), s->val ) )
             {
+              if ( syn->s3.XoXoXoXo[0] == 0 )
+                {
+                  // E not known (yet), so that the group 0EsnTgTg is printed
+                  syn->s3.XoXoXoXo[0] = '/';
+                }
               syn->s3.XoXoXoXo[1] = aux[0];
               syn->s3.XoXoXoXo[2] = aux[1];
               syn->s3.XoXoXoXo[3] = aux[2];
@@ -441,7 +445,10 @@ int syn_parse_x12 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
                 syn->s3.XoXoXoXo[0] = '/';
               else if ( syn->s3.E[0] )
                 syn->s3.XoXoXoXo[0] = syn->s3.E[0];
+              else
+                syn->s3.XoXoXoXo[0] = '/'; // E not known (yet), so that the group is printed
               memcpy ( syn->s3.XoXoXoXo + 1, aux, 3 );
+              syn->mask |= SYNOP_SEC3;
             }
           else if ( BUFR2TAC_DEBUG_LEVEL > 0 )
             bufr2tac_set_error ( s, 1, "syn_parse_x12()->kelvin_to_snTT()", "Unspected parse problem" );
@@ -598,14 +605,7 @@ int climat_parse_x12 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
                   c->s4.sax[0] = aux[0];
                   memcpy ( c->s4.Tax, aux + 1, 4 );
                   //strcpy ( c->s4.Tax, aux + 1 );
-                  if ( s->more_days == 0 )
-                    {
-                      snprintf ( c->s4.yax, sizeof(c->s4.yax), "%02d", s->day );
-                    }
-                  else
-                    {
-                      snprintf ( c->s4.yax, sizeof(c->s4.yax), "%02d", ( s->day + 50 ) % 100 );
-                    }
+                  climat_day_of_occurrence ( c->s4.yax, sizeof(c->s4.yax), s );
                   c->mask |= CLIMAT_SEC4;
                 }
               else if ( BUFR2TAC_DEBUG_LEVEL > 0 )
@@ -619,14 +619,7 @@ int climat_parse_x12 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
                   c->s4.san[0] = aux[0];
                   memcpy ( c->s4.Tan, aux + 1, 4 );
                   //strcpy ( c->s4.Tan, aux + 1 );
-                  if ( s->more_days == 0 )
-                    {
-                      snprintf ( c->s4.yan, sizeof(c->s4.yan), "%02d", s->day );
-                    }
-                  else
-                    {
-                      snprintf ( c->s4.yan, sizeof(c->s4.yan), "%02d", ( s->day + 50 ) % 100 );
-                    }
+                  climat_day_of_occurrence ( c->s4.yan, sizeof(c->s4.yan), s );
                   c->mask |= CLIMAT_SEC4;
                 }
               else if ( BUFR2TAC_DEBUG_LEVEL > 0 )
@@ -743,14 +736,7 @@ int climat_parse_x12 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
           else if ( BUFR2TAC_DEBUG_LEVEL > 0 )
             bufr2tac_set_error ( s, 1, "climat_parse_x12()->kelvin_to_snTTT()", "Unspected parse problem" );
 
-          if ( s->isq_val == 0 )
-            {
-              snprintf ( c->s4.yx, sizeof(c->s4.yx), "%02d", s->day );
-            }
-          else
-            {
-              snprintf ( c->s4.yx, sizeof(c->s4.yx), "%02d", ( s->day + 50 ) % 100 );
-            }
+          climat_day_of_occurrence ( c->s4.yx, sizeof(c->s4.yx), s );
           c->mask |= CLIMAT_SEC4;
         }
       break;
@@ -767,14 +753,7 @@ int climat_parse_x12 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
           else if ( BUFR2TAC_DEBUG_LEVEL > 0 )
             bufr2tac_set_error ( s, 1, "climat_parse_x12()->kelvin_to_snTTT()", "Unspected parse problem" );
 
-          if ( s->isq_val == 0 )
-            {
-              snprintf ( c->s4.yn, sizeof(c->s4.yn), "%02d", s->day );
-            }
-          else
-            {
-              snprintf ( c->s4.yn, sizeof(c->s4.yn), "%02d", ( s->day + 50 ) % 100 );
-            }
+          climat_day_of_occurrence ( c->s4.yn, sizeof(c->s4.yn), s );
           c->mask |= CLIMAT_SEC4;
         }
       break;

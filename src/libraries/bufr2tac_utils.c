@@ -21,7 +21,44 @@
   \file bufr2tac_utils.c
   \brief file with the utility routines for binary bufr2tac
 */
+#include <stdarg.h>
 #include "bufr2tac.h"
+
+/*!
+  \fn size_t snprintf_append ( char *buf, size_t used, size_t lmax, const char *fmt, ... )
+  \brief Appends a formatted string at buf + used, without going beyond lmax
+  \param [in,out] buf Pointer to the buffer
+  \param [in] used Number of chars already written in buf
+  \param [in] lmax Size of buf
+  \param [in] fmt Format string, as in printf()
+  \return The number of chars actually written
+
+  As snprintf ( buf + used, lmax - used, fmt, ... ), but it returns the number of chars really written, not
+  the ones that would have been written if there were room. So used never reaches lmax and lmax - used never
+  goes round as a size_t, which would let the next call write beyond the end of buf.
+*/
+size_t snprintf_append ( char *buf, size_t used, size_t lmax, const char *fmt, ... )
+{
+  va_list ap;
+  int n;
+
+  if ( used + 1 >= lmax )
+    {
+      return 0; // no room even for the final '\0'
+    }
+  va_start ( ap, fmt );
+  n = vsnprintf ( buf + used, lmax - used, fmt, ap );
+  va_end ( ap );
+  if ( n < 0 )
+    {
+      return 0;
+    }
+  if ( ( size_t ) n >= lmax - used )
+    {
+      return lmax - used - 1; // truncated
+    }
+  return ( size_t ) n;
+}
 
 /*!
   \fn unsigned int three_bytes_to_uint(const unsigned char *source)

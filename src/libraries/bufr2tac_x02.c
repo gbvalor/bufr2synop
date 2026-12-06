@@ -24,6 +24,30 @@
 #include "bufr2tac.h"
 
 /*!
+  \fn char * wind_instrument_to_iw ( char *iw, size_t lmax, int flags )
+  \brief Sets iw (code table 1855) from the type of instrumentation for wind measurement (flag table 0 02 002)
+  \param [in,out] iw Pointer to the iw string, left unchanged if there is no iw for flags
+  \param [in] lmax Maximum size of the iw buffer
+  \param [in] flags The value of 0 02 002
+  \return Pointer to the iw string
+
+  Bit 1 (value 8) is certified instruments (anemometer) and bit 2 (value 4) is originally measured in
+  knots. So 0 is iw = 0, 8 is 1, 4 is 3 and 12 is 4. Speeds measured in km/h have no iw.
+*/
+char * wind_instrument_to_iw ( char *iw, size_t lmax, int flags )
+{
+  if ( flags == 0 )
+    snprintf ( iw, lmax, "0" ); // estimated, m/s
+  else if ( flags == 8 )
+    snprintf ( iw, lmax, "1" ); // anemometer, m/s
+  else if ( flags == 4 )
+    snprintf ( iw, lmax, "3" ); // estimated, knots
+  else if ( flags == 12 )
+    snprintf ( iw, lmax, "4" ); // anemometer, knots
+  return iw;
+}
+
+/*!
   \fn int syn_parse_x02 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
   \brief Parse a expanded descriptor with X = 02 (Instrumentation and station type)
   \param [in,out] syn Pointer to a struct \ref synop_chunks where to set the results
@@ -45,14 +69,7 @@ int syn_parse_x02(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
     case 2: // 0 02 002 . Type of instrumentation for wind measurement
         if (s->a->mask & DESCRIPTOR_VALUE_MISSING)
             return 0;
-        if (s->ival == 0)
-            strcpy(syn->s0.iw, "0");
-        else if (s->ival == 8)
-            strcpy(syn->s0.iw, "1");
-        else if (s->ival == 4)
-            strcpy(syn->s0.iw, "3");
-        else if (s->ival == 12)
-            strcpy(syn->s0.iw, "4");
+        wind_instrument_to_iw(syn->s0.iw, sizeof(syn->s0.iw), s->ival);
 
         /*
         if ( s->ival & 4 )
@@ -88,10 +105,8 @@ int buoy_parse_x02(struct buoy_chunks* b, struct bufr2tac_subset_state* s)
         break;
 
     case 2: // 0 02 002 . Type of instrumentation for wind measurement
-        if (s->ival & 4)
-            strcpy(b->s0.iw, "4");
-        else
-            strcpy(b->s0.iw, "1");
+        // As in SYNOP, from all the flags (certified, estimated, knots)
+        wind_instrument_to_iw(b->s0.iw, sizeof(b->s0.iw), s->ival);
         break;
 
     case 31: // 0 02 031 . Duration and time of current measurement
@@ -148,10 +163,8 @@ int climat_parse_x02(struct climat_chunks* c, struct bufr2tac_subset_state* s)
         break;
 
     case 2: // 0 02 002 . Type of instrumentation for wind measurement
-        if (s->ival & 4)
-            strcpy(c->s4.iw, "4");
-        else
-            strcpy(c->s4.iw, "1");
+        // As in SYNOP, from all the flags (certified, estimated, knots)
+        wind_instrument_to_iw(c->s4.iw, sizeof(c->s4.iw), s->ival);
         break;
 
     case 51: // 0 02 051 . Observing method for extreme temperatures
@@ -162,6 +175,33 @@ int climat_parse_x02(struct climat_chunks* c, struct bufr2tac_subset_state* s)
         break;
     }
     return 0;
+}
+
+/*!
+  \fn char * radiosonde_to_rara ( char *rara, size_t lmax, int bufr )
+  \brief Converts the radiosonde type of BUFR (code table 0 02 011) to rara (code table 3685)
+  \param [out] rara Pointer to target buffer for the resulting code
+  \param [in] lmax Maximum size of the target buffer
+  \param [in] bufr The BUFR code figure
+  \return Pointer to the resulting rara string
+
+  Both are the common code table C-2. The alphanumeric codes report only the last 2 figures
+  (Note 3), and some BUFR figures are not available for them, so they are coded as //.
+*/
+char * radiosonde_to_rara ( char *rara, size_t lmax, int bufr )
+{
+  // Not available in code table 3685: 100, 102-106, 108-109, 190-196, 200-254 and 255 (missing).
+  // They are not coded as % 100, which is the figure of another radiosonde
+  if ( bufr < 0 || bufr == 100 || ( bufr >= 102 && bufr <= 106 ) || bufr == 108 || bufr == 109 ||
+       ( bufr >= 190 && bufr <= 196 ) || bufr >= 200 )
+    {
+      snprintf ( rara, lmax, "//" );
+    }
+  else
+    {
+      snprintf ( rara, lmax, "%02d", bufr % 100 );
+    }
+  return rara;
 }
 
 /*!
@@ -195,8 +235,13 @@ int temp_parse_x02(struct temp_chunks* t, struct bufr2tac_subset_state* s)
         case 7:
             snprintf(t->b.s1.a4, sizeof(t->b.s1.a4), "%d", s->ival + 1);
             break;
+        case 14: // pressure element failed during ascent
+            // a4 = 4 (code table 0265)
+            strcpy(t->b.s1.a4, "4");
+            break;
         default:
-            strcpy(t->b.s1.a4, "9"); // reserved
+            // RASS, sodar, lidar and reserved have no figure in code table 0265
+            strcpy(t->b.s1.a4, "/");
             break;
         }
         break;
@@ -210,10 +255,10 @@ int temp_parse_x02(struct temp_chunks* t, struct bufr2tac_subset_state* s)
             return 0;
         }
         if (s->ival >= 0) {
-            snprintf(t->a.s7.rara, sizeof(t->a.s7.rara), "%02d", s->ival % 100);
-            snprintf(t->b.s7.rara, sizeof(t->b.s7.rara), "%02d", s->ival % 100);
-            snprintf(t->c.s7.rara, sizeof(t->c.s7.rara), "%02d", s->ival % 100);
-            snprintf(t->d.s7.rara, sizeof(t->d.s7.rara), "%02d", s->ival % 100);
+            radiosonde_to_rara(t->a.s7.rara, sizeof(t->a.s7.rara), s->ival);
+            strcpy(t->b.s7.rara, t->a.s7.rara);
+            strcpy(t->c.s7.rara, t->a.s7.rara);
+            strcpy(t->d.s7.rara, t->a.s7.rara);
         }
         break;
 

@@ -38,6 +38,42 @@ int iw_is_knots ( const char *iw )
 }
 
 /*!
+  \fn char * ms_to_vs ( char *vs, size_t lmax, double ms, const char *iw )
+  \brief Converts the speed of a ship in m/s to vs (code table 4451)
+  \param [out] vs Pointer to target buffer for the resulting code
+  \param [in] lmax Maximum size of the target buffer
+  \param [in] ms The speed (m/s)
+  \param [in] iw The wind speed indicator (code table 1855)
+  \return Pointer to the resulting vs string
+
+  Code table 4451 has a column in knots and another one in km/h. The knots are used when
+  iw says that the wind speed is in knots, and the km/h otherwise.
+*/
+char * ms_to_vs ( char *vs, size_t lmax, double ms, const char *iw )
+{
+  // Upper limit of each figure 0-8 in km/h. Figure 9 is over 75 km/h
+  static const int kmh_max[] = { 0, 10, 19, 28, 37, 47, 56, 65, 75 };
+  int i, v;
+
+  if ( iw_is_knots ( iw ) )
+    {
+      v = ( int ) ( ms * 1.94384449 + 0.5 );
+      // 0 knot, then 1-5, 6-10, ..., 36-40 and over 40 knots
+      i = ( v <= 0 ) ? 0 : ( v + 4 ) / 5;
+      if ( i > 9 )
+        i = 9;
+    }
+  else
+    {
+      v = ( int ) ( ms * 3.6 + 0.5 );
+      for ( i = 0; i < 9 && v > kmh_max[i]; i++ )
+        ;
+    }
+  snprintf ( vs, lmax, "%d", i );
+  return vs;
+}
+
+/*!
   \fn char * secs_to_tt(char *tt, size_t lmax, int secs)
   \brief Get tt code (code table 4077) from seconds
   \param [out] tt Pointer to string with the resulting table code
@@ -53,8 +89,7 @@ char * secs_to_tt ( char *tt, size_t lmax, int secs )
 {
   int t = abs ( secs );
 
-  // The limits are compared in seconds. Before, the tenths of hour (t / 360) were compared
-  // with 700, 800 ... so any period from 6 to 70 hours was coded as 61
+  // The limits are compared in seconds
   if ( t <= 6 * 3600 )
     {
       snprintf ( tt, lmax, "%02d", t / 360 );
@@ -230,7 +265,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
           return 1;
       }
 #endif
-      // iw = 3 (estimated) is in knots too, not only iw = 4. Before only 4 was converted
+      // iw = 3 (estimated) is in knots too, not only iw = 4
       if ( iw_is_knots ( syn->s0.iw ) )
         {
           s->val *= 1.94384449;
@@ -252,7 +287,8 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 41: // 0 11 041 . Max wind gust speed
-      if ( syn->s3.d9.n == SYNOP_NMISC )
+      // Up to 3 groups (907tt, 911ff and 00fff) are added, in section 3 or 5
+      if ( ( syn->s3.d9.n + 3 ) > SYNOP_NMISC || ( syn->s5.d9.n + 3 ) > SYNOP_NMISC )
         {
           return 0; // No more groups space
         }
@@ -266,7 +302,8 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
 #endif
       if ( s->itval == -600 )
         {
-          if ( syn->mask & SUBSET_MASK_HAVE_GUST10 )
+          // SUBSET_MASK_* are flags of s->mask, not of syn->mask
+          if ( s->mask & SUBSET_MASK_HAVE_GUST10 )
             {
               break; // Already have gust for 10 minutes
             }
@@ -289,7 +326,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
               snprintf ( syn->s3.d9.misc[syn->s3.d9.n].spsp, sizeof(syn->s3.d9.misc[syn->s3.d9.n].spsp), "%03d", ( int ) ( s->val + 0.5 ) );
             }
           syn->s3.d9.n++;
-          syn->mask |= SUBSET_MASK_HAVE_GUST10;
+          s->mask |= SUBSET_MASK_HAVE_GUST10;
           syn->mask |= SYNOP_SEC3;
         }
       else if ( s->itval )
@@ -349,7 +386,8 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 42: // 0 11 042 . Max wind speed (10-minutes mean)
-      if ( syn->s3.d9.n == SYNOP_NMISC )
+      // Up to 3 groups (907tt, 912ff and 00fff)
+      if ( ( syn->s3.d9.n + 3 ) > SYNOP_NMISC )
         {
           return 0;
         }
@@ -391,14 +429,14 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
 
     case 84: // 0 11 084 . Wind speed in knots
 #ifdef BUFR2TAC_CHECK_LIMITS
-      // the limit is in m/s, so to knots it is multiplied. Before it was divided (77 kt for 150 m/s)
+      // the limit is in m/s, so to knots it is multiplied
       if ( s->val < 0.0 || s->val > (BUFR2TAC_MAX_WIND_SPEED * 1.94384449) ) {
           if (BUFR2TAC_DEBUG_LEVEL > 0)
               bufr2tac_set_error(s, 2, "syn_parse_x11()", "Bad wind speed in knots");
           return 1;
       }
 #endif
-      // iw = 0 (estimated) or not known is in m/s too, not only iw = 1. Before only 1 was converted
+      // iw = 0 (estimated) or not known is in m/s too, not only iw = 1
       if ( iw_is_knots ( syn->s0.iw ) == 0 )
         {
           s->val /= 1.94384449; // original values in knots. passed to m/s
@@ -416,7 +454,8 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 86: // 0 11 086 . Max wind speed in knots
-      if ( syn->s3.d9.n == SYNOP_NMISC )
+      // Up to 3 groups (907tt, 911ff and 00fff), in section 3 or 5
+      if ( ( syn->s3.d9.n + 3 ) > SYNOP_NMISC || ( syn->s5.d9.n + 3 ) > SYNOP_NMISC )
         {
           return 0;
         }
@@ -429,7 +468,13 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
 #endif
       if ( s->itval == -600 )
         {
+          // As 0 11 041: only one gust for 10 minutes, and SnSn is set
+          if ( s->mask & SUBSET_MASK_HAVE_GUST10 )
+            {
+              break; // Already have gust for 10 minutes
+            }
           snprintf ( syn->s3.d9.misc[syn->s3.d9.n].SpSp, sizeof(syn->s3.d9.misc[syn->s3.d9.n].SpSp), "910" );
+          s->SnSn = 910;
           if ( iw_is_knots ( syn->s0.iw ) == 0 )
             {
               s->val /= 1.94384449; // original values in knots. passed to m/s
@@ -447,6 +492,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
             }
           syn->mask |= SYNOP_SEC3;
           syn->s3.d9.n++;
+          s->mask |= SUBSET_MASK_HAVE_GUST10;
         }
       else if ( s->itval )
         {
@@ -456,6 +502,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
               secs_to_tt ( syn->s5.d9.misc[syn->s5.d9.n].spsp, sizeof(syn->s5.d9.misc[syn->s5.d9.n].spsp), s->itval );
               syn->s5.d9.n++;
               snprintf ( syn->s5.d9.misc[syn->s5.d9.n].SpSp, sizeof(syn->s5.d9.misc[syn->s5.d9.n].SpSp), "911" );
+              s->SnSn = 911;
               if ( iw_is_knots ( syn->s0.iw ) == 0 )
                 {
                   s->val /= 1.94384449;
@@ -480,6 +527,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
               secs_to_tt ( syn->s3.d9.misc[syn->s3.d9.n].spsp, sizeof(syn->s3.d9.misc[syn->s3.d9.n].spsp), s->itval );
               syn->s3.d9.n++;
               snprintf ( syn->s3.d9.misc[syn->s3.d9.n].SpSp, sizeof(syn->s3.d9.misc[syn->s3.d9.n].SpSp), "911" );
+              s->SnSn = 911;
               if ( iw_is_knots ( syn->s0.iw ) == 0 )
                 {
                   s->val /= 1.94384449;
@@ -627,14 +675,7 @@ int climat_parse_x11 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
         {
           snprintf ( c->s4.fxfxfx, sizeof(c->s4.fxfxfx), "%03d", ( int ) ( s->val * 10.0 + 0.5 ) );
         }
-      if ( s->isq_val == 0 )
-        {
-          snprintf ( c->s4.yfx, sizeof(c->s4.yfx), "%02d", s->day );
-        }
-      else
-        {
-          snprintf ( c->s4.yfx, sizeof(c->s4.yfx), "%02d", (s->day + 50) % 100 );
-        }
+      climat_day_of_occurrence ( c->s4.yfx, sizeof(c->s4.yfx), s );
       c->mask |= CLIMAT_SEC4;
       break;
 

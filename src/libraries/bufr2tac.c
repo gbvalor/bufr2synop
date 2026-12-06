@@ -63,17 +63,17 @@ char *bufr2tac_get_version(char *version, size_t dversion, char *build, size_t d
     {
        used = 0;
 #if defined(__INTEL_COMPILER)
-       used += snprintf(build + used, dbuild - used, "using INTEL C compiler icc %d.%d ", __INTEL_COMPILER, __INTEL_COMPILER_UPDATE);
+       used += snprintf_append(build, used, dbuild, "using INTEL C compiler icc %d.%d ", __INTEL_COMPILER, __INTEL_COMPILER_UPDATE);
 #elif defined(__clang_version__) 
-       used += snprintf(build + used, dbuild - used, "using clang C compiler %s ", __clang_version__);
+       used += snprintf_append(build, used, dbuild, "using clang C compiler %s ", __clang_version__);
 #elif defined(__GNUC__) 
-       used += snprintf(build + used, dbuild - used, "using GNU C compiler gcc %d.%d.%d ", __GNUC__ , __GNUC_MINOR__ , __GNUC_PATCHLEVEL__);
+       used += snprintf_append(build, used, dbuild, "using GNU C compiler gcc %d.%d.%d ", __GNUC__ , __GNUC_MINOR__ , __GNUC_PATCHLEVEL__);
 #elif defined(_MSC_VER) 
-       used += snprintf(build + used, dbuild - used, "using MICROSOFT C compiler %d ", _MSC_VER);
+       used += snprintf_append(build, used, dbuild, "using MICROSOFT C compiler %d ", _MSC_VER);
 #else
-       used += snprintf(build + used, dbuild - used, "using an unknown C compiler ");
+       used += snprintf_append(build, used, dbuild, "using an unknown C compiler ");
 #endif
-       snprintf(build + used, dbuild - used,"at %s %s",__DATE__,__TIME__);
+       snprintf_append(build, used, dbuild,"at %s %s",__DATE__,__TIME__);
     }
     
   if (builder)

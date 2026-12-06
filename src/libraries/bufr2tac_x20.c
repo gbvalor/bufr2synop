@@ -153,12 +153,33 @@ char* m_to_hh(char* target, size_t lmax, double h)
             snprintf(target, lmax, "%02d", (ih / 300) + 50);
         }
     } else if (ih <= 21000) {
-        // steps of 1500 m from 9000 m (80). Before, (ih / 500) + 50 gave 68 to 92 for this range,
-        // codes of lower heights and of the 90-99 decile
+        // steps of 1500 m from 9000 m (80)
         snprintf(target, lmax, "%02d", 80 + (ih - 9000) / 1500);
     } else {
         strcpy(target, "89");
     }
+    return target;
+}
+
+/*!
+  \fn char * m_to_H1H1 ( char *target, size_t lmax, double h )
+  \brief converts the altitude of the upper surface of clouds below the station into H'H' string code
+  \param [out] target The resulting H'H' coded string
+  \param [in] lmax Maximum length of target string
+  \param [in] h The altitude above mean sea level in meters (0 20 014)
+  \return Pointer to the target string
+
+  H'H' is the altitude in hundreds of meters, with 99 for 9900 m or more (WMO-No. 306, FM 12,
+  section 4). It is not coded with code table 1677 as hshs.
+*/
+char* m_to_H1H1(char* target, size_t lmax, double h)
+{
+    int ih = (int)(h / 100.0 + 0.5);
+
+    if (ih > 99) {
+        ih = 99;
+    }
+    snprintf(target, lmax, "%02d", ih);
     return target;
 }
 
@@ -195,23 +216,27 @@ char* vism_to_VV(char* target, size_t lmax, double V)
   \param [in] lmax Maximum length of target string
   \param [in] m The distance/diameter (m)
   \return Pointer to the target string
+
+  00-55 for 0 to 55 mm, 56-90 in steps of 10 mm from 60 to 400 mm, 91-96 for 0.1 to 0.6 mm and 98 more
+  than 400 mm. A value between two values of the table is coded with the nearest one.
 */
 char* m_to_RR(char* target, size_t lmax, double m)
 {
     int ix;
-    ix = (int)(m * 1000.0 + 0.5);
+    ix = (int)(m * 1000.0 + 0.5); // mm
 
+    // code table 3570: 0.1-0.6 mm are 91-96, 1-55 mm 01-55, 60-400 mm 56-90 in steps of 10 mm, more than 400 mm 98
     if (m > 0.4) {
         strcpy(target, "98");
-    }
-    if (m > 0.0 && m < 0.00065) {
-        snprintf(target, lmax, "%02d", (int)(m * 10000.0 + 0.5));
-    } else if (ix <= 55) {
-        snprintf(target, lmax, "%02d", ix);
-    } else if (ix <= 400) {
-        snprintf(target, lmax, "%02d", (ix / 10) + 50);
+    } else if (m > 0.0 && m < 0.00065) {
+        ix = (int)(m * 10000.0 + 0.5); // tenths of mm
+        snprintf(target, lmax, "%02d", 90 + (ix < 1 ? 1 : ix));
+    } else if (ix <= 0) {
+        strcpy(target, "00");
+    } else if (ix < 58) {
+        snprintf(target, lmax, "%02d", ix > 55 ? 55 : ix);
     } else {
-        strcpy(target, "99");
+        snprintf(target, lmax, "%02d", 50 + (ix + 5) / 10);
     }
     return target;
 }
@@ -335,6 +360,12 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
                 syn->mask |= SYNOP_SEC1;
             } else if (s->ival == 100) {
                 strcpy(syn->s1.ix, "5");
+                // wawa = 00 (code table 4680), for when the group 7wawaWa1Wa2 is included because of Wa1Wa2 or
+                // in a SHIP. It does not overwrite a ww already set, as some national sequences give the present
+                // weather of every minute
+                if (syn->s1.ww[0] == 0) {
+                    strcpy(syn->s1.ww, "00");
+                }
                 syn->mask |= SYNOP_SEC1;
                 s->mask |= SUBSET_MASK_HAVE_NO_SIGNIFICANT_WW;
             } else if (s->ival < 200) {
@@ -346,17 +377,27 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
                 snprintf(syn->s1.ww, sizeof(syn->s1.ww), "%02d", s->ival % 100);
                 syn->mask |= SYNOP_SEC1;
             } else if (s->ival == 508) {
+                // present and past weather omitted as stated by the BUFR, even if W1, W2 are given
+                s->mask |= SUBSET_MASK_HAVE_WEATHER_OMITTED;
                 if (syn->s1.ix[0] == '/' && ((s->mask & SUBSET_MASK_HAVE_TYPE_STATION) == 0)) {
                     strcpy(syn->s1.ix, "5");
                 } else if (s->type == 0 || s->type == 2) {
                     strcpy(syn->s1.ix, "5");
+                } else if (s->type == 1) {
+                    // manned station: ix = 2 (omitted, no significant phenomenon, code table 1860).
+                    strcpy(syn->s1.ix, "2");
                 }
                 s->mask |= (SUBSET_MASK_HAVE_NO_SIGNIFICANT_WW | SUBSET_MASK_HAVE_NO_SIGNIFICANT_W1 | SUBSET_MASK_HAVE_NO_SIGNIFICANT_W2);
             } else if (s->ival == 509) {
+                // present and past weather omitted as stated by the BUFR, even if W1, W2 are given
+                s->mask |= SUBSET_MASK_HAVE_WEATHER_OMITTED;
                 if (syn->s1.ix[0] == '/' && ((s->mask & SUBSET_MASK_HAVE_TYPE_STATION) == 0)) {
                     strcpy(syn->s1.ix, "6");
                 } else if (s->type == 0 || s->type == 2) {
                     strcpy(syn->s1.ix, "6");
+                } else if (s->type == 1) {
+                    // manned station: ix = 3 (omitted, no observation, code table 1860), not 2 as for 508
+                    strcpy(syn->s1.ix, "3");
                 }
                 s->mask |= (SUBSET_MASK_HAVE_NO_SIGNIFICANT_WW | SUBSET_MASK_HAVE_NO_SIGNIFICANT_W1 | SUBSET_MASK_HAVE_NO_SIGNIFICANT_W2);
             }
@@ -392,6 +433,10 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
                 } else if (s->type == 0) {
                     strcpy(syn->s1.ix, "5");
                 }
+            }
+            // Wa = 0 (code table 4531), for when the group 7wawaWa1Wa2 is included
+            if (syn->s1.W1[0] == 0) {
+                strcpy(syn->s1.W1, "0");
             }
             s->mask |= SUBSET_MASK_HAVE_NO_SIGNIFICANT_W1;
         } else {
@@ -430,6 +475,10 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
                     strcpy(syn->s1.ix, "5");
                 }
             }
+            // Wa = 0 (code table 4531), for when the group 7wawaWa1Wa2 is included
+            if (syn->s1.W2[0] == 0) {
+                strcpy(syn->s1.W2, "0");
+            }
             s->mask |= SUBSET_MASK_HAVE_NO_SIGNIFICANT_W2;
         } else {
             if (syn->s1.ix[0] == '/' && ((s->mask & SUBSET_MASK_HAVE_TYPE_STATION) == 0)) {
@@ -451,32 +500,44 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
 
     case 11: // 0 20 011 . Cloud amount
         if (s->a->mask & DESCRIPTOR_VALUE_MISSING) {
+            // A missing Nh of sequence 3 02 004 is kept as unknown, so that later layers do not fill it
+            if ((s->clayer == 0 || s->clayer == 5 || s->clayer == 7 || s->clayer == 8 || s->clayer == 62) &&
+                syn->s1.Nh[0] == 0) {
+                strcpy(syn->s1.Nh, "/");
+            }
             return 0;
         }
         if (s->clayer == 0 || s->clayer == 5 || s->clayer == 7 || s->clayer == 8 || s->clayer == 62) {
+            // Only the first one, from sequence 3 02 004: some centres code later layers with 0 08 002 = 7 or 8
+            if (syn->s1.Nh[0]) {
+                return 0;
+            }
             if (s->ival <= 8) {
                 snprintf(syn->s1.Nh, sizeof(syn->s1.Nh), "%1d", abs(s->ival) % 10);
-            } else if (s->ival <= 10) {
+            } else if (s->ival == 9) {
                 snprintf(syn->s1.Nh, sizeof(syn->s1.Nh), "9");
-            } else if (s->ival == 15) {
+            } else {
+                // 10 (sky partially obscured), 11-13 (scattered, broken, few), 14 and 15 have no figure in code table 2700
                 snprintf(syn->s1.Nh, sizeof(syn->s1.Nh), "/");
             }
             syn->mask |= SYNOP_SEC1;
         } else if (s->clayer < 0) {
             if (s->ival <= 8) {
                 snprintf(syn->s4.N1, sizeof(syn->s4.N1), "%1d", abs(s->ival) % 10);
-            } else if (s->ival <= 10) {
+            } else if (s->ival == 9) {
                 snprintf(syn->s4.N1, sizeof(syn->s4.N1), "9");
-            } else if (s->ival == 15) {
+            } else {
+                // 10 (sky partially obscured), 11-13 (scattered, broken, few), 14 and 15 have no figure in code table 2700
                 snprintf(syn->s4.N1, sizeof(syn->s4.N1), "/");
             }
             syn->mask |= SYNOP_SEC4;
         } else if (s->clayer < 5) {
             if (s->ival <= 8) {
                 snprintf(syn->s3.nub[s->clayer - 1].Ns, sizeof(syn->s3.nub[s->clayer - 1].Ns), "%1d", s->ival);
-            } else if (s->ival <= 10) {
+            } else if (s->ival == 9) {
                 snprintf(syn->s3.nub[s->clayer - 1].Ns, sizeof(syn->s3.nub[s->clayer - 1].Ns), "9");
-            } else if (s->ival == 15) {
+            } else {
+                // 10 (sky partially obscured), 11-13 (scattered, broken, few), 14 and 15 have no figure in code table 2700
                 snprintf(syn->s3.nub[s->clayer - 1].Ns, sizeof(syn->s3.nub[s->clayer - 1].Ns), "/");
             }
             syn->mask |= SYNOP_SEC3;
@@ -550,9 +611,12 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
             return 1;
         }
 #endif
-        if (s->clayer == 0 || s->clayer == 7 || s->clayer == 5 || s->clayer == 62) // first layer or low layer is for sec1
+        // Height of the lowest cloud for h, also when it is a middle cloud, 0 08 002 = 8 (B/C1.4.4.2 and B/C1.4.4.4).
+        // Only the first one, from sequence 3 02 004: some centres code later layers with 0 08 002 = 7 or 8
+        if (s->clayer == 0 || s->clayer == 7 || s->clayer == 8 || s->clayer == 5 || s->clayer == 62)
         {
-            m_to_h(syn->s1.h, sizeof(syn->s1.h), s->val);
+            if (syn->s1.h[0] == 0 || syn->s1.h[0] == '/')
+                m_to_h(syn->s1.h, sizeof(syn->s1.h), s->val);
         } else if (s->clayer > 0 && s->clayer < 5) {
             if (syn->s3.nub[s->clayer - 1].Ns[0]) {
                 m_to_hh(syn->s3.nub[s->clayer - 1].hshs, sizeof(syn->s3.nub[s->clayer - 1].hshs), s->val);
@@ -574,7 +638,8 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
 #endif
         if (s->clayer < 0) // base below station level
         {
-            m_to_hh(syn->s4.H1H1, sizeof(syn->s4.H1H1), s->val);
+            // H'H' is in hundreds of meters, not in code table 1677
+            m_to_H1H1(syn->s4.H1H1, sizeof(syn->s4.H1H1), s->val);
             syn->mask |= SYNOP_SEC4;
         }
         break;
@@ -591,11 +656,14 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
         break;
 
     case 21: // 0 20 021 . Type of precipitation
+        // A new group of 3 02 066 starts here, so that 0 20 067 and 0 20 027 do not change a previous group
+        // which is not a frozen deposit
+        s->SnSn = 0;
         if (s->a->mask & DESCRIPTOR_VALUE_MISSING) {
             return 0;
         }
 
-        if (syn->s0.A1[0] == '6') // for Reg VI
+        if (syn->s0.A1[0] == '6' && syn->s3.d9.n < SYNOP_NMISC) // for Reg VI, if there is room for a group
         {
             // flag table width = 30 bits
             if (s->ival & (1 << (30 - 15)) && (s->ival & (1 << (30 - 16))) == 0 && (s->ival & (1 << (30 - 20))) == 0) {
@@ -627,11 +695,12 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
         break;
 
     case 23: // 0 20 023 . Other weather phenomena
+        s->SnSn = 0; // A new group of 3 02 066 starts here
         if (s->a->mask & DESCRIPTOR_VALUE_MISSING) {
             return 0;
         }
 
-        if (syn->s0.A1[0] == '6') // for Reg VI
+        if (syn->s0.A1[0] == '6' && syn->s3.d9.n < SYNOP_NMISC) // for Reg VI, if there is room for a group
         {
             // flag table width = 18 bits
             if (s->ival & (1 << (18 - 1))) {
@@ -687,11 +756,12 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
         break;
 
     case 25: // 0 20 025 . Obscuration
+        s->SnSn = 0; // A new group of 3 02 066 starts here
         if (s->a->mask & DESCRIPTOR_VALUE_MISSING) {
             return 0;
         }
 
-        if (syn->s0.A1[0] == '6') // for Reg VI
+        if (syn->s0.A1[0] == '6' && syn->s3.d9.n < SYNOP_NMISC) // for Reg VI, if there is room for a group
         {
             // flag table width = 21 bits
             if (s->ival & (1 << (21 - 1))) {
@@ -728,6 +798,10 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
                     syn->s3.d9.misc[syn->s3.d9.n - 1].SpSp[0] = 0;
                 }
             }
+            // Hailstones or frozen deposit not reported as observed: no group
+            if (s->SnSn == 932 || (s->SnSn >= 934 && s->SnSn <= 937)) {
+                syn->s3.d9.misc[syn->s3.d9.n - 1].SpSp[0] = 0;
+            }
             return 0;
         }
         if (syn->s0.A1[0] == '6') // for Reg VI
@@ -737,6 +811,14 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
                 if ((s->ival & (1 << (9 - 3))) == 0) {
                     syn->s3.d9.misc[syn->s3.d9.n - 1].SpSp[0] = 0; // No valid group
                 }
+            }
+        }
+        // Hailstones and frozen deposit are observed at the time of observation (bit 1) or in the period of
+        // past weather (bit 3), B/C1.9.6.1.4 and B/C1.9.6.1.5. With neither of them there is no group, not
+        // a 93200 when the phenomenon did not occur
+        if (s->SnSn == 932 || (s->SnSn >= 934 && s->SnSn <= 937)) {
+            if ((s->ival & ((1 << (9 - 1)) | (1 << (9 - 3)))) == 0) {
+                syn->s3.d9.misc[syn->s3.d9.n - 1].SpSp[0] = 0; // No valid group
             }
         }
         break;
@@ -807,15 +889,15 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
             } else {
                 syn->s3.XoXoXoXo[0] = '/';
             }
-            // then copy data direction of cloud drift from 3 02 047 if any
+            // then copy data direction of cloud drift from 3 02 047 if any, in group 0CsDLDMDH, each in its place
             if (syn->s3.Dl[0]) {
                 syn->s3.XoXoXoXo[1] = syn->s3.Dl[0];
             }
             if (syn->s3.Dm[0]) {
-                syn->s3.XoXoXoXo[1] = syn->s3.Dm[0];
+                syn->s3.XoXoXoXo[2] = syn->s3.Dm[0];
             }
             if (syn->s3.Dh[0]) {
-                syn->s3.XoXoXoXo[1] = syn->s3.Dh[0];
+                syn->s3.XoXoXoXo[3] = syn->s3.Dh[0];
             }
             syn->mask |= SYNOP_SEC3;
         }
@@ -853,16 +935,18 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
         break;
 
     case 66: // 0 20 066 . Max diameter of hailstones
+        s->SnSn = 0; // A new group of 3 02 066 starts here
         if (s->a->mask & DESCRIPTOR_VALUE_MISSING) {
             return 0;
         }
-        if (strcmp(syn->s0.A1, "1") == 0) // Only for Region I
-        {
+        // Region I, and Region VI with 3 02 066 (B/C1, TM 307086)
+        if ((syn->s0.A1[0] == '1' || syn->s0.A1[0] == '6') && syn->s3.d9.n < SYNOP_NMISC) {
             m_to_RR(syn->s3.d9.misc[syn->s3.d9.n].spsp, sizeof(syn->s3.d9.misc[syn->s3.d9.n].spsp), s->val);
             strcpy(syn->s3.d9.misc[syn->s3.d9.n].SpSp, "932");
             s->SnSn = 932;
             // here we increase counter
             syn->s3.d9.n++;
+            syn->mask |= SYNOP_SEC3;
         }
         break;
 
@@ -870,9 +954,10 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
         if (s->a->mask & DESCRIPTOR_VALUE_MISSING) {
             return 0;
         }
-        if (strcmp(syn->s0.A1, "1") == 0) // Only for Region I
-        {
+        // RR of the group 934RR-937RR just set by 0 20 021, not of any other last group
+        if (s->SnSn >= 934 && s->SnSn <= 937) {
             m_to_RR(syn->s3.d9.misc[syn->s3.d9.n - 1].spsp, sizeof(syn->s3.d9.misc[syn->s3.d9.n - 1].spsp), s->val);
+            syn->mask |= SYNOP_SEC3;
         }
         break;
 
@@ -1046,9 +1131,10 @@ int temp_parse_x20(struct temp_chunks* t, struct bufr2tac_subset_state* s)
         }
         if (s->ival <= 8) {
             snprintf(t->b.s8.Nh, sizeof(t->b.s8.Nh), "%1d", abs(s->ival) % 10);
-        } else if (s->ival <= 10) {
+        } else if (s->ival == 9) {
             snprintf(t->b.s8.Nh, sizeof(t->b.s8.Nh), "9");
-        } else if (s->ival == 15) {
+        } else {
+            // 10 (sky partially obscured), 11-13 (scattered, broken, few), 14 and 15 have no figure in code table 2700
             snprintf(t->b.s8.Nh, sizeof(t->b.s8.Nh), "/");
         }
         t->b.mask |= TEMP_SEC_8;

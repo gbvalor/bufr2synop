@@ -64,8 +64,8 @@ int syn_parse_x22 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
     {
     case 1: // 0 22 001 Direction of waves
     case 2: // 0 22 002 Direction of wind waves
-      // There is no TAC group for the direction of the instrumental or wind waves. Before,
-      // 0 22 001 filled dw1dw1, so the first swell went to dw2dw2 and the second one was lost
+      // There is no TAC group for the direction of the instrumental or wind waves. dw1dw1 and dw2dw2 are
+      // only for the swell
       break;
 
     case 3: // 0 22 003 Direction of swell waves

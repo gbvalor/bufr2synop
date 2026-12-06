@@ -24,6 +24,53 @@
 #include "bufr2tac.h"
 
 /*!
+  \fn int precipitation_is_valid ( double r )
+  \brief Checks if a precipitation in Kg/m2 is valid
+  \param [in] r Precipitation in Kg/m2
+  \return 1 if valid, 0 otherwise
+
+  A precipitation is valid if it is 0 or more, or a trace (-0.1, BUFR Table B, class 13, Note 1).
+*/
+int precipitation_is_valid ( double r )
+{
+  return ( r >= 0.0 || ( r > -0.11 && r < -0.09 ) ) ? 1 : 0;
+}
+
+/*!
+  \fn int region_ii_24h_RRR ( struct synop_chunks *syn, double r )
+  \brief Puts a 24-hour precipitation in the group 6RRRtR of section 1 of a Region II report
+  \param [in,out] syn Pointer to the synop chunks
+  \param [in] r Precipitation in Kg/m2
+  \return 1 if the group of section 1 has been set, 0 otherwise
+
+  In Region II the group 6RRRtR of section 1 reports the precipitation of the preceding 6, 12, 18 or 24
+  hours, at main and intermediate times (WMO-No. 306, Vol. II, Regulations 2/12.4.1 and 2/12.4.2). An
+  amount of 6, 12 or 18 hours already in section 1 is kept. An amount of another period is moved to the
+  group 6RRRtR of section 3 if this is empty, otherwise it is kept in section 1.
+*/
+int region_ii_24h_RRR ( struct synop_chunks *syn, double r )
+{
+  if ( syn->s1.RRR[0] && strchr ( "123", syn->s1.tr[0] ) != NULL )
+    {
+      return 0;
+    }
+  if ( syn->s1.RRR[0] && syn->s1.tr[0] != '4' )
+    {
+      if ( syn->s3.RRR[0] )
+        {
+          return 0;
+        }
+      syn->s3.tr[0] = syn->s1.tr[0];
+      memcpy ( syn->s3.RRR, syn->s1.RRR, sizeof ( syn->s3.RRR ) );
+      syn->mask |= SYNOP_SEC3;
+    }
+  syn->s1.tr[0] = '4'; // 24 hour
+  prec_to_RRR ( syn->s1.RRR, sizeof ( syn->s1.RRR ), r );
+  syn->mask |= SYNOP_SEC1;
+  return 1;
+}
+
+/*!
   \fn char * prec_to_RRR ( char *target, size_t lmax, double r )
   \brief Converts a precipitation in Kg/m2 into a RRR string
   \param [out] target Pointer to string where result will be stored
@@ -64,10 +111,15 @@ char * prec_to_RRR ( char *target, size_t lmax, double r )
   \param [in] lmax Maximum length of target buffer
   \param [in] r Precipitation in Kg/m2
   \return Pointer to target string
+
+  0000 no precipitation, 0001-8898 in whole mm, 8899 for 8899 mm or more and 9999 for more than zero and
+  less than 1 mm.
 */
 char * prec_to_RRRR ( char *target, size_t lmax, double r )
 {
-  if ( r < 0.0 || ( r > 0.0 && r < 0.1 ) )
+  // 9999 is more than zero and less than 1 mm (code table 3596), also a trace (0 13 060 = -0.1).
+  // As 0 13 060 has a resolution of 0.1 mm, less than 0.95 is less than 1 mm
+  if ( r < 0.0 || ( r > 0.0 && r < 0.95 ) )
     {
       strcpy ( target,"9999" );
     }
@@ -165,31 +217,42 @@ char * total_snow_depth_to_sss ( char *target, size_t lmax, double r )
   \param [in] lmax Maximum length of target buffer
   \param [in] r Recent snow depth in meters
   \return Pointer to target string
+
+  91-96 for 1 to 6 mm, 01-55 in steps of 10 mm up to 550 mm, 56-90 in steps of 100 mm from 600 to 4000 mm,
+  97 less than 1 mm and 98 more than 4000 mm. A depth between two values of the table is coded with the
+  nearest one.
 */
 char * recent_snow_to_ss ( char *target, size_t lmax, double r )
 {
   int i;
+
+  // 0 13 118 = -0.001 m is a little snow (less than 0.5 mm) and -0.002 m snow cover not continuous (Note 10
+  // of class 13 in BUFR Table B). The sign is checked before rounding
+  if ( r < 0.0 )
+    {
+      snprintf ( target, lmax, "97" );
+      return target;
+    }
   i = ( int ) ( r * 1000.0 + 0.5 ); // convert to mm
 
   if ( i == 0 )
     {
       snprintf ( target, lmax, "00" );
     }
-  else if ( i < 0 )
-    {
-      snprintf ( target, lmax, "97" );
-    }
   else if ( i < 7 )
     {
       snprintf ( target, lmax, "%02d", i + 90 );
     }
-  else if ( i < 600 )
+  else if ( i < 575 )
     {
-      snprintf ( target, lmax, "%02d", i / 10 );
+      // 01-55 in steps of 10 mm up to 550 mm, rounded to the nearest one
+      i = ( i + 5 ) / 10;
+      snprintf ( target, lmax, "%02d", i > 55 ? 55 : i );
     }
   else if ( i <= 4000 )
     {
-      snprintf ( target, lmax, "%02d", 50 + i/100 );
+      // 56-90 in steps of 100 mm from 600 to 4000 mm, rounded to the nearest one
+      snprintf ( target, lmax, "%02d", 50 + ( i + 50 ) / 100 );
     }
   else 
     {
@@ -227,10 +290,9 @@ int syn_parse_x13 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 11: // 0 13 011 . Total precipitation
-        if ( s->val < 0.0 )
+      if ( precipitation_is_valid ( s->val ) == 0 )
         {
-           if (s->val < -0.11 || s->val > -0.09)  
-             return 0; 
+          return 0;
         }
       tpd = time_period_duration ( s );
       hr = hour_rounded ( syn );
@@ -259,7 +321,15 @@ int syn_parse_x13 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
         }
       else if ( tpd == 7200 )
         {
-          if ( syn->s1.RRR[0] == 0 )
+          // In Region II the 2-hour amount goes to section 3 when section 1 has already the 24-hour one
+          // (WMO-No. 306, Vol. II, 2/12.4.1)
+          if ( strcmp ( "2", syn->s0.A1 ) == 0 && syn->s1.tr[0] == '4' && syn->s3.RRR[0] == 0 )
+            {
+              syn->s3.tr[0] = '6'; // 2 hour
+              prec_to_RRR ( syn->s3.RRR, sizeof(syn->s3.RRR), s->val );
+              syn->mask |= SYNOP_SEC3;
+            }
+          else if ( syn->s1.RRR[0] == 0 )
             {
               if ( strcmp ( "6", syn->s0.A1 ) )
                 {
@@ -499,6 +569,8 @@ int syn_parse_x13 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
             }
           else if ( strcmp ( "2", syn->s0.A1 ) == 0 )
             {
+              // In Region II the 24-hour amount may also go in 6RRRtR of section 1 at any time
+              region_ii_24h_RRR ( syn, s->val );
               prec_to_RRRR24 ( syn->s3.RRRR24, sizeof(syn->s3.RRRR24), s->val );
               syn->mask |= SYNOP_SEC3;
             }
@@ -566,6 +638,11 @@ int syn_parse_x13 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 19: // 0 13 019 . Total precipitaction past 1 hour
+      // A trace (-0.1) is valid, any other negative value is not
+      if ( precipitation_is_valid ( s->val ) == 0 )
+        {
+          return 0;
+        }
       //hr = hour_rounded ( syn );
       if ( syn->s3.RRR[0] == 0 )
         {
@@ -593,6 +670,11 @@ int syn_parse_x13 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 20: // 0 13 020 . Total precipitation past 3 hours
+      // A trace (-0.1) is valid, any other negative value is not
+      if ( precipitation_is_valid ( s->val ) == 0 )
+        {
+          return 0;
+        }
       hr = hour_rounded ( syn );
       if ( ( hr % 3 ) == 0 )
         {
@@ -609,6 +691,11 @@ int syn_parse_x13 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 21: // 0 13 021 . Total precipitation past 6 hours
+      // A trace (-0.1) is valid, any other negative value is not
+      if ( precipitation_is_valid ( s->val ) == 0 )
+        {
+          return 0;
+        }
       hr = hour_rounded ( syn );
       if ( strcmp ( "1", syn->s0.A1 ) == 0 )
         {
@@ -691,6 +778,11 @@ int syn_parse_x13 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 22: // 0 13 022 . Total precipitation past 12 hours
+      // A trace (-0.1) is valid, any other negative value is not
+      if ( precipitation_is_valid ( s->val ) == 0 )
+        {
+          return 0;
+        }
       hr = hour_rounded ( syn );
       if ( strcmp ( "1", syn->s0.A1 ) == 0 )
         {
@@ -762,7 +854,8 @@ int syn_parse_x13 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 23: // 0 13 023 . Total precipitaction past 24 hours
-      if ( s->val < 0.0 )
+      // A trace (-0.1) is valid, as in 0 13 011, and gives 7R24R24R24R24 = 9999
+      if ( precipitation_is_valid ( s->val ) == 0 )
         {
           return 0;
         }
@@ -780,6 +873,8 @@ int syn_parse_x13 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
         }
       else if ( strcmp ( "2", syn->s0.A1 ) == 0 )
         {
+          // In Region II the 24-hour amount may also go in 6RRRtR of section 1 at any time
+          region_ii_24h_RRR ( syn, s->val );
           prec_to_RRRR24 ( syn->s3.RRRR24, sizeof(syn->s3.RRRR24), s->val );
           syn->mask |= SYNOP_SEC3;
         }
@@ -946,14 +1041,7 @@ int climat_parse_x13 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
 
     case 52: // 0 13 052 . Highest daily amount of precipitation
       prec_to_RxRxRxRx ( c->s4.RxRxRxRx, sizeof(c->s4.RxRxRxRx), s->val );
-      if ( s->more_days == 0 )
-        {
-          snprintf ( c->s4.yr, sizeof(c->s4.yr), "%02d", s->day );
-        }
-      else
-        {
-          snprintf ( c->s4.yr, sizeof(c->s4.yr), "%02d", (s->day + 50) % 50 );
-        }
+      climat_day_of_occurrence ( c->s4.yr, sizeof(c->s4.yr), s );
       c->mask |= CLIMAT_SEC4;
       break;
 

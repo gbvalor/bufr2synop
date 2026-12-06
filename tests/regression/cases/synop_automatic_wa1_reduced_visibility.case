@@ -1,0 +1,7 @@
+# SYNOP from an automatic station (code tables 4680 and 4531, ix = 7) with
+# wawa = 00, Wa1 = 1 (reduced visibility) and Wa2 = 0. Wa1Wa2 = 1 and 2 are
+# phenomena, not states of the sky as W1W2 = 1 and 2 of code table 4561, so
+# group 7wawaWa1Wa2 is included: 70010.
+INPUT=20261204120429_ISXX00_ESWI_041200_BBB_378b.bufr
+ARGS=""
+GOLDEN=synop_automatic_wa1_reduced_visibility.tac
