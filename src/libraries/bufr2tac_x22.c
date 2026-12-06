@@ -181,6 +181,11 @@ int buoy_parse_x22 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
 
   switch ( s->a->desc.y )
     {
+    case 60: // 0 22 060 Lagrangian drifter drogue status
+      // a detached drogue has no 9/ZdZdZd (note 4 of FM 18)
+      b->s4.drogue_detached = ( s->ival == 0 );
+      break;
+
     case 4: // 0 22 004 Direction of current
       if ( s->layer < 32 ) // only 32 max layers
         {

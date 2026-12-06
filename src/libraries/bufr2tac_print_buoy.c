@@ -383,7 +383,9 @@ size_t print_buoy_sec4 ( char **sec4, size_t lmax, const struct buoy_chunks *b )
   size_t used = 0;
   char *c = *sec4;
 
-  if ( b->mask & BUOY_SEC4 )
+  // no 444 without groups, as with only a detached drogue
+  if ( ( b->mask & BUOY_SEC4 ) && ( b->s4.QN[0] || b->s4.QL[0] || b->s4.QA[0] || b->s4.XtXt[0] ||
+                                    ( b->s4.ZdZdZd[0] && b->s4.drogue_detached == 0 ) ) )
     {
       used += snprintf_append ( c, used, lmax, " 444" );
 
@@ -398,6 +400,12 @@ size_t print_buoy_sec4 ( char **sec4, size_t lmax, const struct buoy_chunks *b )
       if ( b->s4.XtXt[0] )
         {
           used += snprintf_append ( c, used, lmax, " 5%s%s", b->s4.BtBt[0] ? b->s4.BtBt : "//", b->s4.XtXt );
+        }
+
+      // 9/ZdZdZd, not with a detached drogue
+      if ( b->s4.ZdZdZd[0] && b->s4.drogue_detached == 0 )
+        {
+          used += snprintf_append ( c, used, lmax, " 9/%s", b->s4.ZdZdZd );
         }
     }
 

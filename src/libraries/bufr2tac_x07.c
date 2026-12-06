@@ -146,13 +146,13 @@ int syn_parse_x07(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
 }
 
 /*!
-  \fn int buoy_parse_x07 ( const struct buoy_chunks *b, struct bufr2tac_subset_state *s )
+  \fn int buoy_parse_x07 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
   \brief Parse a expanded descriptor with X = 07 (Vertical position/depths)
-  \param [in] b Pointer to a struct \ref buoy_chunks where to set the results
+  \param [in,out] b Pointer to a struct \ref buoy_chunks where to set the results
   \param [in,out] s Pointer to a struct \ref bufr2tac_subset_state where is stored needed information in sequential analysis
   \return 0 on success, 1 if problems when processing. If a descriptor is not processed returns 0 anyway
 */
-int buoy_parse_x07(const struct buoy_chunks* b, struct bufr2tac_subset_state* s)
+int buoy_parse_x07(struct buoy_chunks* b, struct bufr2tac_subset_state* s)
 {
 
     if (s->a->mask & DESCRIPTOR_VALUE_MISSING) {
@@ -173,6 +173,15 @@ int buoy_parse_x07(const struct buoy_chunks* b, struct bufr2tac_subset_state* s)
             (s->layer)++;
         }
         s->deep = (int)(s->val + 0.5);
+        break;
+
+    case 70: // 0 07 070 Drogue depth
+        // ZdZdZd of group 9/ZdZdZd, length of the cable at which the drogue is attached, in metres.
+        // 0 m is not a drogue (ice drifters without drogue give it), see note 4 of FM 18
+        if (s->val >= 0.5 && s->val < 999.5) {
+            snprintf(b->s4.ZdZdZd, sizeof(b->s4.ZdZdZd), "%03d", (int)(s->val + 0.5));
+            b->mask |= BUOY_SEC4;
+        }
         break;
 
     default:

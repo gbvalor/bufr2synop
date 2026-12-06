@@ -1943,13 +1943,13 @@ int buoy_parse_x05(struct buoy_chunks* b, struct bufr2tac_subset_state* s);
 int buoy_parse_x06(struct buoy_chunks* b, struct bufr2tac_subset_state* s);
 
 /*!
-  \fn int buoy_parse_x07(const struct buoy_chunks *b, struct bufr2tac_subset_state *s)
+  \fn int buoy_parse_x07(struct buoy_chunks *b, struct bufr2tac_subset_state *s)
   \brief Parse BUFR class 07 descriptors (height, altitude, pressure) for BUOY
-  \param [in] b Pointer to buoy_chunks structure
+  \param [in,out] b Pointer to buoy_chunks structure
   \param [in,out] s Pointer to subset state
   \return 0 on success, 1 on error
 */
-int buoy_parse_x07(const struct buoy_chunks* b, struct bufr2tac_subset_state* s);
+int buoy_parse_x07(struct buoy_chunks* b, struct bufr2tac_subset_state* s);
 
 /*!
   \fn int buoy_parse_x08(const struct buoy_chunks *b, struct bufr2tac_subset_state *s)

@@ -187,6 +187,7 @@ transmitters terminal sensor data). (Code table 3363) */
   buoy given in the groups YYMMJ GGgg/ */
   char ViViViVi[6]; /*!< Information on the engineering status of the buoy. */
   char ZdZdZd[6]; /*!< Length of the cable at which the drogue is attached, in metres. */
+  char drogue_detached; /*!< 1 if the drogue is detached (0 22 060 = 0), then 9/ZdZdZd is not printed */
 };
 
 
