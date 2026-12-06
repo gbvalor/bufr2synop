@@ -491,17 +491,21 @@ int bufrdeco_tableB_compressed ( struct bufrdeco_compressed_ref *r, struct bufrd
 
   // copy the descriptor to reference member desc
   r->desc = d;
-  r->ref = tb->item[i].reference_ori; // copy the reference value from tableB, first from original
-  r->bits = tb->item[i].nbits + b->state.added_bit_length; // copy the bits from tableB
+  r->ref = tb->item[i].reference; // current reference value, it may have been changed by 2 03 YYY
+  r->bits = tb->item[i].nbits; // copy the bits from tableB
   r->escale = tb->item[i].scale; // copy the scale from Tableb
   memcpy ( r->name, tb->item[i].name, sizeof ( r->name ) ); // copy the name
   memcpy ( r->unit, tb->item[i].unit, sizeof ( r->unit ) ); // copy the unit name
 
-  // Add the added_scaled if not flag or code table
+  // Operators 2 01, 2 02 and 2 07 apply only if not CCITT IA5, flag or code table
   if ( strstr ( r->unit, "CODE TABLE" ) != r->unit &&  strstr ( r->unit,"FLAG" ) != r->unit &&
-       strstr ( r->unit, "Code table" ) != r->unit &&  strstr ( r->unit,"Flag" ) != r->unit )
+       strstr ( r->unit, "Code table" ) != r->unit &&  strstr ( r->unit,"Flag" ) != r->unit &&
+       strstr ( r->unit, "CCITT" ) == NULL )
     {
+      r->bits += b->state.added_bit_length;
       r->escale += b->state.added_scale;
+      if ( b->state.factor_reference > 1 )
+        r->ref *= b->state.factor_reference; // 2 07 YYY
     }
   r->bit0 = b->state.bit_offset; // Sets the reference offset to current state offset
   r->cref0[0] = '\0'; // default

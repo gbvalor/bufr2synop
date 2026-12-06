@@ -1,0 +1,70 @@
+#### SEC 0 INFO ###
+Bufr length:              86
+Bufr edition:              4
+
+#### SEC 1 INFO ###
+Sec1 length:              22
+Bufr master table:         0
+Centre:                   98
+Sub-Centre:                0
+Update sequence:           0
+Options:                   0
+Category:                  1
+Subcategory:             255
+Sub-category local:      110
+Master table version:     40
+Master table local:        0
+Year:                   2012
+Month:                    10
+Day:                      31
+Hour:                      0
+Minute:                    2
+Second:                    0
+Aditional space:           0
+Tables used: '/Users/gbv/repositorios/bufr2synop/share/BUFR_40_0_0_TableB_en.csv'
+             '/Users/gbv/repositorios/bufr2synop/share/BUFR_40_0_0_TableC_en.csv'
+             '/Users/gbv/repositorios/bufr2synop/share/BUFR_40_0_0_TableD_en.csv'
+
+#### SEC 3 INFO ###
+Sec3 length:              23
+Subsets:                   3
+Observed:                  1
+Compressed:                1
+Unexpanded descriptors     8
+    0:                      0 07 031
+    1:                      2 07 002
+    2:                      0 07 030
+    3:                      2 07 000
+    4:                      2 01 130
+    5:                      0 20 012
+    6:                      2 01 000
+    7:                      0 12 101
+
+#### SEC 4 INFO ###
+Sec4 length:              29
+
+0 07 031: Height of barometer above mean sea level (see Note 4)
+2 07 002: Increase scale, reference value and data width.
+0 07 030: Height of station ground above mean sea level (see Note 3)
+2 07 000: Increase scale, reference value and data width.
+2 01 130: Change data width 2 bits.
+0 20 012: Cloud type
+2 01 000: Change data width 0 bits.
+0 12 101: Temperature/air temperature
+
+     0: 007031 -> A=0, D=1, bits=17, ref=     -4000, escale=  1, bit0=         0, ref0=      4100, inc_bits= 8 Height of barometer above mean sea level (see Note 4) m
+     1: 007030 -> A=0, D=1, bits=24, ref=   -400000, escale=  3, bit0=        47, ref0=    396250, inc_bits=13 Height of station ground above mean sea level (see Note 3) m
+     2: 020012 -> A=0, D=1, bits= 6, ref=         0, escale=  0, bit0=       116, ref0=         6, inc_bits= 5 Cloud type Code table
+     3: 012101 -> A=0, D=1, bits=16, ref=         0, escale=  2, bit0=       143, ref0=     27315, inc_bits=11 Temperature/air temperature K
+    0:  0 07 031 Height of barometer above mean sea level (see Note 4)            m                                10.0  
+    1:  0 07 030 Height of station ground above mean sea level (see Note 3)       m                               1.250  
+    2:  0 20 012 Cloud type                                                       Code table                          6 Stratocumulus (Sc)   
+    3:  0 12 101 Temperature/air temperature                                      K                              273.15  
+    0:  0 07 031 Height of barometer above mean sea level (see Note 4)            m                                20.0  
+    1:  0 07 030 Height of station ground above mean sea level (see Note 3)       m                               2.500  
+    2:  0 20 012 Cloud type                                                       Code table                          8 Cumulus (Cu)   
+    3:  0 12 101 Temperature/air temperature                                      K                              280.00  
+    0:  0 07 031 Height of barometer above mean sea level (see Note 4)            m                                30.0  
+    1:  0 07 030 Height of station ground above mean sea level (see Note 3)       m                              -3.750  
+    2:  0 20 012 Cloud type                                                       Code table                         35 Stratocumulus other than stratocumulus cumulogenitus   
+    3:  0 12 101 Temperature/air temperature                                      K                              290.55  
