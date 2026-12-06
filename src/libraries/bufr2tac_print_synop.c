@@ -113,14 +113,13 @@ size_t print_synop_sec1 ( char **sec1, size_t lmax, struct synop_chunks *syn )
   char *c = *sec1;
   size_t used = 0;
 
+  // iRixhVV and Nddff are mandatory (FM 12, FM 13 and FM 14), so they are printed even when
+  // there are no other data of section 1, with '/' for the items not known
+  used += snprintf_append ( c, used, lmax, " %s%s%s%s", syn->s1.ir, syn->s1.ix, syn->s1.h, syn->s1.VV );
+  used += snprintf_append ( c, used, lmax, " %s%s%s", syn->s1.N, syn->s1.dd, syn->s1.ff );
+
   if ( syn->mask & SYNOP_SEC1 )
     {
-      // printf irixhVV
-      used += snprintf_append ( c, used, lmax, " %s%s%s%s", syn->s1.ir, syn->s1.ix, syn->s1.h, syn->s1.VV );
-
-
-      // printf Nddff
-      used += snprintf_append ( c, used, lmax, " %s%s%s", syn->s1.N, syn->s1.dd, syn->s1.ff );
       if ( strlen ( syn->s1.fff ) )
         {
           used += snprintf_append ( c, used, lmax, " 00%s", syn->s1.fff );

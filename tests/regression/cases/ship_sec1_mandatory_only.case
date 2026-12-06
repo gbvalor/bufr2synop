@@ -1,0 +1,6 @@
+# SHIP of a moored buoy with no data of section 1 (no wind, air temperature, humidity, visibility,
+# clouds or pressure): the mandatory groups iRixhVV and Nddff are printed anyway, with '/' for the
+# items not known (FM 13), before section 2 with the sea temperature and the waves.
+INPUT=20261204001322_ISMX00_KWBC_030000_BBB_3e03.bufr
+ARGS=""
+GOLDEN=ship_sec1_mandatory_only.tac
