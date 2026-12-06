@@ -393,6 +393,12 @@ size_t print_buoy_sec4 ( char **sec4, size_t lmax, const struct buoy_chunks *b )
           used += snprintf_append ( c, used, lmax, " 2%s%s%s/", b->s4.QN[0] ? b->s4.QN : "/",
                                     b->s4.QL[0] ? b->s4.QL : "/", b->s4.QA[0] ? b->s4.QA : "/" );
         }
+
+      // 5BtBtXtXt, only when the type of drogue is known
+      if ( b->s4.XtXt[0] )
+        {
+          used += snprintf_append ( c, used, lmax, " 5%s%s", b->s4.BtBt[0] ? b->s4.BtBt : "//", b->s4.XtXt );
+        }
     }
 
   *sec4 = c + used;

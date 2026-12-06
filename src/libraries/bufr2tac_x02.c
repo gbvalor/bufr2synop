@@ -109,6 +109,22 @@ int buoy_parse_x02(struct buoy_chunks* b, struct bufr2tac_subset_state* s)
         wind_instrument_to_iw(b->s0.iw, sizeof(b->s0.iw), s->ival);
         break;
 
+    case 34: // 0 02 034 . Drogue type
+        // XtXt of group 5BtBtXtXt, code table 4780 has the same figures, 6-30 are reserved
+        if (s->ival >= 0 && s->ival <= 5) {
+            snprintf(b->s4.XtXt, sizeof(b->s4.XtXt), "%02d", s->ival);
+            b->mask |= BUOY_SEC4; // the group is printed only with the type of drogue
+        }
+        break;
+
+    case 149: // 0 02 149 . Type of data buoy
+        // BtBt of group 5BtBtXtXt. The figures of BUFR without a figure in code table 0370 are not coded
+        if ((s->ival >= 0 && s->ival <= 4) || (s->ival >= 8 && s->ival <= 12) || (s->ival >= 16 && s->ival <= 22)
+            || (s->ival >= 24 && s->ival <= 26)) {
+            snprintf(b->s4.BtBt, sizeof(b->s4.BtBt), "%02d", s->ival);
+        }
+        break;
+
     case 31: // 0 02 031 . Duration and time of current measurement
         if (b->s3.k3[0] == 0 && s->ival < 10) {
             snprintf(caux, sizeof(caux), "%d", s->ival);
