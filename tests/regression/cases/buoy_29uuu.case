@@ -1,0 +1,5 @@
+# BUOY section 1: relative humidity (0 13 003) without dew point gives the group 29UUU,
+# as in SYNOP (Regulation 12.2.3.3.1).
+INPUT=20261204140754_IOBE00_KWBC_041406_BBB_547e.bufr
+ARGS=""
+GOLDEN=buoy_29uuu.tac

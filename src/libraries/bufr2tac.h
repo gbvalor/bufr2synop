@@ -1978,13 +1978,13 @@ int buoy_parse_x11(struct buoy_chunks* b, struct bufr2tac_subset_state* s);
 int buoy_parse_x12(struct buoy_chunks* b, struct bufr2tac_subset_state* s);
 
 /*!
-  \fn int buoy_parse_x13(const struct buoy_chunks *b, struct bufr2tac_subset_state *s)
+  \fn int buoy_parse_x13(struct buoy_chunks *b, struct bufr2tac_subset_state *s)
   \brief Parse BUFR class 13 descriptors (humidity and moisture) for BUOY
-  \param [in] b Pointer to buoy_chunks structure
+  \param [in,out] b Pointer to buoy_chunks structure
   \param [in,out] s Pointer to subset state
   \return 0 on success, 1 on error
 */
-int buoy_parse_x13(const struct buoy_chunks* b, struct bufr2tac_subset_state* s);
+int buoy_parse_x13(struct buoy_chunks* b, struct bufr2tac_subset_state* s);
 
 /*!
   \fn int buoy_parse_x14(const struct buoy_chunks *b, struct bufr2tac_subset_state *s)

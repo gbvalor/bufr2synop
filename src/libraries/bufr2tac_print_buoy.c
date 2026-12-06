@@ -167,10 +167,14 @@ size_t print_buoy_sec1 ( char **sec1, size_t lmax, struct buoy_chunks *b )
           used += snprintf_append ( c, used, lmax, " 1%s%s", b->s1.sn1, b->s1.TTT );
         }
 
-      // 2snTdTdTd
+      // 2snTdTdTd or 29UUU, as in SYNOP (Regulation 12.2.3.3.1)
       if ( b->s1.TdTdTd[0] )
         {
           used += snprintf_append ( c, used, lmax, " 2%s%s", b->s1.sn2, b->s1.TdTdTd );
+        }
+      else if ( b->s1.UUU[0] )
+        {
+          used += snprintf_append ( c, used, lmax, " 29%s", b->s1.UUU );
         }
 
       // 3PoPoPoPo
