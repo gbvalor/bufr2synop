@@ -21,9 +21,9 @@ Hour:                      0
 Minute:                    0
 Second:                    0
 Aditional space:           0
-Tables used: '/Users/gbv/repositorios/bufr2synop/share/BUFR_40_0_0_TableB_en.csv'
-             '/Users/gbv/repositorios/bufr2synop/share/BUFR_40_0_0_TableC_en.csv'
-             '/Users/gbv/repositorios/bufr2synop/share/BUFR_40_0_0_TableD_en.csv'
+Tables used: 'TABLES/BUFR_40_0_0_TableB_en.csv'
+             'TABLES/BUFR_40_0_0_TableC_en.csv'
+             'TABLES/BUFR_40_0_0_TableD_en.csv'
 
 #### SEC 3 INFO ###
 Sec3 length:              19
