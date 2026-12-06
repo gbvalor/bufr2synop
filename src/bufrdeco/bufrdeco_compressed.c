@@ -1295,9 +1295,7 @@ int bufr_decode_subset_data_compressed ( struct bufrdeco_subset_sequence_data *s
             }
         }
     }
-
-  if ( b->mask & BUFRDECO_OUTPUT_JSON_SUBSET_DATA )
-    bufrdeco_print_json_subset_data ( b );
+  // json output, if asked, is printed by bufrdeco_decode_data_subset()
   return 0;
 }
 

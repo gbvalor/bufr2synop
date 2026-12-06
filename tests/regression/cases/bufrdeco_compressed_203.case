@@ -1,0 +1,6 @@
+# bufrdeco, compressed data (3 subsets) with a new reference value for 0 07 030 (2 03 014),
+# heights -790.0, -700.5 and -600.0 m, and 2 03 000 back to the table B reference for 0 07 031
+# (10, 20 and 30 m). Built by hand, the new reference with R0 and NBINC as any compressed value.
+INPUT=compressed_203.bufr
+ARGS="-n -V"
+GOLDEN=bufrdeco_compressed_203.txt

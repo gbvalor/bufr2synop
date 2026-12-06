@@ -76,11 +76,13 @@ int read_args ( int _argc, char * _argv[] )
   PRINT_JSON_SEC2 = 0;
   PRINT_JSON_SEC3 = 0;
   PRINT_JSON_EXPANDED_TREE = 0;
+  FIRST_SUBSET = 0;
+  LAST_SUBSET = -1; // all subsets
 
   /*
      Read input options
   */
-  while ( ( iopt = getopt ( _argc, _argv, "hi:JXT01234" ) ) !=-1 )
+  while ( ( iopt = getopt ( _argc, _argv, "hi:JS:XT01234" ) ) !=-1 )
     switch ( iopt )
       {
       case 'X':
@@ -249,8 +251,13 @@ int main ( int argc, char *argv[] )
       exit ( EXIT_FAILURE );
     }
 
+  if ( LAST_SUBSET < 0 || last_subset >= BUFR.sec3.subsets )
+    last_subset = BUFR.sec3.subsets - 1; // up to the last subset
   if ( last_subset < first_subset )
-    last_subset = BUFR.sec3.subsets - 1;
+    {
+      fprintf ( BUFR.err, "Error, last subset to parse is lower than the first one\n" );
+      exit ( EXIT_FAILURE );
+    }
 
 
   for ( subset = first_subset; subset <= last_subset ; subset++ )

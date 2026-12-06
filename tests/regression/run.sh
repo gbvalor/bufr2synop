@@ -140,6 +140,8 @@ for case_file in "${case_files[@]}"; do
     # (e.g. "-p 0"), and this avoids bash-3.2's "unbound variable" trap on
     # empty arrays under `set -u` (macOS ships bash 3.2 as /bin/bash).
     ( cd "$REPO_ROOT" && "$BUFRTOTAC" -i "$rel_input" -t "$TABLES_DIR" $ARGS ) > "$tmp_out" 2> "$tmp_err"
+    # the tables path (printed with -V) depends on the machine
+    sed "s#${TABLES_DIR}#TABLES/#g" "$tmp_out" > "$tmp_diff" && cat "$tmp_diff" > "$tmp_out"
 
     if [ "$MODE" = "record" ]; then
         cp "$tmp_out" "$golden"

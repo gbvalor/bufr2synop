@@ -1,0 +1,6 @@
+# bufrdeco, compressed data (3 subsets) with operator 2 07 002 on 0 07 030 and 2 01 130 on a code
+# table (0 20 012), which keeps its width. Encoded with ecCodes; values 1.25, 2.5 and -3.75 m,
+# cloud types 6, 8 and 35, and temperatures 273.15, 280.00 and 290.55 K.
+INPUT=compressed_207_201.bufr
+ARGS="-n -V"
+GOLDEN=bufrdeco_compressed_207_201.txt

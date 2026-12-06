@@ -302,6 +302,21 @@ int bufr_read_tableB ( struct bufrdeco *b )
 
 
 /*!
+  \fn void bufr_restore_original_tableB_references ( struct bufr_tableB *tb )
+  \brief Restores the original table B reference values, changed by operator 2 03 YYY
+  \param [in,out] tb Pointer to struct \ref bufr_tableB where are stored all table B data
+*/
+void bufr_restore_original_tableB_references ( struct bufr_tableB *tb )
+{
+  buf_t i;
+
+  for ( i = 0; i < tb->nlines; i++ )
+    {
+      tb->item[i].reference = tb->item[i].reference_ori;
+    }
+}
+
+/*!
   \fn int bufr_restore_original_tableB_item ( struct bufr_tableB *tb, struct bufrdeco *b, uint8_t mode, const char *key )
   \brief Restores the original table B parameters for a BUFR descriptor
   \param [in,out] tb Pointer to struct \ref bufr_tableB where are stored all table B data
@@ -491,17 +506,21 @@ int bufrdeco_tableB_compressed ( struct bufrdeco_compressed_ref *r, struct bufrd
 
   // copy the descriptor to reference member desc
   r->desc = d;
-  r->ref = tb->item[i].reference_ori; // copy the reference value from tableB, first from original
-  r->bits = tb->item[i].nbits + b->state.added_bit_length; // copy the bits from tableB
+  r->ref = tb->item[i].reference; // current reference value, it may have been changed by 2 03 YYY
+  r->bits = tb->item[i].nbits; // copy the bits from tableB
   r->escale = tb->item[i].scale; // copy the scale from Tableb
   memcpy ( r->name, tb->item[i].name, sizeof ( r->name ) ); // copy the name
   memcpy ( r->unit, tb->item[i].unit, sizeof ( r->unit ) ); // copy the unit name
 
-  // Add the added_scaled if not flag or code table
+  // Operators 2 01, 2 02 and 2 07 apply only if not CCITT IA5, flag or code table
   if ( strstr ( r->unit, "CODE TABLE" ) != r->unit &&  strstr ( r->unit,"FLAG" ) != r->unit &&
-       strstr ( r->unit, "Code table" ) != r->unit &&  strstr ( r->unit,"Flag" ) != r->unit )
+       strstr ( r->unit, "Code table" ) != r->unit &&  strstr ( r->unit,"Flag" ) != r->unit &&
+       strstr ( r->unit, "CCITT" ) == NULL )
     {
+      r->bits += b->state.added_bit_length;
       r->escale += b->state.added_scale;
+      if ( b->state.factor_reference > 1 )
+        r->ref *= b->state.factor_reference; // 2 07 YYY
     }
   r->bit0 = b->state.bit_offset; // Sets the reference offset to current state offset
   r->cref0[0] = '\0'; // default
@@ -742,18 +761,8 @@ int bufrdeco_tableB_val ( struct bufr_atom_data *a, struct bufrdeco *b, const st
     }
 
   // is a numeric field, i.e, a data value, a flag code or a code
-  // Set associated bits
-  if ( b->state.assoc_bits &&
-       a->desc.x != 31 &&  // Data description qualifier has not associated bits itself
-       get_bits_as_uint32_t ( &a->associated, &has_data, &b->sec4.raw[4], & ( b->state.bit_offset ), b->state.assoc_bits ) == 0 )
-    {
-      snprintf ( b->error, sizeof ( b->error ), "%s(): Cannot get associated bits from '%s'\n", __func__, d->c );
-      return 1;
-    }
-  else
-    {
-      a->associated = MISSING_INTEGER;
-    }
+  // associated fields (2 04 YYY) are read with mode != 0
+  a->associated = MISSING_INTEGER;
 
   if ( strstr ( a->unit, "CODE TABLE" ) != a->unit &&  strstr ( a->unit,"FLAG" ) != a->unit &&
        strstr ( a->unit, "Code table" ) != a->unit &&  strstr ( a->unit,"Flag" ) != a->unit )
