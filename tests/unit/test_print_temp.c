@@ -223,10 +223,25 @@ static void test_parse_temp_raw_data_surface_in_part_b(void)
   CHECK_STR(t.b.s6.wd[0].nini, "00", "surface wind is 00");
 }
 
+/*
+ * Without surface level the groups 99PoPoPo ToToTaoDoDo dodofofofo are kept
+ * with solidi, not printed empty.
+ */
+static void test_a_sec2_without_surface(void)
+{
+  static char buf[256];
+  char *c = buf;
+
+  memset(&t, 0, sizeof(t));
+  buf[0] = '\0';
+  print_temp_a_sec2(&c, sizeof(buf), &t);
+  CHECK(strncmp(buf, " 99/// ///// /////", 18) == 0, "99/// ///// /////");
+}
 
 int main(void)
 {
   test_parse_temp_raw_data_surface_in_part_b();
+  test_a_sec2_without_surface();
   test_parse_temp_raw_data_part_b_nini();
   test_parse_temp_raw_data_array_limits();
   test_temp_std_pressure();

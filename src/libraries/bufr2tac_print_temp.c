@@ -244,9 +244,11 @@ size_t print_temp_a_sec2 ( char **sec2, size_t lmax, const struct temp_chunks *t
   char *c = *sec2;
 
   //Surface level
-  used += snprintf_append ( c, used, lmax, " 99%s", t->a.s2.lev0.PnPnPn );
-  used += snprintf_append ( c, used, lmax, " %s%s", t->a.s2.lev0.TnTnTan, t->a.s2.lev0.DnDn );
-  used += snprintf_append ( c, used, lmax, " %s", t->a.s2.lev0.dndnfnfnfn );
+  // without surface level the groups are kept, with solidi
+  used += snprintf_append ( c, used, lmax, " 99%s", t->a.s2.lev0.PnPnPn[0] ? t->a.s2.lev0.PnPnPn : "///" );
+  used += snprintf_append ( c, used, lmax, " %s%s", t->a.s2.lev0.TnTnTan[0] ? t->a.s2.lev0.TnTnTan : "///",
+                            t->a.s2.lev0.DnDn[0] ? t->a.s2.lev0.DnDn : "//" );
+  used += snprintf_append ( c, used, lmax, " %s", t->a.s2.lev0.dndnfnfnfn[0] ? t->a.s2.lev0.dndnfnfnfn : "/////" );
 
   nw = temp_std_levels_with_wind ( t->a.s2.std, t->a.s2.n, t->a.s1.id[0] );
   for ( i = 0; i < t->a.s2.n ; i++ )
