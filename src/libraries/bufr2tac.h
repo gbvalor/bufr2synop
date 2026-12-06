@@ -344,6 +344,8 @@ struct bufr2tac_subset_state {
     int SnSn; /*!< Latest int value of Synop suplementary information */
     int tw1w2; /*!< Period for synop w1w2 (seconds) */
     double ship_speed; /*!< Speed of motion of the ship (m/s), 0 01 013 */
+    int sst_method; /*!< Method of sea temperature measurement (0 02 038) + 1, 0 if not known */
+    int wet_bulb_method; /*!< Method of wet-bulb temperature measurement (0 02 039) + 1, 0 if not known */
     struct temp_raw_data* r; /*!< pointer to a struct where to set the data from a temp profile being parsed */
     struct temp_raw_wind_shear_data* w; /*!< pointer to a struct where to set the data from a temp profile being parsed */
 };
@@ -1015,6 +1017,24 @@ char* percent_to_okta(char* target, size_t lmax, double perc);
   \return 1 if valid, 0 otherwise
 */
 int precipitation_is_valid(double r);
+
+/*!
+  \fn int sea_temperature_method_to_ss(int sign, int method)
+  \brief Returns ss (code table 3850) from the sign and the method of sea temperature measurement (0 02 038)
+  \param [in] sign 0 if the temperature is positive or 0, 1 if negative
+  \param [in] method The value of 0 02 038, or -1 if not known
+  \return The figure of ss
+*/
+int sea_temperature_method_to_ss(int sign, int method);
+
+/*!
+  \fn int wet_bulb_method_to_sw(int sign, int method)
+  \brief Returns sw (code table 3855) from the sign and the method of wet-bulb temperature measurement (0 02 039)
+  \param [in] sign 0 if the temperature is positive or 0, 1 if negative
+  \param [in] method The value of 0 02 039, or -1 if not known
+  \return The figure of sw
+*/
+int wet_bulb_method_to_sw(int sign, int method);
 
 /*!
   \fn size_t snprintf_append(char* buf, size_t used, size_t lmax, const char* fmt, ...)

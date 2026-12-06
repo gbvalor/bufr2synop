@@ -48,6 +48,47 @@ char * wind_instrument_to_iw ( char *iw, size_t lmax, int flags )
 }
 
 /*!
+  \fn int sea_temperature_method_to_ss ( int sign, int method )
+  \brief Returns ss (code table 3850) from the sign and the method of sea temperature measurement (0 02 038)
+  \param [in] sign 0 if the temperature is positive or 0, 1 if negative
+  \param [in] method The value of 0 02 038, or -1 if not known
+  \return The figure of ss
+
+  Intake (0), bucket (1) and hull contact sensor (2) have their own figures, the other methods are "other".
+  If the method is not known, intake is assumed.
+*/
+int sea_temperature_method_to_ss ( int sign, int method )
+{
+  if ( method == 1 )
+    return 2 + sign; // bucket
+  if ( method == 2 )
+    return 4 + sign; // hull contact sensor
+  if ( method >= 3 && method <= 14 )
+    return 6 + sign; // other
+  return sign; // intake, or not known
+}
+
+/*!
+  \fn int wet_bulb_method_to_sw ( int sign, int method )
+  \brief Returns sw (code table 3855) from the sign and the method of wet-bulb temperature measurement (0 02 039)
+  \param [in] sign 0 if the temperature is positive or 0, 1 if negative
+  \param [in] method The value of 0 02 039, or -1 if not known
+  \return The figure of sw
+
+  If the method is not known, a measured wet-bulb temperature is assumed.
+*/
+int wet_bulb_method_to_sw ( int sign, int method )
+{
+  if ( method == 1 )
+    return 2; // iced bulb, measured
+  if ( method == 2 )
+    return 5 + sign; // computed
+  if ( method == 3 )
+    return 7; // iced bulb, computed
+  return sign; // measured, or not known
+}
+
+/*!
   \fn int syn_parse_x02 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
   \brief Parse a expanded descriptor with X = 02 (Instrumentation and station type)
   \param [in,out] syn Pointer to a struct \ref synop_chunks where to set the results
@@ -76,6 +117,16 @@ int syn_parse_x02(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
           strcpy ( syn->s0.iw, "4" );
         else
           strcpy ( syn->s0.iw, "1" );*/
+        break;
+    case 38: // 0 02 038 . Method of water temperature and/or salinity measurement
+        // ss is set at the end, when the sign of the sea temperature is known. The first one is of the sea surface
+        if ((s->a->mask & DESCRIPTOR_VALUE_MISSING) == 0 && s->sst_method == 0)
+            s->sst_method = s->ival + 1;
+        break;
+    case 39: // 0 02 039 . Method of wet-bulb temperature measurement
+        // sw is set at the end, when the sign of the wet-bulb temperature is known
+        if ((s->a->mask & DESCRIPTOR_VALUE_MISSING) == 0 && s->wet_bulb_method == 0)
+            s->wet_bulb_method = s->ival + 1;
         break;
     default:
         if ((s->a->mask & DESCRIPTOR_VALUE_MISSING) == 0)

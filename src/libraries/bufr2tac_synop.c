@@ -295,6 +295,15 @@ int parse_subset_as_synop(struct metreport* m, struct bufr2tac_subset_state* s, 
     }
 
     /****** Second pass. Global results and consistence analysis ************/
+    // ss and sw say the sign and the method of measurement (code tables 3850 and 3855). Until now they
+    // have only the sign
+    if (syn->s2.ss[0] == '0' || syn->s2.ss[0] == '1') {
+        syn->s2.ss[0] = '0' + sea_temperature_method_to_ss(syn->s2.ss[0] - '0', s->sst_method - 1);
+    }
+    if (syn->s2.sw[0] == '0' || syn->s2.sw[0] == '1') {
+        syn->s2.sw[0] = '0' + wet_bulb_method_to_sw(syn->s2.sw[0] - '0', s->wet_bulb_method - 1);
+    }
+
     // set ir. It only tells where the groups 6RRRtR are (code table 1819), 7R24R24R24R24 does not count
     if (syn->s1.RRR[0] == 0 && syn->s3.RRR[0] == 0) {
         // no prec data case
