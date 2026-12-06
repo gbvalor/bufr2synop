@@ -149,50 +149,50 @@ size_t print_temp_a_sec1 ( char **sec1, size_t lmax, const struct temp_chunks *t
   size_t used = 0;
   char *c = *sec1;
 
-  used += snprintf ( c + used, lmax - used, "%s", t->t.datime );
+  used += snprintf_append ( c, used, lmax, "%s", t->t.datime );
 
-  used += snprintf ( c + used, lmax - used, " %s%s", t->a.s1.MiMi, t->a.s1.MjMj );
+  used += snprintf_append ( c, used, lmax, " %s%s", t->a.s1.MiMi, t->a.s1.MjMj );
 
   if ( t->a.s1.D_D[0] && t->a.s1.II[0] == 0 )
     {
-      used += snprintf ( c + used, lmax - used, " %s", t->a.s1.D_D );
+      used += snprintf_append ( c, used, lmax, " %s", t->a.s1.D_D );
     }
 
-  used += snprintf ( c + used, lmax - used, " %s%s", t->a.s1.YYGG, t->a.s1.id );
+  used += snprintf_append ( c, used, lmax, " %s%s", t->a.s1.YYGG, t->a.s1.id );
 
   // print IIiii
   if ( t->a.s1.II[0] )
     {
-      used += snprintf ( c + used, lmax - used, " %s%s", t->a.s1.II, t->a.s1.iii );
+      used += snprintf_append ( c, used, lmax, " %s%s", t->a.s1.II, t->a.s1.iii );
     }
   else
     {
       if ( t->a.s1.LaLaLa[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 99%s", t->a.s1.LaLaLa );
+          used += snprintf_append ( c, used, lmax, " 99%s", t->a.s1.LaLaLa );
         }
       else
         {
-          used += snprintf ( c + used, lmax - used, " 99///" );
+          used += snprintf_append ( c, used, lmax, " 99///" );
         }
 
       if ( t->a.s1.Qc[0] && t->a.s1.LoLoLoLo[0] )
         {
-          used += snprintf ( c + used, lmax - used, " %s%s", t->a.s1.Qc, t->a.s1.LoLoLoLo );
+          used += snprintf_append ( c, used, lmax, " %s%s", t->a.s1.Qc, t->a.s1.LoLoLoLo );
         }
       else
         {
-          used += snprintf ( c + used, lmax - used, " /////" );
+          used += snprintf_append ( c, used, lmax, " /////" );
         }
 
       if ( t->a.s1.MMM[0] && t->a.s1.Ula[0] && t->a.s1.Ulo[0] )
         {
-          used += snprintf ( c + used, lmax - used, " %s%s%s", t->a.s1.MMM, t->a.s1.Ula, t->a.s1.Ulo );
+          used += snprintf_append ( c, used, lmax, " %s%s%s", t->a.s1.MMM, t->a.s1.Ula, t->a.s1.Ulo );
         }
 
       if ( t->a.s1.h0h0h0h0[0] )
         {
-          used += snprintf ( c + used, lmax - used, " %s%s", t->a.s1.h0h0h0h0, t->a.s1.im );
+          used += snprintf_append ( c, used, lmax, " %s%s", t->a.s1.h0h0h0h0, t->a.s1.im );
         }
     }
 
@@ -244,18 +244,18 @@ size_t print_temp_a_sec2 ( char **sec2, size_t lmax, const struct temp_chunks *t
   char *c = *sec2;
 
   //Surface level
-  used += snprintf ( c + used, lmax - used, " 99%s", t->a.s2.lev0.PnPnPn );
-  used += snprintf ( c + used, lmax - used, " %s%s", t->a.s2.lev0.TnTnTan, t->a.s2.lev0.DnDn );
-  used += snprintf ( c + used, lmax - used, " %s", t->a.s2.lev0.dndnfnfnfn );
+  used += snprintf_append ( c, used, lmax, " 99%s", t->a.s2.lev0.PnPnPn );
+  used += snprintf_append ( c, used, lmax, " %s%s", t->a.s2.lev0.TnTnTan, t->a.s2.lev0.DnDn );
+  used += snprintf_append ( c, used, lmax, " %s", t->a.s2.lev0.dndnfnfnfn );
 
   nw = temp_std_levels_with_wind ( t->a.s2.std, t->a.s2.n, t->a.s1.id[0] );
   for ( i = 0; i < t->a.s2.n ; i++ )
     {
-      used += snprintf ( c + used, lmax - used, " %s%s", t->a.s2.std[i].PnPn, t->a.s2.std[i].hnhnhn );
-      used += snprintf ( c + used, lmax - used, " %s%s", t->a.s2.std[i].TnTnTan, t->a.s2.std[i].DnDn );
+      used += snprintf_append ( c, used, lmax, " %s%s", t->a.s2.std[i].PnPn, t->a.s2.std[i].hnhnhn );
+      used += snprintf_append ( c, used, lmax, " %s%s", t->a.s2.std[i].TnTnTan, t->a.s2.std[i].DnDn );
       // No wind group above the last standard level given by Id (Regulation 35.2.2.3 (b))
       if ( i < nw )
-        used += snprintf ( c + used, lmax - used, " %s", t->a.s2.std[i].dndnfnfnfn );
+        used += snprintf_append ( c, used, lmax, " %s", t->a.s2.std[i].dndnfnfnfn );
     }
 
   *sec2 = c + used;
@@ -278,15 +278,15 @@ size_t print_temp_a_sec3 ( char **sec3, size_t lmax, const struct temp_chunks *t
 
   if ( t->a.s3.n == 0 )
     {
-      used += snprintf ( c + used, lmax - used, " 88999" );
+      used += snprintf_append ( c, used, lmax, " 88999" );
     }
   else
     {
       for ( size_t i = 0; i < t->a.s3.n ; i++ )
         {
-          used += snprintf ( c + used, lmax - used, " 88%s", t->a.s3.trop[i].PnPnPn );
-          used += snprintf ( c + used, lmax - used, " %s%s", t->a.s3.trop[i].TnTnTan, t->a.s3.trop[i].DnDn );
-          used += snprintf ( c + used, lmax - used, " %s", t->a.s3.trop[i].dndnfnfnfn );
+          used += snprintf_append ( c, used, lmax, " 88%s", t->a.s3.trop[i].PnPnPn );
+          used += snprintf_append ( c, used, lmax, " %s%s", t->a.s3.trop[i].TnTnTan, t->a.s3.trop[i].DnDn );
+          used += snprintf_append ( c, used, lmax, " %s", t->a.s3.trop[i].dndnfnfnfn );
         }
     }
 
@@ -311,7 +311,7 @@ size_t print_temp_a_sec4 ( char **sec4, size_t lmax, const struct temp_chunks *t
 
   if ( t->a.s4.n == 0 )
     {
-      used += snprintf ( c + used, lmax - used, " 77999" );
+      used += snprintf_append ( c, used, lmax, " 77999" );
     }
   else
     {
@@ -319,17 +319,17 @@ size_t print_temp_a_sec4 ( char **sec4, size_t lmax, const struct temp_chunks *t
         {
           if ( t->a.s4.windx[i].no_last_wind )
             {
-              used += snprintf ( c + used, lmax - used, " 77%s", t->a.s4.windx[i].PmPmPm );
+              used += snprintf_append ( c, used, lmax, " 77%s", t->a.s4.windx[i].PmPmPm );
             }
           else
             {
-              used += snprintf ( c + used, lmax - used, " 66%s", t->a.s4.windx[i].PmPmPm );
+              used += snprintf_append ( c, used, lmax, " 66%s", t->a.s4.windx[i].PmPmPm );
             }
-          used += snprintf ( c + used, lmax - used, " %s", t->a.s4.windx[i].dmdmfmfmfm );
+          used += snprintf_append ( c, used, lmax, " %s", t->a.s4.windx[i].dmdmfmfmfm );
 
           if ( t->a.s4.windx[i].vbvb[0] && t->a.s4.windx[i].vava[0] )
             {
-              used += snprintf ( c + used, lmax - used, " 4%s%s", t->a.s4.windx[i].vbvb, t->a.s4.windx[i].vava );
+              used += snprintf_append ( c, used, lmax, " 4%s%s", t->a.s4.windx[i].vbvb, t->a.s4.windx[i].vava );
             }
         }
     }
@@ -353,13 +353,13 @@ size_t print_temp_a_sec7 ( char **sec7, size_t lmax, const struct temp_chunks *t
   size_t used = 0;
   char *c = *sec7;
 
-  used += snprintf ( c + used, lmax - used, " 31313" );
-  used += snprintf ( c + used, lmax - used, " %s%s%s", t->a.s7.sr, t->a.s7.rara, t->a.s7.sasa );
-  used += snprintf ( c + used, lmax - used, " 8%s%s", t->a.s7.GG, t->a.s7.gg );
+  used += snprintf_append ( c, used, lmax, " 31313" );
+  used += snprintf_append ( c, used, lmax, " %s%s%s", t->a.s7.sr, t->a.s7.rara, t->a.s7.sasa );
+  used += snprintf_append ( c, used, lmax, " 8%s%s", t->a.s7.GG, t->a.s7.gg );
 
   if ( t->a.s7.TwTwTw[0] )
     {
-      used += snprintf ( c + used, lmax - used, " 9%s%s", t->a.s7.sn, t->a.s7.TwTwTw );
+      used += snprintf_append ( c, used, lmax, " 9%s%s", t->a.s7.sn, t->a.s7.TwTwTw );
     }
 
   *sec7 = c + used;
@@ -420,50 +420,50 @@ size_t print_temp_b_sec1 ( char **sec1, size_t lmax, const struct temp_chunks *t
   size_t used = 0;
   char *c = *sec1;
 
-  used += snprintf ( c + used, lmax - used, "%s", t->t.datime );
+  used += snprintf_append ( c, used, lmax, "%s", t->t.datime );
 
-  used += snprintf ( c + used, lmax - used, " %s%s", t->b.s1.MiMi, t->b.s1.MjMj );
+  used += snprintf_append ( c, used, lmax, " %s%s", t->b.s1.MiMi, t->b.s1.MjMj );
 
   if ( t->b.s1.D_D[0] && t->a.s1.II[0] == 0 )
     {
-      used += snprintf ( c + used, lmax - used, " %s", t->b.s1.D_D );
+      used += snprintf_append ( c, used, lmax, " %s", t->b.s1.D_D );
     }
 
-  used += snprintf ( c + used, lmax - used, " %s%s", t->b.s1.YYGG, t->b.s1.a4 );
+  used += snprintf_append ( c, used, lmax, " %s%s", t->b.s1.YYGG, t->b.s1.a4 );
 
   // print IIiii
   if ( t->b.s1.II[0] )
     {
-      used += snprintf ( c + used, lmax - used, " %s%s", t->b.s1.II, t->b.s1.iii );
+      used += snprintf_append ( c, used, lmax, " %s%s", t->b.s1.II, t->b.s1.iii );
     }
   else
     {
       if ( t->b.s1.LaLaLa[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 99%s", t->b.s1.LaLaLa );
+          used += snprintf_append ( c, used, lmax, " 99%s", t->b.s1.LaLaLa );
         }
       else
         {
-          used += snprintf ( c + used, lmax - used, " 99///" );
+          used += snprintf_append ( c, used, lmax, " 99///" );
         }
 
       if ( t->b.s1.Qc[0] && t->b.s1.LoLoLoLo[0] )
         {
-          used += snprintf ( c + used, lmax - used, " %s%s", t->b.s1.Qc, t->b.s1.LoLoLoLo );
+          used += snprintf_append ( c, used, lmax, " %s%s", t->b.s1.Qc, t->b.s1.LoLoLoLo );
         }
       else
         {
-          used += snprintf ( c + used, lmax - used, " /////" );
+          used += snprintf_append ( c, used, lmax, " /////" );
         }
 
       if ( t->b.s1.MMM[0] && t->b.s1.Ula[0] && t->b.s1.Ulo[0] )
         {
-          used += snprintf ( c + used, lmax - used, " %s%s%s", t->b.s1.MMM, t->b.s1.Ula, t->b.s1.Ulo );
+          used += snprintf_append ( c, used, lmax, " %s%s%s", t->b.s1.MMM, t->b.s1.Ula, t->b.s1.Ulo );
         }
 
       if ( t->b.s1.h0h0h0h0[0] )
         {
-          used += snprintf ( c + used, lmax - used, " %s%s", t->b.s1.h0h0h0h0, t->b.s1.im );
+          used += snprintf_append ( c, used, lmax, " %s%s", t->b.s1.h0h0h0h0, t->b.s1.im );
         }
     }
 
@@ -488,8 +488,8 @@ size_t print_temp_b_sec5 ( char **sec5, size_t lmax, const struct temp_chunks *t
 
   for ( i = 0; i < t->b.s5.n && i < TEMP_NMAX_POINTS ; i++ )
     {
-      used += snprintf ( c + used, lmax - used, " %s%s", t->b.s5.th[i].nini, t->b.s5.th[i].PnPnPn );
-      used += snprintf ( c + used, lmax - used, " %s%s", t->b.s5.th[i].TnTnTan, t->b.s5.th[i].DnDn );
+      used += snprintf_append ( c, used, lmax, " %s%s", t->b.s5.th[i].nini, t->b.s5.th[i].PnPnPn );
+      used += snprintf_append ( c, used, lmax, " %s%s", t->b.s5.th[i].TnTnTan, t->b.s5.th[i].DnDn );
     }
 
   *sec5 = c + used;
@@ -511,12 +511,12 @@ size_t print_temp_b_sec6 ( char **sec6, size_t lmax, const struct temp_chunks *t
   size_t used = 0;
   char *c = *sec6;
 
-  used += snprintf ( c + used, lmax - used, " 21212" );
+  used += snprintf_append ( c, used, lmax, " 21212" );
 
   for ( i = 0; i < t->b.s6.n && i < TEMP_NMAX_POINTS ; i++ )
     {
-      used += snprintf ( c + used, lmax - used, " %s%s", t->b.s6.wd[i].nini, t->b.s6.wd[i].PnPnPn );
-      used += snprintf ( c + used, lmax - used, " %s", t->b.s6.wd[i].dndnfnfnfn );
+      used += snprintf_append ( c, used, lmax, " %s%s", t->b.s6.wd[i].nini, t->b.s6.wd[i].PnPnPn );
+      used += snprintf_append ( c, used, lmax, " %s", t->b.s6.wd[i].dndnfnfnfn );
     }
 
   *sec6 = c + used;
@@ -537,13 +537,13 @@ size_t print_temp_b_sec7 ( char **sec7, size_t lmax, const struct temp_chunks *t
   size_t used = 0;
   char *c = *sec7;
 
-  used += snprintf ( c + used, lmax - used, " 31313" );
-  used += snprintf ( c + used, lmax - used, " %s%s%s", t->b.s7.sr, t->b.s7.rara, t->b.s7.sasa );
-  used += snprintf ( c + used, lmax - used, " 8%s%s", t->b.s7.GG, t->b.s7.gg );
+  used += snprintf_append ( c, used, lmax, " 31313" );
+  used += snprintf_append ( c, used, lmax, " %s%s%s", t->b.s7.sr, t->b.s7.rara, t->b.s7.sasa );
+  used += snprintf_append ( c, used, lmax, " 8%s%s", t->b.s7.GG, t->b.s7.gg );
 
   if ( t->b.s7.TwTwTw[0] )
     {
-      used += snprintf ( c + used, lmax - used, " 9%s%s", t->b.s7.sn, t->b.s7.TwTwTw );
+      used += snprintf_append ( c, used, lmax, " 9%s%s", t->b.s7.sn, t->b.s7.TwTwTw );
     }
 
   *sec7 = c + used;
@@ -566,46 +566,46 @@ size_t print_temp_b_sec8 ( char **sec8, size_t lmax, const struct temp_chunks *t
 
   if ( t->b.s8.h[0] )
     {
-      used += snprintf ( c + used, lmax - used, " 41414 " );
+      used += snprintf_append ( c, used, lmax, " 41414 " );
       if ( t->b.s8.Nh[0] )
         {
-          used += snprintf ( c + used, lmax - used, "%s", t->b.s8.Nh );
+          used += snprintf_append ( c, used, lmax, "%s", t->b.s8.Nh );
         }
       else
         {
-          used += snprintf ( c + used, lmax - used, "/" );
+          used += snprintf_append ( c, used, lmax, "/" );
         }
 
       if ( t->b.s8.Cl[0] )
         {
-          used += snprintf ( c + used, lmax - used, "%s", t->b.s8.Cl );
+          used += snprintf_append ( c, used, lmax, "%s", t->b.s8.Cl );
         }
       else
         {
-          used += snprintf ( c + used, lmax - used, "/" );
+          used += snprintf_append ( c, used, lmax, "/" );
         }
 
-      used += snprintf ( c + used, lmax - used, "%s", t->b.s8.h );
+      used += snprintf_append ( c, used, lmax, "%s", t->b.s8.h );
 
       if ( t->b.s8.Cm[0] )
         {
-          used += snprintf ( c + used, lmax - used, "%s", t->b.s8.Cm );
+          used += snprintf_append ( c, used, lmax, "%s", t->b.s8.Cm );
         }
       else
         {
-          used += snprintf ( c + used, lmax - used, "/" );
+          used += snprintf_append ( c, used, lmax, "/" );
         }
 
       if ( t->b.s8.Ch[0] )
         {
-          used += snprintf ( c + used, lmax - used, "%s", t->b.s8.Ch );
+          used += snprintf_append ( c, used, lmax, "%s", t->b.s8.Ch );
         }
       else
         {
-          used += snprintf ( c + used, lmax - used, "/" );
+          used += snprintf_append ( c, used, lmax, "/" );
         }
 
-      //used += snprintf ( c + used, lmax - used, " %s%s%s%s%s", t->b.s8.Nh, t->b.s8.Cl, t->b.s8.h, t->b.s8.Cm, t->b.s8.Ch );
+      //used += snprintf_append ( c, used, lmax, " %s%s%s%s%s", t->b.s8.Nh, t->b.s8.Cl, t->b.s8.h, t->b.s8.Cm, t->b.s8.Ch );
     }
 
   *sec8 = c + used;
@@ -668,50 +668,50 @@ size_t print_temp_c_sec1 ( char **sec1, size_t lmax, const struct temp_chunks *t
   size_t used = 0;
   char *c = *sec1;
 
-  used += snprintf ( c + used, lmax - used, "%s", t->t.datime );
+  used += snprintf_append ( c, used, lmax, "%s", t->t.datime );
 
-  used += snprintf ( c + used, lmax - used, " %s%s", t->c.s1.MiMi, t->c.s1.MjMj );
+  used += snprintf_append ( c, used, lmax, " %s%s", t->c.s1.MiMi, t->c.s1.MjMj );
 
   if ( t->c.s1.D_D[0] && t->a.s1.II[0] == 0 )
     {
-      used += snprintf ( c + used, lmax - used, " %s", t->c.s1.D_D );
+      used += snprintf_append ( c, used, lmax, " %s", t->c.s1.D_D );
     }
 
-  used += snprintf ( c + used, lmax - used, " %s%s", t->c.s1.YYGG, t->c.s1.id );
+  used += snprintf_append ( c, used, lmax, " %s%s", t->c.s1.YYGG, t->c.s1.id );
 
   // print IIiii
   if ( t->c.s1.II[0] )
     {
-      used += snprintf ( c + used, lmax - used, " %s%s", t->c.s1.II, t->c.s1.iii );
+      used += snprintf_append ( c, used, lmax, " %s%s", t->c.s1.II, t->c.s1.iii );
     }
   else
     {
       if ( t->c.s1.LaLaLa[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 99%s", t->c.s1.LaLaLa );
+          used += snprintf_append ( c, used, lmax, " 99%s", t->c.s1.LaLaLa );
         }
       else
         {
-          used += snprintf ( c + used, lmax - used, " 99///" );
+          used += snprintf_append ( c, used, lmax, " 99///" );
         }
 
       if ( t->c.s1.Qc[0] && t->c.s1.LoLoLoLo[0] )
         {
-          used += snprintf ( c + used, lmax - used, " %s%s", t->c.s1.Qc, t->c.s1.LoLoLoLo );
+          used += snprintf_append ( c, used, lmax, " %s%s", t->c.s1.Qc, t->c.s1.LoLoLoLo );
         }
       else
         {
-          used += snprintf ( c + used, lmax - used, " /////" );
+          used += snprintf_append ( c, used, lmax, " /////" );
         }
 
       if ( t->c.s1.MMM[0] && t->c.s1.Ula[0] && t->c.s1.Ulo[0] )
         {
-          used += snprintf ( c + used, lmax - used, " %s%s%s", t->c.s1.MMM, t->c.s1.Ula, t->c.s1.Ulo );
+          used += snprintf_append ( c, used, lmax, " %s%s%s", t->c.s1.MMM, t->c.s1.Ula, t->c.s1.Ulo );
         }
 
       if ( t->c.s1.h0h0h0h0[0] )
         {
-          used += snprintf ( c + used, lmax - used, " %s%s", t->c.s1.h0h0h0h0, t->c.s1.im );
+          used += snprintf_append ( c, used, lmax, " %s%s", t->c.s1.h0h0h0h0, t->c.s1.im );
         }
     }
 
@@ -738,11 +738,11 @@ size_t print_temp_c_sec2 ( char **sec2, size_t lmax, const struct temp_chunks *t
   nw = temp_std_levels_with_wind ( t->c.s2.std, t->c.s2.n, t->c.s1.id[0] );
   for ( i = 0; i < t->c.s2.n ; i++ )
     {
-      used += snprintf ( c + used, lmax - used, " %s%s", t->c.s2.std[i].PnPn, t->c.s2.std[i].hnhnhn );
-      used += snprintf ( c + used, lmax - used, " %s%s", t->c.s2.std[i].TnTnTan, t->c.s2.std[i].DnDn );
+      used += snprintf_append ( c, used, lmax, " %s%s", t->c.s2.std[i].PnPn, t->c.s2.std[i].hnhnhn );
+      used += snprintf_append ( c, used, lmax, " %s%s", t->c.s2.std[i].TnTnTan, t->c.s2.std[i].DnDn );
       // No wind group above the last standard level given by Id (Regulation 35.2.2.3 (b))
       if ( i < nw )
-        used += snprintf ( c + used, lmax - used, " %s", t->c.s2.std[i].dndnfnfnfn );
+        used += snprintf_append ( c, used, lmax, " %s", t->c.s2.std[i].dndnfnfnfn );
     }
 
   *sec2 = c + used;
@@ -766,15 +766,15 @@ size_t print_temp_c_sec3 ( char **sec3, size_t lmax, const struct temp_chunks *t
 
   if ( t->c.s3.n == 0 )
     {
-      used += snprintf ( c + used, lmax - used, " 88999" );
+      used += snprintf_append ( c, used, lmax, " 88999" );
     }
   else
     {
       for ( size_t i = 0; i < t->c.s3.n ; i++ )
         {
-          used += snprintf ( c + used, lmax - used, " 88%s", t->c.s3.trop[i].PnPnPn );
-          used += snprintf ( c + used, lmax - used, " %s%s", t->c.s3.trop[i].TnTnTan, t->c.s3.trop[i].DnDn );
-          used += snprintf ( c + used, lmax - used, " %s", t->c.s3.trop[i].dndnfnfnfn );
+          used += snprintf_append ( c, used, lmax, " 88%s", t->c.s3.trop[i].PnPnPn );
+          used += snprintf_append ( c, used, lmax, " %s%s", t->c.s3.trop[i].TnTnTan, t->c.s3.trop[i].DnDn );
+          used += snprintf_append ( c, used, lmax, " %s", t->c.s3.trop[i].dndnfnfnfn );
         }
     }
 
@@ -799,7 +799,7 @@ size_t print_temp_c_sec4 ( char **sec4, size_t lmax, const struct temp_chunks *t
 
   if ( t->c.s4.n == 0 )
     {
-      used += snprintf ( c + used, lmax - used, " 77999" );
+      used += snprintf_append ( c, used, lmax, " 77999" );
     }
   else
     {
@@ -807,16 +807,16 @@ size_t print_temp_c_sec4 ( char **sec4, size_t lmax, const struct temp_chunks *t
         {
           if ( t->c.s4.windx[i].no_last_wind )
             {
-              used += snprintf ( c + used, lmax - used, " 77%s", t->c.s4.windx[i].PmPmPm );
+              used += snprintf_append ( c, used, lmax, " 77%s", t->c.s4.windx[i].PmPmPm );
             }
           else
             {
-              used += snprintf ( c + used, lmax - used, " 66%s", t->c.s4.windx[i].PmPmPm );
+              used += snprintf_append ( c, used, lmax, " 66%s", t->c.s4.windx[i].PmPmPm );
             }
-          used += snprintf ( c + used, lmax - used, " %s", t->c.s4.windx[i].dmdmfmfmfm );
+          used += snprintf_append ( c, used, lmax, " %s", t->c.s4.windx[i].dmdmfmfmfm );
           if ( t->c.s4.windx[i].vbvb[0] && t->c.s4.windx[i].vava[0] )
             {
-              used += snprintf ( c + used, lmax - used, " 4%s%s", t->c.s4.windx[i].vbvb, t->c.s4.windx[i].vava );
+              used += snprintf_append ( c, used, lmax, " 4%s%s", t->c.s4.windx[i].vbvb, t->c.s4.windx[i].vava );
             }
         }
     }
@@ -840,13 +840,13 @@ size_t print_temp_c_sec7 ( char **sec7, size_t lmax, const struct temp_chunks *t
   size_t used = 0;
   char *c = *sec7;
 
-  used += snprintf ( c + used, lmax - used, " 31313" );
-  used += snprintf ( c + used, lmax - used, " %s%s%s", t->c.s7.sr, t->c.s7.rara, t->c.s7.sasa );
-  used += snprintf ( c + used, lmax - used, " 8%s%s", t->c.s7.GG, t->c.s7.gg );
+  used += snprintf_append ( c, used, lmax, " 31313" );
+  used += snprintf_append ( c, used, lmax, " %s%s%s", t->c.s7.sr, t->c.s7.rara, t->c.s7.sasa );
+  used += snprintf_append ( c, used, lmax, " 8%s%s", t->c.s7.GG, t->c.s7.gg );
 
   if ( t->c.s7.TwTwTw[0] )
     {
-      used += snprintf ( c + used, lmax - used, " 9%s%s", t->c.s7.sn, t->c.s7.TwTwTw );
+      used += snprintf_append ( c, used, lmax, " 9%s%s", t->c.s7.sn, t->c.s7.TwTwTw );
     }
 
   *sec7 = c + used;
@@ -907,50 +907,50 @@ size_t print_temp_d_sec1 ( char **sec1, size_t lmax, const struct temp_chunks *t
   size_t used = 0;
   char *c = *sec1;
 
-  used += snprintf ( c + used, lmax - used, "%s", t->t.datime );
+  used += snprintf_append ( c, used, lmax, "%s", t->t.datime );
 
-  used += snprintf ( c + used, lmax - used, " %s%s", t->d.s1.MiMi, t->d.s1.MjMj );
+  used += snprintf_append ( c, used, lmax, " %s%s", t->d.s1.MiMi, t->d.s1.MjMj );
 
   if ( t->d.s1.D_D[0] && t->a.s1.II[0] == 0 )
     {
-      used += snprintf ( c + used, lmax - used, " %s", t->d.s1.D_D );
+      used += snprintf_append ( c, used, lmax, " %s", t->d.s1.D_D );
     }
 
-  used += snprintf ( c + used, lmax - used, " %s/", t->d.s1.YYGG );
+  used += snprintf_append ( c, used, lmax, " %s/", t->d.s1.YYGG );
 
   // print IIiii
   if ( t->d.s1.II[0] )
     {
-      used += snprintf ( c + used, lmax - used, " %s%s", t->d.s1.II, t->d.s1.iii );
+      used += snprintf_append ( c, used, lmax, " %s%s", t->d.s1.II, t->d.s1.iii );
     }
   else
     {
       if ( t->d.s1.LaLaLa[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 99%s", t->d.s1.LaLaLa );
+          used += snprintf_append ( c, used, lmax, " 99%s", t->d.s1.LaLaLa );
         }
       else
         {
-          used += snprintf ( c + used, lmax - used, " 99///" );
+          used += snprintf_append ( c, used, lmax, " 99///" );
         }
 
       if ( t->d.s1.Qc[0] && t->d.s1.LoLoLoLo[0] )
         {
-          used += snprintf ( c + used, lmax - used, " %s%s", t->d.s1.Qc, t->d.s1.LoLoLoLo );
+          used += snprintf_append ( c, used, lmax, " %s%s", t->d.s1.Qc, t->d.s1.LoLoLoLo );
         }
       else
         {
-          used += snprintf ( c + used, lmax - used, " /////" );
+          used += snprintf_append ( c, used, lmax, " /////" );
         }
 
       if ( t->d.s1.MMM[0] && t->d.s1.Ula[0] && t->d.s1.Ulo[0] )
         {
-          used += snprintf ( c + used, lmax - used, " %s%s%s", t->d.s1.MMM, t->d.s1.Ula, t->d.s1.Ulo );
+          used += snprintf_append ( c, used, lmax, " %s%s%s", t->d.s1.MMM, t->d.s1.Ula, t->d.s1.Ulo );
         }
 
       if ( t->d.s1.h0h0h0h0[0] )
         {
-          used += snprintf ( c + used, lmax - used, " %s%s", t->d.s1.h0h0h0h0, t->d.s1.im );
+          used += snprintf_append ( c, used, lmax, " %s%s", t->d.s1.h0h0h0h0, t->d.s1.im );
         }
     }
 
@@ -975,8 +975,8 @@ size_t print_temp_d_sec5 ( char **sec5, size_t lmax, const struct temp_chunks *t
 
   for ( i = 0; i < t->d.s5.n && i < TEMP_NMAX_POINTS ; i++ )
     {
-      used += snprintf ( c + used, lmax - used, " %s%s", t->d.s5.th[i].nini, t->d.s5.th[i].PnPnPn );
-      used += snprintf ( c + used, lmax - used, " %s%s", t->d.s5.th[i].TnTnTan, t->d.s5.th[i].DnDn );
+      used += snprintf_append ( c, used, lmax, " %s%s", t->d.s5.th[i].nini, t->d.s5.th[i].PnPnPn );
+      used += snprintf_append ( c, used, lmax, " %s%s", t->d.s5.th[i].TnTnTan, t->d.s5.th[i].DnDn );
     }
 
   *sec5 = c + used;
@@ -998,12 +998,12 @@ size_t print_temp_d_sec6 ( char **sec6, size_t lmax, const struct temp_chunks *t
   size_t used = 0;
   char *c = *sec6;
 
-  used += snprintf ( c + used, lmax - used, " 21212" );
+  used += snprintf_append ( c, used, lmax, " 21212" );
 
   for ( i = 0; i < t->d.s6.n && i < TEMP_NMAX_POINTS ; i++ )
     {
-      used += snprintf ( c + used, lmax - used, " %s%s", t->d.s6.wd[i].nini, t->d.s6.wd[i].PnPnPn );
-      used += snprintf ( c + used, lmax - used, " %s", t->d.s6.wd[i].dndnfnfnfn );
+      used += snprintf_append ( c, used, lmax, " %s%s", t->d.s6.wd[i].nini, t->d.s6.wd[i].PnPnPn );
+      used += snprintf_append ( c, used, lmax, " %s", t->d.s6.wd[i].dndnfnfnfn );
     }
 
   *sec6 = c + used;
@@ -1024,13 +1024,13 @@ size_t print_temp_d_sec7 ( char **sec7, size_t lmax, const struct temp_chunks *t
   size_t used = 0;
   char *c = *sec7;
 
-  used += snprintf ( c + used, lmax - used, " 31313" );
-  used += snprintf ( c + used, lmax - used, " %s%s%s", t->d.s7.sr, t->d.s7.rara, t->d.s7.sasa );
-  used += snprintf ( c + used, lmax - used, " 8%s%s", t->d.s7.GG, t->d.s7.gg );
+  used += snprintf_append ( c, used, lmax, " 31313" );
+  used += snprintf_append ( c, used, lmax, " %s%s%s", t->d.s7.sr, t->d.s7.rara, t->d.s7.sasa );
+  used += snprintf_append ( c, used, lmax, " 8%s%s", t->d.s7.GG, t->d.s7.gg );
 
   if ( t->d.s7.TwTwTw[0] )
     {
-      used += snprintf ( c + used, lmax - used, " 9%s%s", t->d.s7.sn, t->d.s7.TwTwTw );
+      used += snprintf_append ( c, used, lmax, " 9%s%s", t->d.s7.sn, t->d.s7.TwTwTw );
     }
 
   *sec7 = c + used;

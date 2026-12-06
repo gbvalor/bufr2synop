@@ -37,49 +37,49 @@ size_t print_synop_sec0 ( char **sec0, size_t lmax, const struct synop_chunks *s
   size_t used = 0;
   int set_id = 0;
 
-  used += snprintf ( c + used, lmax - used,  "%s%s%s%s%s", syn->e.YYYY, syn->e.MM, syn->e.DD, syn->e.HH, syn->e.mm );
+  used += snprintf_append ( c, used, lmax,  "%s%s%s%s%s", syn->e.YYYY, syn->e.MM, syn->e.DD, syn->e.HH, syn->e.mm );
 
   // Print type
-  used += snprintf ( c + used, lmax - used,    " %s%s", syn->s0.MiMi, syn->s0.MjMj );
+  used += snprintf_append ( c, used, lmax,    " %s%s", syn->s0.MiMi, syn->s0.MjMj );
 
   if ( syn->s0.D_D[0] )
     {
-      used += snprintf ( c + used, lmax - used,  " %s", syn->s0.D_D );
+      used += snprintf_append ( c, used, lmax,  " %s", syn->s0.D_D );
       set_id = 1;
     }
   else if ( syn->s0.A1[0] && syn->s0.bw[0] && syn->s0.nbnbnb[0] )
     {
-      used += snprintf ( c + used, lmax - used,  " %s%s%s", syn->s0.A1, syn->s0.bw, syn->s0.nbnbnb );
+      used += snprintf_append ( c, used, lmax,  " %s%s%s", syn->s0.A1, syn->s0.bw, syn->s0.nbnbnb );
       set_id = 1;
     }
 
 
   // print YYGGiw
-  used += snprintf ( c + used, lmax - used, " %s%s%s", syn->s0.YY, syn->s0.GG, syn->s0.iw );
+  used += snprintf_append ( c, used, lmax, " %s%s%s", syn->s0.YY, syn->s0.GG, syn->s0.iw );
 
   // print IIiii
   if ( set_id == 0 && syn->s0.II[0] )
     {
-      used += snprintf ( c + used, lmax - used, " %s%s", syn->s0.II, syn->s0.iii );
+      used += snprintf_append ( c, used, lmax, " %s%s", syn->s0.II, syn->s0.iii );
     }
   else
     {
       if ( syn->s0.LaLaLa[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 99%s", syn->s0.LaLaLa );
+          used += snprintf_append ( c, used, lmax, " 99%s", syn->s0.LaLaLa );
         }
       else
         {
-          used += snprintf ( c + used, lmax - used, " 99///" );
+          used += snprintf_append ( c, used, lmax, " 99///" );
         }
 
       if ( syn->s0.Qc[0] && syn->s0.LoLoLoLo[0] )
         {
-          used += snprintf ( c + used, lmax - used, " %s%s", syn->s0.Qc, syn->s0.LoLoLoLo );
+          used += snprintf_append ( c, used, lmax, " %s%s", syn->s0.Qc, syn->s0.LoLoLoLo );
         }
       else
         {
-          used += snprintf ( c + used, lmax - used, " /////" );
+          used += snprintf_append ( c, used, lmax, " /////" );
         }
     }
 
@@ -87,11 +87,11 @@ size_t print_synop_sec0 ( char **sec0, size_t lmax, const struct synop_chunks *s
     {
       if ( syn->s0.MMM[0] && syn->s0.Ula[0] && syn->s0.Ulo[0] )
         {
-          used += snprintf ( c + used, lmax - used, " %s%s%s", syn->s0.MMM, syn->s0.Ula, syn->s0.Ulo );
+          used += snprintf_append ( c, used, lmax, " %s%s%s", syn->s0.MMM, syn->s0.Ula, syn->s0.Ulo );
         }
       if ( syn->s0.h0h0h0h0[0] )
         {
-          used += snprintf ( c + used, lmax - used, " %s%s", syn->s0.h0h0h0h0, syn->s0.im );
+          used += snprintf_append ( c, used, lmax, " %s%s", syn->s0.h0h0h0h0, syn->s0.im );
         }
 
     }
@@ -116,51 +116,51 @@ size_t print_synop_sec1 ( char **sec1, size_t lmax, struct synop_chunks *syn )
   if ( syn->mask & SYNOP_SEC1 )
     {
       // printf irixhVV
-      used += snprintf ( c + used, lmax - used, " %s%s%s%s", syn->s1.ir, syn->s1.ix, syn->s1.h, syn->s1.VV );
+      used += snprintf_append ( c, used, lmax, " %s%s%s%s", syn->s1.ir, syn->s1.ix, syn->s1.h, syn->s1.VV );
 
 
       // printf Nddff
-      used += snprintf ( c + used, lmax - used, " %s%s%s", syn->s1.N, syn->s1.dd, syn->s1.ff );
+      used += snprintf_append ( c, used, lmax, " %s%s%s", syn->s1.N, syn->s1.dd, syn->s1.ff );
       if ( strlen ( syn->s1.fff ) )
         {
-          used += snprintf ( c + used, lmax - used, " 00%s", syn->s1.fff );
+          used += snprintf_append ( c, used, lmax, " 00%s", syn->s1.fff );
         }
 
       // printf 1snTTT
 
       if ( syn->s1.TTT[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 1%s%s", syn->s1.sn1, syn->s1.TTT );
+          used += snprintf_append ( c, used, lmax, " 1%s%s", syn->s1.sn1, syn->s1.TTT );
         }
 
       // printf 2snTdTdTd or 29UUU
       if ( syn->s1.TdTdTd[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 2%s%s", syn->s1.sn2, syn->s1.TdTdTd );
+          used += snprintf_append ( c, used, lmax, " 2%s%s", syn->s1.sn2, syn->s1.TdTdTd );
         }
       else if ( syn->s1.UUU[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 29%s", syn->s1.UUU );
+          used += snprintf_append ( c, used, lmax, " 29%s", syn->s1.UUU );
         }
       else if ( BUFR2TAC_PRINT_BITMASK & PRINT_BITMASK_SYNOP_AIR_DEWPOINT )
         {
-          used += snprintf ( c + used, lmax - used, " 2////" );
+          used += snprintf_append ( c, used, lmax, " 2////" );
         } 
 
       // printf 3PoPoPoPo
       if ( syn->s1.PoPoPoPo[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 3%s", syn->s1.PoPoPoPo );
+          used += snprintf_append ( c, used, lmax, " 3%s", syn->s1.PoPoPoPo );
         }
       else if ( BUFR2TAC_PRINT_BITMASK & PRINT_BITMASK_SYNOP_STATION_PRESSURE )
         {
-          used += snprintf ( c + used, lmax - used, " 3////" );
+          used += snprintf_append ( c, used, lmax, " 3////" );
         }
 
       // printf 4PPPP or 4a3hhh
       if ( syn->s1.PPPP[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 4%s", syn->s1.PPPP );
+          used += snprintf_append ( c, used, lmax, " 4%s", syn->s1.PPPP );
         }
       else if ( syn->s1.hhh[0] )
         {
@@ -168,11 +168,11 @@ size_t print_synop_sec1 ( char **sec1, size_t lmax, struct synop_chunks *syn )
             {
               syn->s1.a3[0] = '/';
             }
-          used += snprintf ( c + used, lmax - used, " 4%s%s", syn->s1.a3, syn->s1.hhh );
+          used += snprintf_append ( c, used, lmax, " 4%s%s", syn->s1.a3, syn->s1.hhh );
         }
       else if ( BUFR2TAC_PRINT_BITMASK & PRINT_BITMASK_SYNOP_AIR_PRESSURE )
         {
-          used += snprintf ( c + used, lmax - used, " 4////" );
+          used += snprintf_append ( c, used, lmax, " 4////" );
         }
 
       // printf 5appp
@@ -186,7 +186,7 @@ size_t print_synop_sec1 ( char **sec1, size_t lmax, struct synop_chunks *syn )
             {
               strcpy ( syn->s1.ppp, "///" );
             }
-          used += snprintf ( c + used, lmax - used, " 5%s%s", syn->s1.a, syn->s1.ppp );
+          used += snprintf_append ( c, used, lmax, " 5%s%s", syn->s1.a, syn->s1.ppp );
         }
 
       // printf 6RRRtr
@@ -200,7 +200,7 @@ size_t print_synop_sec1 ( char **sec1, size_t lmax, struct synop_chunks *syn )
             {
               strcpy ( syn->s1.RRR, "///" );
             }
-          used += snprintf ( c + used, lmax - used, " 6%s%s", syn->s1.RRR, syn->s1.tr );
+          used += snprintf_append ( c, used, lmax, " 6%s%s", syn->s1.RRR, syn->s1.tr );
         }
 
       if ( syn->s1.ww[0] || syn->s1.W1[0] || syn->s1.W2[0] )
@@ -217,7 +217,7 @@ size_t print_synop_sec1 ( char **sec1, size_t lmax, struct synop_chunks *syn )
             {
               strcpy ( syn->s1.W2, "/" );
             }
-          used += snprintf ( c + used, lmax - used, " 7%s%s%s", syn->s1.ww, syn->s1.W1, syn->s1.W2 );
+          used += snprintf_append ( c, used, lmax, " 7%s%s%s", syn->s1.ww, syn->s1.W1, syn->s1.W2 );
         }
 
       // In SYNOP the group is omitted when N = 0 or 9 (Regulation 12.2.7.1), but not in SHIP. With N = /
@@ -245,12 +245,12 @@ size_t print_synop_sec1 ( char **sec1, size_t lmax, struct synop_chunks *syn )
             {
               strcpy ( syn->s1.Ch, "/" );
             }
-          used += snprintf ( c + used, lmax - used, " 8%s%s%s%s", syn->s1.Nh, syn->s1.Cl, syn->s1.Cm, syn->s1.Ch );
+          used += snprintf_append ( c, used, lmax, " 8%s%s%s%s", syn->s1.Nh, syn->s1.Cl, syn->s1.Cm, syn->s1.Ch );
         }
 
       if ( syn->s1.GG[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 9%s%s", syn->s1.GG, syn->s1.gg );
+          used += snprintf_append ( c, used, lmax, " 9%s%s", syn->s1.GG, syn->s1.gg );
         }
     }
   *sec1 = c + used;
@@ -274,49 +274,49 @@ size_t print_synop_sec2 ( char **sec2, size_t lmax, const struct synop_chunks *s
   if ( syn->mask & SYNOP_SEC2 )
     {
       // 222Dsvs
-      used += snprintf ( c + used, lmax - used, " 222" );
+      used += snprintf_append ( c, used, lmax, " 222" );
       if ( syn->s2.Ds[0] )
         {
-          used += snprintf ( c + used, lmax - used, "%s", syn->s2.Ds );
+          used += snprintf_append ( c, used, lmax, "%s", syn->s2.Ds );
         }
       else
         {
-          used += snprintf ( c + used, lmax - used, "/" );
+          used += snprintf_append ( c, used, lmax, "/" );
         }
 
       if ( syn->s2.vs[0] )
         {
-          used += snprintf ( c + used, lmax - used, "%s", syn->s2.vs );
+          used += snprintf_append ( c, used, lmax, "%s", syn->s2.vs );
         }
       else
         {
-          used += snprintf ( c + used, lmax - used, "/" );
+          used += snprintf_append ( c, used, lmax, "/" );
         }
 
       // printf 0ssTwTwTw
       if ( syn->s2.TwTwTw[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 0%s%s", syn->s2.ss, syn->s2.TwTwTw );
+          used += snprintf_append ( c, used, lmax, " 0%s%s", syn->s2.ss, syn->s2.TwTwTw );
         }
 
       if ( syn->s2.PwaPwa[0] || syn->s2.HwaHwa[0] )
         {
           if ( syn->s2.PwaPwa[0] )
             {
-              used += snprintf ( c + used, lmax - used, " 1%s", syn->s2.PwaPwa );
+              used += snprintf_append ( c, used, lmax, " 1%s", syn->s2.PwaPwa );
             }
           else
             {
-              used += snprintf ( c + used, lmax - used, " 1//" );
+              used += snprintf_append ( c, used, lmax, " 1//" );
             }
 
           if ( syn->s2.HwaHwa[0] )
             {
-              used += snprintf ( c + used, lmax - used, "%s", syn->s2.HwaHwa );
+              used += snprintf_append ( c, used, lmax, "%s", syn->s2.HwaHwa );
             }
           else
             {
-              used += snprintf ( c + used, lmax - used, "//" );
+              used += snprintf_append ( c, used, lmax, "//" );
             }
         }
 
@@ -324,20 +324,20 @@ size_t print_synop_sec2 ( char **sec2, size_t lmax, const struct synop_chunks *s
         {
           if ( syn->s2.PwPw[0] )
             {
-              used += snprintf ( c + used, lmax - used, " 2%s", syn->s2.PwPw );
+              used += snprintf_append ( c, used, lmax, " 2%s", syn->s2.PwPw );
             }
           else
             {
-              used += snprintf ( c + used, lmax - used, " 2//" );
+              used += snprintf_append ( c, used, lmax, " 2//" );
             }
 
           if ( syn->s2.HwHw[0] )
             {
-              used += snprintf ( c + used, lmax - used, "%s", syn->s2.HwHw );
+              used += snprintf_append ( c, used, lmax, "%s", syn->s2.HwHw );
             }
           else
             {
-              used += snprintf ( c + used, lmax - used, "//" );
+              used += snprintf_append ( c, used, lmax, "//" );
             }
         }
 
@@ -345,20 +345,20 @@ size_t print_synop_sec2 ( char **sec2, size_t lmax, const struct synop_chunks *s
         {
           if ( syn->s2.dw1dw1[0] )
             {
-              used += snprintf ( c + used, lmax - used, " 3%s", syn->s2.dw1dw1 );
+              used += snprintf_append ( c, used, lmax, " 3%s", syn->s2.dw1dw1 );
             }
           else
             {
-              used += snprintf ( c + used, lmax - used, " 3//" );
+              used += snprintf_append ( c, used, lmax, " 3//" );
             }
 
           if ( syn->s2.dw2dw2[0] )
             {
-              used += snprintf ( c + used, lmax - used, "%s", syn->s2.dw2dw2 );
+              used += snprintf_append ( c, used, lmax, "%s", syn->s2.dw2dw2 );
             }
           else
             {
-              used += snprintf ( c + used, lmax - used, "//" );
+              used += snprintf_append ( c, used, lmax, "//" );
             }
         }
 
@@ -366,20 +366,20 @@ size_t print_synop_sec2 ( char **sec2, size_t lmax, const struct synop_chunks *s
         {
           if ( syn->s2.Pw1Pw1[0] )
             {
-              used += snprintf ( c + used, lmax - used, " 4%s", syn->s2.Pw1Pw1 );
+              used += snprintf_append ( c, used, lmax, " 4%s", syn->s2.Pw1Pw1 );
             }
           else
             {
-              used += snprintf ( c + used, lmax - used, " 4//" );
+              used += snprintf_append ( c, used, lmax, " 4//" );
             }
 
           if ( syn->s2.Hw1Hw1[0] )
             {
-              used += snprintf ( c + used, lmax - used, "%s", syn->s2.Hw1Hw1 );
+              used += snprintf_append ( c, used, lmax, "%s", syn->s2.Hw1Hw1 );
             }
           else
             {
-              used += snprintf ( c + used, lmax - used, "//" );
+              used += snprintf_append ( c, used, lmax, "//" );
             }
         }
 
@@ -388,20 +388,20 @@ size_t print_synop_sec2 ( char **sec2, size_t lmax, const struct synop_chunks *s
         {
           if ( syn->s2.Pw2Pw2[0] )
             {
-              used += snprintf ( c + used, lmax - used, " 5%s", syn->s2.Pw2Pw2 );
+              used += snprintf_append ( c, used, lmax, " 5%s", syn->s2.Pw2Pw2 );
             }
           else
             {
-              used += snprintf ( c + used, lmax - used, " 5//" );
+              used += snprintf_append ( c, used, lmax, " 5//" );
             }
 
           if ( syn->s2.Hw2Hw2[0] )
             {
-              used += snprintf ( c + used, lmax - used, "%s", syn->s2.Hw2Hw2 );
+              used += snprintf_append ( c, used, lmax, "%s", syn->s2.Hw2Hw2 );
             }
           else
             {
-              used += snprintf ( c + used, lmax - used, "//" );
+              used += snprintf_append ( c, used, lmax, "//" );
             }
         }
 
@@ -409,13 +409,13 @@ size_t print_synop_sec2 ( char **sec2, size_t lmax, const struct synop_chunks *s
       if ( syn->s2.HwaHwaHwa[0] &&
            ( strcmp ( syn->s2.PwaPwa, "00" ) || strcmp ( syn->s2.HwaHwa, "00" ) ) )
         {
-          used += snprintf ( c + used, lmax - used, " 70%s", syn->s2.HwaHwaHwa );
+          used += snprintf_append ( c, used, lmax, " 70%s", syn->s2.HwaHwaHwa );
         }
 
 
       if ( syn->s2.TbTbTb[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 8%s%s", syn->s2.sw, syn->s2.TbTbTb );
+          used += snprintf_append ( c, used, lmax, " 8%s%s", syn->s2.sw, syn->s2.TbTbTb );
         }
 
     }
@@ -438,7 +438,7 @@ size_t print_synop_sec3 ( char **sec3, size_t lmax, struct synop_chunks *syn )
 
   if ( syn->mask & SYNOP_SEC3 )
     {
-      used += snprintf ( c + used, lmax - used, " 333" );
+      used += snprintf_append ( c, used, lmax, " 333" );
 
       // init point to write info.
       // in case we finally write nothing in this section
@@ -459,19 +459,19 @@ size_t print_synop_sec3 ( char **sec3, size_t lmax, struct synop_chunks *syn )
             {
               syn->s3.XoXoXoXo[3] = '/';
             }
-          used += snprintf ( c + used, lmax - used, " 0%s", syn->s3.XoXoXoXo );
+          used += snprintf_append ( c, used, lmax, " 0%s", syn->s3.XoXoXoXo );
         }
 
       // printf 1snxTxTxTx
       if ( syn->s3.snx[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 1%s%s", syn->s3.snx, syn->s3.TxTxTx );
+          used += snprintf_append ( c, used, lmax, " 1%s%s", syn->s3.snx, syn->s3.TxTxTx );
         }
 
       // printf 1snnTnTnTn
       if ( syn->s3.snn[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 2%s%s", syn->s3.snn, syn->s3.TnTnTn );
+          used += snprintf_append ( c, used, lmax, " 2%s%s", syn->s3.snn, syn->s3.TnTnTn );
         }
 
       // printf 3Ejjj
@@ -485,7 +485,7 @@ size_t print_synop_sec3 ( char **sec3, size_t lmax, struct synop_chunks *syn )
             {
               strcpy ( syn->s3.jjj, "///" );
             }
-          used += snprintf ( c + used, lmax - used, " 3%s%s", syn->s3.E, syn->s3.jjj );
+          used += snprintf_append ( c, used, lmax, " 3%s%s", syn->s3.E, syn->s3.jjj );
         }
 
       // printf 4E1sss
@@ -501,7 +501,7 @@ size_t print_synop_sec3 ( char **sec3, size_t lmax, struct synop_chunks *syn )
             }
           if ( syn->s3.E1[0] != '/' || strcmp ( syn->s3.sss, "999" ) )
             {
-              used += snprintf ( c + used, lmax - used, " 4%s%s", syn->s3.E1, syn->s3.sss );
+              used += snprintf_append ( c, used, lmax, " 4%s%s", syn->s3.E1, syn->s3.sss );
             }
         }
 
@@ -512,21 +512,21 @@ size_t print_synop_sec3 ( char **sec3, size_t lmax, struct synop_chunks *syn )
         {
           if ( strcmp ( syn->s3.SSS, "///" ) )
             {
-              used += snprintf ( c + used, lmax - used, " 55%s", syn->s3.SSS );
+              used += snprintf_append ( c, used, lmax, " 55%s", syn->s3.SSS );
             }
           else if ( syn->s3.j524[0][0] || syn->s3.j524[1][0] ||
                     syn->s3.j524[2][0] || syn->s3.j524[3][0] ||
                     syn->s3.j524[4][0] || syn->s3.j524[5][0] ||
                     syn->s3.j524[6][0] )
             {
-              used += snprintf ( c + used, lmax - used, " 55%s", syn->s3.SSS );
+              used += snprintf_append ( c, used, lmax, " 55%s", syn->s3.SSS );
             }
 
           for ( size_t i = 0; i < 7; i++ )
             {
               if ( syn->s3.j524[i][0] )
                 {
-                  used += snprintf ( c + used, lmax - used, " %s%s", syn->s3.j524[i], syn->s3.FFFF24[i] );
+                  used += snprintf_append ( c, used, lmax, " %s%s", syn->s3.j524[i], syn->s3.FFFF24[i] );
                 }
             }
         }
@@ -536,21 +536,21 @@ size_t print_synop_sec3 ( char **sec3, size_t lmax, struct synop_chunks *syn )
         {
           if ( strcmp ( syn->s3.SS, "//" ) )
             {
-              used += snprintf ( c + used, lmax - used, " 553%s", syn->s3.SS );
+              used += snprintf_append ( c, used, lmax, " 553%s", syn->s3.SS );
             }
           else if ( syn->s3.j5[0][0] || syn->s3.j5[1][0] ||
                     syn->s3.j5[2][0] || syn->s3.j5[3][0] ||
                     syn->s3.j5[4][0] || syn->s3.j5[5][0] ||
                     syn->s3.j5[6][0] )
             {
-              used += snprintf ( c + used, lmax - used, " 553%s", syn->s3.SS );
+              used += snprintf_append ( c, used, lmax, " 553%s", syn->s3.SS );
             }
 
           for ( size_t i = 0; i < 7; i++ )
             {
               if ( syn->s3.j5[i][0] )
                 {
-                  used += snprintf ( c + used, lmax - used, " %s%s", syn->s3.j5[i], syn->s3.FFFF[i] );
+                  used += snprintf_append ( c, used, lmax, " %s%s", syn->s3.j5[i], syn->s3.FFFF[i] );
                 }
             }
         }
@@ -558,27 +558,27 @@ size_t print_synop_sec3 ( char **sec3, size_t lmax, struct synop_chunks *syn )
       // print 55407
       if ( syn->s3.FFFF407[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 55407 4%s", syn->s3.FFFF407 );
+          used += snprintf_append ( c, used, lmax, " 55407 4%s", syn->s3.FFFF407 );
         }
 
       // print 55408
       if ( syn->s3.FFFF408[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 55408 4%s", syn->s3.FFFF408 );
+          used += snprintf_append ( c, used, lmax, " 55408 4%s", syn->s3.FFFF408 );
         }
 
       // print 55507
       // the 24-hour supplementary group is 5F24F24F24F24, not 4FFFF (Regulation 12.4.7.1.2 (g))
       if ( syn->s3.FFFF507[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 55507 5%s", syn->s3.FFFF507 );
+          used += snprintf_append ( c, used, lmax, " 55507 5%s", syn->s3.FFFF507 );
         }
 
       // print 55508
       // the 24-hour supplementary group is 5F24F24F24F24, not 4FFFF (Regulation 12.4.7.1.2 (h))
       if ( syn->s3.FFFF508[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 55508 5%s", syn->s3.FFFF508 );
+          used += snprintf_append ( c, used, lmax, " 55508 5%s", syn->s3.FFFF508 );
         }
 
       // print 56DlDmDh
@@ -597,7 +597,7 @@ size_t print_synop_sec3 ( char **sec3, size_t lmax, struct synop_chunks *syn )
               syn->s3.Dh[0] = '/';
             }
 
-          used += snprintf ( c + used, lmax - used, " 56%s%s%s", syn->s3.Dl, syn->s3.Dm, syn->s3.Dh );
+          used += snprintf_append ( c, used, lmax, " 56%s%s%s", syn->s3.Dl, syn->s3.Dm, syn->s3.Dh );
         }
 
       // print 57CDeec
@@ -617,13 +617,13 @@ size_t print_synop_sec3 ( char **sec3, size_t lmax, struct synop_chunks *syn )
               syn->s3.ec[0] = '/';
             }
 
-          used += snprintf ( c + used, lmax - used, " 57%s%s%s", syn->s3.C, syn->s3.Da, syn->s3.ec );
+          used += snprintf_append ( c, used, lmax, " 57%s%s%s", syn->s3.C, syn->s3.Da, syn->s3.ec );
         }
 
       // print 58ppp24 or 59ppo24
       if ( syn->s3.ppp24[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 5%s%s", syn->s3.snp24, syn->s3.ppp24 );
+          used += snprintf_append ( c, used, lmax, " 5%s%s", syn->s3.snp24, syn->s3.ppp24 );
         }
 
       // printf 6RRRtr
@@ -637,12 +637,12 @@ size_t print_synop_sec3 ( char **sec3, size_t lmax, struct synop_chunks *syn )
             {
               strcpy ( syn->s3.RRR, "///" );
             }
-          used += snprintf ( c + used, lmax - used, " 6%s%s", syn->s3.RRR,syn->s3.tr );
+          used += snprintf_append ( c, used, lmax, " 6%s%s", syn->s3.RRR,syn->s3.tr );
         }
 
       if ( syn->s3.RRRR24[0] )
         {
-          used += snprintf ( c + used, lmax - used, " 7%s", syn->s3.RRRR24 );
+          used += snprintf_append ( c, used, lmax, " 7%s", syn->s3.RRRR24 );
         }
 
       // additional cloud layers
@@ -652,30 +652,30 @@ size_t print_synop_sec3 ( char **sec3, size_t lmax, struct synop_chunks *syn )
             {
               if ( syn->s3.nub[i].Ns[0] == 0 && syn->s3.nub[i].C[0] == 0 )
                 {
-                  used += snprintf ( c + used, lmax - used, " 8//%s", syn->s3.nub[i].hshs ); // Detected cloud but no anymore info
+                  used += snprintf_append ( c, used, lmax, " 8//%s", syn->s3.nub[i].hshs ); // Detected cloud but no anymore info
                 }
               else
                 {
-                  used += snprintf ( c + used, lmax - used, " 8" );
+                  used += snprintf_append ( c, used, lmax, " 8" );
                   if ( syn->s3.nub[i].Ns[0] )
                     {
-                      used += snprintf ( c + used, lmax - used, "%s", syn->s3.nub[i].Ns );
+                      used += snprintf_append ( c, used, lmax, "%s", syn->s3.nub[i].Ns );
                     }
                   else
                     {
-                      used += snprintf ( c + used, lmax - used, "/" );
+                      used += snprintf_append ( c, used, lmax, "/" );
                     }
 
                   if ( syn->s3.nub[i].C[0] )
                     {
-                      used += snprintf ( c + used, lmax - used, "%s", syn->s3.nub[i].C );
+                      used += snprintf_append ( c, used, lmax, "%s", syn->s3.nub[i].C );
                     }
                   else
                     {
-                      used += snprintf ( c + used, lmax - used, "/" );
+                      used += snprintf_append ( c, used, lmax, "/" );
                     }
 
-                  used += snprintf ( c + used, lmax - used, "%s", syn->s3.nub[i].hshs );
+                  used += snprintf_append ( c, used, lmax, "%s", syn->s3.nub[i].hshs );
 
                 }
             }
@@ -686,7 +686,7 @@ size_t print_synop_sec3 ( char **sec3, size_t lmax, struct synop_chunks *syn )
         {
           if ( syn->s3.d9.misc[i].SpSp[0] && syn->s3.d9.misc[i].spsp[0] )
             {
-              used += snprintf ( c + used, lmax - used, " %s%s", syn->s3.d9.misc[i].SpSp, syn->s3.d9.misc[i].spsp );
+              used += snprintf_append ( c, used, lmax, " %s%s", syn->s3.d9.misc[i].SpSp, syn->s3.d9.misc[i].spsp );
             }
         }
 
@@ -694,7 +694,7 @@ size_t print_synop_sec3 ( char **sec3, size_t lmax, struct synop_chunks *syn )
       // aditional regional info
       if ( syn->mask & SYNOP_SEC3_8 )
         {
-          used += snprintf ( c + used, lmax - used, " 80000" );
+          used += snprintf_append ( c, used, lmax, " 80000" );
           for ( size_t i = 0; i < SYNOP_NMISC; i++ )
             {
               if ( syn->s3.R8[i][0] || syn->s3.R8[i][1] || syn->s3.R8[i][2] || syn->s3.R8[i][3] )
@@ -715,7 +715,7 @@ size_t print_synop_sec3 ( char **sec3, size_t lmax, struct synop_chunks *syn )
                     {
                       syn->s3.R8[i][3] = '/';
                     }
-                  used += snprintf ( c + used, lmax - used, " %zu%s", i, syn->s3.R8[i] );
+                  used += snprintf_append ( c, used, lmax, " %zu%s", i, syn->s3.R8[i] );
                 }
             }
         }
@@ -746,7 +746,7 @@ size_t print_synop_sec4 ( char **sec4, size_t lmax, struct synop_chunks *syn )
 
   if ( syn->mask & SYNOP_SEC4 ) // clouds with base below station level (0 08 002 = 10, 11), not SYNOP_SEC5
     {
-      used += snprintf ( c + used, lmax - used, " 444" );
+      used += snprintf_append ( c, used, lmax, " 444" );
 
       // init point to write info.
       // in case we finally write nothing in this section
@@ -772,7 +772,7 @@ size_t print_synop_sec4 ( char **sec4, size_t lmax, struct synop_chunks *syn )
             {
               strcpy ( syn->s4.H1H1, "//" );
             }
-          used += snprintf ( c + used, lmax - used, " %s%s%s%s", syn->s4.N1, syn->s4.C1, syn->s4.H1H1, syn->s4.Ct );
+          used += snprintf_append ( c, used, lmax, " %s%s%s%s", syn->s4.N1, syn->s4.C1, syn->s4.H1H1, syn->s4.Ct );
         }
 
       if ( used != used0 )
@@ -801,7 +801,7 @@ size_t print_synop_sec5 ( char **sec5, size_t lmax, struct synop_chunks *syn )
 
   if ( syn->mask & SYNOP_SEC5 )
     {
-      used += snprintf ( c + used, lmax - used, " 555" );
+      used += snprintf_append ( c, used, lmax, " 555" );
 
       // init point to write info.
       // in case we finally write nothing in this section
@@ -818,13 +818,13 @@ size_t print_synop_sec5 ( char **sec5, size_t lmax, struct synop_chunks *syn )
             {
               strcpy ( syn->s5.RRR, "///" );
             }
-          used += snprintf ( c + used, lmax - used, " 6%s%s", syn->s5.RRR,syn->s5.tr );
+          used += snprintf_append ( c, used, lmax, " 6%s%s", syn->s5.RRR,syn->s5.tr );
         }
 
       // additional info
-      for ( size_t i = 0; i < syn->s5.d9.n ; i++ )
+      for ( size_t i = 0; i < syn->s5.d9.n && i < SYNOP_NMISC ; i++ ) // as in section 3
         {
-          used += snprintf ( c + used, lmax - used, " %s%s", syn->s5.d9.misc[i].SpSp, syn->s5.d9.misc[i].spsp );
+          used += snprintf_append ( c, used, lmax, " %s%s", syn->s5.d9.misc[i].SpSp, syn->s5.d9.misc[i].spsp );
         }
 
       if ( used != used0 )
@@ -899,7 +899,7 @@ int print_synop_report (struct metreport *m)
     }
   else
     {
-      c += snprintf ( c, lmax - used, " NIL" );
+      c += snprintf_append ( c, 0, lmax - used, " NIL" );
     }
   snprintf ( c, lmax - used - 1, "=" );
 

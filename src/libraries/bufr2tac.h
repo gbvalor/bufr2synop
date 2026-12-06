@@ -1017,6 +1017,21 @@ char* percent_to_okta(char* target, size_t lmax, double perc);
 int precipitation_is_valid(double r);
 
 /*!
+  \fn size_t snprintf_append(char* buf, size_t used, size_t lmax, const char* fmt, ...)
+  \brief Appends a formatted string at buf + used, without going beyond lmax
+  \param [in,out] buf Pointer to the buffer
+  \param [in] used Number of chars already written in buf
+  \param [in] lmax Size of buf
+  \param [in] fmt Format string, as in printf()
+  \return The number of chars actually written
+*/
+size_t snprintf_append(char* buf, size_t used, size_t lmax, const char* fmt, ...)
+#if defined(__GNUC__) || defined(__clang__)
+    __attribute__((format(printf, 4, 5)))
+#endif
+    ;
+
+/*!
   \fn int region_ii_24h_RRR(struct synop_chunks* syn, double r)
   \brief Puts a 24-hour precipitation in the group 6RRRtR of section 1 of a Region II report
   \param [in,out] syn Pointer to the synop chunks
