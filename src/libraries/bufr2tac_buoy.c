@@ -223,10 +223,11 @@ int parse_subset_as_buoy ( struct metreport *m, struct bufr2tac_subset_state *s,
   
   /****** Second pass. Global results and consistence analysis ************/
 
-  // adjust iw
-  if ( b->s0.iw[0] == '/' && b->s1.ff[0] != '/' )
+  // adjust iw. Unlike SYNOP, bufr2tac_clean_buoy_chunks() leaves iw and ff empty, not '/', so an empty iw
+  // is the one not known. Without 0 02 002 the speed has been coded in m/s (see iw_is_knots()), so iw = 1
+  if ( ( b->s0.iw[0] == '\0' || b->s0.iw[0] == '/' ) && b->s1.ff[0] && b->s1.ff[0] != '/' )
     {
-      b->s0.iw[0] = '1';
+      strcpy ( b->s0.iw, "1" );
     }
 
   // fill date fields YYYYMMDDHHmm
