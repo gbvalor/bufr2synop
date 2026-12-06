@@ -404,6 +404,7 @@ int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r, struct b
     size_t i, j, isa = 0, isc = 0, ita = 0, itc = 0; // level counters
     size_t iwxa = 0, iwxc = 0, itb = 0, itd = 0;
     size_t iwd = 0, iwb = 0;
+    int sflags; // flags of the point for the significant levels
     size_t sb5 = 0, sb6 = 0; // 1 if the surface level is in section 5 or 6 of part B
     size_t isav = 0, iscv = 0; // valid data counters for standard levels
 
@@ -568,8 +569,20 @@ int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r, struct b
             }
         }
 
+        // The surface level is a mandatory significant level of Part B (Regulation 35.3.1.2 (a)), also when
+        // the BUFR only flags it as surface
+        sflags = d->flags;
+        if ((sflags & TEMP_POINT_MASK_SURFACE) && is_over_100 == 0) {
+            if (d->T != MISSING_REAL) {
+                sflags |= TEMP_POINT_MASK_SIGNIFICANT_TEMPERATURE_LEVEL;
+            }
+            if (d->dd != MISSING_REAL && d->ff != MISSING_REAL) {
+                sflags |= TEMP_POINT_MASK_SIGNIFICANT_WIND_LEVEL;
+            }
+        }
+
         // Significant TH points
-        if ((d->flags & (TEMP_POINT_MASK_SIGNIFICANT_TEMPERATURE_LEVEL | TEMP_POINT_MASK_SIGNIFICANT_HUMIDITY_LEVEL))
+        if ((sflags & (TEMP_POINT_MASK_SIGNIFICANT_TEMPERATURE_LEVEL | TEMP_POINT_MASK_SIGNIFICANT_HUMIDITY_LEVEL))
             && temp_level_fits(&lost, TEMP_LOST_SIGNIFICANT_TH, is_over_100 ? itd : itb, TEMP_NMAX_POINTS)) {
             if (is_over_100) {
                 snprintf(t->d.s5.th[itd].nini, sizeof(t->d.s5.th[itd].nini), "%d%d", ((int)itd) % 9 + 1, ((int)itd) % 9 + 1);
@@ -604,7 +617,7 @@ int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r, struct b
         }
 
         // Significant wind points
-        if ((d->flags & TEMP_POINT_MASK_SIGNIFICANT_WIND_LEVEL)
+        if ((sflags & TEMP_POINT_MASK_SIGNIFICANT_WIND_LEVEL)
             && temp_level_fits(&lost, TEMP_LOST_SIGNIFICANT_WIND, is_over_100 ? iwd : iwb, TEMP_NMAX_POINTS)) {
             if (is_over_100) {
                 snprintf(t->d.s6.wd[iwd].nini, sizeof(t->d.s6.wd[iwd].nini), "%d%d", ((int)iwd) % 9 + 1, ((int)iwd) % 9 + 1);

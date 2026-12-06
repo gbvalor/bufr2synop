@@ -192,8 +192,41 @@ static void test_parse_temp_raw_data_part_b_nini(void)
   CHECK(t.b.s5.n == 3 && t.d.s6.n == 0, "the other levels are coded, not that one");
 }
 
+/*
+ * The surface level is a mandatory significant level of Part B (Regulation
+ * 35.3.1.2 (a)), also when the BUFR flags it only as surface.
+ */
+static void test_parse_temp_raw_data_surface_in_part_b(void)
+{
+  static struct temp_raw_data r;
+
+  memset(&r, 0, sizeof(r));
+  r.raw[0].flags = TEMP_POINT_MASK_SURFACE;
+  r.raw[0].p = 96300.0;
+  r.raw[0].T = 261.45;
+  r.raw[0].Td = 260.15;
+  r.raw[0].dd = 125.0;
+  r.raw[0].ff = 0.5;
+  r.raw[1].flags = TEMP_POINT_MASK_SIGNIFICANT_TEMPERATURE_LEVEL;
+  r.raw[1].p = 95700.0;
+  r.raw[1].T = 262.45;
+  r.raw[1].Td = 259.75;
+  r.raw[1].dd = r.raw[1].ff = MISSING_REAL;
+  r.n = 2;
+  memset(&t, 0, sizeof(t));
+  CHECK(parse_temp_raw_data(&t, &r, NULL) == 0, "parsed");
+  CHECK(t.b.s5.n == 2, "surface and the significant level in section 5");
+  CHECK_STR(t.b.s5.th[0].nini, "00", "surface is 00");
+  CHECK_STR(t.b.s5.th[0].PnPnPn, "963", "at 963 hPa");
+  CHECK_STR(t.b.s5.th[1].nini, "11", "next level is 11");
+  CHECK(t.b.s6.n == 1, "surface with wind in section 6");
+  CHECK_STR(t.b.s6.wd[0].nini, "00", "surface wind is 00");
+}
+
+
 int main(void)
 {
+  test_parse_temp_raw_data_surface_in_part_b();
   test_parse_temp_raw_data_part_b_nini();
   test_parse_temp_raw_data_array_limits();
   test_temp_std_pressure();
