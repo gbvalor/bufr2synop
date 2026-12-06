@@ -761,18 +761,8 @@ int bufrdeco_tableB_val ( struct bufr_atom_data *a, struct bufrdeco *b, const st
     }
 
   // is a numeric field, i.e, a data value, a flag code or a code
-  // Set associated bits
-  if ( b->state.assoc_bits &&
-       a->desc.x != 31 &&  // Data description qualifier has not associated bits itself
-       get_bits_as_uint32_t ( &a->associated, &has_data, &b->sec4.raw[4], & ( b->state.bit_offset ), b->state.assoc_bits ) == 0 )
-    {
-      snprintf ( b->error, sizeof ( b->error ), "%s(): Cannot get associated bits from '%s'\n", __func__, d->c );
-      return 1;
-    }
-  else
-    {
-      a->associated = MISSING_INTEGER;
-    }
+  // associated fields (2 04 YYY) are read with mode != 0
+  a->associated = MISSING_INTEGER;
 
   if ( strstr ( a->unit, "CODE TABLE" ) != a->unit &&  strstr ( a->unit,"FLAG" ) != a->unit &&
        strstr ( a->unit, "Code table" ) != a->unit &&  strstr ( a->unit,"Flag" ) != a->unit )
