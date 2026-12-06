@@ -302,6 +302,21 @@ int bufr_read_tableB ( struct bufrdeco *b )
 
 
 /*!
+  \fn void bufr_restore_original_tableB_references ( struct bufr_tableB *tb )
+  \brief Restores the original table B reference values, changed by operator 2 03 YYY
+  \param [in,out] tb Pointer to struct \ref bufr_tableB where are stored all table B data
+*/
+void bufr_restore_original_tableB_references ( struct bufr_tableB *tb )
+{
+  buf_t i;
+
+  for ( i = 0; i < tb->nlines; i++ )
+    {
+      tb->item[i].reference = tb->item[i].reference_ori;
+    }
+}
+
+/*!
   \fn int bufr_restore_original_tableB_item ( struct bufr_tableB *tb, struct bufrdeco *b, uint8_t mode, const char *key )
   \brief Restores the original table B parameters for a BUFR descriptor
   \param [in,out] tb Pointer to struct \ref bufr_tableB where are stored all table B data

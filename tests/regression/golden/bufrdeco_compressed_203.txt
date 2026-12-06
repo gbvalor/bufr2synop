@@ -1,0 +1,62 @@
+#### SEC 0 INFO ###
+Bufr length:              73
+Bufr edition:              4
+
+#### SEC 1 INFO ###
+Sec1 length:              22
+Bufr master table:         0
+Centre:                    0
+Sub-Centre:                0
+Update sequence:           0
+Options:                   0
+Category:                  0
+Subcategory:             255
+Sub-category local:        0
+Master table version:     40
+Master table local:        0
+Year:                   2026
+Month:                    12
+Day:                       4
+Hour:                      0
+Minute:                    0
+Second:                    0
+Aditional space:           0
+Tables used: '/Users/gbv/repositorios/bufr2synop/share/BUFR_40_0_0_TableB_en.csv'
+             '/Users/gbv/repositorios/bufr2synop/share/BUFR_40_0_0_TableC_en.csv'
+             '/Users/gbv/repositorios/bufr2synop/share/BUFR_40_0_0_TableD_en.csv'
+
+#### SEC 3 INFO ###
+Sec3 length:              19
+Subsets:                   3
+Observed:                  1
+Compressed:                1
+Unexpanded descriptors     6
+    0:                      2 03 014
+    1:                      0 07 030
+    2:                      2 03 255
+    3:                      0 07 030
+    4:                      2 03 000
+    5:                      0 07 031
+
+#### SEC 4 INFO ###
+Sec4 length:              20
+
+2 03 014: Change reference values. Each new reference value has 14 bits width.
+0 07 030: Height of station ground above mean sea level (see Note 3)
+2 03 255: Change reference values concluded.
+0 07 030: Height of station ground above mean sea level (see Note 3)
+2 03 000: Change reference values. Each new reference value has 0 bits width.
+0 07 031: Height of barometer above mean sea level (see Note 4)
+
+     0: 007030 -> A=0, D=1, bits=17, ref=     -8000, escale=  1, bit0=         0, ref0=         0, inc_bits= 0 Height of station ground above mean sea level (see Note 3) NEW REFERENCE
+     1: 007030 -> A=0, D=1, bits=17, ref=     -8000, escale=  1, bit0=        20, ref0=       100, inc_bits=11 Height of station ground above mean sea level (see Note 3) m
+     2: 007031 -> A=0, D=1, bits=17, ref=     -4000, escale=  1, bit0=        76, ref0=      4100, inc_bits= 8 Height of barometer above mean sea level (see Note 4) m
+    0:  0 07 030 Height of station ground above mean sea level (see Note 3)       NEW REFERENCE                  -800.0  
+    1:  0 07 030 Height of station ground above mean sea level (see Note 3)       m                              -790.0  
+    2:  0 07 031 Height of barometer above mean sea level (see Note 4)            m                                10.0  
+    0:  0 07 030 Height of station ground above mean sea level (see Note 3)       NEW REFERENCE                  -800.0  
+    1:  0 07 030 Height of station ground above mean sea level (see Note 3)       m                              -700.5  
+    2:  0 07 031 Height of barometer above mean sea level (see Note 4)            m                                20.0  
+    0:  0 07 030 Height of station ground above mean sea level (see Note 3)       NEW REFERENCE                  -800.0  
+    1:  0 07 030 Height of station ground above mean sea level (see Note 3)       m                              -600.0  
+    2:  0 07 031 Height of barometer above mean sea level (see Note 4)            m                                30.0  

@@ -86,7 +86,13 @@ int bufrdeco_parse_f2_descriptor(struct bufrdeco_subset_sequence_data* s, const 
         // by coding this operator with YYY = 255. Negative
         // reference values shall be represented by a positive
         // integer with the left-most bit (bit 1) set to 1.
-        b->state.changing_reference = d->y;
+        if (d->y == 0) {
+            // 2 03 000 cancels the new reference values, back to table B (Note 3 of BUFR Table C)
+            bufr_restore_original_tableB_references(&(b->tables->b));
+            b->state.changing_reference = 255;
+        } else {
+            b->state.changing_reference = d->y;
+        }
         break;
 
     case 4:
@@ -503,7 +509,13 @@ int bufrdeco_parse_f2_compressed(struct bufrdeco_compressed_data_references* r, 
         // by coding this operator with YYY = 255. Negative
         // reference values shall be represented by a positive
         // integer with the left-most bit (bit 1) set to 1.
-        b->state.changing_reference = d->y;
+        if (d->y == 0) {
+            // 2 03 000 cancels the new reference values, back to table B (Note 3 of BUFR Table C)
+            bufr_restore_original_tableB_references(&(b->tables->b));
+            b->state.changing_reference = 255;
+        } else {
+            b->state.changing_reference = d->y;
+        }
         break;
 
     case 4:

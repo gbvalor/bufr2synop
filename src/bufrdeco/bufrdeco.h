@@ -1270,6 +1270,7 @@ int bufrdeco_tableD_get_descriptors_array(struct bufr_sequence* s, struct bufrde
     const char* key);
 int bufrdeco_tableB_val(struct bufr_atom_data* a, struct bufrdeco* b, const struct bufr_descriptor* d, buf_t mode);
 int bufr_find_tableB_index(buf_t* index, struct bufr_tableB* tb, const char* key);
+void bufr_restore_original_tableB_references(struct bufr_tableB* tb);
 int get_table_b_reference_from_uint32_t(int32_t* target, uint8_t bits, uint32_t source);
 int bufrdeco_tableD_get_descriptors_array(struct bufr_sequence* s, struct bufrdeco* b, const char* key);
 int bufr_find_tableC_csv_index(buf_t* index, struct bufr_tableC* tc, const char* key, uint32_t code);
