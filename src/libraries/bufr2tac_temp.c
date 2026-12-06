@@ -404,6 +404,7 @@ int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r, struct b
     size_t i, j, isa = 0, isc = 0, ita = 0, itc = 0; // level counters
     size_t iwxa = 0, iwxc = 0, itb = 0, itd = 0;
     size_t iwd = 0, iwb = 0;
+    size_t sb5 = 0, sb6 = 0; // 1 if the surface level is in section 5 or 6 of part B
     size_t isav = 0, iscv = 0; // valid data counters for standard levels
 
     if (t == NULL || r == NULL) {
@@ -436,11 +437,9 @@ int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r, struct b
         }
 
         // standard level. Part C has only 70, 50, 30, 20 and 10 hPa (Regulation 35.2.2.1), but some
-        // BUFR also flag 7, 5, 3, 2 and 1 hPa as standard levels. These were coded as PnPn 07 ... 01
-        // and, with wind, gave Id = 0. Others flag 40, 900 or 600 hPa, which gave PnPn 40, 90 or 60 and
-        // Id = 4 in Part C. So only the standard isobaric surfaces are accepted, and PnPn, the part and
-        // the units of hnhnhn are taken from the standard pressure, not from the measured one (850.6 hPa
-        // gave PnPn 85, but 70.9 hPa gave 71)
+        // BUFR also flag 7, 5, 3, 2 and 1 hPa, or 40, 900 or 600 hPa, as standard levels. So only the
+        // standard isobaric surfaces are accepted, and PnPn, the part and the units of hnhnhn are taken
+        // from the standard pressure, not from the measured one (70.9 hPa is PnPn 70)
         // The array limits are checked before writing on them. The levels that do not fit are not coded
         // and a warning is set
         if ((d->flags & TEMP_POINT_MASK_STANDARD_LEVEL) && (std_p = temp_std_pressure(d->p)) > 0
@@ -479,11 +478,8 @@ int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r, struct b
                 if (d->ff != MISSING_REAL && d->dd != MISSING_REAL) {
                     t->c.s1.id[0] = t->c.s2.std[isc].PnPn[0];
                 }
-                if (isc < TEMP_NSTAND_MAX) {
-                    isc += 1;
-                    t->c.s2.n = isc;
-                } else
-                    return 1;
+                isc += 1;
+                t->c.s2.n = isc;
 
                 if (d->T != MISSING_REAL || d->Td != MISSING_REAL || d->ff != MISSING_REAL || d->dd != MISSING_REAL) {
                     // data present
@@ -497,11 +493,8 @@ int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r, struct b
                 if (d->ff != MISSING_REAL && d->dd != MISSING_REAL) {
                     t->a.s1.id[0] = t->a.s2.std[isa].PnPn[0];
                 }
-                if (isa < TEMP_NSTAND_MAX) {
-                    isa += 1;
-                    t->a.s2.n = isa;
-                } else
-                    return 1;
+                isa += 1;
+                t->a.s2.n = isa;
 
                 if (d->T != MISSING_REAL || d->Td != MISSING_REAL || d->ff != MISSING_REAL || d->dd != MISSING_REAL) {
                     // data present
@@ -521,22 +514,20 @@ int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r, struct b
                 kelvin_to_TTTa(t->c.s3.trop[itc].TnTnTan, sizeof(t->c.s3.trop[itc].TnTnTan), d->T); // TnTnTan
                 dewpoint_depression_to_DnDn(t->c.s3.trop[itc].DnDn, sizeof(t->c.s3.trop[itc].DnDn), d->T, d->Td); // DnDn
                 wind_to_dndnfnfnfn(t->c.s3.trop[itc].dndnfnfnfn, sizeof(t->c.s3.trop[itc].dndnfnfnfn), d->dd, d->ff); // dndnfnfnfn
-                if (ix && itc < TEMP_NTROP_MAX) {
+                if (ix) { // a pressure that rounds to 0 is not coded
                     itc += 1;
                     t->c.s3.n = itc;
-                } else
-                    return 1;
+                }
             } else {
                 ix = (int)(d->p * 0.01 + 0.5);
                 snprintf(t->a.s3.trop[ita].PnPnPn, sizeof(t->a.s3.trop[ita].PnPnPn), "%03d", ix % 1000); // PnPnPn.
                 kelvin_to_TTTa(t->a.s3.trop[ita].TnTnTan, sizeof(t->a.s3.trop[ita].TnTnTan), d->T); // TnTnTan
                 dewpoint_depression_to_DnDn(t->a.s3.trop[ita].DnDn, sizeof(t->a.s3.trop[ita].DnDn), d->T, d->Td); // DnDn
                 wind_to_dndnfnfnfn(t->a.s3.trop[ita].dndnfnfnfn, sizeof(t->a.s3.trop[ita].dndnfnfnfn), d->dd, d->ff); // dndnfnfnfn
-                if (ix && ita < TEMP_NTROP_MAX) {
+                if (ix) { // a pressure that rounds to 0 is not coded
                     ita += 1;
                     t->a.s3.n = ita;
-                } else
-                    return 1;
+                }
             }
         }
 
@@ -556,11 +547,10 @@ int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r, struct b
                         break;
                     }
                 }
-                if (ix && iwxc < TEMP_NMAXWIND_MAX) {
+                if (ix) { // a pressure that rounds to 0 is not coded
                     iwxc += 1;
                     t->c.s4.n = iwxc;
-                } else
-                    return 1;
+                }
             } else {
                 ix = (int)(d->p * 0.01 + 0.5);
                 snprintf(t->a.s4.windx[iwxa].PmPmPm, sizeof(t->a.s4.windx[iwxa].PmPmPm), "%03d", ix % 1000); // PnPnPn.
@@ -571,11 +561,10 @@ int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r, struct b
                         break;
                     }
                 }
-                if (ix && iwxa < TEMP_NMAXWIND_MAX) {
+                if (ix) { // a pressure that rounds to 0 is not coded
                     iwxa += 1;
                     t->a.s4.n = iwxa;
-                } else
-                    return 1;
+                }
             }
         }
 
@@ -590,26 +579,27 @@ int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r, struct b
                 snprintf(t->d.s5.th[itd].PnPnPn, sizeof(t->d.s5.th[itd].PnPnPn), "%03d", ix); // PnPnPn
                 kelvin_to_TTTa(t->d.s5.th[itd].TnTnTan, sizeof(t->d.s5.th[itd].TnTnTan), d->T); // TnTnTan
                 dewpoint_depression_to_DnDn(t->d.s5.th[itd].DnDn, sizeof(t->d.s5.th[itd].DnDn), d->T, d->Td); // DnDn
-                if (ix && itd < TEMP_NMAX_POINTS) {
+                if (ix) { // a pressure that rounds to 0 is not coded
                     itd += 1;
                     t->d.s5.n = itd;
-                } else
-                    return 1;
+                }
             } else {
                 if (d->flags & TEMP_POINT_MASK_SURFACE) {
                     strcpy(t->b.s5.th[itb].nini, "00"); // case of surface level
                 } else {
-                    snprintf(t->b.s5.th[itb].nini, sizeof(t->b.s5.th[itb].nini), "%d%d", ((int)itb - 1) % 9 + 1, ((int)itb - 1) % 9 + 1);
+                    snprintf(t->b.s5.th[itb].nini, sizeof(t->b.s5.th[itb].nini), "%d%d", ((int)(itb - sb5)) % 9 + 1, ((int)(itb - sb5)) % 9 + 1);
                 }
                 ix = (int)(d->p * 0.01 + 0.5);
                 snprintf(t->b.s5.th[itb].PnPnPn, sizeof(t->b.s5.th[itb].PnPnPn), "%03d", ix % 1000); // PnPnPn.
                 kelvin_to_TTTa(t->b.s5.th[itb].TnTnTan, sizeof(t->b.s5.th[itb].TnTnTan), d->T); // TnTnTan
                 dewpoint_depression_to_DnDn(t->b.s5.th[itb].DnDn, sizeof(t->b.s5.th[itb].DnDn), d->T, d->Td); // DnDn
-                if (ix && itb < TEMP_NMAX_POINTS) {
+                if (ix) { // a pressure that rounds to 0 is not coded
+                    if (d->flags & TEMP_POINT_MASK_SURFACE) {
+                        sb5 = 1;
+                    }
                     itb += 1;
                     t->b.s5.n = itb;
-                } else
-                    return 1;
+                }
             }
         }
 
@@ -623,27 +613,27 @@ int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r, struct b
                     ix = 999;
                 snprintf(t->d.s6.wd[iwd].PnPnPn, sizeof(t->d.s6.wd[iwd].PnPnPn), "%03d", ix); // PnPnPn
                 wind_to_dndnfnfnfn(t->d.s6.wd[iwd].dndnfnfnfn, sizeof(t->d.s6.wd[iwd].dndnfnfnfn), d->dd, d->ff); // dndnfnfnfn
-                if (ix && iwd < TEMP_NMAX_POINTS) {
+                if (ix) { // a pressure that rounds to 0 is not coded
                     iwd += 1;
                     t->d.s6.n = iwd;
-                } else
-                    return 1;
+                }
 
             } else {
                 if (d->flags & TEMP_POINT_MASK_SURFACE) {
                     strcpy(t->b.s6.wd[iwb].nini, "00"); // case of surface level
                 } else {
-                    snprintf(t->b.s6.wd[iwb].nini, sizeof(t->b.s6.wd[iwb].nini), "%d%d", ((int)iwb - 1) % 9 + 1, ((int)iwb - 1) % 9 + 1);
+                    snprintf(t->b.s6.wd[iwb].nini, sizeof(t->b.s6.wd[iwb].nini), "%d%d", ((int)(iwb - sb6)) % 9 + 1, ((int)(iwb - sb6)) % 9 + 1);
                 }
                 ix = (int)(d->p * 0.01 + 0.5);
                 snprintf(t->b.s6.wd[iwb].PnPnPn, sizeof(t->b.s6.wd[iwb].PnPnPn), "%03d", ix % 1000); // PnPnPn.
                 wind_to_dndnfnfnfn(t->b.s6.wd[iwb].dndnfnfnfn, sizeof(t->b.s6.wd[iwb].dndnfnfnfn), d->dd, d->ff); // dndnfnfnfn
-                if (ix && iwb < TEMP_NMAX_POINTS) {
+                if (ix) { // a pressure that rounds to 0 is not coded
+                    if (d->flags & TEMP_POINT_MASK_SURFACE) {
+                        sb6 = 1;
+                    }
                     iwb += 1;
                     t->b.s6.n = iwb;
-                    // printf("%lu\n", t->b.s6.n);
-                } else
-                    return 1;
+                }
             }
         }
     }

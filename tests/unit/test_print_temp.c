@@ -151,8 +151,50 @@ static void test_parse_temp_raw_data_array_limits(void)
   CHECK(parse_temp_raw_data(&t, &r, NULL) == 0 && t.b.s5.n == TEMP_NMAX_POINTS, "NULL error stack");
 }
 
+/*
+ * In Part B, nini = 00 is only for the surface level (Regulation 32.3.1);
+ * the others are 11, 22 ... 99, 11 ..., also when there is no surface level.
+ * A level whose pressure rounds to 0 is not coded, but the rest are.
+ */
+static void test_parse_temp_raw_data_part_b_nini(void)
+{
+  static struct temp_raw_data r;
+  size_t i;
+
+  memset(&r, 0, sizeof(r));
+  for (i = 0; i < 3; i++) {
+    r.raw[i].flags = TEMP_POINT_MASK_SIGNIFICANT_TEMPERATURE_LEVEL;
+    r.raw[i].p = 90000.0 - 10000.0 * i;
+    r.raw[i].T = 280.0;
+    r.raw[i].Td = r.raw[i].dd = r.raw[i].ff = MISSING_REAL;
+  }
+  r.n = 3;
+  memset(&t, 0, sizeof(t));
+  CHECK(parse_temp_raw_data(&t, &r, NULL) == 0 && t.b.s5.n == 3, "three levels without surface");
+  CHECK_STR(t.b.s5.th[0].nini, "11", "first level without surface is 11, not 00");
+  CHECK_STR(t.b.s5.th[2].nini, "33", "third level is 33");
+
+  r.raw[0].flags |= TEMP_POINT_MASK_SURFACE;
+  memset(&t, 0, sizeof(t));
+  CHECK(parse_temp_raw_data(&t, &r, NULL) == 0 && t.b.s5.n == 3, "three levels with surface");
+  CHECK_STR(t.b.s5.th[0].nini, "00", "surface level is 00");
+  CHECK_STR(t.b.s5.th[1].nini, "11", "next level is 11");
+
+  /* a significant wind level at 0.3 hPa, which rounds to PnPnPn 000 in Part D */
+  r.raw[3].flags = TEMP_POINT_MASK_SIGNIFICANT_WIND_LEVEL;
+  r.raw[3].p = 3.0;
+  r.raw[3].T = r.raw[3].Td = MISSING_REAL;
+  r.raw[3].dd = 270.0;
+  r.raw[3].ff = 10.0;
+  r.n = 4;
+  memset(&t, 0, sizeof(t));
+  CHECK(parse_temp_raw_data(&t, &r, NULL) == 0, "a level at 0 hPa does not reject the sounding");
+  CHECK(t.b.s5.n == 3 && t.d.s6.n == 0, "the other levels are coded, not that one");
+}
+
 int main(void)
 {
+  test_parse_temp_raw_data_part_b_nini();
   test_parse_temp_raw_data_array_limits();
   test_temp_std_pressure();
   test_temp_std_levels_with_wind();
