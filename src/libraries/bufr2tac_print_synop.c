@@ -505,10 +505,14 @@ size_t print_synop_sec3 ( char **sec3, size_t lmax, struct synop_chunks *syn )
             }
         }
 
-      // 5EEEiE goes before the sunshine and radiation groups (Regulation 12.4.7.1.3)
+      // 5EEEiE and 54g0sndT go before the sunshine and radiation groups (Regulation 12.4.7.1.3)
       if ( syn->s3.EEE[0] )
         {
           used += snprintf_append ( c, used, lmax, " 5%s%s", syn->s3.EEE, syn->s3.ie[0] ? syn->s3.ie : "/" );
+        }
+      if ( syn->s3.dt[0] )
+        {
+          used += snprintf_append ( c, used, lmax, " 54%s%s%s", syn->s3.go, syn->s3.snt, syn->s3.dt );
         }
 
       /**** Radiation Sunshine gropus ***/

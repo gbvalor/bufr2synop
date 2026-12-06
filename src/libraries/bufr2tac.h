@@ -1019,6 +1019,16 @@ char* percent_to_okta(char* target, size_t lmax, double perc);
 int precipitation_is_valid(double r);
 
 /*!
+  \fn char * temperature_change_to_dT(char *target, size_t lmax, double dt)
+  \brief Sets dT (code table 0822) from a temperature change
+  \param [out] target Pointer to the dT string
+  \param [in] lmax Maximum size of target
+  \param [in] dt The temperature change (K or C), with its sign
+  \return Pointer to target, or NULL if the change is less than 5 C and must not be reported
+*/
+char* temperature_change_to_dT(char* target, size_t lmax, double dt);
+
+/*!
   \fn int sea_temperature_method_to_ss(int sign, int method)
   \brief Returns ss (code table 3850) from the sign and the method of sea temperature measurement (0 02 038)
   \param [in] sign 0 if the temperature is positive or 0, 1 if negative
