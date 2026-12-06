@@ -1,0 +1,5 @@
+# BUOY section 4: group 2QNQLQAQz from 0 33 022, 0 33 023 and 0 33 027, and group 5BtBtXtXt
+# with the type of buoy (0 02 149) and of drogue (0 02 034), only when the type of drogue is given.
+INPUT=20261204000630_IOBB00_KWBC_040005_BBB_25e1.bufr
+ARGS=""
+GOLDEN=buoy_sec4_drogue.tac

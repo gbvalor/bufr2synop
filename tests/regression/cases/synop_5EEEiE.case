@@ -1,0 +1,5 @@
+# SYNOP section 3: group 5EEEiE with the evaporation of the preceding 24 hours (0 13 033) and the type
+# of instrument (0 02 004), at 0000, 0600 or 1200 UTC (Regulation 12.4.7.2.2).
+INPUT=20261204061922_ISMA03_LEMM_040600_BBB_e579.bufr
+ARGS=""
+GOLDEN=synop_5EEEiE.tac

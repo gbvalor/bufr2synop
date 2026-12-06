@@ -264,8 +264,24 @@ static void test_cloud_amount_without_figure(void)
   }
 }
 
+/*
+ * VV at sea, decile 90-99 of code table 4377 (Regulation 12.2.1.3.2). A
+ * visibility between two distances is coded with the lower one.
+ */
+static void test_vism_to_VV_sea(void)
+{
+  char vv[4];
+  CHECK_STR(vism_to_VV_sea(vv, sizeof(vv), 30.0), "90", "less than 50 m");
+  CHECK_STR(vism_to_VV_sea(vv, sizeof(vv), 50.0), "91", "50 m");
+  CHECK_STR(vism_to_VV_sea(vv, sizeof(vv), 1500.0), "94", "1.5 km is 1 km");
+  CHECK_STR(vism_to_VV_sea(vv, sizeof(vv), 10000.0), "97", "10 km");
+  CHECK_STR(vism_to_VV_sea(vv, sizeof(vv), 49000.0), "98", "49 km is 20 km");
+  CHECK_STR(vism_to_VV_sea(vv, sizeof(vv), 60000.0), "99", "50 km or more");
+}
+
 int main(void)
 {
+  test_vism_to_VV_sea();
   test_cloud_amount_without_figure();
   test_nh_first_only();
   test_dangerous_phenomena();

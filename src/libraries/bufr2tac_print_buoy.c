@@ -167,10 +167,14 @@ size_t print_buoy_sec1 ( char **sec1, size_t lmax, struct buoy_chunks *b )
           used += snprintf_append ( c, used, lmax, " 1%s%s", b->s1.sn1, b->s1.TTT );
         }
 
-      // 2snTdTdTd
+      // 2snTdTdTd or 29UUU, as in SYNOP (Regulation 12.2.3.3.1)
       if ( b->s1.TdTdTd[0] )
         {
           used += snprintf_append ( c, used, lmax, " 2%s%s", b->s1.sn2, b->s1.TdTdTd );
+        }
+      else if ( b->s1.UUU[0] )
+        {
+          used += snprintf_append ( c, used, lmax, " 29%s", b->s1.UUU );
         }
 
       // 3PoPoPoPo
@@ -365,6 +369,51 @@ size_t print_buoy_sec3 ( char **sec3, size_t lmax, const struct buoy_chunks *b )
 }
 
 /*!
+  \fn size_t print_buoy_sec4 ( char **sec4, size_t lmax, const struct buoy_chunks *b )
+  \brief Prints the section 4 of a buoy report
+  \param [in,out] sec4 Pointer to a pointer of string with the result
+  \param [in] lmax Maximum length permitted
+  \param [in] b Pointer to a struct \ref buoy_chunks where the parsed values are
+  \return Number of characters written
+
+  The groups are included as data are available (Regulation 18.6.1)
+*/
+size_t print_buoy_sec4 ( char **sec4, size_t lmax, const struct buoy_chunks *b )
+{
+  size_t used = 0;
+  char *c = *sec4;
+
+  // no 444 without groups, as with only a detached drogue
+  if ( ( b->mask & BUOY_SEC4 ) && ( b->s4.QN[0] || b->s4.QL[0] || b->s4.QA[0] || b->s4.XtXt[0] ||
+                                    ( b->s4.ZdZdZd[0] && b->s4.drogue_detached == 0 ) ) )
+    {
+      used += snprintf_append ( c, used, lmax, " 444" );
+
+      // 2QNQLQAQz, Qz is not given in BUFR
+      if ( b->s4.QN[0] || b->s4.QL[0] || b->s4.QA[0] )
+        {
+          used += snprintf_append ( c, used, lmax, " 2%s%s%s/", b->s4.QN[0] ? b->s4.QN : "/",
+                                    b->s4.QL[0] ? b->s4.QL : "/", b->s4.QA[0] ? b->s4.QA : "/" );
+        }
+
+      // 5BtBtXtXt, only when the type of drogue is known
+      if ( b->s4.XtXt[0] )
+        {
+          used += snprintf_append ( c, used, lmax, " 5%s%s", b->s4.BtBt[0] ? b->s4.BtBt : "//", b->s4.XtXt );
+        }
+
+      // 9/ZdZdZd, not with a detached drogue
+      if ( b->s4.ZdZdZd[0] && b->s4.drogue_detached == 0 )
+        {
+          used += snprintf_append ( c, used, lmax, " 9/%s", b->s4.ZdZdZd );
+        }
+    }
+
+  *sec4 = c + used;
+  return used;
+}
+
+/*!
  *  \fn size_t print_buoy_wigos_id ( char **wid,  size_t lmax, const struct buoy_chunks *b )
  *  \brief Prints a WIGOS identifier in a buoy report
  *  \param [in,out] wid Pointer to the pointer where to print WIGOS ID
@@ -433,6 +482,8 @@ int print_buoy_report ( struct metreport *m )
       used += print_buoy_sec2 ( &c, lmax - used, b );
 
       used += print_buoy_sec3 ( &c, lmax - used, b );
+
+      used += print_buoy_sec4 ( &c, lmax - used, b );
     }
   else
     {

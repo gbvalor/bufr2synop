@@ -210,6 +210,27 @@ char* vism_to_VV(char* target, size_t lmax, double V)
 }
 
 /*!
+  \fn char * vism_to_VV_sea ( char *target, size_t lmax, double V )
+  \brief Convert horizontal visibilty in meters to a VV string of the decile 90-99, for sea stations
+  \param [out] target The resulting VV string
+  \param [in] lmax Maximum length of target string
+  \param [in] V The visibility (m)
+  \return Pointer to the target string
+
+  Regulation 12.2.1.3.2. A visibility between two distances of code table 4377 is coded with the lower one.
+*/
+char* vism_to_VV_sea(char* target, size_t lmax, double V)
+{
+    static const double lim[] = { 50.0, 200.0, 500.0, 1000.0, 2000.0, 4000.0, 10000.0, 20000.0, 50000.0 };
+    int i;
+
+    for (i = 0; i < 9 && V >= lim[i]; i++)
+        ;
+    snprintf(target, lmax, "%02d", 90 + i);
+    return target;
+}
+
+/*!
   \fn char * m_to_RR ( char *target, size_t lmax, double m )
   \brief Convert distance (m) in RR code (3570)
   \param [out] target The resulting RR string
@@ -242,6 +263,26 @@ char* m_to_RR(char* target, size_t lmax, double m)
 }
 
 /*!
+  \fn struct synop_cloud4 * synop_cloud4_layer ( struct synop_chunks *syn, const struct bufr2tac_subset_state *s )
+  \brief Returns the group N'C'H'H'Ct of the current cloud layer with base below station level
+  \param [in,out] syn Pointer to a struct \ref synop_chunks
+  \param [in] s Pointer to a struct \ref bufr2tac_subset_state with the number of these layers found
+  \return Pointer to the group, or NULL if there is no room for it
+
+  Each layer has its own group (Regulation 12.5.5).
+*/
+struct synop_cloud4* synop_cloud4_layer(struct synop_chunks* syn, const struct bufr2tac_subset_state* s)
+{
+    if (s->n4layer < 1 || s->n4layer > SYNOP_NCLOUD4) {
+        return NULL;
+    }
+    if (syn->s4.n < (size_t)s->n4layer) {
+        syn->s4.n = s->n4layer;
+    }
+    return &syn->s4.l[s->n4layer - 1];
+}
+
+/*!
   \fn int syn_parse_x20 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
   \brief Parse a expanded descriptor with X = 20 (observed phenomena)
   \param [in,out] syn Pointer to struct \ref synop_chunks where to set the results
@@ -251,13 +292,18 @@ char* m_to_RR(char* target, size_t lmax, double m)
 int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
 {
     char aux[16];
+    struct synop_cloud4* l4; // group N'C'H'H'Ct of the current cloud layer below station level
 
     switch (s->a->desc.y) {
     case 1: // 0 20 001 . Horizontal visibility
         if (s->a->mask & DESCRIPTOR_VALUE_MISSING) {
             return 0;
         }
-        vism_to_VV(syn->s1.VV, sizeof(syn->s1.VV), s->val);
+        if (strcmp(s->type_report, "BBXX") == 0) {
+            vism_to_VV_sea(syn->s1.VV, sizeof(syn->s1.VV), s->val); // decile 90-99 at sea (Regulation 12.2.1.3.2)
+        } else {
+            vism_to_VV(syn->s1.VV, sizeof(syn->s1.VV), s->val);
+        }
         break;
 
     case 3: // 0 20 003 . Present weather
@@ -522,13 +568,16 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
             }
             syn->mask |= SYNOP_SEC1;
         } else if (s->clayer < 0) {
+            if ((l4 = synop_cloud4_layer(syn, s)) == NULL) {
+                return 0; // no room for more groups N'C'H'H'Ct
+            }
             if (s->ival <= 8) {
-                snprintf(syn->s4.N1, sizeof(syn->s4.N1), "%1d", abs(s->ival) % 10);
+                snprintf(l4->N1, sizeof(l4->N1), "%1d", abs(s->ival) % 10);
             } else if (s->ival == 9) {
-                snprintf(syn->s4.N1, sizeof(syn->s4.N1), "9");
+                snprintf(l4->N1, sizeof(l4->N1), "9");
             } else {
                 // 10 (sky partially obscured), 11-13 (scattered, broken, few), 14 and 15 have no figure in code table 2700
-                snprintf(syn->s4.N1, sizeof(syn->s4.N1), "/");
+                snprintf(l4->N1, sizeof(l4->N1), "/");
             }
             syn->mask |= SYNOP_SEC4;
         } else if (s->clayer < 5) {
@@ -575,15 +624,18 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
                 syn->mask |= SYNOP_SEC1;
             }
         } else if (s->clayer < 0) {
+            if ((l4 = synop_cloud4_layer(syn, s)) == NULL) {
+                return 0; // no room for more groups N'C'H'H'Ct
+            }
             // case of base of clouds below station level
             if (s->a->mask & DESCRIPTOR_VALUE_MISSING) {
                 return 0;
             }
             if (s->ival == 59) {
-                snprintf(syn->s4.C1, sizeof(syn->s4.C1), "/");
+                snprintf(l4->C1, sizeof(l4->C1), "/");
                 syn->mask |= SYNOP_SEC4;
             } else if (s->ival < 10) {
-                snprintf(syn->s4.C1, sizeof(syn->s4.C1), "%1d", abs(s->ival) % 10);
+                snprintf(l4->C1, sizeof(l4->C1), "%1d", abs(s->ival) % 10);
                 syn->mask |= SYNOP_SEC4;
             }
         } else if (s->clayer > 0 && s->clayer < 5) {
@@ -636,10 +688,10 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
             return 1;
         }
 #endif
-        if (s->clayer < 0) // base below station level
+        if (s->clayer < 0 && (l4 = synop_cloud4_layer(syn, s)) != NULL) // base below station level
         {
             // H'H' is in hundreds of meters, not in code table 1677
-            m_to_H1H1(syn->s4.H1H1, sizeof(syn->s4.H1H1), s->val);
+            m_to_H1H1(l4->H1H1, sizeof(l4->H1H1), s->val);
             syn->mask |= SYNOP_SEC4;
         }
         break;
@@ -648,9 +700,9 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
         if (s->a->mask & DESCRIPTOR_VALUE_MISSING) {
             return 0;
         }
-        if (s->clayer < 0 && s->ival < 10) // base below station level
+        if (s->clayer < 0 && s->ival < 10 && (l4 = synop_cloud4_layer(syn, s)) != NULL) // base below station level
         {
-            snprintf(syn->s4.Ct, sizeof(syn->s4.Ct), "%d", abs(s->ival) % 10);
+            snprintf(l4->Ct, sizeof(l4->Ct), "%d", abs(s->ival) % 10);
             syn->mask |= SYNOP_SEC4;
         }
         break;

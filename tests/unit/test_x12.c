@@ -115,8 +115,23 @@ static void test_kelvin_to_snTTT(void)
   CHECK(kelvin_to_snTTT(b, sizeof(b), 30.0) == NULL, "30 (degrees Celsius) rejected, not taken as 300 K");
 }
 
+/*
+ * dT, code table 0822: 5-9 C are 5-9, 10-13 C are 0-3, 14 C or more is 4.
+ * A change of less than 5 C is not reported (Regulation 12.4.7.3).
+ */
+static void test_temperature_change_to_dT(void)
+{
+  char dt[4];
+  CHECK(temperature_change_to_dT(dt, sizeof(dt), 4.4) == NULL, "4.4 C is not reported");
+  CHECK_STR(temperature_change_to_dT(dt, sizeof(dt), -5.0), "5", "-5 C");
+  CHECK_STR(temperature_change_to_dT(dt, sizeof(dt), 9.4), "9", "9.4 C");
+  CHECK_STR(temperature_change_to_dT(dt, sizeof(dt), 12.0), "2", "12 C");
+  CHECK_STR(temperature_change_to_dT(dt, sizeof(dt), -20.0), "4", "14 C or more");
+}
+
 int main(void)
 {
+  test_temperature_change_to_dT();
   test_kelvin_to_snTTT();
   test_tn_periods();
   test_region_ii_ground_temperature();

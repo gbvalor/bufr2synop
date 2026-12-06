@@ -84,6 +84,11 @@
 */
 #define SYNOP_NMISC 20
 
+/*! \def SYNOP_NCLOUD4
+    \brief number of groups N'C'H'H'Ct of section 4, one for each cloud layer with base below station level
+*/
+#define SYNOP_NCLOUD4 4
+
 
 /*! \struct synop_sec0
     \brief contains all possible substrings from section 0 when a report is parsed with success
@@ -262,15 +267,25 @@ ture change. */
 };
 
 /*!
-  \struct synop_sec4
-  \brief contains some of substrings from section 4 when a report is parsed with success
+  \struct synop_cloud4
+  \brief contains a group N'C'H'H'Ct of section 4
 */
-struct synop_sec4
+struct synop_cloud4
 {
   char N1[2]; /*!< Amount of cloud whose base is below the level of the station. (Code table 2700) */
   char C1[2]; /*!< Genus of cloud whose base is below the level of the station. (Code table 0500) */
   char H1H1[4]; /*!< Altitude of the upper surface of clouds reported by C, in hundreds of metres */
   char Ct[2]; /*!< Description of the top of cloud whose base is below the level of the station. (Code table 0552) */
+};
+
+/*!
+  \struct synop_sec4
+  \brief contains the groups N'C'H'H'Ct of section 4, one for each cloud layer (Regulation 12.5.5)
+*/
+struct synop_sec4
+{
+  size_t n; /*!< Number of groups in l */
+  struct synop_cloud4 l[SYNOP_NCLOUD4]; /*!< The groups N'C'H'H'Ct */
 };
 
 /*!

@@ -234,6 +234,28 @@ char * dewpoint_depression_to_DnDn ( char * target, size_t lmax, double T, doubl
 }
 
 /*!
+  \fn char * temperature_change_to_dT ( char *target, size_t lmax, double dt )
+  \brief Sets dT (code table 0822) from a temperature change
+  \param [out] target Pointer to the dT string
+  \param [in] lmax Maximum size of target
+  \param [in] dt The temperature change (K or C), with its sign
+  \return Pointer to target, or NULL if the change is less than 5 C and must not be reported
+
+  5-9 C are coded 5-9, 10-13 C are 0-3 and 14 C or more is 4.
+*/
+char * temperature_change_to_dT ( char *target, size_t lmax, double dt )
+{
+  int ix = ( int ) ( fabs ( dt ) + 0.5 );
+
+  if ( ix < 5 )
+    {
+      return NULL;
+    }
+  snprintf ( target, lmax, "%d", ix >= 14 ? 4 : ix % 10 );
+  return target;
+}
+
+/*!
   \fn int syn_parse_x12 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
   \brief Parse a expanded descriptor with X = 12 (temperature)
   \param [in,out] syn Pointer to struct \ref synop_chunks where to set the results
@@ -251,6 +273,19 @@ int syn_parse_x12 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
 
   switch ( s->a->desc.y )
     {
+    case 49: // 0 12 049 . Temperature change over specified period
+      // group 54g0sndT, not used in Region VI. The first 0 04 024 is the period of W1W2 and the second one
+      // the time of the change, g0 (B/C1.13.1). A period longer than 6 hours (as -24 h) is not of W1W2, so
+      // it is not a sudden change. Only a change of 5 C or more is reported (Regulation 12.4.7.3)
+      if ( syn->s0.A1[0] != '6' && s->jtval < 0 && s->jtval >= -6 * 3600 && s->itval <= 0 && s->itval > s->jtval &&
+           temperature_change_to_dT ( syn->s3.dt, sizeof(syn->s3.dt), s->val ) != NULL )
+        {
+          snprintf ( syn->s3.go, sizeof(syn->s3.go), "%d", -s->itval / 3600 );
+          strcpy ( syn->s3.snt, s->val < 0.0 ? "1" : "0" );
+          syn->mask |= SYNOP_SEC3;
+        }
+      break;
+
     case 1: // 0 12 001 . Air temperature
     case 4: // 0 12 004 . Air temperatura at 2 m
     case 101: // 0 12 101 . Air temperature

@@ -178,7 +178,7 @@ transmitters terminal sensor data). (Code table 3363) */
   char GGgg[8]; /*!< Time of observation, in hours and minutes UTC. */
   char ZhZhZhZh[6]; /*!< Hydrostatic pressure of lower end of cable, in kPa.  */
   char ZcZcZcZc[6]; /*!< Length of cable, in metres (thermistor strings). */
-  char BtBt[4]; /*!<   */
+  char BtBt[4]; /*!< Type of buoy (Code table 0370) */
   char XtXt[4]; /*!< Typeof drogue. Code table 4780) */
   char AhAhAh[6]; /*!< Anemometer height expressed in decimetres. */
   char AN[2]; /*!< Type of anemometer. (Code table 0114)  */
@@ -187,6 +187,7 @@ transmitters terminal sensor data). (Code table 3363) */
   buoy given in the groups YYMMJ GGgg/ */
   char ViViViVi[6]; /*!< Information on the engineering status of the buoy. */
   char ZdZdZd[6]; /*!< Length of the cable at which the drogue is attached, in metres. */
+  char drogue_detached; /*!< 1 if the drogue is detached (0 22 060 = 0), then 9/ZdZdZd is not printed */
 };
 
 

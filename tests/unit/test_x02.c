@@ -73,8 +73,28 @@ static void test_wind_instrument_to_iw(void)
   CHECK_STR(wind_instrument_to_iw(b, sizeof(b), 2), "/", "km/h, no iw");
 }
 
+/*
+ * ss (code table 3850) and sw (code table 3855) from the sign and the method
+ * of measurement, 0 02 038 and 0 02 039. -1 is a method not known.
+ */
+static void test_ss_sw(void)
+{
+  CHECK(sea_temperature_method_to_ss(0, 0) == 0, "intake, positive");
+  CHECK(sea_temperature_method_to_ss(1, 1) == 3, "bucket, negative");
+  CHECK(sea_temperature_method_to_ss(0, 2) == 4, "hull contact sensor");
+  CHECK(sea_temperature_method_to_ss(0, 14) == 6, "other");
+  CHECK(sea_temperature_method_to_ss(1, 12) == 7, "thermosalinograph is other, negative");
+  CHECK(sea_temperature_method_to_ss(1, -1) == 1, "not known: intake");
+  CHECK(wet_bulb_method_to_sw(1, 0) == 1, "measured, negative");
+  CHECK(wet_bulb_method_to_sw(1, 1) == 2, "iced bulb, measured");
+  CHECK(wet_bulb_method_to_sw(0, 2) == 5, "computed, positive");
+  CHECK(wet_bulb_method_to_sw(1, 3) == 7, "iced bulb, computed");
+  CHECK(wet_bulb_method_to_sw(0, -1) == 0, "not known: measured");
+}
+
 int main(void)
 {
+  test_ss_sw();
   test_wind_instrument_to_iw();
   test_radiosonde_to_rara();
   test_a4();

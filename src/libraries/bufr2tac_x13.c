@@ -280,6 +280,17 @@ int syn_parse_x13 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
 
   switch ( s->a->desc.y )
     {
+    case 33: // 0 13 033 . Evaporation/evapotranspiration
+      // EEE of group 5EEEiE, in tenths of mm over the preceding 24 hours, only at 00, 06 or 12 UTC
+      // (B/C1.11.1, Regulation 12.4.7.2.2)
+      hr = hour_rounded ( syn );
+      if ( s->itval == -86400 && s->val >= 0.0 && s->val < 99.95 && ( hr == 0 || hr == 6 || hr == 12 ) )
+        {
+          snprintf ( syn->s3.EEE, sizeof(syn->s3.EEE), "%03d", ( int ) ( s->val * 10.0 + 0.5 ) );
+          syn->mask |= SYNOP_SEC3;
+        }
+      break;
+
     case 3: // 0 13 003 . Relative humidity %
       if ( s->ival < 0 || s->ival > 100 )
         {
@@ -966,13 +977,13 @@ int syn_parse_x13 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
 }
 
 /*!
-  \fn int buoy_parse_x13 ( const struct buoy_chunks *b, struct bufr2tac_subset_state *s )
+  \fn int buoy_parse_x13 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
   \brief Parse a expanded descriptor with X = 13 (precipitation and hydrology)
-  \param [in] b Pointer to struct \ref buoy_chunks where to set the results
+  \param [in,out] b Pointer to struct \ref buoy_chunks where to set the results
   \param [in,out] s Pointer to struct \ref bufr2tac_subset_state where is stored needed information in sequential analysis
   \return 0 if success, 1 if problems when processing. If a descriptor is not processed returns 0 anyway
 */
-int buoy_parse_x13 ( const struct buoy_chunks *b, struct bufr2tac_subset_state *s )
+int buoy_parse_x13 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
 {
 
   if ( s->a->mask & DESCRIPTOR_VALUE_MISSING )
@@ -988,6 +999,15 @@ int buoy_parse_x13 ( const struct buoy_chunks *b, struct bufr2tac_subset_state *
 
   switch ( s->a->desc.y )
     {
+    case 3: // 0 13 003 . Relative humidity %, for group 29UUU when there is no dew point
+      if ( s->ival < 0 || s->ival > 100 )
+        {
+          return 0;
+        }
+      snprintf ( b->s1.UUU, sizeof(b->s1.UUU), "%03d", s->ival );
+      b->mask |= BUOY_SEC1;
+      break;
+
     default:
       if ( (s->a->mask & DESCRIPTOR_VALUE_MISSING) == 0 ) 
         bufr2tac_set_error ( s, 0, "buoy_parse_x13()", "Descriptor not parsed" );

@@ -50,6 +50,12 @@ int buoy_parse_x33 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
       break;
 
     case 22: // 0 33 022. Quality of buoy satellite transmission
+      if ( s->ival == 0 || s->ival == 1 )
+        {
+          // QN of group 2QNQLQAQz, code table 3313 has the same figures
+          snprintf ( b->s4.QN, sizeof(b->s4.QN), "%d", s->ival );
+          b->mask |= BUOY_SEC4;
+        }
       if ( s->ival == 0 )
         {
           if ( b->s0.Qt[0] == 0 )
@@ -72,12 +78,22 @@ int buoy_parse_x33 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
 
     case 23: // 0 33 023 . Quality of buoy location
       snprintf ( b->s0.Ql, sizeof(b->s0.Ql), "%d", s->ival );
-      snprintf ( b->s4.QL, sizeof(b->s4.QL), "%d", s->ival );
+      if ( s->ival >= 0 && s->ival <= 2 )
+        {
+          // QL of group 2QNQLQAQz, code table 3311 has the same figures
+          snprintf ( b->s4.QL, sizeof(b->s4.QL), "%d", s->ival );
+          b->mask |= BUOY_SEC4;
+        }
       break;
 
     case 27: // 0 33 027. Location quality class (range of ratiuos of 66% confidence)
       snprintf ( b->s0.QA, sizeof(b->s0.QA), "%d", s->ival );
-      snprintf ( b->s4.QA, sizeof(b->s4.QA), "%d", s->ival );
+      if ( s->ival >= 0 && s->ival <= 3 )
+        {
+          // QA of group 2QNQLQAQz, code table 3302 has the same figures
+          snprintf ( b->s4.QA, sizeof(b->s4.QA), "%d", s->ival );
+          b->mask |= BUOY_SEC4;
+        }
       break;
 
     default:

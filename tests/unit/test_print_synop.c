@@ -46,10 +46,11 @@ static void test_sec4_printed_without_sec5(void)
 
   bufr2tac_clean_synop_chunks(&syn);
   syn.mask = SYNOP_SEC0 | SYNOP_SEC1 | SYNOP_SEC4; /* no SYNOP_SEC5 */
-  strcpy(syn.s4.N1, "5");
-  strcpy(syn.s4.C1, "8");
-  strcpy(syn.s4.H1H1, "12");
-  strcpy(syn.s4.Ct, "1");
+  syn.s4.n = 1;
+  strcpy(syn.s4.l[0].N1, "5");
+  strcpy(syn.s4.l[0].C1, "8");
+  strcpy(syn.s4.l[0].H1H1, "12");
+  strcpy(syn.s4.l[0].Ct, "1");
 
   buf[0] = '\0';
   print_synop_sec4(&c, sizeof(buf), &syn);
@@ -123,8 +124,36 @@ static void test_sec1_group8_omission(void)
   CHECK(strncmp(sec1_group8("BB", "9", "9"), "895//", 5) == 0, "SHIP, N = 9: kept");
 }
 
+/*
+ * Two cloud layers with base below station level give two groups N'C'H'H'Ct,
+ * and Ct is 9 in the one with the smaller amount (Regulation 12.5.5).
+ */
+static void test_sec4_two_layers(void)
+{
+  static struct synop_chunks syn;
+  char buf[64];
+  char *c = buf;
+
+  bufr2tac_clean_synop_chunks(&syn);
+  syn.mask = SYNOP_SEC0 | SYNOP_SEC1 | SYNOP_SEC4;
+  syn.s4.n = 2;
+  strcpy(syn.s4.l[0].N1, "1");
+  strcpy(syn.s4.l[0].C1, "6");
+  strcpy(syn.s4.l[0].H1H1, "06");
+  strcpy(syn.s4.l[0].Ct, "5");
+  strcpy(syn.s4.l[1].N1, "2");
+  strcpy(syn.s4.l[1].C1, "6");
+  strcpy(syn.s4.l[1].H1H1, "18");
+  strcpy(syn.s4.l[1].Ct, "5");
+
+  buf[0] = '\0';
+  print_synop_sec4(&c, sizeof(buf), &syn);
+  CHECK_STR(buf, " 444 16069 26185", "one group per layer, Ct 9 in the smaller one");
+}
+
 int main(void)
 {
+  test_sec4_two_layers();
   test_sec1_group8_omission();
   test_sec3_57_without_C();
   test_sec4_printed_without_sec5();

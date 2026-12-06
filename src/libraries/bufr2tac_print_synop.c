@@ -505,6 +505,16 @@ size_t print_synop_sec3 ( char **sec3, size_t lmax, struct synop_chunks *syn )
             }
         }
 
+      // 5EEEiE and 54g0sndT go before the sunshine and radiation groups (Regulation 12.4.7.1.3)
+      if ( syn->s3.EEE[0] )
+        {
+          used += snprintf_append ( c, used, lmax, " 5%s%s", syn->s3.EEE, syn->s3.ie[0] ? syn->s3.ie : "/" );
+        }
+      if ( syn->s3.dt[0] )
+        {
+          used += snprintf_append ( c, used, lmax, " 54%s%s%s", syn->s3.go, syn->s3.snt, syn->s3.dt );
+        }
+
       /**** Radiation Sunshine gropus ***/
 
       // print 55SSS
@@ -752,27 +762,49 @@ size_t print_synop_sec4 ( char **sec4, size_t lmax, struct synop_chunks *syn )
       // in case we finally write nothing in this section
       size_t used0 = used;
 
-      // printf N1C1H1H1Ct, only if any of them is known, not to print a group /////
-      if ( ( syn->s4.N1[0] && syn->s4.N1[0] != '/' ) || ( syn->s4.C1[0] && syn->s4.C1[0] != '/' ) ||
-           ( syn->s4.H1H1[0] && syn->s4.H1H1[0] != '/' ) || ( syn->s4.Ct[0] && syn->s4.Ct[0] != '/' ) )
+      // a group N'C'H'H'Ct for each layer. With two or more, Ct is 9 in all but the one with the greatest
+      // cloud amount (Regulation 12.5.5)
+      size_t i, imax = 0;
+      for ( i = 1; i < syn->s4.n && i < SYNOP_NCLOUD4; i++ )
         {
-          if ( syn->s4.N1[0] == 0 )
+          // N1 of 0-8 oktas (9 is sky obscured, / not known), compared as chars
+          if ( syn->s4.l[i].N1[0] >= '0' && syn->s4.l[i].N1[0] <= '8' &&
+               ( syn->s4.l[imax].N1[0] < '0' || syn->s4.l[imax].N1[0] > '8' || syn->s4.l[i].N1[0] > syn->s4.l[imax].N1[0] ) )
             {
-              syn->s4.N1[0] = '/';
+              imax = i;
             }
-          if ( syn->s4.C1[0] == 0 )
+        }
+      for ( i = 0; i < syn->s4.n && i < SYNOP_NCLOUD4; i++ )
+        {
+          struct synop_cloud4 *l4 = &syn->s4.l[i];
+
+          // only if any of them is known, not to print a group /////
+          if ( ( l4->N1[0] == 0 || l4->N1[0] == '/' ) && ( l4->C1[0] == 0 || l4->C1[0] == '/' ) &&
+               ( l4->H1H1[0] == 0 || l4->H1H1[0] == '/' ) && ( l4->Ct[0] == 0 || l4->Ct[0] == '/' ) )
             {
-              syn->s4.C1[0] = '/';
+              continue;
             }
-          if ( syn->s4.Ct[0] == 0 )
+          if ( l4->N1[0] == 0 )
             {
-              syn->s4.Ct[0] = '/';
+              l4->N1[0] = '/';
             }
-          if ( syn->s4.H1H1[0] == 0 )
+          if ( l4->C1[0] == 0 )
             {
-              strcpy ( syn->s4.H1H1, "//" );
+              l4->C1[0] = '/';
             }
-          used += snprintf_append ( c, used, lmax, " %s%s%s%s", syn->s4.N1, syn->s4.C1, syn->s4.H1H1, syn->s4.Ct );
+          if ( syn->s4.n > 1 && i != imax )
+            {
+              strcpy ( l4->Ct, "9" ); // two or more layers at different levels, code table 0552
+            }
+          else if ( l4->Ct[0] == 0 )
+            {
+              l4->Ct[0] = '/';
+            }
+          if ( l4->H1H1[0] == 0 )
+            {
+              strcpy ( l4->H1H1, "//" );
+            }
+          used += snprintf_append ( c, used, lmax, " %s%s%s%s", l4->N1, l4->C1, l4->H1H1, l4->Ct );
         }
 
       if ( used != used0 )

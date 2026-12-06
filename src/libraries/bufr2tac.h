@@ -344,6 +344,9 @@ struct bufr2tac_subset_state {
     int SnSn; /*!< Latest int value of Synop suplementary information */
     int tw1w2; /*!< Period for synop w1w2 (seconds) */
     double ship_speed; /*!< Speed of motion of the ship (m/s), 0 01 013 */
+    int sst_method; /*!< Method of sea temperature measurement (0 02 038) + 1, 0 if not known */
+    int n4layer; /*!< Number of cloud layers with base below station level (0 08 002 = 10, 11) found */
+    int wet_bulb_method; /*!< Method of wet-bulb temperature measurement (0 02 039) + 1, 0 if not known */
     struct temp_raw_data* r; /*!< pointer to a struct where to set the data from a temp profile being parsed */
     struct temp_raw_wind_shear_data* w; /*!< pointer to a struct where to set the data from a temp profile being parsed */
 };
@@ -1017,6 +1020,43 @@ char* percent_to_okta(char* target, size_t lmax, double perc);
 int precipitation_is_valid(double r);
 
 /*!
+  \fn struct synop_cloud4 * synop_cloud4_layer(struct synop_chunks *syn, const struct bufr2tac_subset_state *s)
+  \brief Returns the group N'C'H'H'Ct of the current cloud layer with base below station level
+  \param [in,out] syn Pointer to a struct \ref synop_chunks
+  \param [in] s Pointer to a struct \ref bufr2tac_subset_state with the number of these layers found
+  \return Pointer to the group, or NULL if there is no room for it
+*/
+struct synop_cloud4* synop_cloud4_layer(struct synop_chunks* syn, const struct bufr2tac_subset_state* s);
+
+/*!
+  \fn char * temperature_change_to_dT(char *target, size_t lmax, double dt)
+  \brief Sets dT (code table 0822) from a temperature change
+  \param [out] target Pointer to the dT string
+  \param [in] lmax Maximum size of target
+  \param [in] dt The temperature change (K or C), with its sign
+  \return Pointer to target, or NULL if the change is less than 5 C and must not be reported
+*/
+char* temperature_change_to_dT(char* target, size_t lmax, double dt);
+
+/*!
+  \fn int sea_temperature_method_to_ss(int sign, int method)
+  \brief Returns ss (code table 3850) from the sign and the method of sea temperature measurement (0 02 038)
+  \param [in] sign 0 if the temperature is positive or 0, 1 if negative
+  \param [in] method The value of 0 02 038, or -1 if not known
+  \return The figure of ss
+*/
+int sea_temperature_method_to_ss(int sign, int method);
+
+/*!
+  \fn int wet_bulb_method_to_sw(int sign, int method)
+  \brief Returns sw (code table 3855) from the sign and the method of wet-bulb temperature measurement (0 02 039)
+  \param [in] sign 0 if the temperature is positive or 0, 1 if negative
+  \param [in] method The value of 0 02 039, or -1 if not known
+  \return The figure of sw
+*/
+int wet_bulb_method_to_sw(int sign, int method);
+
+/*!
   \fn size_t snprintf_append(char* buf, size_t used, size_t lmax, const char* fmt, ...)
   \brief Appends a formatted string at buf + used, without going beyond lmax
   \param [in,out] buf Pointer to the buffer
@@ -1108,6 +1148,16 @@ char* secs_to_tt(char* tt, size_t lmax, int secs);
   \return Pointer to target string
 */
 char* vism_to_VV(char* target, size_t lmax, double V);
+
+/*!
+  \fn char * vism_to_VV_sea(char *target, size_t lmax, double V)
+  \brief Convert horizontal visibilty in meters to a VV string of the decile 90-99, for sea stations
+  \param [out] target The resulting VV string
+  \param [in] lmax Maximum length of target string
+  \param [in] V The visibility (m)
+  \return Pointer to the target string
+*/
+char* vism_to_VV_sea(char* target, size_t lmax, double V);
 
 /*!
   \fn char * recent_snow_to_ss(char *target, size_t lmax, double r)
@@ -1309,6 +1359,16 @@ size_t print_buoy_sec2(char** sec2, size_t lmax, const struct buoy_chunks* b);
   \return Number of bytes written
 */
 size_t print_buoy_sec3(char** sec3, size_t lmax, const struct buoy_chunks* b);
+
+/*!
+  \fn size_t print_buoy_sec4(char **sec4, size_t lmax, const struct buoy_chunks *b)
+  \brief Print BUOY section 4 (quality and engineering data)
+  \param [in,out] sec4 Pointer to output buffer pointer
+  \param [in] lmax Maximum length of output buffer
+  \param [in] b Pointer to buoy_chunks structure
+  \return Number of characters written
+*/
+size_t print_buoy_sec4(char** sec4, size_t lmax, const struct buoy_chunks* b);
 
 /*!
   \fn size_t print_buoy_wigos_id(char **wid, size_t lmax, const struct buoy_chunks *b)
@@ -1933,13 +1993,13 @@ int buoy_parse_x05(struct buoy_chunks* b, struct bufr2tac_subset_state* s);
 int buoy_parse_x06(struct buoy_chunks* b, struct bufr2tac_subset_state* s);
 
 /*!
-  \fn int buoy_parse_x07(const struct buoy_chunks *b, struct bufr2tac_subset_state *s)
+  \fn int buoy_parse_x07(struct buoy_chunks *b, struct bufr2tac_subset_state *s)
   \brief Parse BUFR class 07 descriptors (height, altitude, pressure) for BUOY
-  \param [in] b Pointer to buoy_chunks structure
+  \param [in,out] b Pointer to buoy_chunks structure
   \param [in,out] s Pointer to subset state
   \return 0 on success, 1 on error
 */
-int buoy_parse_x07(const struct buoy_chunks* b, struct bufr2tac_subset_state* s);
+int buoy_parse_x07(struct buoy_chunks* b, struct bufr2tac_subset_state* s);
 
 /*!
   \fn int buoy_parse_x08(const struct buoy_chunks *b, struct bufr2tac_subset_state *s)
@@ -1978,13 +2038,13 @@ int buoy_parse_x11(struct buoy_chunks* b, struct bufr2tac_subset_state* s);
 int buoy_parse_x12(struct buoy_chunks* b, struct bufr2tac_subset_state* s);
 
 /*!
-  \fn int buoy_parse_x13(const struct buoy_chunks *b, struct bufr2tac_subset_state *s)
+  \fn int buoy_parse_x13(struct buoy_chunks *b, struct bufr2tac_subset_state *s)
   \brief Parse BUFR class 13 descriptors (humidity and moisture) for BUOY
-  \param [in] b Pointer to buoy_chunks structure
+  \param [in,out] b Pointer to buoy_chunks structure
   \param [in,out] s Pointer to subset state
   \return 0 on success, 1 on error
 */
-int buoy_parse_x13(const struct buoy_chunks* b, struct bufr2tac_subset_state* s);
+int buoy_parse_x13(struct buoy_chunks* b, struct bufr2tac_subset_state* s);
 
 /*!
   \fn int buoy_parse_x14(const struct buoy_chunks *b, struct bufr2tac_subset_state *s)
