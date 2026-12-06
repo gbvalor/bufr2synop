@@ -345,6 +345,7 @@ struct bufr2tac_subset_state {
     int tw1w2; /*!< Period for synop w1w2 (seconds) */
     double ship_speed; /*!< Speed of motion of the ship (m/s), 0 01 013 */
     int sst_method; /*!< Method of sea temperature measurement (0 02 038) + 1, 0 if not known */
+    int n4layer; /*!< Number of cloud layers with base below station level (0 08 002 = 10, 11) found */
     int wet_bulb_method; /*!< Method of wet-bulb temperature measurement (0 02 039) + 1, 0 if not known */
     struct temp_raw_data* r; /*!< pointer to a struct where to set the data from a temp profile being parsed */
     struct temp_raw_wind_shear_data* w; /*!< pointer to a struct where to set the data from a temp profile being parsed */
@@ -1017,6 +1018,15 @@ char* percent_to_okta(char* target, size_t lmax, double perc);
   \return 1 if valid, 0 otherwise
 */
 int precipitation_is_valid(double r);
+
+/*!
+  \fn struct synop_cloud4 * synop_cloud4_layer(struct synop_chunks *syn, const struct bufr2tac_subset_state *s)
+  \brief Returns the group N'C'H'H'Ct of the current cloud layer with base below station level
+  \param [in,out] syn Pointer to a struct \ref synop_chunks
+  \param [in] s Pointer to a struct \ref bufr2tac_subset_state with the number of these layers found
+  \return Pointer to the group, or NULL if there is no room for it
+*/
+struct synop_cloud4* synop_cloud4_layer(struct synop_chunks* syn, const struct bufr2tac_subset_state* s);
 
 /*!
   \fn char * temperature_change_to_dT(char *target, size_t lmax, double dt)

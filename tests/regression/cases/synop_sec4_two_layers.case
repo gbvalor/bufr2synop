@@ -1,0 +1,5 @@
+# SYNOP section 4: two cloud layers with base below station level give two groups N'C'H'H'Ct, and Ct
+# is 9 in the one with the smaller cloud amount (Regulation 12.5.5). LJLM, station 14008 (Kredarica).
+INPUT=20261204082010_ISND21_LJLM_040800.bufr
+ARGS=""
+GOLDEN=synop_sec4_two_layers.tac

@@ -68,10 +68,12 @@ int syn_parse_x08 ( const struct synop_chunks *syn, struct bufr2tac_subset_state
       else if ( s->ival == 10 )
         {
           s->clayer = -1; // base of cloud layer below level station and top over level station
+          s->n4layer++; // a new group N'C'H'H'Ct
         }
       else if ( s->ival == 11 )
         {
           s->clayer = -2; // base and top of cloud layer below level station
+          s->n4layer++; // a new group N'C'H'H'Ct
         }
       else if ( s->ival <= 9 && s->ival >= 7 )
         {
