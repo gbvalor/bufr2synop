@@ -132,6 +132,12 @@ int parse_subset_as_climat ( struct metreport *m, struct bufr2tac_subset_state *
         }
     }
 
+  // adjust iw. Without 0 02 002 the maximum wind speed has been coded in m/s (see iw_is_knots()), so iw = 1
+  if ( c->s4.iw[0] == '\0' && c->s4.fxfxfx[0] && c->s4.fxfxfx[0] != '/' )
+    {
+      strcpy ( c->s4.iw, "1" );
+    }
+
   // Fill some metreport fields
   if ( strlen ( c->s0.II ) )
     {

@@ -1,0 +1,7 @@
+# CLIMAT section 4 without 0 02 002: the maximum wind speed (0 11 046, 42.4 m/s) is coded in m/s,
+# so iw = 1 in the group 5iwfxfxfxyfx (5142424), not '/'. Built from the CLIMAT of 89642 in
+# 20261204092238_ISCS01_LFPW_040900.bufr, which has 0 02 002 = 8 (iw = 1), with ecCodes:
+# codes_bufr_filter with "set unpack=1; set instrumentationForWindMeasurement=MISSING; set pack=1; write;"
+INPUT=20261204092238_ISCS01_LFPW_040900_no_0_02_002.bufr
+ARGS=""
+GOLDEN=climat_no_iw.tac
