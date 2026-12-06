@@ -192,9 +192,14 @@ char * dewpoint_depression_to_DnDn ( char * target, size_t lmax, double T, doubl
       return target;
     }
 
+  if ( dpd < -1.0 )
+    {
+      strcpy ( target, "//" ); // dew point well above the temperature: not valid
+      return target;
+    }
   if ( dpd < 0.0 )
     {
-      return NULL;
+      dpd = 0.0; // saturation, the dew point can not be above the temperature
     }
 
   if ( dpd > 50.0 )

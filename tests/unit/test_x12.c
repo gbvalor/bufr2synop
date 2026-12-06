@@ -32,6 +32,8 @@ static void test_dewpoint_depression_to_DnDn(void)
   CHECK_STR(dndn(49.7), "99", "49.7 C, not the three figures 100");
   CHECK_STR(dndn(60.0), "//", "over 50 C");
   CHECK_STR(dewpoint_depression_to_DnDn((char[8]){0}, 8, 288.15, MISSING_REAL), "//", "Td missing");
+  CHECK_STR(dewpoint_depression_to_DnDn((char[8]){0}, 8, 254.15, 254.45), "00", "Td 0.3 K above T: saturation");
+  CHECK_STR(dewpoint_depression_to_DnDn((char[8]){0}, 8, 254.15, 256.15), "//", "Td 2 K above T: not valid");
 }
 
 /*
