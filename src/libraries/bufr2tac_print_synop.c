@@ -605,7 +605,7 @@ size_t print_synop_sec3 ( char **sec3, size_t lmax, struct synop_chunks *syn )
         {
           if ( syn->s3.C[0] == 0 )
             {
-              // Before, the group was printed with 4 figures when C was not known
+              // C not known: / so that the group has its 5 figures
               syn->s3.C[0] = '/';
             }
           if ( syn->s3.Da[0] == 0 )

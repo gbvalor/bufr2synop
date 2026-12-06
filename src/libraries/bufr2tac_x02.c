@@ -105,7 +105,7 @@ int buoy_parse_x02(struct buoy_chunks* b, struct bufr2tac_subset_state* s)
         break;
 
     case 2: // 0 02 002 . Type of instrumentation for wind measurement
-        // As in SYNOP. Before, only the bit of knots was used, so estimated speeds were coded as anemometer
+        // As in SYNOP, from all the flags (certified, estimated, knots)
         wind_instrument_to_iw(b->s0.iw, sizeof(b->s0.iw), s->ival);
         break;
 
@@ -163,7 +163,7 @@ int climat_parse_x02(struct climat_chunks* c, struct bufr2tac_subset_state* s)
         break;
 
     case 2: // 0 02 002 . Type of instrumentation for wind measurement
-        // As in SYNOP. Before, only the bit of knots was used, so estimated speeds were coded as anemometer
+        // As in SYNOP, from all the flags (certified, estimated, knots)
         wind_instrument_to_iw(c->s4.iw, sizeof(c->s4.iw), s->ival);
         break;
 
@@ -191,7 +191,7 @@ int climat_parse_x02(struct climat_chunks* c, struct bufr2tac_subset_state* s)
 char * radiosonde_to_rara ( char *rara, size_t lmax, int bufr )
 {
   // Not available in code table 3685: 100, 102-106, 108-109, 190-196, 200-254 and 255 (missing).
-  // Before, they were coded as % 100, which is the figure of another radiosonde
+  // They are not coded as % 100, which is the figure of another radiosonde
   if ( bufr < 0 || bufr == 100 || ( bufr >= 102 && bufr <= 106 ) || bufr == 108 || bufr == 109 ||
        ( bufr >= 190 && bufr <= 196 ) || bufr >= 200 )
     {
@@ -236,11 +236,11 @@ int temp_parse_x02(struct temp_chunks* t, struct bufr2tac_subset_state* s)
             snprintf(t->b.s1.a4, sizeof(t->b.s1.a4), "%d", s->ival + 1);
             break;
         case 14: // pressure element failed during ascent
-            // Before, it was coded as 9 (reserved), code table 0265
+            // a4 = 4 (code table 0265)
             strcpy(t->b.s1.a4, "4");
             break;
         default:
-            // RASS, sodar, lidar and reserved have no figure in code table 0265. Before, 9 (reserved)
+            // RASS, sodar, lidar and reserved have no figure in code table 0265
             strcpy(t->b.s1.a4, "/");
             break;
         }

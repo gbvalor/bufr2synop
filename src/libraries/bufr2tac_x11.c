@@ -89,8 +89,7 @@ char * secs_to_tt ( char *tt, size_t lmax, int secs )
 {
   int t = abs ( secs );
 
-  // The limits are compared in seconds. Before, the tenths of hour (t / 360) were compared
-  // with 700, 800 ... so any period from 6 to 70 hours was coded as 61
+  // The limits are compared in seconds
   if ( t <= 6 * 3600 )
     {
       snprintf ( tt, lmax, "%02d", t / 360 );
@@ -266,7 +265,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
           return 1;
       }
 #endif
-      // iw = 3 (estimated) is in knots too, not only iw = 4. Before only 4 was converted
+      // iw = 3 (estimated) is in knots too, not only iw = 4
       if ( iw_is_knots ( syn->s0.iw ) )
         {
           s->val *= 1.94384449;
@@ -288,8 +287,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 41: // 0 11 041 . Max wind gust speed
-      // Up to 3 groups (907tt, 911ff and 00fff) are added, in section 3 or 5. Before, only one place in
-      // section 3 was checked
+      // Up to 3 groups (907tt, 911ff and 00fff) are added, in section 3 or 5
       if ( ( syn->s3.d9.n + 3 ) > SYNOP_NMISC || ( syn->s5.d9.n + 3 ) > SYNOP_NMISC )
         {
           return 0; // No more groups space
@@ -304,7 +302,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
 #endif
       if ( s->itval == -600 )
         {
-          // SUBSET_MASK_* are flags of s->mask. Before, they were set and checked in syn->mask
+          // SUBSET_MASK_* are flags of s->mask, not of syn->mask
           if ( s->mask & SUBSET_MASK_HAVE_GUST10 )
             {
               break; // Already have gust for 10 minutes
@@ -388,7 +386,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 42: // 0 11 042 . Max wind speed (10-minutes mean)
-      // Up to 3 groups (907tt, 912ff and 00fff). Before, only one place was checked
+      // Up to 3 groups (907tt, 912ff and 00fff)
       if ( ( syn->s3.d9.n + 3 ) > SYNOP_NMISC )
         {
           return 0;
@@ -431,14 +429,14 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
 
     case 84: // 0 11 084 . Wind speed in knots
 #ifdef BUFR2TAC_CHECK_LIMITS
-      // the limit is in m/s, so to knots it is multiplied. Before it was divided (77 kt for 150 m/s)
+      // the limit is in m/s, so to knots it is multiplied
       if ( s->val < 0.0 || s->val > (BUFR2TAC_MAX_WIND_SPEED * 1.94384449) ) {
           if (BUFR2TAC_DEBUG_LEVEL > 0)
               bufr2tac_set_error(s, 2, "syn_parse_x11()", "Bad wind speed in knots");
           return 1;
       }
 #endif
-      // iw = 0 (estimated) or not known is in m/s too, not only iw = 1. Before only 1 was converted
+      // iw = 0 (estimated) or not known is in m/s too, not only iw = 1
       if ( iw_is_knots ( syn->s0.iw ) == 0 )
         {
           s->val /= 1.94384449; // original values in knots. passed to m/s
@@ -456,7 +454,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 86: // 0 11 086 . Max wind speed in knots
-      // Up to 3 groups (907tt, 911ff and 00fff), in section 3 or 5. Before, only one place in section 3 was checked
+      // Up to 3 groups (907tt, 911ff and 00fff), in section 3 or 5
       if ( ( syn->s3.d9.n + 3 ) > SYNOP_NMISC || ( syn->s5.d9.n + 3 ) > SYNOP_NMISC )
         {
           return 0;
@@ -470,7 +468,7 @@ int syn_parse_x11 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
 #endif
       if ( s->itval == -600 )
         {
-          // As 0 11 041. Before, a second gust for 10 minutes was added and SnSn was not set
+          // As 0 11 041: only one gust for 10 minutes, and SnSn is set
           if ( s->mask & SUBSET_MASK_HAVE_GUST10 )
             {
               break; // Already have gust for 10 minutes
@@ -677,7 +675,6 @@ int climat_parse_x11 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
         {
           snprintf ( c->s4.fxfxfx, sizeof(c->s4.fxfxfx), "%03d", ( int ) ( s->val * 10.0 + 0.5 ) );
         }
-      // Before, it used isq_val, which other qualifiers also set, and added 50 when 0 08 053 was missing
       climat_day_of_occurrence ( c->s4.yfx, sizeof(c->s4.yfx), s );
       c->mask |= CLIMAT_SEC4;
       break;

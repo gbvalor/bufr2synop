@@ -104,9 +104,8 @@ static void test_temp_std_pressure(void)
 
 /*
  * parse_temp_raw_data() must check the size of its arrays before writing on
- * them. Before, the point next to the last one that fits was written out of the
- * array, on the counter of the next section, and the whole sounding was
- * rejected. Now the levels that fit are coded and a warning is pushed.
+ * them, not write the point next to the last one that fits out of the array.
+ * The levels that fit are coded and a warning is pushed.
  */
 static void test_parse_temp_raw_data_array_limits(void)
 {

@@ -117,8 +117,7 @@ char * prec_to_RRR ( char *target, size_t lmax, double r )
 */
 char * prec_to_RRRR ( char *target, size_t lmax, double r )
 {
-  // 9999 is more than zero and less than 1 mm (code table 3596), also a trace (0 13 060 = -0.1). Before, only
-  // less than 0.1 mm gave 9999, so 0.1-0.4 mm gave 0000 (no precipitation) and 0.5-0.9 mm gave 0001 (1 mm).
+  // 9999 is more than zero and less than 1 mm (code table 3596), also a trace (0 13 060 = -0.1).
   // As 0 13 060 has a resolution of 0.1 mm, less than 0.95 is less than 1 mm
   if ( r < 0.0 || ( r > 0.0 && r < 0.95 ) )
     {
@@ -228,7 +227,7 @@ char * recent_snow_to_ss ( char *target, size_t lmax, double r )
   int i;
 
   // 0 13 118 = -0.001 m is a little snow (less than 0.5 mm) and -0.002 m snow cover not continuous (Note 10
-  // of class 13 in BUFR Table B). Before, the sign was checked after rounding, so -0.001 m gave 00 (0 mm)
+  // of class 13 in BUFR Table B). The sign is checked before rounding
   if ( r < 0.0 )
     {
       snprintf ( target, lmax, "97" );
@@ -246,8 +245,7 @@ char * recent_snow_to_ss ( char *target, size_t lmax, double r )
     }
   else if ( i < 575 )
     {
-      // 01-55 in steps of 10 mm up to 550 mm, rounded to the nearest one. Before, i / 10 gave 00 (0 mm) for
-      // 7-9 mm and 56-59 (600-900 mm) for 560-599 mm
+      // 01-55 in steps of 10 mm up to 550 mm, rounded to the nearest one
       i = ( i + 5 ) / 10;
       snprintf ( target, lmax, "%02d", i > 55 ? 55 : i );
     }
@@ -640,7 +638,7 @@ int syn_parse_x13 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 19: // 0 13 019 . Total precipitaction past 1 hour
-      // A trace (-0.1) is valid, any other negative value is not. Before, it was not checked
+      // A trace (-0.1) is valid, any other negative value is not
       if ( precipitation_is_valid ( s->val ) == 0 )
         {
           return 0;
@@ -672,7 +670,7 @@ int syn_parse_x13 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 20: // 0 13 020 . Total precipitation past 3 hours
-      // A trace (-0.1) is valid, any other negative value is not. Before, it was not checked
+      // A trace (-0.1) is valid, any other negative value is not
       if ( precipitation_is_valid ( s->val ) == 0 )
         {
           return 0;
@@ -693,7 +691,7 @@ int syn_parse_x13 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 21: // 0 13 021 . Total precipitation past 6 hours
-      // A trace (-0.1) is valid, any other negative value is not. Before, it was not checked
+      // A trace (-0.1) is valid, any other negative value is not
       if ( precipitation_is_valid ( s->val ) == 0 )
         {
           return 0;
@@ -780,7 +778,7 @@ int syn_parse_x13 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 22: // 0 13 022 . Total precipitation past 12 hours
-      // A trace (-0.1) is valid, any other negative value is not. Before, it was not checked
+      // A trace (-0.1) is valid, any other negative value is not
       if ( precipitation_is_valid ( s->val ) == 0 )
         {
           return 0;
@@ -856,7 +854,7 @@ int syn_parse_x13 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       break;
 
     case 23: // 0 13 023 . Total precipitaction past 24 hours
-      // A trace (-0.1) is valid, as in 0 13 011. Before, it was rejected, so 7R24R24R24R24 was never 9999
+      // A trace (-0.1) is valid, as in 0 13 011, and gives 7R24R24R24R24 = 9999
       if ( precipitation_is_valid ( s->val ) == 0 )
         {
           return 0;

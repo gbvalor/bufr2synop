@@ -153,8 +153,7 @@ char* m_to_hh(char* target, size_t lmax, double h)
             snprintf(target, lmax, "%02d", (ih / 300) + 50);
         }
     } else if (ih <= 21000) {
-        // steps of 1500 m from 9000 m (80). Before, (ih / 500) + 50 gave 68 to 92 for this range,
-        // codes of lower heights and of the 90-99 decile
+        // steps of 1500 m from 9000 m (80)
         snprintf(target, lmax, "%02d", 80 + (ih - 9000) / 1500);
     } else {
         strcpy(target, "89");
@@ -226,8 +225,7 @@ char* m_to_RR(char* target, size_t lmax, double m)
     int ix;
     ix = (int)(m * 1000.0 + 0.5); // mm
 
-    // Before, 98 was overwritten with 99 (missing else), 0.1-0.6 mm were coded as 01-06 (1-6 mm) instead of
-    // 91-96, and 56-400 mm were truncated to tens of mm
+    // code table 3570: 0.1-0.6 mm are 91-96, 1-55 mm 01-55, 60-400 mm 56-90 in steps of 10 mm, more than 400 mm 98
     if (m > 0.4) {
         strcpy(target, "98");
     } else if (m > 0.0 && m < 0.00065) {
@@ -362,9 +360,9 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
                 syn->mask |= SYNOP_SEC1;
             } else if (s->ival == 100) {
                 strcpy(syn->s1.ix, "5");
-                // wawa = 00 (code table 4680). Before, ww was left empty and printed as // when the group
-                // 7wawaWa1Wa2 is included because of Wa1Wa2 or in a SHIP. It does not overwrite a ww already
-                // set, as some national sequences give the present weather of every minute
+                // wawa = 00 (code table 4680), for when the group 7wawaWa1Wa2 is included because of Wa1Wa2 or
+                // in a SHIP. It does not overwrite a ww already set, as some national sequences give the present
+                // weather of every minute
                 if (syn->s1.ww[0] == 0) {
                     strcpy(syn->s1.ww, "00");
                 }
@@ -398,7 +396,7 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
                 } else if (s->type == 0 || s->type == 2) {
                     strcpy(syn->s1.ix, "6");
                 } else if (s->type == 1) {
-                    // manned station: ix = 3 (omitted, no observation, code table 1860). Before, ix was left as / and then set to 2 as for 508
+                    // manned station: ix = 3 (omitted, no observation, code table 1860), not 2 as for 508
                     strcpy(syn->s1.ix, "3");
                 }
                 s->mask |= (SUBSET_MASK_HAVE_NO_SIGNIFICANT_WW | SUBSET_MASK_HAVE_NO_SIGNIFICANT_W1 | SUBSET_MASK_HAVE_NO_SIGNIFICANT_W2);
@@ -436,8 +434,7 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
                     strcpy(syn->s1.ix, "5");
                 }
             }
-            // Wa = 0 (code table 4531). Before, W1 was left empty and printed as / when the group
-            // 7wawaWa1Wa2 is included
+            // Wa = 0 (code table 4531), for when the group 7wawaWa1Wa2 is included
             if (syn->s1.W1[0] == 0) {
                 strcpy(syn->s1.W1, "0");
             }
@@ -478,8 +475,7 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
                     strcpy(syn->s1.ix, "5");
                 }
             }
-            // Wa = 0 (code table 4531). Before, W2 was left empty and printed as / when the group
-            // 7wawaWa1Wa2 is included
+            // Wa = 0 (code table 4531), for when the group 7wawaWa1Wa2 is included
             if (syn->s1.W2[0] == 0) {
                 strcpy(syn->s1.W2, "0");
             }
@@ -642,7 +638,7 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
 #endif
         if (s->clayer < 0) // base below station level
         {
-            // H'H' is in hundreds of meters. Before, m_to_hh() coded it with code table 1677 (steps of 30 m)
+            // H'H' is in hundreds of meters, not in code table 1677
             m_to_H1H1(syn->s4.H1H1, sizeof(syn->s4.H1H1), s->val);
             syn->mask |= SYNOP_SEC4;
         }
@@ -660,8 +656,8 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
         break;
 
     case 21: // 0 20 021 . Type of precipitation
-        // A new group of 3 02 066 starts here. Before, SnSn kept the previous one, so 0 20 067 and 0 20 027
-        // could change a group which was not a frozen deposit
+        // A new group of 3 02 066 starts here, so that 0 20 067 and 0 20 027 do not change a previous group
+        // which is not a frozen deposit
         s->SnSn = 0;
         if (s->a->mask & DESCRIPTOR_VALUE_MISSING) {
             return 0;
@@ -802,7 +798,7 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
                     syn->s3.d9.misc[syn->s3.d9.n - 1].SpSp[0] = 0;
                 }
             }
-            // Hailstones or frozen deposit not reported as observed. Before, the group was kept
+            // Hailstones or frozen deposit not reported as observed: no group
             if (s->SnSn == 932 || (s->SnSn >= 934 && s->SnSn <= 937)) {
                 syn->s3.d9.misc[syn->s3.d9.n - 1].SpSp[0] = 0;
             }
@@ -818,8 +814,8 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
             }
         }
         // Hailstones and frozen deposit are observed at the time of observation (bit 1) or in the period of
-        // past weather (bit 3), B/C1.9.6.1.4 and B/C1.9.6.1.5. Before, the group was kept with neither of them,
-        // and 93200 was reported when the phenomenon did not occur
+        // past weather (bit 3), B/C1.9.6.1.4 and B/C1.9.6.1.5. With neither of them there is no group, not
+        // a 93200 when the phenomenon did not occur
         if (s->SnSn == 932 || (s->SnSn >= 934 && s->SnSn <= 937)) {
             if ((s->ival & ((1 << (9 - 1)) | (1 << (9 - 3)))) == 0) {
                 syn->s3.d9.misc[syn->s3.d9.n - 1].SpSp[0] = 0; // No valid group
@@ -893,8 +889,7 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
             } else {
                 syn->s3.XoXoXoXo[0] = '/';
             }
-            // then copy data direction of cloud drift from 3 02 047 if any, in group 0CsDLDMDH. Before, DL, DM
-            // and DH were all copied on the place of DL
+            // then copy data direction of cloud drift from 3 02 047 if any, in group 0CsDLDMDH, each in its place
             if (syn->s3.Dl[0]) {
                 syn->s3.XoXoXoXo[1] = syn->s3.Dl[0];
             }
@@ -944,7 +939,7 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
         if (s->a->mask & DESCRIPTOR_VALUE_MISSING) {
             return 0;
         }
-        // Region I, and Region VI with 3 02 066 (B/C1, TM 307086). Before, only Region I
+        // Region I, and Region VI with 3 02 066 (B/C1, TM 307086)
         if ((syn->s0.A1[0] == '1' || syn->s0.A1[0] == '6') && syn->s3.d9.n < SYNOP_NMISC) {
             m_to_RR(syn->s3.d9.misc[syn->s3.d9.n].spsp, sizeof(syn->s3.d9.misc[syn->s3.d9.n].spsp), s->val);
             strcpy(syn->s3.d9.misc[syn->s3.d9.n].SpSp, "932");
@@ -959,8 +954,7 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
         if (s->a->mask & DESCRIPTOR_VALUE_MISSING) {
             return 0;
         }
-        // RR of the group 934RR-937RR just set by 0 20 021. Before, it was set only in Region I, where there is
-        // no such group, on the last group whatever it was (as 932RR), and the groups 934-937 had no RR
+        // RR of the group 934RR-937RR just set by 0 20 021, not of any other last group
         if (s->SnSn >= 934 && s->SnSn <= 937) {
             m_to_RR(syn->s3.d9.misc[syn->s3.d9.n - 1].spsp, sizeof(syn->s3.d9.misc[syn->s3.d9.n - 1].spsp), s->val);
             syn->mask |= SYNOP_SEC3;

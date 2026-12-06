@@ -89,7 +89,7 @@ char* guess_WMO_region_synop(struct synop_chunks* syn)
 */
 int synop_omit_7wwW1W2(struct synop_chunks* syn)
 {
-    // highest W1, W2 without significance. Before, Wa1, Wa2 = 1 and 2 were also taken as without significance
+    // highest W1, W2 without significance. Wa1, Wa2 = 1 and 2 are significant (code table 4531)
     const char* wmax = (syn->s1.ix[0] == '7') ? "0" : "2";
 
     if ((syn->s1.ww[0] || syn->s1.W1[0] || syn->s1.W2[0]) &&
@@ -99,8 +99,7 @@ int synop_omit_7wwW1W2(struct synop_chunks* syn)
         syn->s1.ww[0] = 0;
         syn->s1.W1[0] = 0;
         syn->s1.W2[0] = 0;
-        // Before, only ix = 1 was changed (to 2). An automatic station with ix = 4 or 7 kept it with no
-        // 7wawaWa1Wa2 group, when ix = 5 means "omitted, no significant phenomenon"
+        // An automatic station with ix = 4 or 7 gets ix = 5, "omitted, no significant phenomenon"
         if (syn->s1.ix[0] == '1') {
             syn->s1.ix[0] = '2';
         } else if (syn->s1.ix[0] == '4' || syn->s1.ix[0] == '7') {
@@ -296,8 +295,7 @@ int parse_subset_as_synop(struct metreport* m, struct bufr2tac_subset_state* s, 
     }
 
     /****** Second pass. Global results and consistence analysis ************/
-    // set ir. It only tells where the groups 6RRRtR are (code table 1819). Before, a group 7R24R24R24R24
-    // without any 6RRRtR gave ir = 0
+    // set ir. It only tells where the groups 6RRRtR are (code table 1819), 7R24R24R24R24 does not count
     if (syn->s1.RRR[0] == 0 && syn->s3.RRR[0] == 0) {
         // no prec data case
         syn->s1.ir[0] = '4';
@@ -319,8 +317,8 @@ int parse_subset_as_synop(struct metreport* m, struct bufr2tac_subset_state* s, 
     } else if (strcmp(s->type_report, "BBXX") && synop_omit_7wwW1W2(syn)) {
         s->mask |= (SUBSET_MASK_HAVE_NO_SIGNIFICANT_WW | SUBSET_MASK_HAVE_NO_SIGNIFICANT_W1 | SUBSET_MASK_HAVE_NO_SIGNIFICANT_W2);
     }
-    // ix must say that the group is included when it is (code table 1860). Before, a SHIP or a SYNOP with
-    // the group could keep ix = 2 or 5 ("omitted, no significant phenomenon") from wawa or Wa = 0
+    // ix must say that the group is included when it is (code table 1860), not keep ix = 2 or 5
+    // ("omitted, no significant phenomenon") from wawa or Wa = 0
     if (syn->s1.ww[0] || syn->s1.W1[0] || syn->s1.W2[0]) {
         if (syn->s1.ix[0] == '2' || syn->s1.ix[0] == '3') {
             syn->s1.ix[0] = '1';

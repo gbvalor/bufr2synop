@@ -85,8 +85,8 @@ int hour_rounded ( const struct synop_chunks *syn )
     {
       strptime ( aux, "%Y%m%d%H%M", &tim );
       t = timegm ( &tim );
-      // As GG in synop_YYYYMMDDHHmm_to_YYGG(), xx:30 is rounded to xx. Before, 1800 s were added and at xx:30
-      // the hour for the periods of precipitation was not the GG of the report
+      // As GG in synop_YYYYMMDDHHmm_to_YYGG(), xx:30 is rounded to xx, so that the hour for the periods of
+      // precipitation is the GG of the report
       t += 1799;
       gmtime_r ( &t, &tim );
       return tim.tm_hour;
@@ -563,8 +563,8 @@ int climat_parse_x04 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
         {
           return 0;
         }
-      // more_days is the 0 08 053 just before this day, if any. Before, it kept the value of a previous
-      // extreme when there was no 0 08 053, and -1 (missing) was taken as more than one day
+      // more_days is the 0 08 053 just before this day, if any, not the one of a previous extreme. A missing
+      // one (-1) is not more than one day
       if ( s->a1->desc.x == 8 && s->a1->desc.y == 53 )
         {
           s->more_days = s->isq_val;
@@ -577,8 +577,7 @@ int climat_parse_x04 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
         {
           // In a CLIMAT this is the day of occurrence of an extreme, not a day of the report.
           // Day 0 means 'no day' (e.g. highest daily precipitation = 0.0 when it did not rain in the month).
-          // It is kept in s->day, so the day of occurrence is coded as //. Before, it was ignored and the
-          // day of the previous extreme was coded
+          // It is kept in s->day, so the day of occurrence is coded as //, not the day of the previous extreme
           s->day = 0;
           return 0;
         }

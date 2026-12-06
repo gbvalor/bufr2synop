@@ -48,8 +48,7 @@ char* grad_to_ec(char* target, size_t lmax, double grad)
     } else if (grad < 25.0) {
         strncpy_safe(target, "3", lmax);
     } else if (grad < 37.5) {
-        // Limits are halfway between the angles of code table 1004, as the others. Before, 2 was up to
-        // 40 degrees and from 40 to 45 degrees it was 0 (tops of cloud not visible)
+        // Limits are halfway between the angles of code table 1004, as the others
         strncpy_safe(target, "2", lmax);
     } else {
         strncpy_safe(target, "1", lmax);

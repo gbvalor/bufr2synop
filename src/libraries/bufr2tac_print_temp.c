@@ -253,8 +253,7 @@ size_t print_temp_a_sec2 ( char **sec2, size_t lmax, const struct temp_chunks *t
     {
       used += snprintf ( c + used, lmax - used, " %s%s", t->a.s2.std[i].PnPn, t->a.s2.std[i].hnhnhn );
       used += snprintf ( c + used, lmax - used, " %s%s", t->a.s2.std[i].TnTnTan, t->a.s2.std[i].DnDn );
-      // No wind group above the last standard level given by Id (Regulation 35.2.2.3 (b)). Before,
-      // ///// was printed for these levels
+      // No wind group above the last standard level given by Id (Regulation 35.2.2.3 (b))
       if ( i < nw )
         used += snprintf ( c + used, lmax - used, " %s", t->a.s2.std[i].dndnfnfnfn );
     }
@@ -741,8 +740,7 @@ size_t print_temp_c_sec2 ( char **sec2, size_t lmax, const struct temp_chunks *t
     {
       used += snprintf ( c + used, lmax - used, " %s%s", t->c.s2.std[i].PnPn, t->c.s2.std[i].hnhnhn );
       used += snprintf ( c + used, lmax - used, " %s%s", t->c.s2.std[i].TnTnTan, t->c.s2.std[i].DnDn );
-      // No wind group above the last standard level given by Id (Regulation 35.2.2.3 (b)). Before,
-      // ///// was printed for these levels
+      // No wind group above the last standard level given by Id (Regulation 35.2.2.3 (b))
       if ( i < nw )
         used += snprintf ( c + used, lmax - used, " %s", t->c.s2.std[i].dndnfnfnfn );
     }

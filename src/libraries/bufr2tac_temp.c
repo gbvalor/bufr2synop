@@ -441,16 +441,15 @@ int parse_temp_raw_data(struct temp_chunks* t, struct temp_raw_data* r, struct b
         // Id = 4 in Part C. So only the standard isobaric surfaces are accepted, and PnPn, the part and
         // the units of hnhnhn are taken from the standard pressure, not from the measured one (850.6 hPa
         // gave PnPn 85, but 70.9 hPa gave 71)
-        // The array limits are checked before writing on them. Before, they were checked after, so the
-        // level next to the last one was written out of the array (on the next section) and the whole
-        // sounding was rejected. Now the levels that do not fit are not coded and a warning is set
+        // The array limits are checked before writing on them. The levels that do not fit are not coded
+        // and a warning is set
         if ((d->flags & TEMP_POINT_MASK_STANDARD_LEVEL) && (std_p = temp_std_pressure(d->p)) > 0
             && temp_level_fits(&lost, TEMP_LOST_STANDARD, std_p < 100 ? isc : isa, TEMP_NSTAND_MAX)) {
             int is_std_c = (std_p < 100); // Part C
             ix = std_p; // hPa
             if (is_std_c) {
                 // Part C levels (70, 50, 30, 20, 10 hPa) are coded in whole hPa, so its first figure is
-                // also Id (code table 1734). Before, tens of hPa as in Part A gave 07, 05 ... and Id = 0
+                // also Id (code table 1734), not tens of hPa as in Part A
                 snprintf(t->c.s2.std[isc].PnPn, sizeof(t->c.s2.std[isc].PnPn), "%02d", ix % 100); // PnPn
             } else {
                 snprintf(t->a.s2.std[isa].PnPn, sizeof(t->a.s2.std[isa].PnPn), "%02d", (ix / 10) % 100); // PnPn, 1000 hPa = 00, 925 hPa = 92

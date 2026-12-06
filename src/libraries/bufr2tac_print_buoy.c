@@ -422,8 +422,8 @@ int print_buoy_report ( struct metreport *m )
       used += print_geo ( &c, lmax, m );
     }
 
-  // Before, the length of section 0 was not added to used and the whole lmax was given to it, so the
-  // following sections could write beyond the end of m->alphanum
+  // The length of section 0 is added to used, so that the following sections do not write beyond the end
+  // of m->alphanum
   used += print_buoy_sec0 ( &c, lmax - used, b );
 
   if ( b->mask & ( BUOY_SEC1 | BUOY_SEC2 | BUOY_SEC3 ) )
