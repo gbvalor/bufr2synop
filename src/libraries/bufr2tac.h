@@ -1130,6 +1130,16 @@ char* secs_to_tt(char* tt, size_t lmax, int secs);
 char* vism_to_VV(char* target, size_t lmax, double V);
 
 /*!
+  \fn char * vism_to_VV_sea(char *target, size_t lmax, double V)
+  \brief Convert horizontal visibilty in meters to a VV string of the decile 90-99, for sea stations
+  \param [out] target The resulting VV string
+  \param [in] lmax Maximum length of target string
+  \param [in] V The visibility (m)
+  \return Pointer to the target string
+*/
+char* vism_to_VV_sea(char* target, size_t lmax, double V);
+
+/*!
   \fn char * recent_snow_to_ss(char *target, size_t lmax, double r)
   \brief Convert recent snow depth to ss format (cm)
   \param [out] target Buffer where to write ss string

@@ -210,6 +210,27 @@ char* vism_to_VV(char* target, size_t lmax, double V)
 }
 
 /*!
+  \fn char * vism_to_VV_sea ( char *target, size_t lmax, double V )
+  \brief Convert horizontal visibilty in meters to a VV string of the decile 90-99, for sea stations
+  \param [out] target The resulting VV string
+  \param [in] lmax Maximum length of target string
+  \param [in] V The visibility (m)
+  \return Pointer to the target string
+
+  Regulation 12.2.1.3.2. A visibility between two distances of code table 4377 is coded with the lower one.
+*/
+char* vism_to_VV_sea(char* target, size_t lmax, double V)
+{
+    static const double lim[] = { 50.0, 200.0, 500.0, 1000.0, 2000.0, 4000.0, 10000.0, 20000.0, 50000.0 };
+    int i;
+
+    for (i = 0; i < 9 && V >= lim[i]; i++)
+        ;
+    snprintf(target, lmax, "%02d", 90 + i);
+    return target;
+}
+
+/*!
   \fn char * m_to_RR ( char *target, size_t lmax, double m )
   \brief Convert distance (m) in RR code (3570)
   \param [out] target The resulting RR string
@@ -257,7 +278,11 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
         if (s->a->mask & DESCRIPTOR_VALUE_MISSING) {
             return 0;
         }
-        vism_to_VV(syn->s1.VV, sizeof(syn->s1.VV), s->val);
+        if (strcmp(s->type_report, "BBXX") == 0) {
+            vism_to_VV_sea(syn->s1.VV, sizeof(syn->s1.VV), s->val); // decile 90-99 at sea (Regulation 12.2.1.3.2)
+        } else {
+            vism_to_VV(syn->s1.VV, sizeof(syn->s1.VV), s->val);
+        }
         break;
 
     case 3: // 0 20 003 . Present weather
