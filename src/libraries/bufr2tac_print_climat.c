@@ -645,9 +645,9 @@ size_t print_climat_sec4 ( char **sec4, size_t lmax, struct climat_chunks *cl )
             {
               strcpy ( cl->s4.RxRxRxRx, "////" );
             }
-          if ( cl->s4.yx[0] == 0 )
+          if ( cl->s4.yr[0] == 0 )
             {
-              strcpy ( cl->s4.Tan, "//" );
+              strcpy ( cl->s4.yr, "//" );
             }
           used += snprintf_append ( c, used, lmax, " 4%s%s", cl->s4.RxRxRxRx, cl->s4.yr );
         }
@@ -684,13 +684,13 @@ size_t print_climat_sec4 ( char **sec4, size_t lmax, struct climat_chunks *cl )
 
       if (  cl->s4.iy[0] || cl->s4.GxGx[0] || cl->s4.GnGn[0] )
         {
-          if ( cl->s4.iw[0] == 0 )
+          if ( cl->s4.iy[0] == 0 )
             {
               strcpy ( cl->s4.iy, "/" );
             }
           if ( cl->s4.GxGx[0] == 0 )
             {
-              strcpy ( cl->s4.GxGx, "///" );
+              strcpy ( cl->s4.GxGx, "//" );
             }
           if ( cl->s4.GnGn[0] == 0 )
             {
