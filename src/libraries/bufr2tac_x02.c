@@ -118,6 +118,11 @@ int syn_parse_x02(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
         else
           strcpy ( syn->s0.iw, "1" );*/
         break;
+    case 4: // 0 02 004 . Type of instrumentation for evaporation measurement or type of crop
+        // iE of group 5EEEiE, code table 1806 has the same figures
+        if ((s->a->mask & DESCRIPTOR_VALUE_MISSING) == 0 && s->ival >= 0 && s->ival <= 9)
+            snprintf(syn->s3.ie, sizeof(syn->s3.ie), "%d", s->ival);
+        break;
     case 38: // 0 02 038 . Method of water temperature and/or salinity measurement
         // ss is set at the end, when the sign of the sea temperature is known. The first one is of the sea surface
         if ((s->a->mask & DESCRIPTOR_VALUE_MISSING) == 0 && s->sst_method == 0)

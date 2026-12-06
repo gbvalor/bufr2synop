@@ -280,6 +280,17 @@ int syn_parse_x13 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
 
   switch ( s->a->desc.y )
     {
+    case 33: // 0 13 033 . Evaporation/evapotranspiration
+      // EEE of group 5EEEiE, in tenths of mm over the preceding 24 hours, only at 00, 06 or 12 UTC
+      // (B/C1.11.1, Regulation 12.4.7.2.2)
+      hr = hour_rounded ( syn );
+      if ( s->itval == -86400 && s->val >= 0.0 && s->val < 99.95 && ( hr == 0 || hr == 6 || hr == 12 ) )
+        {
+          snprintf ( syn->s3.EEE, sizeof(syn->s3.EEE), "%03d", ( int ) ( s->val * 10.0 + 0.5 ) );
+          syn->mask |= SYNOP_SEC3;
+        }
+      break;
+
     case 3: // 0 13 003 . Relative humidity %
       if ( s->ival < 0 || s->ival > 100 )
         {
