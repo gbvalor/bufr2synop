@@ -1,0 +1,5 @@
+# BUOY group 6QlQtQA/ (Regulation 18.2.5). 0 33 027 = 4 (radius =< 100 m) is not in code table 3302: QA = 3,
+# also in 2QNQLQAQz. Ql and Qt follow code table 3334: 0 33 023 = 0 (reliable) and 0 33 022 = 0 (good) are 1.
+INPUT=20261204001321_IOBG00_KWBC_040000_BBB_b9cc.bufr
+ARGS=""
+GOLDEN=buoy_quality_qa4.tac

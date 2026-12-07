@@ -1,0 +1,4 @@
+# BUOY group 6QlQtQA/ with 0 33 022 and 0 33 023 missing and 0 33 027 = 4: Ql and Qt are '/' and QA = 3.
+INPUT=20261204001129_IOBC00_RJTD_040000_BBB_8990.bufr
+ARGS=""
+GOLDEN=buoy_quality_missing_ql_qt.tac

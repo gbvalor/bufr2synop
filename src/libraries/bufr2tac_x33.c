@@ -32,6 +32,10 @@
 */
 int buoy_parse_x33 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
 {
+  // Code table 3334 (Ql, Qt, Qd): 0 not checked, 1 good, 2 inconsistent, 3 doubtful, 4 wrong, 5 changed.
+  // BUFR code tables use other figures, so they are translated, never copied
+  // 0 33 020: 0 good, 1 inconsistent, 2 doubtful, 3 wrong, 4 not checked, 5 changed, 6 estimated
+  static const char *q020_to_3334[] = { "1", "2", "3", "4", "0", "5" };
 
   if ( s->a->mask & DESCRIPTOR_VALUE_MISSING )
     return 0;
@@ -39,9 +43,13 @@ int buoy_parse_x33 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
 
   switch ( s->a->desc.y )
     {
-    case 20: // 0 33 020. Quality control indication of followinf value
-      snprintf ( b->s0.Qt, sizeof(b->s0.Qt), "%d", s->ival );
-      b->mask |= BUOY_SEC1;
+    case 20: // 0 33 020. Quality control indication of following value
+      // 6 (estimated) has no figure in code table 3334
+      if ( s->ival >= 0 && s->ival <= 5 )
+        {
+          snprintf ( b->s0.Qt, sizeof(b->s0.Qt), "%s", q020_to_3334[s->ival] );
+          b->mask |= BUOY_SEC1;
+        }
       break;
 
     case 21: // 0 33 021. Quality control of following value
@@ -49,7 +57,7 @@ int buoy_parse_x33 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
       b->mask |= BUOY_SEC1;
       break;
 
-    case 22: // 0 33 022. Quality of buoy satellite transmission
+    case 22: // 0 33 022. Quality of buoy satellite transmission: 0 good, 1 dubious
       if ( s->ival == 0 || s->ival == 1 )
         {
           // QN of group 2QNQLQAQz, code table 3313 has the same figures
@@ -58,6 +66,7 @@ int buoy_parse_x33 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
         }
       if ( s->ival == 0 )
         {
+          // good -> 1 (data good) of code table 3334
           if ( b->s0.Qt[0] == 0 )
             snprintf ( b->s0.Qt, sizeof(b->s0.Qt), "1" );
           if ( b->s1.Qd[0] == 0 )
@@ -65,8 +74,9 @@ int buoy_parse_x33 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
           if ( b->s2.Qd[0] == 0 )
             snprintf ( b->s2.Qd, sizeof(b->s2.Qd), "1" );
         }
-      if ( s->ival == 2 )
+      else if ( s->ival == 1 )
         {
+          // dubious -> 3 (data doubtful) of code table 3334
           if ( b->s0.Qt[0] == 0 )
             snprintf ( b->s0.Qt, sizeof(b->s0.Qt), "3" );
           if ( b->s1.Qd[0] == 0 )
@@ -76,22 +86,26 @@ int buoy_parse_x33 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
         }
       break;
 
-    case 23: // 0 33 023 . Quality of buoy location
-      snprintf ( b->s0.Ql, sizeof(b->s0.Ql), "%d", s->ival );
+    case 23: // 0 33 023 . Quality of buoy location: 0 reliable, 1 latest known, 2 dubious
       if ( s->ival >= 0 && s->ival <= 2 )
         {
+          // Ql of group 6QlQtQA/ is code table 3334: reliable -> 1 (data good). Latest known (no location
+          // over this pass) and dubious -> 3 (data doubtful)
+          snprintf ( b->s0.Ql, sizeof(b->s0.Ql), "%s", s->ival == 0 ? "1" : "3" );
           // QL of group 2QNQLQAQz, code table 3311 has the same figures
           snprintf ( b->s4.QL, sizeof(b->s4.QL), "%d", s->ival );
           b->mask |= BUOY_SEC4;
         }
       break;
 
-    case 27: // 0 33 027. Location quality class (range of ratiuos of 66% confidence)
-      snprintf ( b->s0.QA, sizeof(b->s0.QA), "%d", s->ival );
-      if ( s->ival >= 0 && s->ival <= 3 )
+    case 27: // 0 33 027. Location quality class (range of radius of 66% confidence)
+      // Code table 3302 has the same figures 0 to 3. 4 (radius =< 100 m) is also radius < 250 m, that is 3.
+      // 5 and 6 are reserved
+      if ( s->ival >= 0 && s->ival <= 4 )
         {
-          // QA of group 2QNQLQAQz, code table 3302 has the same figures
-          snprintf ( b->s4.QA, sizeof(b->s4.QA), "%d", s->ival );
+          snprintf ( b->s0.QA, sizeof(b->s0.QA), "%d", s->ival == 4 ? 3 : s->ival );
+          // QA of group 2QNQLQAQz
+          snprintf ( b->s4.QA, sizeof(b->s4.QA), "%d", s->ival == 4 ? 3 : s->ival );
           b->mask |= BUOY_SEC4;
         }
       break;
