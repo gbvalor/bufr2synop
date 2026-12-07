@@ -404,6 +404,12 @@ size_t print_synop_sec2 ( char **sec2, size_t lmax, const struct synop_chunks *s
             }
         }
 
+      // 6IsEsEsRs, ice accretion on ships (Regulation 12.3.5)
+      if ( synop_have_icing ( syn ) )
+        {
+          used += snprintf_append ( c, used, lmax, " %s", syn->s2.ICING );
+        }
+
       // 70HwaHwaHwa is not reported with a calm sea (1PwaPwaHwaHwa = 10000), Regulation 12.3.3.5 (a)
       if ( syn->s2.HwaHwaHwa[0] &&
            ( strcmp ( syn->s2.PwaPwa, "00" ) || strcmp ( syn->s2.HwaHwa, "00" ) ) )
@@ -415,6 +421,12 @@ size_t print_synop_sec2 ( char **sec2, size_t lmax, const struct synop_chunks *s
       if ( syn->s2.TbTbTb[0] )
         {
           used += snprintf_append ( c, used, lmax, " 8%s%s", syn->s2.sw, syn->s2.TbTbTb );
+        }
+
+      // ICE ciSibiDizi, last data of section 2 (Regulation 12.3.7)
+      if ( synop_have_ice ( syn ) )
+        {
+          used += snprintf_append ( c, used, lmax, " ICE %s", syn->s2.ICE );
         }
 
     }

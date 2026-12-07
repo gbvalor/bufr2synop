@@ -1926,6 +1926,22 @@ int syn_parse_x14(struct synop_chunks* syn, struct bufr2tac_subset_state* s);
 int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s);
 
 /*!
+  \fn int synop_have_icing(const struct synop_chunks *syn)
+  \brief Checks if group 6IsEsEsRs of a SHIP reports ice accretion
+  \param [in] syn Pointer to struct \ref synop_chunks
+  \return 1 if the group must be printed, 0 otherwise
+*/
+int synop_have_icing(const struct synop_chunks* syn);
+
+/*!
+  \fn int synop_have_ice(const struct synop_chunks *syn)
+  \brief Checks if group ciSibiDizi of a SHIP must be printed (Regulation 12.3.7.2)
+  \param [in] syn Pointer to struct \ref synop_chunks
+  \return 1 if the group must be printed, 0 otherwise
+*/
+int synop_have_ice(const struct synop_chunks* syn);
+
+/*!
   \fn int syn_parse_x22(struct synop_chunks *syn, struct bufr2tac_subset_state *s)
   \brief Parse BUFR class 22 descriptors (oceanographic and hydrographic data) for SYNOP
   \param [in,out] syn Pointer to synop_chunks structure to fill

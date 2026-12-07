@@ -182,11 +182,11 @@ struct synop_sec2
   char Hw1Hw1[4]; /*!< Height of swell waves, in units of 0.5 metre. */
   char Pw2Pw2[4]; /*!< Period of swell waves, in seconds. */
   char Hw2Hw2[4]; /*!< Height of swell waves, in units of 0.5 metre. */
-  char ICING[32]; /*!< String with icing description in clear text */
+  char ICING[32]; /*!< Group 6IsEsEsRs (ice accretion on ships), already coded, if any */
   char HwaHwaHwa[6];  /*!< heigh of wind waves, in tenths of metre */
   char sw[2]; /*!< Sign of wet bulb temperature */
   char TbTbTb[6]; /*!< Wet-bulb temperature, in tenths of degrees Celsius, its sign being given by sw. */
-  char ICE[32]; /*!< String with ice description in clear text */
+  char ICE[32]; /*!< Group ciSibiDizi (sea ice and ice of land origin), already coded, if any */
 };
 
 /*!

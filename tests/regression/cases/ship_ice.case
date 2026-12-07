@@ -1,0 +1,5 @@
+# SHIP with sea ice and icebergs in <3 02 055> (EGRR, ship 3AQQXHY): ci = 4, bi = 9, zi = 0,
+# Si and Di missing -> 'ICE 4/9/0' as the last data of section 2 (Regulation 12.3.7).
+INPUT=20261204152507_ISSI11_EGRR_041500_BBB_bba1.bufr
+ARGS=""
+GOLDEN=ship_ice.tac

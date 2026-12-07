@@ -283,6 +283,39 @@ struct synop_cloud4* synop_cloud4_layer(struct synop_chunks* syn, const struct b
 }
 
 /*!
+  \fn int synop_have_icing(const struct synop_chunks *syn)
+  \brief Checks if group 6IsEsEsRs of a SHIP reports ice accretion: Is known, EsEs over 0 or Rs 1-4
+  \param [in] syn Pointer to struct \ref synop_chunks with s2.ICING already set
+  \return 1 if the group must be printed, 0 otherwise
+*/
+int synop_have_icing(const struct synop_chunks* syn)
+{
+    const char* g = syn->s2.ICING;
+
+    if (strlen(g) != 5) {
+        return 0;
+    }
+    return g[1] != '/' || (g[2] != '/' && (g[2] != '0' || g[3] != '0')) || (g[4] >= '1' && g[4] <= '4');
+}
+
+/*!
+  \fn int synop_have_ice(const struct synop_chunks *syn)
+  \brief Checks if group ciSibiDizi of a SHIP must be printed: sea ice (ci 1-9) or ice of land origin (bi 1-9)
+  are observed (Regulation 12.3.7.2)
+  \param [in] syn Pointer to struct \ref synop_chunks with s2.ICE already set
+  \return 1 if the group must be printed, 0 otherwise
+*/
+int synop_have_ice(const struct synop_chunks* syn)
+{
+    const char* g = syn->s2.ICE;
+
+    if (strlen(g) != 5) {
+        return 0;
+    }
+    return (g[0] >= '1' && g[0] <= '9') || (g[2] >= '1' && g[2] <= '9');
+}
+
+/*!
   \fn int syn_parse_x20 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
   \brief Parse a expanded descriptor with X = 20 (observed phenomena)
   \param [in,out] syn Pointer to struct \ref synop_chunks where to set the results
@@ -873,6 +906,70 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
             if ((s->ival & ((1 << (9 - 1)) | (1 << (9 - 3)))) == 0) {
                 syn->s3.d9.misc[syn->s3.d9.n - 1].SpSp[0] = 0; // No valid group
             }
+        }
+        break;
+
+    // Icing and ice <3 02 055> of SHIP go to section 2 (Regulations 12.3.5 and 12.3.7). The groups are
+    // kept, already coded, in s2.ICING (6IsEsEsRs) and s2.ICE (ciSibiDizi). Land templates (3 07 091)
+    // also carry 0 20 031 and 0 20 032, but there they are ice deposits on land, not icing on ships
+    case 31: // 0 20 031 . Ice deposit (thickness), in m -> EsEs in cm
+    case 32: // 0 20 032 . Rate of ice accretion (estimated) -> Rs, code table 3551
+    case 33: // 0 20 033 . Cause of ice accretion (flag table) -> Is, code table 1751
+        if ((s->a->mask & DESCRIPTOR_VALUE_MISSING) || strcmp(s->type_report, "BBXX")) {
+            return 0;
+        }
+        if (syn->s2.ICING[0] == '\0') {
+            strcpy(syn->s2.ICING, "6////");
+        }
+        if (s->a->desc.y == 31) {
+            int cm = (int)(s->val * 100.0 + 0.5);
+            if (cm < 0) {
+                return 0;
+            }
+            snprintf(aux, sizeof(aux), "%02d", cm > 99 ? 99 : cm);
+            syn->s2.ICING[2] = aux[0];
+            syn->s2.ICING[3] = aux[1];
+        } else if (s->a->desc.y == 32) {
+            if (s->ival >= 0 && s->ival <= 4) {
+                syn->s2.ICING[4] = '0' + s->ival;
+            }
+        } else {
+            // flag table 0 20 033 (4 bits): bit 1 (8) spray, bit 2 (4) fog, bit 3 (2) rain
+            switch (s->ival) {
+            case 8: syn->s2.ICING[1] = '1'; break; // icing from ocean spray
+            case 4: syn->s2.ICING[1] = '2'; break; // icing from fog
+            case 12: syn->s2.ICING[1] = '3'; break; // icing from spray and fog
+            case 2: syn->s2.ICING[1] = '4'; break; // icing from rain
+            case 10: syn->s2.ICING[1] = '5'; break; // icing from spray and rain
+            default: break; // no figure in code table 1751
+            }
+        }
+        if (synop_have_icing(syn)) {
+            syn->mask |= SYNOP_SEC2;
+        }
+        break;
+
+    case 34: // 0 20 034 . Sea ice concentration -> ci, code table 0639
+    case 35: // 0 20 035 . Amount and type of ice -> bi, code table 0439
+    case 36: // 0 20 036 . Ice situation -> zi, code table 5239
+    case 37: // 0 20 037 . Ice development -> Si, code table 3739
+    case 38: // 0 20 038 . Bearing of ice edge -> Di, code table 0739 (0 is ship in shore or flaw lead)
+        if ((s->a->mask & DESCRIPTOR_VALUE_MISSING) || strcmp(s->type_report, "BBXX")) {
+            return 0;
+        }
+        if (syn->s2.ICE[0] == '\0') {
+            strcpy(syn->s2.ICE, "/////");
+        }
+        if (s->a->desc.y == 38) {
+            grad_to_D(aux, sizeof(aux), s->val);
+            syn->s2.ICE[3] = aux[0];
+        } else if (s->ival >= 0 && s->ival <= 9) {
+            // 14 and 30 are 'unable to report', coded as '/'
+            const int pos[] = { 0, 2, 4, 1 }; // ci, bi, zi, Si in ciSibiDizi
+            syn->s2.ICE[pos[s->a->desc.y - 34]] = '0' + s->ival;
+        }
+        if (synop_have_ice(syn)) {
+            syn->mask |= SYNOP_SEC2;
         }
         break;
 
