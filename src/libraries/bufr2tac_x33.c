@@ -92,8 +92,10 @@ int buoy_parse_x33 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
           // Ql of group 6QlQtQA/ is code table 3334: reliable -> 1 (data good). Latest known (no location
           // over this pass) and dubious -> 3 (data doubtful)
           snprintf ( b->s0.Ql, sizeof(b->s0.Ql), "%s", s->ival == 0 ? "1" : "3" );
-          // QL of group 2QNQLQAQz, code table 3311 has the same figures
-          snprintf ( b->s4.QL, sizeof(b->s4.QL), "%d", s->ival );
+          // QL of group 2QNQLQAQz, code table 3311 has the same figures. QL = 2 requires the second solution
+          // in QcLaLaLaLaLa LoLoLoLoLoLo of Section 4 (Regulation 18.6.4 (c)), which BUFR does not give: QL is
+          // then '/', the dubious location is still in Ql = 3
+          snprintf ( b->s4.QL, sizeof(b->s4.QL), "%s", s->ival == 2 ? "/" : ( s->ival == 1 ? "1" : "0" ) );
           b->mask |= BUOY_SEC4;
         }
       break;

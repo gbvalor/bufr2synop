@@ -74,6 +74,7 @@ static void test_Ql(void)
   reset();
   feed(23, 2);
   CHECK_STR(b.s0.Ql, "3", "dubious -> data doubtful");
+  CHECK_STR(b.s4.QL, "/", "QL 2 needs a second solution that BUFR does not give");
 
   reset();
   feed(23, -1);
