@@ -52,9 +52,9 @@ int buoy_parse_x33 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
         }
       break;
 
-    case 21: // 0 33 021. Quality control of following value
-      snprintf ( b->s4.Qp, sizeof(b->s4.Qp), "%d", s->ival );
-      b->mask |= BUOY_SEC1;
+    case 21: // 0 33 021. Quality of following value
+      // Not taken as QP of group 1QPQ2QTWQ4: no BUOY sequence of Table D has it, so the following value
+      // need not be the pressure
       break;
 
     case 22: // 0 33 022. Quality of buoy satellite transmission: 0 good, 1 dubious
@@ -140,12 +140,13 @@ int temp_parse_x33 ( struct temp_chunks *t, struct bufr2tac_subset_state *s )
           return 0;
         }
 
-      if ( s->ival >= 0 && s->ival < 9 )
+      // code table 1845 has the same figures 1 to 8 as 0 33 024 (0 and 9 to 14 are reserved)
+      if ( s->ival >= 1 && s->ival <= 8 )
         {
           snprintf ( t->a.s1.im, sizeof(t->a.s1.im), "%d", s->ival );
-          snprintf ( t->a.s1.im, sizeof(t->a.s1.im), "%d", s->ival );
-          snprintf ( t->a.s1.im, sizeof(t->a.s1.im), "%d", s->ival );
-          snprintf ( t->a.s1.im, sizeof(t->a.s1.im), "%d", s->ival );
+          snprintf ( t->b.s1.im, sizeof(t->b.s1.im), "%d", s->ival );
+          snprintf ( t->c.s1.im, sizeof(t->c.s1.im), "%d", s->ival );
+          snprintf ( t->d.s1.im, sizeof(t->d.s1.im), "%d", s->ival );
         }
       else
         {

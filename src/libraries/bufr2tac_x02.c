@@ -240,7 +240,9 @@ int climat_parse_x02(struct climat_chunks* c, struct bufr2tac_subset_state* s)
         break;
 
     case 51: // 0 02 051 . Observing method for extreme temperatures
-        snprintf(c->s4.iy, sizeof(c->s4.iy), "%d", s->ival);
+        // code table 1857 has the same figures 1 to 3 as 0 02 051 (0 and 4 to 6 are reserved)
+        if (s->ival >= 1 && s->ival <= 3)
+            snprintf(c->s4.iy, sizeof(c->s4.iy), "%d", s->ival);
         break;
     default:
         bufr2tac_set_error(s, 0, "climat_parse_x02()", "Descriptor not parsed");

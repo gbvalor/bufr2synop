@@ -4,7 +4,8 @@
  * Ql, Qt and Qd of FM 18 follow code table 3334 (0 not checked, 1 good,
  * 2 inconsistent, 3 doubtful, 4 wrong, 5 changed) and QA follows code table
  * 3302 (0 to 3). The BUFR code tables use other figures, so they must be
- * translated (WMO-No. 306, Vol. I.1, Regulation 18.2.5).
+ * translated (WMO-No. 306, Vol. I.1, Regulation 18.2.5). Also im of TEMP
+ * MOBIL (0 33 024, code table 1845).
  */
 #include "bufr2tac.h"
 #include "unit.h"
@@ -114,8 +115,55 @@ static void test_Qt_from_020(void)
   CHECK_STR(b.s0.Qt, "", "0 33 020 = 6 (estimated) has no figure in code table 3334");
 }
 
+/* 0 33 021 (quality of following value) is not QP: no BUOY sequence has it and it need not go before pressure. */
+static void test_021_not_Qp(void)
+{
+  reset();
+  feed(21, 1);
+  CHECK_STR(b.s4.Qp, "", "0 33 021 does not set QP");
+  CHECK(b.mask == 0, "0 33 021 does not mark any section");
+}
+
+/* 0 33 024 to im of the four parts of TEMP MOBIL; code table 1845 has 1 to 8. */
+static struct temp_chunks t;
+
+static void feed_temp(int y, int val)
+{
+  memset(&atom, 0, sizeof(atom));
+  atom.desc.x = 33;
+  atom.desc.y = y;
+  if (val < 0)
+    atom.mask |= DESCRIPTOR_VALUE_MISSING;
+  atom.val = val;
+  st.a = &atom;
+  st.val = val;
+  st.ival = val;
+  temp_parse_x33(&t, &st);
+}
+
+static void test_temp_im(void)
+{
+  memset(&t, 0, sizeof(t));
+  feed_temp(24, 2);
+  CHECK_STR(t.a.s1.im, "2", "im of part A");
+  CHECK_STR(t.b.s1.im, "2", "im of part B");
+  CHECK_STR(t.c.s1.im, "2", "im of part C");
+  CHECK_STR(t.d.s1.im, "2", "im of part D");
+
+  memset(&t, 0, sizeof(t));
+  feed_temp(24, 0);
+  CHECK_STR(t.a.s1.im, "/", "0 33 024 = 0 is reserved");
+  CHECK_STR(t.d.s1.im, "/", "0 33 024 = 0 is reserved in part D");
+
+  memset(&t, 0, sizeof(t));
+  feed_temp(24, -1);
+  CHECK_STR(t.b.s1.im, "/", "0 33 024 missing");
+}
+
 int main(void)
 {
+  test_021_not_Qp();
+  test_temp_im();
   test_QA();
   test_Ql();
   test_Qt_from_022();
