@@ -1,0 +1,6 @@
+# CLIMAT whose centre (RKSL; also RKSK and SKBO) gives the expanded contents of 3 07 071 and 3 07 072
+# instead of the sequence 3 07 073. It is recognised by the international data subcategory 20 (CLIMAT)
+# and the means of daily maximum and minimum temperatures (0 12 118, 0 12 119).
+INPUT=20261104065415_ISCC01_RKSL_040100_3b2579.bufr
+ARGS=""
+GOLDEN=climat_expanded_307073.tac

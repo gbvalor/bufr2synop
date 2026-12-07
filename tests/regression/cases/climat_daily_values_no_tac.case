@@ -1,0 +1,5 @@
+# Lists of daily values (RKSK, international data subcategory 20 without 0 12 118 and 0 12 119) are not
+# CLIMAT and give no TAC.
+INPUT=20261204010230_ISCX00_RKSK_300000_BBB_ca44_ca447d.bufr
+ARGS=""
+GOLDEN=climat_daily_values_no_tac.tac

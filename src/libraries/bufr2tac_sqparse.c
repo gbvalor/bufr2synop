@@ -83,7 +83,11 @@ int parse_subset_sequence ( struct metreport *m, struct bufr_subset_sequence_dat
   switch ( ksec1[5] )
     {
     case 0:
-      if ( find_descriptor_interval ( kdtlst, nlst, 307071, 307073 ) )
+      // Some centres (e.g. RKSK) give the expanded contents of 3 07 071 and 3 07 072 instead of the sequences:
+      // international data subcategory 20 (CLIMAT) with the mean of daily maximum and minimum temperatures
+      // (0 12 118, 0 12 119) of 3 07 071. Lists of daily values with subcategory 20 have no such data
+      if ( find_descriptor_interval ( kdtlst, nlst, 307071, 307073 ) ||
+           ( ksec1[6] == 20 && find_descriptor ( kdtlst, nlst, 12118 ) && find_descriptor ( kdtlst, nlst, 12119 ) ) )
         {
           strcpy ( st->type_report, "CLIMAT" );  // FM-71 CLIMAT
         }
