@@ -359,7 +359,8 @@ int parse_subset_as_synop(struct metreport* m, struct bufr2tac_subset_state* s, 
                 strcpy(syn->s1.ix, "6"); // NOTE: here we assume an automatic station without W data
             }
         } else if (s->mask & SUBSET_MASK_HAVE_TYPE_STATION) {
-            if (s->type == 1) {
+            // no observation (code table 1860). A hybrid station (2) is taken as manned, as above
+            if (s->type == 1 || s->type == 2) {
                 strcpy(syn->s1.ix, "3");
             } else if (s->type == 0) {
                 strcpy(syn->s1.ix, "6");

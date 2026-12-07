@@ -390,8 +390,9 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
             syn->s3.d9.n++;
         } else {
             // 7wwW1W2 group
+            // A missing value is no observation (ix = 3 or 6, code table 1860), not a phenomenon without
+            // significance (ix = 2 or 5), which BUFR gives as 508 (Regulation B/C 1.10.1.3 and 1.10.1.4)
             if (s->a->mask & DESCRIPTOR_VALUE_MISSING) {
-                s->mask |= (SUBSET_MASK_HAVE_NO_SIGNIFICANT_WW | SUBSET_MASK_HAVE_NO_SIGNIFICANT_W1 | SUBSET_MASK_HAVE_NO_SIGNIFICANT_W2);
                 return 0;
             }
             if (s->ival < 100) {
@@ -453,8 +454,8 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
         break;
 
     case 4: // 0 20 004 . Past weather (1)
+        // missing is unknown past weather (Regulation B/C 1.10.1.1), not without significance (10)
         if (s->a->mask & DESCRIPTOR_VALUE_MISSING) {
-            s->mask |= SUBSET_MASK_HAVE_NO_SIGNIFICANT_W1;
             return 0;
         }
 
@@ -497,8 +498,8 @@ int syn_parse_x20(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
         break;
 
     case 5: // 0 20 005 . Past weather (2)
+        // missing is unknown past weather (Regulation B/C 1.10.1.1), not without significance (10)
         if (s->a->mask & DESCRIPTOR_VALUE_MISSING) {
-            s->mask |= SUBSET_MASK_HAVE_NO_SIGNIFICANT_W2;
             return 0;
         }
         if (s->ival < 10) {
