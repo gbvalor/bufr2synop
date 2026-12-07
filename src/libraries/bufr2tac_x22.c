@@ -187,7 +187,7 @@ int buoy_parse_x22 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
       break;
 
     case 4: // 0 22 004 Direction of current
-      if ( s->layer < 32 ) // only 32 max layers
+      if ( s->layer >= 0 && s->layer < 32 && s->deep >= 0 ) // only 32 max layers, with a known depth
         {
           if ( b->s3.l2[s->layer].dd[0] == 0 )
             {
@@ -229,7 +229,7 @@ int buoy_parse_x22 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
       break;
 
     case 31: // 0 22 031 current speed
-      if ( s->layer < 32 ) // only 32 max layers
+      if ( s->layer >= 0 && s->layer < 32 && s->deep >= 0 ) // only 32 max layers, with a known depth
         {
           if ( b->s3.l2[s->layer].ccc[0] == 0 )
             {
@@ -258,7 +258,7 @@ int buoy_parse_x22 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
                 }
             }
         }
-      if ( s->layer < 32 ) // only 32 max layers
+      if ( s->layer >= 0 && s->layer < 32 && s->deep >= 0 ) // only 32 max layers, with a known depth
         {
           if ( b->s3.l1[s->layer].TTTT[0] == 0 )
             {
@@ -287,7 +287,7 @@ int buoy_parse_x22 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
       break;
 
     case 62: // 0 22 062 Salinity
-      if ( s->layer < 32 ) // only 32 max layers
+      if ( s->layer >= 0 && s->layer < 32 && s->deep >= 0 ) // only 32 max layers, with a known depth
         {
           if ( b->s3.l1[s->layer].SSSS[0] == 0 )
             {

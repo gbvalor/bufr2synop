@@ -155,12 +155,13 @@ int syn_parse_x07(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
 int buoy_parse_x07(struct buoy_chunks* b, struct bufr2tac_subset_state* s)
 {
 
-    if (s->a->mask & DESCRIPTOR_VALUE_MISSING) {
-        return 0;
-    }
-
     if (b == NULL) {
         return 1;
+    }
+
+    // a missing depth opens a level without a known depth (s->deep = -1), whose data are not coded
+    if ((s->a->mask & DESCRIPTOR_VALUE_MISSING) && s->a->desc.y != 62 && s->a->desc.y != 63) {
+        return 0;
     }
 
     switch (s->a->desc.y) {
@@ -172,7 +173,7 @@ int buoy_parse_x07(struct buoy_chunks* b, struct bufr2tac_subset_state* s)
         } else {
             (s->layer)++;
         }
-        s->deep = (int)(s->val + 0.5);
+        s->deep = (s->a->mask & DESCRIPTOR_VALUE_MISSING) ? -1 : (int)(s->val + 0.5);
         break;
 
     case 70: // 0 07 070 Drogue depth

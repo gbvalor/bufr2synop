@@ -1,0 +1,5 @@
+# BUOY Section 3 with levels of missing depth (0 07 062 missing): their salinity and current cannot be coded
+# in 2zzzz groups and are not set to the depth of a former level. Without other levels there is no Section 3.
+INPUT=20261204001138_IOBD23_LIIB_040005.bufr
+ARGS=""
+GOLDEN=buoy_sec3_missing_depth.tac

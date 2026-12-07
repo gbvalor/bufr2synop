@@ -117,6 +117,14 @@ int parse_subset_as_buoy ( struct metreport *m, struct bufr2tac_subset_state *s,
            s->isq   // case of an significance qualifier
          )
         {
+          // a missing depth still opens a new level, so that its data are not set to the former depth
+          if ( s->isq == 0 && sq->sequence[is].desc.x == 7 &&
+               ( sq->sequence[is].desc.y == 62 || sq->sequence[is].desc.y == 63 ) )
+            {
+              s->i = is;
+              s->a = &sq->sequence[is];
+              buoy_parse_x07 ( b, s );
+            }
           continue;
         }
 

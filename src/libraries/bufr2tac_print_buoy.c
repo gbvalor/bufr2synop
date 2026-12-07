@@ -305,16 +305,29 @@ size_t print_buoy_sec3 ( char **sec3, size_t lmax, const struct buoy_chunks *b )
   size_t used = 0;
   char *c = *sec3;
   size_t l;
+  int n1 = 0, n2 = 0; // levels with data of temperature and salinity, and of current
 
-  if ( b->mask & BUOY_SEC3 )
+  // Levels without data (no zzzz) are skipped, as the first ones are often empty in BUFR. Without any level
+  // there is no Section 3 (Regulation 18.5)
+  for ( l = 0; l < 32; l++ )
+    {
+      if ( b->s3.l1[l].zzzz[0] )
+        n1++;
+      if ( b->s3.l2[l].zzzz[0] )
+        n2++;
+    }
+
+  if ( ( b->mask & BUOY_SEC3 ) && ( n1 || n2 ) )
     {
       used += snprintf_append ( c, used, lmax, " 333%s%s", b->s3.Qd1, b->s3.Qd2 );
 
       // check if has 8887k2
-      l = 0;
-      while ( l < 32 && b->s3.l1[l].zzzz[0] )
+      n1 = 0;
+      for ( l = 0; l < 32; l++ )
         {
-          if ( l == 0 )
+          if ( b->s3.l1[l].zzzz[0] == 0 )
+            continue;
+          if ( n1++ == 0 )
             {
               used += snprintf_append ( c, used, lmax, " 8887%s", b->s3.k2 );
             }
@@ -329,13 +342,14 @@ size_t print_buoy_sec3 ( char **sec3, size_t lmax, const struct buoy_chunks *b )
             {
               used += snprintf_append ( c, used, lmax,  " 4%s", b->s3.l1[l].SSSS );
             }
-          l++;
         }
 
-      l = 0;
-      while ( l < 32 && b->s3.l2[l].zzzz[0] )
+      n2 = 0;
+      for ( l = 0; l < 32; l++ )
         {
-          if ( l == 0 )
+          if ( b->s3.l2[l].zzzz[0] == 0 )
+            continue;
+          if ( n2++ == 0 )
             {
               used += snprintf_append ( c, used, lmax, " 66%s9%s", b->s3.k6, b->s3.k3 );
             }
@@ -360,7 +374,6 @@ size_t print_buoy_sec3 ( char **sec3, size_t lmax, const struct buoy_chunks *b )
                   used += snprintf_append ( c, used, lmax,  "///" );
                 }
             }
-          l++;
         }
     }
 

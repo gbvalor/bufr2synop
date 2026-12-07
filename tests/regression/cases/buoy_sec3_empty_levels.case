@@ -1,0 +1,6 @@
+# BUOY Section 3 with levels without data (here the temperature and salinity at 10 m are missing): the empty
+# levels are skipped and the following ones are coded. Before, the coding of 8887k2 and 66k69k3 stopped at the
+# first empty level, so the first profile kept 1 level out of 16.
+INPUT=20261204001138_IOBG08_KWNB_040000_RRV.bufr
+ARGS=""
+GOLDEN=buoy_sec3_empty_levels.tac
