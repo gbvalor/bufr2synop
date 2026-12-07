@@ -138,6 +138,14 @@ int parse_subset_as_climat ( struct metreport *m, struct bufr2tac_subset_state *
       strcpy ( c->s4.iw, "1" );
     }
 
+  // As in AAXX, for stations with no IIiii identifiers but WIGOS id, we make IIiii = '00000'
+  if ( ( s->mask & SUBSET_MASK_HAVE_WMO_ID ) == 0 && ( s->mask & SUBSET_MASK_HAVE_WIGOS_ID ) )
+    {
+      s->mask |= SUBSET_MASK_HAVE_WMO_ID;
+      strcpy ( c->s0.II, "00" );
+      strcpy ( c->s0.iii, "000" );
+    }
+
   // Fill some metreport fields
   if ( strlen ( c->s0.II ) )
     {

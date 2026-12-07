@@ -1,0 +1,5 @@
+# CLIMAT from stations with WIGOS ID but no WMO block and station number (HABP, Hungary).
+# As in AAXX, IIiii is set to '00000' so the report can be stored with its WIGOS ID.
+INPUT=20261201130705_ISCD01_HABP_010000_9b204d.bufr
+ARGS="-g"
+GOLDEN=climat_wigos_no_index.tac
