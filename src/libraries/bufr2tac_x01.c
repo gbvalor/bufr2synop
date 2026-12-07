@@ -245,6 +245,21 @@ int buoy_parse_x01(struct buoy_chunks* b, struct bufr2tac_subset_state* s)
         }
         break;
 
+    // Drift of the buoy, for 7VBVBdBdB of Section 4 (Regulation 18.6.12): dBdB in tens of degrees, as in the
+    // example of the Regulation (47 degrees is 04), and VBVB in cm/s, '//' when it does not fit in two figures
+    case 12: // 0 01 012 . Direction of motion of moving observing platform
+        if (s->a->val >= 0.0 && s->a->val <= 360.0)
+            snprintf(b->s4.dBdB, sizeof(b->s4.dBdB), "%02d", (int)(s->a->val / 10.0));
+        break;
+
+    case 13: // 0 01 013 . Speed of motion of moving observing platform
+    case 14: // 0 01 014 . Platform drift speed (high precision)
+        if (s->a->val >= 0.0 && s->a->val * 100.0 + 0.5 < 100.0)
+            snprintf(b->s4.VBVB, sizeof(b->s4.VBVB), "%02d", (int)(s->a->val * 100.0 + 0.5));
+        else
+            strcpy(b->s4.VBVB, "//");
+        break;
+
     case 87: // 0 01 087. WMO marine observing platform extended identifier
         // See https://community.wmo.int/rules-allocating-wmo-numbers
         // A1bwnnn is equivalent to A1Bwnnnnn when nnnnn < 1000

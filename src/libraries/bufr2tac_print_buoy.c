@@ -382,6 +382,9 @@ size_t print_buoy_sec4 ( char **sec4, size_t lmax, const struct buoy_chunks *b )
 {
   size_t used = 0;
   char *c = *sec4;
+  // QL = 1 and the time of the last known position complete
+  int last_position = ( strcmp ( b->s4.QL, "1" ) == 0 && strlen ( b->s4.YY ) == 2 && strlen ( b->s4.MM ) == 2 &&
+                        strlen ( b->s4.J ) == 1 && strlen ( b->s4.GGgg ) == 4 );
 
   // no 444 without groups, as with only a detached drogue
   if ( ( b->mask & BUOY_SEC4 ) && ( b->s4.QN[0] || b->s4.QL[0] || b->s4.QA[0] || b->s4.XtXt[0] ||
@@ -396,10 +399,23 @@ size_t print_buoy_sec4 ( char **sec4, size_t lmax, const struct buoy_chunks *b )
                                     b->s4.QL[0] ? b->s4.QL : "/", b->s4.QA[0] ? b->s4.QA : "/" );
         }
 
+      // QL = 1 (the position of Section 0 is the latest known): YYMMJ GGgg/ with the time of that position,
+      // and later 7VBVBdBdB with the drift there (Regulations 18.6.4 (b), 18.6.7 and 18.6.12)
+      if ( last_position )
+        {
+          used += snprintf_append ( c, used, lmax, " %s%s%s %s/", b->s4.YY, b->s4.MM, b->s4.J, b->s4.GGgg );
+        }
+
       // 5BtBtXtXt, only when the type of drogue is known
       if ( b->s4.XtXt[0] )
         {
           used += snprintf_append ( c, used, lmax, " 5%s%s", b->s4.BtBt[0] ? b->s4.BtBt : "//", b->s4.XtXt );
+        }
+
+      if ( last_position )
+        {
+          used += snprintf_append ( c, used, lmax, " 7%s%s", b->s4.VBVB[0] ? b->s4.VBVB : "//",
+                                    b->s4.dBdB[0] ? b->s4.dBdB : "//" );
         }
 
       // 9/ZdZdZd, not with a detached drogue

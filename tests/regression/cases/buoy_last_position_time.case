@@ -1,0 +1,7 @@
+# BUOY with QL = 1 (0 33 023 = 1, latest known position). Section 0 gives the nominal reporting time
+# (0 08 021 = 25, 02:00), not the time of the last known position (0 08 021 = 26, 01:00), which goes
+# to YYMMJ GGgg/ of Section 4 together with 7VBVBdBdB, here without drift data (Regulations 18.6.4 (b),
+# 18.6.7 and 18.6.12).
+INPUT=20261204020825_IOBA00_LFPW_040200_BBB_ac47.bufr
+ARGS=""
+GOLDEN=buoy_last_position_time.tac

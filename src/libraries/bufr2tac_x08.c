@@ -120,6 +120,15 @@ int syn_parse_x08 ( const struct synop_chunks *syn, struct bufr2tac_subset_state
 */
 int buoy_parse_x08 ( const struct buoy_chunks *b, struct bufr2tac_subset_state *s )
 {
+  // 0 08 021 . Time significance, kept in s->isq_val for the date and time that follow (buoy_parse_x04()):
+  // 25 is the nominal reporting time (the time of observation, YYMMJ GGgg of Section 0) and 26 the time of
+  // the last known position (YYMMJ GGgg/ of Section 4, Regulation 18.6.7). A missing value cancels it
+  if ( s->a->desc.y == 21 )
+    {
+      s->isq_val = ( s->a->mask & DESCRIPTOR_VALUE_MISSING ) ? -1 : ( int ) s->a->val;
+      return 0;
+    }
+
   if ( s->a->mask & DESCRIPTOR_VALUE_MISSING )
     {
       return 0;

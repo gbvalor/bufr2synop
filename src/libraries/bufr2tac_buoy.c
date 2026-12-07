@@ -99,6 +99,9 @@ int parse_subset_as_buoy ( struct metreport *m, struct bufr2tac_subset_state *s,
 
   b->mask = BUOY_SEC0;
 
+  // no time significance (0 08 021) yet
+  s->isq_val = -1;
+
   /**** First pass, sequential analysis *****/
   for ( is = 0; is < sq->nd; is++ )
     {

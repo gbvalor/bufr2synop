@@ -305,9 +305,14 @@ int buoy_parse_x04 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
           return 1;
         }
 
-      if ( b->e.YYYY[0] == 0 )
+      // the nominal reporting time is the time of observation, though a former date and time be given
+      if ( b->e.YYYY[0] == 0 || s->isq_val == 25 )
         {
           snprintf ( b->e.YYYY, sizeof(b->e.YYYY), "%04d", s->ival );
+        }
+      if ( s->isq_val == 26 ) // time of last known position, for YYMMJ GGgg/ of Section 4
+        {
+          snprintf ( b->s4.J, sizeof(b->s4.J), "%d", s->ival % 10 );
         }
       s->mask |= SUBSET_MASK_HAVE_YEAR;
       break;
@@ -324,9 +329,14 @@ int buoy_parse_x04 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
           return 1;
         }
 #endif
-      if ( b->e.MM[0] == 0 )
+      // the nominal reporting time is the time of observation, though a former date and time be given
+      if ( b->e.MM[0] == 0 || s->isq_val == 25 )
         {
           snprintf ( b->e.MM, sizeof(b->e.MM), "%02d", s->ival );
+        }
+      if ( s->isq_val == 26 ) // time of last known position, for YYMMJ GGgg/ of Section 4
+        {
+          snprintf ( b->s4.MM, sizeof(b->s4.MM), "%02d", s->ival );
         }
       s->mask |= SUBSET_MASK_HAVE_MONTH;
       break;
@@ -343,9 +353,14 @@ int buoy_parse_x04 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
           return 1;
         }
 #endif
-      if ( b->e.DD[0] == 0 )
+      // the nominal reporting time is the time of observation, though a former date and time be given
+      if ( b->e.DD[0] == 0 || s->isq_val == 25 )
         {
           snprintf ( b->e.DD, sizeof(b->e.DD), "%02d", s->ival );
+        }
+      if ( s->isq_val == 26 ) // time of last known position, for YYMMJ GGgg/ of Section 4
+        {
+          snprintf ( b->s4.YY, sizeof(b->s4.YY), "%02d", s->ival );
         }
       s->mask |= SUBSET_MASK_HAVE_DAY;
       //snprintf ( b->s0.YY, sizeof(b->s0.YY), "%02d", (int) sq->sequence[is].val);
@@ -363,9 +378,16 @@ int buoy_parse_x04 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
           return 1;
         }
 #endif
-      if ( b->e.HH[0] == 0 )
+      // the nominal reporting time is the time of observation, though a former date and time be given
+      if ( b->e.HH[0] == 0 || s->isq_val == 25 )
         {
           snprintf ( b->e.HH, sizeof(b->e.HH), "%02d", s->ival );
+        }
+      if ( s->isq_val == 26 ) // time of last known position, for YYMMJ GGgg/ of Section 4
+        {
+          // GG in the first two figures of GGgg (bufr2tac_clean_buoy_chunks() leaves it filled with zeros)
+          b->s4.GGgg[0] = '0' + ( s->ival / 10 ) % 10;
+          b->s4.GGgg[1] = '0' + s->ival % 10;
         }
       s->mask |= SUBSET_MASK_HAVE_HOUR;
       //snprintf ( b->s0.GG, sizeof(b->s0.GG), "%02d", (int) sq->sequence[is].val);
@@ -383,9 +405,20 @@ int buoy_parse_x04 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
           return 1;
         }
 #endif
-      if ( b->e.mm[0] == 0 )
+      // the nominal reporting time is the time of observation, though a former date and time be given
+      if ( b->e.mm[0] == 0 || s->isq_val == 25 )
         {
           snprintf ( b->e.mm, sizeof(b->e.mm), "%02d", s->ival );
+        }
+      if ( s->isq_val == 26 ) // time of last known position, for YYMMJ GGgg/ of Section 4
+        {
+          // gg after GG (0 04 004 goes before 0 04 005)
+          if ( b->s4.GGgg[0] && b->s4.GGgg[1] )
+            {
+              b->s4.GGgg[2] = '0' + ( s->ival / 10 ) % 10;
+              b->s4.GGgg[3] = '0' + s->ival % 10;
+              b->s4.GGgg[4] = 0;
+            }
         }
       s->mask |= SUBSET_MASK_HAVE_MINUTE;
       break;
