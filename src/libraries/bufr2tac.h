@@ -795,6 +795,12 @@ int parse_subset_sequence(struct metreport* m, struct bufr_subset_sequence_data*
     const int* kdtlst, size_t nlst, const int* ksec1, char* err);
 
 /*!
+  \fn int bufr2tac_parse_subset(struct metreport *m, struct bufr2tac_subset_state *st, struct bufrdeco *b, char *err)
+  \brief Gets the TAC of the subset just decoded by bufrdeco. See its definition in bufr2tac_sqparse.c
+*/
+int bufr2tac_parse_subset(struct metreport* m, struct bufr2tac_subset_state* st, struct bufrdeco* b, char* err);
+
+/*!
   \fn int find_descriptor(const int *haystack, size_t nlst, int needle)
   \brief Find a descriptor in a descriptor list
   \param [in] haystack Array of descriptors to search in

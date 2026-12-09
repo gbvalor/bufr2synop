@@ -238,3 +238,63 @@ int parse_subset_sequence ( struct metreport *m, struct bufr_subset_sequence_dat
   bufr2tac_print_error(&st->e, BUFR2TAC_DEBUG_LEVEL);
   return 1;
 }
+
+/*!
+  \fn int bufr2tac_parse_subset(struct metreport *m, struct bufr2tac_subset_state *st, struct bufrdeco *b, char *err)
+  \brief Gets the TAC of the subset just decoded by bufrdeco
+  \param [in,out] m Pointer to the \ref metreport where to set the report. The caller cleans it with
+  bufr2tac_clean_metreport() and sets m->subset and the options of m->print_mask (PRINT_BITMASK_*)
+  before the call; this function keeps them and sets m->h to the GTS header of b
+  \param [out] st Pointer to the \ref bufr2tac_subset_state used while parsing (cleaned here)
+  \param [in] b Pointer to the \ref bufrdeco with the subset already decoded, as left by
+  bufrdeco_get_subset_sequence_data() or bufrdeco_get_target_subset_sequence_data()
+  \param [out] err String of at least ERR_SIZE chars where to write the error, if any
+  \return 0 if the subset gives a report, 1 otherwise (err says why)
+
+  This is the entry point to libbufr2tac for a program that decodes with libbufrdeco: it does what
+  every such program had to do by itself (bufrtotac, and the filters of ogimet), which is to turn the
+  unexpanded descriptors of Section 3 into integers FXXYYY and to give the data category and the
+  international data subcategory of Section 1, and then calls parse_subset_sequence().
+
+  The subcategory is the international one (Common Code Table C-13), not the local one: the choice of
+  report type in parse_subset_sequence() compares it with the values of C-13.
+*/
+int bufr2tac_parse_subset(struct metreport* m, struct bufr2tac_subset_state* st, struct bufrdeco* b, char* err)
+{
+  int ksec1[40]; // only elements 5 and 6 are used, the layout comes from the ECMWF bufrdc library
+  int *kdtlst, res;
+  size_t i, nlst;
+
+  if ( m == NULL || st == NULL || b == NULL || err == NULL )
+    {
+      return 1;
+    }
+
+  nlst = ( size_t ) b->sec3.ndesc;
+  if ( nlst == 0 )
+    {
+      snprintf ( err, ERR_SIZE, "%s(): no descriptors in Section 3", __func__ );
+      return 1;
+    }
+
+  if ( ( kdtlst = ( int * ) calloc ( nlst, sizeof ( int ) ) ) == NULL )
+    {
+      snprintf ( err, ERR_SIZE, "%s(): cannot alloc memory for the descriptor list", __func__ );
+      return 1;
+    }
+
+  // descriptors as integers FXXYYY, as the ECMWF library gave them
+  for ( i = 0; i < nlst; i++ )
+    {
+      descriptor_to_integer ( &kdtlst[i], &b->sec3.unexpanded[i] );
+    }
+
+  memset ( ksec1, 0, sizeof ( ksec1 ) );
+  ksec1[5] = b->sec1.category;
+  ksec1[6] = b->sec1.subcategory;
+
+  m->h = &b->header;
+  res = parse_subset_sequence ( m, &b->seq, st, kdtlst, nlst, ksec1, err );
+  free ( ( void * ) kdtlst );
+  return res;
+}

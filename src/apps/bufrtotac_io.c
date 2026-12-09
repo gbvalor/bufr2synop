@@ -396,44 +396,18 @@ int bufrtotac_read_args ( int _argc, char * _argv[] )
  * \param [out] err string buffer to write error messages
  * \return 0 if success, 1 otherwise
  * 
- * This is an interface to use bufr2tac library
+ * Sets the options of this run in the report and calls bufr2tac_parse_subset() of the library
  */
-/* this is an interface to use bufr2tac */
 int bufrtotac_parse_subset_sequence ( struct metreport *m, struct bufr2tac_subset_state *st,
                                       struct bufrdeco *b, char *err )
 {
-  size_t i;
-  int ksec1[40], res;
-  int *kdtlst;
-  size_t nlst = ( size_t ) b->sec3.ndesc;
-
-  // memory for kdtlst
-  if ( ( kdtlst = ( int * ) calloc ( 1, nlst * sizeof ( int ) ) ) == NULL )
-    {
-      snprintf ( err, ERR_SIZE, "decobufr_parse_subset_sequence(): cannot alloc memory for kdtlst\n" );
-      return 1;
-    }
-
-  // sets descriptor as integer according to ECMWF
-  for ( i = 0; i < nlst ; i++ )
-    {
-      descriptor_to_integer ( &kdtlst[i], &b->sec3.unexpanded[i] );
-    }
-
-  // And now set only used ksec1 elements
-  ksec1[5] = b->sec1.category;
-  //ksec1[6] = b->sec1.subcategory_local;
-  ksec1[6] = b->sec1.subcategory;
-
-  // Finaly we call to bufr2tac library
+  // options of this run, kept by bufr2tac_parse_subset()
   bufr2tac_clean_metreport( m );
-  
-  // Set the subset being parsed
   m->subset = SUBSET;
-  
+
   if (PRINT_WIGOS_ID)
     m->print_mask |= PRINT_BITMASK_WIGOS;
-  
+
   if (PRINT_GEO)
     m->print_mask |= PRINT_BITMASK_GEO;
 
@@ -442,11 +416,8 @@ int bufrtotac_parse_subset_sequence ( struct metreport *m, struct bufr2tac_subse
       m->print_mask |= PRINT_BITMASK_SYNOP_AIR_DEWPOINT;
       m->print_mask |= PRINT_BITMASK_SYNOP_STATION_PRESSURE;
   }
-    
-  m->h = &b->header;
-  res = parse_subset_sequence ( m, &b->seq, st, kdtlst, nlst, ksec1, err );
-  free ( ( void * ) kdtlst );
-  return res;
+
+  return bufr2tac_parse_subset ( m, st, b, err );
 }
 
 /*!

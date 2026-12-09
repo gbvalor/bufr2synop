@@ -25,8 +25,11 @@ BUFR file
 
 `bufrtotac` (src/apps/bufrtotac.c) drives it: for each BUFR file it calls `bufrdeco_read_bufr()`,
 then for each subset `bufrdeco_get_target_subset_sequence_data()` (values of that subset) and
-`bufrtotac_parse_subset_sequence()` (bufrtotac_io.c, which calls `parse_subset_sequence()` of the
-library to get the TAC), and prints `REPORT` in the chosen format.
+`bufrtotac_parse_subset_sequence()` (bufrtotac_io.c, which sets the options of the run in the report
+and calls `bufr2tac_parse_subset()` of the library to get the TAC), and prints `REPORT` in the
+chosen format. `bufr2tac_parse_subset()` is the entry point for any program that decodes with
+libbufrdeco: it turns the descriptors of Section 3 into integers, takes the data category and the
+international subcategory of Section 1 and calls `parse_subset_sequence()`.
 
 A good reading order: `bufrtotac.c` -> `bufrtotac_io.c` -> `bufr2tac_sqparse.c` -> `bufr2tac_synop.c` -> one handler,
 e.g. `bufr2tac_x12.c` (temperatures) -> `bufr2tac_print_synop.c`.
