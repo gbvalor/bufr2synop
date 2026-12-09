@@ -52,6 +52,7 @@ int is_bufr ( const unsigned char *b );
 int is_endb ( const unsigned char *b );
 int is_head ( const unsigned char *b );
 int is_head_custom ( const unsigned char *b, char mark );
+int all_digits ( const unsigned char *s, int n );
 int timeval_substract ( struct timeval *result, const struct timeval *x, struct timeval *y );
 int read_args ( int _argc, char * _argv[] );
 void print_usage ( void );

@@ -1,0 +1,8 @@
+# bufrnoaa with a NOAA archive whose first BUFR (ISND21 LIIB) is cut in half and followed by the
+# next bulletin (IUTC14 EKMI). The cut BUFR is wrong, but IUTC14 EKMI must not be lost: bufrnoaa
+# took '****0' as the next header, went back to stage 0 after its marks and lost that bulletin.
+# The input is built from the first two bulletins of examples/sn.0000.bin.
+PROGRAM=bufrnoaa
+INPUT=bufrnoaa_cut.bin
+ARGS="-l -T SUO"
+GOLDEN=bufrnoaa_cut.txt
