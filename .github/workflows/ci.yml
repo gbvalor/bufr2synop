@@ -46,6 +46,15 @@ jobs:
       - name: Run regression suite
         run: tests/regression/run.sh
 
+      # share/Makefile.am lists the tables one by one while CMake installs them with a glob: check
+      # that the autotools install has every file of share/
+      - name: Check installed tables
+        run: |
+          make -C build0 install DESTDIR="$PWD/inst" >/dev/null
+          tables="$(find "$PWD/inst" -type d -name bufr2synop -path '*/share/*')"
+          # only the tables: the example BUFR files are installed in the same directory
+          diff <(cd share && find . -type f -name '*.csv' | sort) <(cd "$tables" && find . -type f -name '*.csv' | sort)
+
   cmake:
     strategy:
       fail-fast: false
