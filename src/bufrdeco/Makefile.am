@@ -26,6 +26,9 @@ libbufrdeco_la_SOURCES = bufrdeco.h bufrdeco.c bufrdeco_read.c bufrdeco_tableB.c
  
 libbufrdeco_la_LIBADD = -lm
 
+pkgconfigdir = $(libdir)/pkgconfig
+pkgconfig_DATA = bufrdeco.pc
+
 AM_CFLAGS = -W -Wall
 
-EXTRA_DIST = CMakeLists.txt
+EXTRA_DIST = CMakeLists.txt bufrdeco.pc.in

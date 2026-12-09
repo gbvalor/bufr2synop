@@ -1,0 +1,18 @@
+# pkg-config file of libbufr2tac, made from bufr2tac.pc.in by configure (autotools) or cmake.
+# tablesdir is where the BUFR tables are installed, with the final '/' that bufrtotac -t wants.
+prefix=@prefix@
+exec_prefix=@exec_prefix@
+libdir=@libdir@
+includedir=@includedir@
+datarootdir=@datarootdir@
+datadir=@datadir@
+tablesdir=${datadir}/bufr2synop/
+
+Name: bufr2tac
+Description: BUFR to TAC (SYNOP, SHIP, BUOY, TEMP, CLIMAT) conversion (part of bufr2synop)
+URL: https://github.com/gbvalor/bufr2synop
+Version: @PACKAGE_VERSION@
+Requires: bufrdeco = @PACKAGE_VERSION@
+Libs: -L${libdir} -lbufr2tac
+Libs.private: -lm
+Cflags: -I${includedir}

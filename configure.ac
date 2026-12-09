@@ -41,5 +41,5 @@ case "${CC}" in
 esac
 }
 
-AC_CONFIG_FILES([Makefile src/Makefile src/apps/Makefile src/bufrdeco/Makefile src/libraries/Makefile src/scripts/Makefile examples/Makefile share/Makefile])
+AC_CONFIG_FILES([Makefile src/Makefile src/apps/Makefile src/bufrdeco/Makefile src/bufrdeco/bufrdeco.pc src/libraries/Makefile src/libraries/bufr2tac.pc src/scripts/Makefile examples/Makefile share/Makefile])
 AC_OUTPUT 

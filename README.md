@@ -144,6 +144,20 @@ or
 
         su -c "/sbin/ldconfig"
 
+### Using the libraries from another program ###
+
+The install includes pkg-config files for both libraries, *bufrdeco.pc* and *bufr2tac.pc*. To build
+a program that uses libbufr2tac (it brings libbufrdeco with it):
+
+        cc myprog.c $(pkg-config --cflags --libs bufr2tac)
+
+and the directory of the installed BUFR tables, with the final '/' that `bufrtotac -t` needs, is
+
+        pkg-config --variable=tablesdir bufr2tac
+
+With a prefix other than */usr* or */usr/local*, add *PREFIX/lib/pkgconfig* to `PKG_CONFIG_PATH`. In
+CMake, `pkg_check_modules(BUFR2TAC REQUIRED bufr2tac)` from `FindPkgConfig` gives the same flags.
+
 ## EXAMPLES OF USE ##
 
 In a working dir we want to get a **BUFR** archive from **NOAA GTS gateway** and see the reports we can extract

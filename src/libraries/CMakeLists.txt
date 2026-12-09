@@ -32,3 +32,6 @@ INSTALL(FILES bufr2tac.h metbuoy.h metsynop.h mettemp.h metclimat.h metcommon.h
   
 INSTALL(TARGETS bufr2tac DESTINATION ${CMAKE_INSTALL_LIBDIR})
 
+configure_file(bufr2tac.pc.in ${CMAKE_CURRENT_BINARY_DIR}/bufr2tac.pc @ONLY)
+INSTALL(FILES ${CMAKE_CURRENT_BINARY_DIR}/bufr2tac.pc DESTINATION ${CMAKE_INSTALL_LIBDIR}/pkgconfig)
+

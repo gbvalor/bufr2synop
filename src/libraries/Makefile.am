@@ -28,6 +28,9 @@ libbufr2tac_la_SOURCES = bufr2tac.h bufr2tac.c bufr2tac_buoy.c bufr2tac_csv.c bu
 	bufr2tac_xml.c bufr2tac_climat.c bufr2tac_print_temp.c bufr2tac_print_buoy.c \
 	bufr2tac_print_climat.c bufr2tac_print_synop.c bufr2tac_error.c
 libbufr2tac_la_LIBADD = $(top_builddir)/src/bufrdeco/libbufrdeco.la -lm
+
+pkgconfigdir = $(libdir)/pkgconfig
+pkgconfig_DATA = bufr2tac.pc
 AM_CFLAGS = -W -Wall
 
-EXTRA_DIST = CMakeLists.txt
+EXTRA_DIST = CMakeLists.txt bufr2tac.pc.in

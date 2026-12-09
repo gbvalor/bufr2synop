@@ -217,6 +217,8 @@ the usual column widths. A program reading the struct must check the bit, not co
 - The two build systems list the sources separately (`CMakeLists.txt` and `Makefile.am`): a new
   `.c` file must go into both. The same with the tables: CMake installs `share/` with a glob, but
   `share/Makefile.am` lists every file, so a new table must be added there (the CI job checks it).
+- The pkg-config files come from `src/bufrdeco/bufrdeco.pc.in` and `src/libraries/bufr2tac.pc.in`,
+  filled by `configure` or by CMake with the same variable names (set in the top `CMakeLists.txt`).
 - macOS ships bash 3.2: the test scripts avoid newer bash features.
 - Buffers are fixed size strings everywhere; use `snprintf`/`snprintf_append`, check the length
   before `strcpy` and remember the terminating zero (a name of 80 characters does not fit in

@@ -176,6 +176,15 @@ add_custom_command(
 include(GNUInstallDirs)
 include (CPack)
 
+# Variables of the pkg-config templates src/bufrdeco/bufrdeco.pc.in and src/libraries/bufr2tac.pc.in,
+# with the same names configure gives them
+set(prefix "${CMAKE_INSTALL_PREFIX}")
+set(exec_prefix "\${prefix}")
+set(libdir "${CMAKE_INSTALL_FULL_LIBDIR}")
+set(includedir "${CMAKE_INSTALL_FULL_INCLUDEDIR}")
+set(datarootdir "${CMAKE_INSTALL_FULL_DATAROOTDIR}")
+set(datadir "${CMAKE_INSTALL_FULL_DATADIR}")
+
 add_subdirectory(src)
 add_subdirectory(share)
 add_subdirectory(examples)
