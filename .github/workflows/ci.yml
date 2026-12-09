@@ -77,3 +77,30 @@ jobs:
 
       - name: Run regression suite
         run: tests/regression/run.sh
+
+  # Builds with AddressSanitizer (with LeakSanitizer) and UndefinedBehaviorSanitizer and runs all the
+  # tests: a buffer overflow, a use after free, a leak or undefined behaviour while decoding the test
+  # files fails the job, even when the TAC output is right. run.sh fails a case on any sanitizer
+  # report on stderr or a non-zero exit status.
+  sanitizers:
+    runs-on: ubuntu-latest
+    env:
+      SAN_FLAGS: -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g
+      UBSAN_OPTIONS: print_stacktrace=1
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y cmake build-essential
+
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_FLAGS="$SAN_FLAGS"
+
+      - name: Build
+        run: cmake --build build -j"$(nproc)"
+
+      - name: Run unit tests
+        run: CFLAGS="$SAN_FLAGS" tests/unit/run.sh
+
+      - name: Run regression suite
+        run: tests/regression/run.sh
