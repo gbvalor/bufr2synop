@@ -224,6 +224,7 @@ struct temp_raw_wind_shear_point
   int dt; /*!< seconds since release */
   int flags; /*!< extended vertical sounding significance */
   double p ; /*!< pressure (Pascal) */
+  double h ; /*!< geopotential height (gpm), in a PILOT with height as the vertical coordinate */
   double dlat ; /*!< Latitude displacement (degrees) */
   double dlon ; /*!< Longitude displacement (degrees) */
   double ws_blw; /*!< Wind shear 1 km below */

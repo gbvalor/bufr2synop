@@ -33,6 +33,9 @@
   - FM 13-XIV SHIP
   - FM 14-XIV SYNOP MOBIL
   - FM 18-XII BUOY
+  - FM 32-XI  PILOT
+  - FM 33-XI  PILOT SHIP
+  - FM 34-XI  PILOT MOBIL
   - FM 35-XI  TEMP
   - FM 36-XI  TEMP SHIP
   - FM 38-XI  TEMP MOBIL
@@ -144,7 +147,7 @@ FILE *OUT; /*!< Buffer to write to OUTPUTFILE */
   \return EXIT_SUCCESS if success, EXIT_FAILURE otherwise
   
   This function processes BUFR files and converts them to traditional alphanumeric code (TAC) format.
-  It supports multiple report types including SYNOP, SHIP, TEMP, BUOY, and CLIMAT.
+  It supports multiple report types including SYNOP, SHIP, BUOY, PILOT, TEMP, and CLIMAT.
 */
 int main ( int argc, char *argv[] )
 {

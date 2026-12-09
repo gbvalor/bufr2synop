@@ -1,0 +1,6 @@
+# PILOT by heights from Australia: the station level is only flagged as significant, the BUFR has no
+# standard levels (Parts B and D split at 16 600 m) and a regional level shares its height unit with a
+# significant one.
+INPUT=20261209014255_IUWK11_AMMC_090000.bufr
+ARGS=""
+GOLDEN=pilot_station_level.tac

@@ -427,6 +427,18 @@ int climat_parse_x08 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
 */
 int temp_parse_x08 ( const struct temp_chunks *t, struct bufr2tac_subset_state *s )
 {
+  // In a PILOT, a level with a missing 0 08 042 (wind profilers set it only at the first level) is a level
+  // with wind of unknown significance. It is kept as a significant wind level, otherwise the next level
+  // would overwrite it, as it does with the not significant levels of a TEMP (see temp_parse_x04())
+  if ( s->a->desc.y == 42 && ( s->a->mask & DESCRIPTOR_VALUE_MISSING ) && strcmp ( s->type_report, "PPXX" ) == 0 )
+    {
+      if ( s->rep > 0 && s->r->n > 0 )
+        {
+          s->r->raw[s->r->n - 1].flags = TEMP_POINT_MASK_SIGNIFICANT_WIND_LEVEL;
+        }
+      return 0;
+    }
+
   if ( s->a->mask & DESCRIPTOR_VALUE_MISSING )
     {
       return 0;

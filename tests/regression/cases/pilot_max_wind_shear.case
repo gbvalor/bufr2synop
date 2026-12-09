@@ -1,0 +1,5 @@
+# PILOT by heights with a maximum wind level in Part A, given in tens of gpm (7HmHmHmHm), and its
+# vertical wind shear (4vbvbvava).
+INPUT=20261209002238_IUJB01_CYZT_090000.bufr
+ARGS=""
+GOLDEN=pilot_max_wind_shear.tac

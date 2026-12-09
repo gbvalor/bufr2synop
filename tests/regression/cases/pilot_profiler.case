@@ -1,0 +1,5 @@
+# Wind profiler from Hong Kong: 0 08 042 is missing in all levels but the first one, and every level
+# is kept as a significant wind level.
+INPUT=20261209062032_IUPC01_VHHH_090600_BBB_1ae6.bufr
+ARGS=""
+GOLDEN=pilot_profiler.tac

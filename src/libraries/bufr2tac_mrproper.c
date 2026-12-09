@@ -199,6 +199,16 @@ void bufr2tac_clean_temp_chunks ( struct temp_chunks *t )
   memset ( t, 0, sizeof ( struct temp_chunks ) );
 }
 
+/*!
+  \fn void bufr2tac_clean_pilot_chunks(struct pilot_chunks *p)
+  \brief cleans a \ref pilot_chunks struct
+  \param [in,out] p Pointer to the struct to clean
+*/
+void bufr2tac_clean_pilot_chunks ( struct pilot_chunks *p )
+{
+  memset ( p, 0, sizeof ( struct pilot_chunks ) );
+}
+
 /*! \fn void clean_climat_sec0(struct climat_sec0 *s)
     \brief clean a climat_sec0 struct
     \param [in,out] s Pointer to the climat_sec0 struct to clean

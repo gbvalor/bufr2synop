@@ -98,6 +98,13 @@ void bufr2tac_clean_synop_chunks(struct synop_chunks* s);
 void bufr2tac_clean_temp_chunks(struct temp_chunks* t);
 
 /*!
+  \fn void bufr2tac_clean_pilot_chunks(struct pilot_chunks *p)
+  \brief Clean/reset all data in a pilot_chunks structure
+  \param [in,out] p Pointer to pilot_chunks structure to clean
+*/
+void bufr2tac_clean_pilot_chunks(struct pilot_chunks* p);
+
+/*!
   \fn void bufr2tac_clean_climat_chunks(struct climat_chunks *c)
   \brief Clean/reset all data in a climat_chunks structure
   \param [in,out] c Pointer to climat_chunks structure to clean
@@ -229,6 +236,47 @@ int synop_omit_7wwW1W2(struct synop_chunks* syn);
 */
 int parse_subset_as_synop(struct metreport* m, struct bufr2tac_subset_state* s, struct bufr_subset_sequence_data* sq,
     char* err);
+
+/*!
+  \fn int temp_parse_sequence(struct temp_chunks *t, struct bufr2tac_subset_state *s, struct bufr_subset_sequence_data *sq)
+  \brief First pass of a TEMP or a PILOT: parses every descriptor of the subset sequence in order
+  \param [in,out] t Pointer to temp_chunks structure where to set section 1 and 7 data
+  \param [in,out] s Pointer to subset state, with s->r and s->w already allocated
+  \param [in] sq Pointer to subset sequence data
+  \return 0 on success, 1 on error
+*/
+int temp_parse_sequence(struct temp_chunks* t, struct bufr2tac_subset_state* s, struct bufr_subset_sequence_data* sq);
+
+/*!
+  \fn int parse_subset_as_pilot(struct metreport *m, struct bufr2tac_subset_state *s, struct bufr_subset_sequence_data *sq, char *err)
+  \brief Parse a BUFR subset as a PILOT, PILOT SHIP or PILOT MOBIL report
+  \param [in,out] m Pointer to metreport structure where to set the results
+  \param [in,out] s Pointer to subset state structure
+  \param [in] sq Pointer to subset sequence data
+  \param [out] err Error message buffer
+  \return 0 on success, 1 on error
+*/
+int parse_subset_as_pilot(struct metreport* m, struct bufr2tac_subset_state* s, struct bufr_subset_sequence_data* sq,
+    char* err);
+
+/*!
+  \fn int parse_pilot_raw_data(struct pilot_chunks *p, const struct temp_raw_data *r, struct bufr2tac_error_stack *e)
+  \brief Fill the four parts of a PILOT from the sounding levels
+  \param [in,out] p Pointer to pilot_chunks structure
+  \param [in] r Pointer to the sounding levels
+  \param [in,out] e Pointer to the error stack for warnings. It can be NULL
+  \return 0 on success, 1 on error
+*/
+int parse_pilot_raw_data(struct pilot_chunks* p, const struct temp_raw_data* r, struct bufr2tac_error_stack* e);
+
+/*!
+  \fn int parse_pilot_raw_wind_shear_data(struct pilot_chunks *p, const struct temp_raw_wind_shear_data *w)
+  \brief Set the vertical wind shear of the maximum wind levels of a PILOT
+  \param [in,out] p Pointer to pilot_chunks structure
+  \param [in] w Pointer to the wind shear data
+  \return 0 on success, 1 if there are no data
+*/
+int parse_pilot_raw_wind_shear_data(struct pilot_chunks* p, const struct temp_raw_wind_shear_data* w);
 
 /*!
   \fn int parse_subset_as_temp(struct metreport *m, struct bufr2tac_subset_state *s, struct bufr_subset_sequence_data *sq, char *err)
@@ -1014,6 +1062,15 @@ size_t print_climat_sec4(char** sec4, size_t lmax, struct climat_chunks* cl);
   \return Number of bytes written
 */
 size_t print_climat_wigos_id(char** wid, size_t lmax, struct climat_chunks* cl);
+
+// PILOT print functions
+/*!
+  \fn int print_pilot_report(struct metreport *m)
+  \brief Print the parts with data of a PILOT report from metreport structure
+  \param [in,out] m Pointer to metreport structure containing PILOT data
+  \return 0 on success, 1 on error
+*/
+int print_pilot_report(struct metreport* m);
 
 // TEMP print functions
 /*!

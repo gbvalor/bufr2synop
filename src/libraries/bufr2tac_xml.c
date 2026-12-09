@@ -94,7 +94,8 @@ int print_xml_alphanum ( FILE *f, const char *type, const char *alphanum, const 
     }
   fprintf ( f, "  <altitude>%.1lf</altitude>\n", m->g.alt );
   fprintf ( f, " </geo>\n" );
-  fprintf ( f, " <report>%s=</report>\n", alphanum );
+  // the report already ends with '='
+  fprintf ( f, " <report>%s</report>\n", alphanum );
   fprintf ( f, "</metreport>\n" );
   return 0;
 }

@@ -54,6 +54,122 @@ char* guess_WMO_region_temp(struct temp_chunks* t)
 }
 
 /*!
+  \fn int temp_parse_sequence(struct temp_chunks *t, struct bufr2tac_subset_state *s, struct bufr_subset_sequence_data *sq)
+  \brief First pass of a TEMP or a PILOT: parses every descriptor of the subset sequence in order
+  \param [in,out] t Pointer to the struct \ref temp_chunks where to set the data of section 1 and 7
+  \param [in,out] s Pointer to the struct \ref bufr2tac_subset_state. The caller allocates s->r and s->w,
+  where the points of the sounding are set as they come in the BUFR
+  \param [in] sq Pointer to the struct \ref bufr_subset_sequence_data with the decoded subset
+  \return 0 if all is OK, 1 if a descriptor cannot be accepted
+
+  PILOT templates (3 09 050 and 3 09 051) use the same descriptors as the TEMP ones, so parse_subset_as_pilot()
+  also calls this function, with a scratch \ref temp_chunks, and then takes what it needs from it.
+*/
+int temp_parse_sequence(struct temp_chunks* t, struct bufr2tac_subset_state* s, struct bufr_subset_sequence_data* sq)
+{
+    size_t is;
+
+    for (is = 0; is < sq->nd; is++) {
+        s->i = is;
+        s->ival = (int)sq->sequence[is].val;
+        s->val = sq->sequence[is].val;
+        s->a = &sq->sequence[is];
+        if (is > 0) {
+            s->a1 = &sq->sequence[is - 1];
+        }
+
+        // check if is a significance qualifier
+        if (sq->sequence[is].desc.x == 8) {
+            temp_parse_x08(t, s);
+        }
+
+        switch (sq->sequence[is].desc.x) {
+        case 1: // localization descriptors
+            if (temp_parse_x01(t, s)) {
+                return 1;
+            }
+            break;
+
+        case 2: // Type of station descriptors
+            if (temp_parse_x02(t, s)) {
+                return 1;
+            }
+            break;
+
+        case 4: // Date and time descriptors
+            if (temp_parse_x04(t, s)) {
+                return 1;
+            }
+            break;
+
+        case 5: // Horizontal position. Latitude
+            if (temp_parse_x05(t, s)) {
+                return 1;
+            }
+            break;
+
+        case 6: // Horizontal position. Longitude
+            if (temp_parse_x06(t, s)) {
+                return 1;
+            }
+            break;
+
+        case 7: // Vertical position
+            if (temp_parse_x07(t, s)) {
+                return 1;
+            }
+            break;
+
+        case 10: // Air Pressure descriptors
+            if (temp_parse_x10(t, s)) {
+                return 1;
+            }
+            break;
+
+        case 11: // wind  data
+            if (temp_parse_x11(t, s)) {
+                return 1;
+            }
+            break;
+
+        case 12: // Temperature descriptors
+            if (temp_parse_x12(t, s)) {
+                return 1;
+            }
+            break;
+
+        case 20: // Cloud data
+            if (temp_parse_x20(t, s)) {
+                return 1;
+            }
+            break;
+
+        case 22: // Oceanographic data
+            if (temp_parse_x22(t, s)) {
+                return 1;
+            }
+            break;
+
+        case 31: // Replicators
+            if (temp_parse_x31(t, s)) {
+                return 1;
+            }
+            break;
+
+        case 33: // Quality data
+            if (temp_parse_x33(t, s)) {
+                return 1;
+            }
+            break;
+
+        default:
+            break;
+        }
+    }
+    return 0;
+}
+
+/*!
   \fn int parse_subset_as_temp(struct metreport *m, char *type, struct bufr_subset_sequence_data *sq, char *err)
   \brief parses a subset sequence as an Land fixed TEMP FM-35, TEMP SHIP FM-36, TEMP DROP FM-37 or TEMP MOBIL FM-38 report
   \param [in,out] m Pointer to a struct \ref metreport where set some results
@@ -64,7 +180,6 @@ char* guess_WMO_region_temp(struct temp_chunks* t)
 */
 int parse_subset_as_temp(struct metreport* m, struct bufr2tac_subset_state* s, struct bufr_subset_sequence_data* sq, char* err)
 {
-    size_t is;
     char aux[32];
     struct temp_chunks* t;
     struct met_datetime dtm;
@@ -103,128 +218,10 @@ int parse_subset_as_temp(struct metreport* m, struct bufr2tac_subset_state* s, s
     strcpy(t->d.s1.MjMj, "DD");
 
     /**** First pass, sequential analysis *****/
-    for (is = 0; is < sq->nd; is++) {
-        s->i = is;
-        s->ival = (int)sq->sequence[is].val;
-        s->val = sq->sequence[is].val;
-        s->a = &sq->sequence[is];
-        if (is > 0) {
-            s->a1 = &sq->sequence[is - 1];
-        }
-
-        // check if is a significance qualifier
-        if (sq->sequence[is].desc.x == 8) {
-            temp_parse_x08(t, s);
-        }
-
-        switch (sq->sequence[is].desc.x) {
-        case 1: // localization descriptors
-            if (temp_parse_x01(t, s)) {
-                free((void*)(r));
-                free((void*)(w));
-                return 1;
-            }
-            break;
-
-        case 2: // Type of station descriptors
-            if (temp_parse_x02(t, s)) {
-                free((void*)(r));
-                free((void*)(w));
-                return 1;
-            }
-            break;
-
-        case 4: // Date and time descriptors
-            if (temp_parse_x04(t, s)) {
-                free((void*)(r));
-                free((void*)(w));
-                return 1;
-            }
-            break;
-
-        case 5: // Horizontal position. Latitude
-            if (temp_parse_x05(t, s)) {
-                free((void*)(r));
-                free((void*)(w));
-                return 1;
-            }
-            break;
-
-        case 6: // Horizontal position. Longitude
-            if (temp_parse_x06(t, s)) {
-                free((void*)(r));
-                free((void*)(w));
-                return 1;
-            }
-            break;
-
-        case 7: // Vertical position
-            if (temp_parse_x07(t, s)) {
-                free((void*)(r));
-                free((void*)(w));
-                return 1;
-            }
-            break;
-
-        case 10: // Air Pressure descriptors
-            if (temp_parse_x10(t, s)) {
-                free((void*)(r));
-                free((void*)(w));
-                return 1;
-            }
-            break;
-
-        case 11: // wind  data
-            if (temp_parse_x11(t, s)) {
-                free((void*)(r));
-                free((void*)(w));
-                return 1;
-            }
-            break;
-
-        case 12: // Temperature descriptors
-            if (temp_parse_x12(t, s)) {
-                free((void*)(r));
-                free((void*)(w));
-                return 1;
-            }
-            break;
-
-        case 20: // Cloud data
-            if (temp_parse_x20(t, s)) {
-                free((void*)(r));
-                free((void*)(w));
-                return 1;
-            }
-            break;
-
-        case 22: // Oceanographic data
-            if (temp_parse_x22(t, s)) {
-                free((void*)(r));
-                free((void*)(w));
-                return 1;
-            }
-            break;
-
-        case 31: // Replicators
-            if (temp_parse_x31(t, s)) {
-                free((void*)(r));
-                free((void*)(w));
-                return 1;
-            }
-            break;
-
-        case 33: // Quality data
-            if (temp_parse_x33(t, s)) {
-                free((void*)(r));
-                free((void*)(w));
-                return 1;
-            }
-            break;
-
-        default:
-            break;
-        }
+    if (temp_parse_sequence(t, s, sq)) {
+        free((void*)(r));
+        free((void*)(w));
+        return 1;
     }
 
     if (BUFR2TAC_STRICT_MODE) {
@@ -233,6 +230,8 @@ int parse_subset_as_temp(struct metreport* m, struct bufr2tac_subset_state* s, s
             if (BUFR2TAC_DEBUG_LEVEL > 0) {
                 snprintf(err, ERR_SIZE, "bufr2tac: %s(): strict mode enabled and errors present", __func__);
             }
+            free((void*)(r));
+            free((void*)(w));
             return 1;
         }
     }

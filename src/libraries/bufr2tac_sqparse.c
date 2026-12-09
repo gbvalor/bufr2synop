@@ -155,7 +155,7 @@ int parse_subset_sequence ( struct metreport *m, struct bufr_subset_sequence_dat
     case 2:
       if ( find_descriptor_interval ( kdtlst, nlst, 309050, 309051 ) )
         {
-          strcpy ( st->type_report,"PPXX" );  // PILOT, PILOT SHIP, PILOT DROP or PILOT MOBIL
+          strcpy ( st->type_report,"PPXX" );  // PILOT, PILOT SHIP or PILOT MOBIL
         }
       else if ( find_descriptor ( kdtlst, nlst, 309052 ) ||
                 find_descriptor ( kdtlst, nlst, 309057 ) 
@@ -222,6 +222,15 @@ int parse_subset_sequence ( struct metreport *m, struct bufr_subset_sequence_dat
         {
           bufr2tac_print_error(&st->e, BUFR2TAC_DEBUG_LEVEL);
           return print_temp_report ( m );
+        }
+    }
+  else if ( strcmp ( st->type_report,"PPXX" ) == 0 )
+    {
+      // parse PILOT
+      if ( parse_subset_as_pilot ( m, st, sq, err ) == 0 )
+        {
+          bufr2tac_print_error(&st->e, BUFR2TAC_DEBUG_LEVEL);
+          return print_pilot_report ( m );
         }
     }
   else if ( strcmp ( st->type_report,"CLIMAT" ) == 0 )

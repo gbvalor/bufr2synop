@@ -10,13 +10,13 @@
 #  configure.ac for bufr2synop project
 #
 
-AC_INIT([bufr2synop],[0.45.1])
+AC_INIT([bufr2synop],[0.46.0])
 AC_CONFIG_SRCDIR([src/apps/bufrtotac.c])
 
 # ABI version of the libraries, the N of libbufrdeco.so.N: the same as LIB_SOVERSION of
 # CMakeLists.txt, where the rule to raise it is explained. Used with -version-info N:0:0 in
 # src/*/Makefile.am
-AC_SUBST([LIB_SOVERSION], [1])
+AC_SUBST([LIB_SOVERSION], [2])
 AM_INIT_AUTOMAKE
 
 AC_CONFIG_HEADERS(config.h)

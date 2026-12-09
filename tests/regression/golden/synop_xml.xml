@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metreport type=AAXX>
+<bufrfile>examples/20141018211119_ISIN03_EGRR_182100.bufr</bufrfile>
+ <gts_header>ISIN03 EGRR 182100 BBB</gts_header>
+ <observation_datetime>201410182100</observation_datetime>
+ <geo>
+  <index>03301</index>
+  <name>MONA</name>
+  <latitude>53.259790</latitude>
+  <longitude>-4.374920</longitude>
+  <altitude>60.0</altitude>
+ </geo>
+ <report>201410182100 AAXX 18214 03301 46463 /1922 10153 20133 39984 40055 53006 333 82/17 87/27 90710 91131=</report>
+</metreport>
+<metreport type=AAXX>
+<bufrfile>examples/20141018211119_ISIN03_EGRR_182100.bufr</bufrfile>
+ <gts_header>ISIN03 EGRR 182100 BBB</gts_header>
+ <observation_datetime>201410182100</observation_datetime>
+ <geo>
+  <index>03305</index>
+  <name>CAPEL CURIG NO 3</name>
+  <latitude>53.093890</latitude>
+  <longitude>-3.940160</longitude>
+  <altitude>216.0</altitude>
+ </geo>
+ <report>201410182100 AAXX 18214 03305 45465 /2332 10148 20115 39810 40064 52008 333 81/16 86/34 90710 91144=</report>
+</metreport>
+<metreport type=AAXX>
+<bufrfile>examples/20141018211119_ISIN03_EGRR_182100.bufr</bufrfile>
+ <gts_header>ISIN03 EGRR 182100 BBB</gts_header>
+ <observation_datetime>201410182100</observation_datetime>
+ <geo>
+  <index>03313</index>
+  <name>RHYL NO 2</name>
+  <latitude>53.259050</latitude>
+  <longitude>-3.507540</longitude>
+  <altitude>77.0</altitude>
+ </geo>
+ <report>201410182100 AAXX 18214 03313 46972 /2112 10158 20116 39966 40057 52002 333 91024 90710 91125=</report>
+</metreport>

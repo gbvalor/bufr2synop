@@ -1,0 +1,5 @@
+# PILOT by pressure with a4 = 8 (satellite navigation): the standard levels are not located by
+# pressure equipment, so 55 as in the TAC of the station (Regulation 32.2.2.4).
+INPUT=20261209010200_IUJX00_FAPR_090000_BBB_cf4c.bufr
+ARGS=""
+GOLDEN=pilot_pressure_55.tac

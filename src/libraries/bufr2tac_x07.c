@@ -246,6 +246,18 @@ int climat_parse_x07(const struct climat_chunks* c, struct bufr2tac_subset_state
 */
 int temp_parse_x07(struct temp_chunks* t, struct bufr2tac_subset_state* s)
 {
+    // 0 07 009 is the vertical coordinate of a PILOT by heights. A missing one is kept as MISSING_REAL, so the
+    // level is not taken at the height of the level before it
+    if (s->a->desc.y == 9) {
+        double h = (s->a->mask & DESCRIPTOR_VALUE_MISSING) ? MISSING_REAL : s->val;
+        if (s->rep > 0 && s->r->n > 0) {
+            s->r->raw[s->r->n - 1].h = h;
+        } else if (s->w->n > 0) {
+            s->w->raw[s->w->n - 1].h = h;
+        }
+        return 0;
+    }
+
     if (s->a->mask & DESCRIPTOR_VALUE_MISSING) {
         return 0;
     }
@@ -269,10 +281,17 @@ int temp_parse_x07(struct temp_chunks* t, struct bufr2tac_subset_state* s)
         snprintf(t->b.s1.h0h0h0h0, sizeof(t->b.s1.h0h0h0h0), "%04.0lf", s->val);
         snprintf(t->c.s1.h0h0h0h0, sizeof(t->c.s1.h0h0h0h0), "%04.0lf", s->val);
         snprintf(t->d.s1.h0h0h0h0, sizeof(t->d.s1.h0h0h0h0), "%04.0lf", s->val);
+        // the altitude of the station, as in a SYNOP
+        s->alt = s->val;
+        s->mask |= SUBSET_MASK_HAVE_ALTITUDE;
         break;
 
     case 31: // 0 07 031 . Height of barometer above msl
-        s->alt = s->val;
+        // only when the height of the station ground is not known
+        if ((s->mask & SUBSET_MASK_HAVE_ALTITUDE) == 0) {
+            s->alt = s->val;
+            s->mask |= SUBSET_MASK_HAVE_ALTITUDE;
+        }
         break;
 
     default:
