@@ -248,6 +248,37 @@ int parse_subset_as_synop(struct metreport* m, struct bufr2tac_subset_state* s, 
 int temp_parse_sequence(struct temp_chunks* t, struct bufr2tac_subset_state* s, struct bufr_subset_sequence_data* sq);
 
 /*!
+  \fn int parse_subset_as_pilot(struct metreport *m, struct bufr2tac_subset_state *s, struct bufr_subset_sequence_data *sq, char *err)
+  \brief Parse a BUFR subset as a PILOT, PILOT SHIP or PILOT MOBIL report
+  \param [in,out] m Pointer to metreport structure where to set the results
+  \param [in,out] s Pointer to subset state structure
+  \param [in] sq Pointer to subset sequence data
+  \param [out] err Error message buffer
+  \return 0 on success, 1 on error
+*/
+int parse_subset_as_pilot(struct metreport* m, struct bufr2tac_subset_state* s, struct bufr_subset_sequence_data* sq,
+    char* err);
+
+/*!
+  \fn int parse_pilot_raw_data(struct pilot_chunks *p, const struct temp_raw_data *r, struct bufr2tac_error_stack *e)
+  \brief Fill the four parts of a PILOT from the sounding levels
+  \param [in,out] p Pointer to pilot_chunks structure
+  \param [in] r Pointer to the sounding levels
+  \param [in,out] e Pointer to the error stack for warnings. It can be NULL
+  \return 0 on success, 1 on error
+*/
+int parse_pilot_raw_data(struct pilot_chunks* p, const struct temp_raw_data* r, struct bufr2tac_error_stack* e);
+
+/*!
+  \fn int parse_pilot_raw_wind_shear_data(struct pilot_chunks *p, const struct temp_raw_wind_shear_data *w)
+  \brief Set the vertical wind shear of the maximum wind levels of a PILOT
+  \param [in,out] p Pointer to pilot_chunks structure
+  \param [in] w Pointer to the wind shear data
+  \return 0 on success, 1 if there are no data
+*/
+int parse_pilot_raw_wind_shear_data(struct pilot_chunks* p, const struct temp_raw_wind_shear_data* w);
+
+/*!
   \fn int parse_subset_as_temp(struct metreport *m, struct bufr2tac_subset_state *s, struct bufr_subset_sequence_data *sq, char *err)
   \brief Parse a BUFR subset as a temp report
   \param [out] m Pointer to metreport structure to fill
