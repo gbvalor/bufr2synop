@@ -20,6 +20,8 @@
 # "run the command -3 with ARGS=-n set"), GOLDEN (filename under golden/ for
 # stdout) and optionally GOLDEN_ERR (filename under golden/ for stderr, e.g.
 # for a strict-mode case that produces no TAC and only logs to stderr).
+# A case may set PROGRAM=bufrnoaa to test that program instead: it runs
+# "bufrnoaa -i INPUT ARGS", without -t, and drops the timing line it prints.
 # stdout and stderr are captured and compared separately, never merged: a
 # `2>&1` capture's byte order between the two streams depends on libc
 # buffering, which differs between Linux and macOS, and this suite runs CI on
@@ -64,6 +66,9 @@ if [ -z "$BUFRTOTAC" ] || [ ! -x "$BUFRTOTAC" ]; then
     exit 2
 fi
 
+# bufrnoaa is built next to bufrtotac
+BUFRNOAA="$(dirname "$BUFRTOTAC")/bufrnoaa"
+
 mkdir -p "$GOLDEN_DIR"
 
 shopt -s nullglob
@@ -104,6 +109,7 @@ for case_file in "${case_files[@]}"; do
     # silently inherit it from the previous case in the loop.
     INPUT=""
     ARGS=""
+    PROGRAM=""
     GOLDEN=""
     GOLDEN_ERR=""
     # shellcheck disable=SC1090
@@ -141,7 +147,13 @@ for case_file in "${case_files[@]}"; do
     # empty arrays under `set -u` (macOS ships bash 3.2 as /bin/bash).
     # "|| rc=$?": under set -e a crash or a sanitizer exit would end the whole run without a word
     rc=0
-    ( cd "$REPO_ROOT" && "$BUFRTOTAC" -i "$rel_input" -t "$TABLES_DIR" $ARGS ) > "$tmp_out" 2> "$tmp_err" || rc=$?
+    if [ "$PROGRAM" = "bufrnoaa" ]; then
+        ( cd "$REPO_ROOT" && "$BUFRNOAA" -i "$rel_input" $ARGS ) > "$tmp_out" 2> "$tmp_err" || rc=$?
+        # the last line gives the time taken, different in every run
+        sed '/ seg\. .* reports\/sec\.$/d' "$tmp_out" > "$tmp_diff" && cat "$tmp_diff" > "$tmp_out"
+    else
+        ( cd "$REPO_ROOT" && "$BUFRTOTAC" -i "$rel_input" -t "$TABLES_DIR" $ARGS ) > "$tmp_out" 2> "$tmp_err" || rc=$?
+    fi
     # the tables path (printed with -V) depends on the machine
     sed "s#${TABLES_DIR}#TABLES/#g" "$tmp_out" > "$tmp_diff" && cat "$tmp_diff" > "$tmp_out"
 
@@ -157,9 +169,9 @@ for case_file in "${case_files[@]}"; do
     fi
 
     case_status=0
-    # bufrtotac ends with 0 in every case, also when it gives no TAC
+    # bufrtotac and bufrnoaa end with 0 in every case, also when they give no output
     if [ "$rc" -ne 0 ]; then
-        echo "FAIL $case_name: bufrtotac exit status $rc"
+        echo "FAIL $case_name: ${PROGRAM:-bufrtotac} exit status $rc"
         case_status=1
     fi
     # A sanitizer build (CI job "sanitizers") reports on stderr and may not change stdout at all

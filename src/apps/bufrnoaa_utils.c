@@ -65,6 +65,22 @@ int is_head_custom ( const unsigned char *b, char mark )
   return 0;
 }
 
+/*!
+ \fn int all_digits(const unsigned char *s, int n)
+ \brief checks if the first \a n chars of \a s are decimal digits
+ \param [in] s pointer to the first char to check
+ \param [in] n number of chars to check
+
+  Returns 1 if success, 0 othewise
+*/
+int all_digits ( const unsigned char *s, int n )
+{
+  for ( int i = 0; i < n; i++ )
+    if ( s[i] < '0' || s[i] > '9' )
+      return 0;
+  return 1;
+}
+
 
 /*!
  \fn int is_endb(unsigned char *b)

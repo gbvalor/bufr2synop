@@ -372,6 +372,20 @@ int main ( int argc, char *argv[] )
                   nerr++;
                   break;
                 }
+              // a bulletin without BUFR, such as 'NIL=': the four marks of the next header come
+              // before 'BUFR'. Start that header here, as in stage 0, or its BUFR would be written
+              // with the name of this bulletin
+              if ( is_head_custom ( &b[0] , HEADER_MARK ) )
+                {
+                  memset ( &header[0], 0, 64 * sizeof ( unsigned char ) );
+                  header[0] = HEADER_MARK;
+                  header[1] = HEADER_MARK;
+                  header[2] = HEADER_MARK;
+                  header[3] = HEADER_MARK;
+                  nh = 4;
+                  STAGE = 1;
+                  break;
+                }
               if ( is_bufr ( &b[0] ) )
                 {
                   STAGE = 5;
@@ -402,17 +416,16 @@ int main ( int argc, char *argv[] )
                   expected = ( unsigned int ) b[0] + ( unsigned int ) b[1] * 256 + ( unsigned int ) b[2] * 65536;
                 }
 
-              // Has been detected some void and fakes bufr
-              if ( b[0] == '0' && // This is supossed to be the first '0' in the extension of next BUFR
-                   b[1] == HEADER_MARK &&
-                   b[2] == HEADER_MARK &&
-                   b[3] == HEADER_MARK &&
-                   b[4] == HEADER_MARK 
-                 )
+              // a BUFR cut short: the next header, '****' + 10 digits + '****', comes before '7777'.
+              // Five bytes such as '****0' are not enough, they also turn up inside good BUFR data.
+              // The header is already complete, so go on with it in stage 2
+              if ( nb >= 22 && is_head_custom ( &BUFR[nb - 4], HEADER_MARK ) &&
+                   is_head_custom ( &BUFR[nb - 18], HEADER_MARK ) && all_digits ( &BUFR[nb - 14], 10 ) )
                 {
-                  // Ooops. a fake bufr
-                  // it seems a new header has been found before '7777'
-                  STAGE = 0;
+                  memset ( &header[0], 0, 64 * sizeof ( unsigned char ) );
+                  memcpy ( &header[0], &BUFR[nb - 18], 18 );
+                  nh = 18;
+                  STAGE = 2;
                   nerr++;
                   break;
                 }

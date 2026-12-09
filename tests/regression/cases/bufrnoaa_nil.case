@@ -1,0 +1,8 @@
+# bufrnoaa with a NOAA archive of three bulletins: ISND21 LIIB, ISIC20 VGDC with NIL and no BUFR,
+# and IUTC14 EKMI. The BUFR of IUTC14 EKMI must keep its own name: bufrnoaa skipped the header that
+# follows a bulletin without BUFR and wrote that BUFR as ISIC20_VGDC_050900 (reported in PR #16).
+# The input is built from the first two bulletins of examples/sn.0000.bin.
+PROGRAM=bufrnoaa
+INPUT=bufrnoaa_nil.bin
+ARGS="-l -T SUO"
+GOLDEN=bufrnoaa_nil.txt
