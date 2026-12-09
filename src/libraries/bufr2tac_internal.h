@@ -1063,6 +1063,15 @@ size_t print_climat_sec4(char** sec4, size_t lmax, struct climat_chunks* cl);
 */
 size_t print_climat_wigos_id(char** wid, size_t lmax, struct climat_chunks* cl);
 
+// PILOT print functions
+/*!
+  \fn int print_pilot_report(struct metreport *m)
+  \brief Print the parts with data of a PILOT report from metreport structure
+  \param [in,out] m Pointer to metreport structure containing PILOT data
+  \return 0 on success, 1 on error
+*/
+int print_pilot_report(struct metreport* m);
+
 // TEMP print functions
 /*!
   \fn int print_temp_report(struct metreport *m)

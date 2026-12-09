@@ -24,7 +24,7 @@ add_library(bufr2tac_objects OBJECT bufr2tac.h bufr2tac_internal.h bufr2tac.c me
     bufr2tac_x02.c bufr2tac_x04.c bufr2tac_x05.c bufr2tac_x06.c bufr2tac_x07.c 
     bufr2tac_x08.c bufr2tac_x10.c bufr2tac_x11.c bufr2tac_x12.c bufr2tac_x13.c 
     bufr2tac_x14.c bufr2tac_x20.c bufr2tac_x22.c bufr2tac_x31.c bufr2tac_x33.c 
-    bufr2tac_xml.c bufr2tac_climat.c bufr2tac_print_temp.c bufr2tac_print_buoy.c 
+    bufr2tac_xml.c bufr2tac_climat.c bufr2tac_print_temp.c bufr2tac_print_pilot.c bufr2tac_print_buoy.c 
     bufr2tac_print_climat.c bufr2tac_print_synop.c)
 set_target_properties(bufr2tac_objects PROPERTIES POSITION_INDEPENDENT_CODE ON C_VISIBILITY_PRESET hidden)
 

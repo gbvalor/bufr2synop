@@ -236,14 +236,14 @@ int parse_subset_as_pilot(struct metreport* m, struct bufr2tac_subset_state* s, 
         strcpy(m->g.country, s->country);
     }
 
-    // Finally parse raw data to fill all the levels of the four parts
-    if (parse_pilot_raw_data(p, r, &s->e)) {
-        snprintf(err, ERR_SIZE, "bufr2tac: parse_pilot_raw_data(): Cannot parse the sounding data");
+    // Finally parse raw data to fill all the levels of the four parts. A NIL report has no levels, or
+    // levels without any wind
+    if (r->n == 0 || (parse_pilot_raw_data(p, r, &s->e) == 0 && p->mask == 0)) {
+        snprintf(err, ERR_SIZE, "bufr2tac: parse_subset_as_pilot(): No wind data in the sounding");
         goto end;
     }
     if (p->mask == 0) {
-        // levels without any wind, as some NIL reports
-        snprintf(err, ERR_SIZE, "bufr2tac: parse_subset_as_pilot(): No wind data in the sounding");
+        snprintf(err, ERR_SIZE, "bufr2tac: parse_pilot_raw_data(): Cannot parse the sounding data");
         goto end;
     }
     parse_pilot_raw_wind_shear_data(p, w);
