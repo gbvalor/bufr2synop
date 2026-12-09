@@ -238,6 +238,16 @@ int parse_subset_as_synop(struct metreport* m, struct bufr2tac_subset_state* s, 
     char* err);
 
 /*!
+  \fn int temp_parse_sequence(struct temp_chunks *t, struct bufr2tac_subset_state *s, struct bufr_subset_sequence_data *sq)
+  \brief First pass of a TEMP or a PILOT: parses every descriptor of the subset sequence in order
+  \param [in,out] t Pointer to temp_chunks structure where to set section 1 and 7 data
+  \param [in,out] s Pointer to subset state, with s->r and s->w already allocated
+  \param [in] sq Pointer to subset sequence data
+  \return 0 on success, 1 on error
+*/
+int temp_parse_sequence(struct temp_chunks* t, struct bufr2tac_subset_state* s, struct bufr_subset_sequence_data* sq);
+
+/*!
   \fn int parse_subset_as_temp(struct metreport *m, struct bufr2tac_subset_state *s, struct bufr_subset_sequence_data *sq, char *err)
   \brief Parse a BUFR subset as a temp report
   \param [out] m Pointer to metreport structure to fill
