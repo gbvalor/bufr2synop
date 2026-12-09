@@ -27,6 +27,9 @@ testing a different build tree.
     strict-mode `-p 0` case that produces no TAC at all). stdout and stderr are captured and
     compared separately, never merged — a merged `2>&1` capture's byte order between the two
     streams depends on libc buffering, which differs between Linux and macOS, and CI runs both.
+  - `PROGRAM` — optional; `PROGRAM=bufrnoaa` runs `bufrnoaa -i INPUT ARGS` (no `-t`) instead
+    of `bufrtotac`. INPUT is then a NOAA `.bin` archive, and the timing line that `bufrnoaa`
+    prints at the end is dropped before comparing.
 - `inputs/` — BUFR files that exist only for testing. Reuse a file already in `examples/`
   instead of duplicating it here when one already exercises what you need — `examples/` is
   also what the README's usage walkthrough and `make install` ship.

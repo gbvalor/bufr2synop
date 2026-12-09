@@ -210,7 +210,7 @@ the usual column widths. A program reading the struct must check the bit, not co
   `tests/regression/inputs/` with the options of each `cases/*.case`, and compares with
   `golden/`. `--record` writes the goldens again: check the diff of every golden that changes. The
   path of the tables in the output is written as `TABLES/`, so the goldens do not depend on where
-  the repository is.
+  the repository is. A case with `PROGRAM=bufrnoaa` tests `bufrnoaa` on a NOAA archive instead.
 - `tests/check_exports.sh [build_dir]`: checks that each shared library exports exactly the
   functions marked in its public header (so that `-fvisibility=hidden` is not lost by a change in
   the build).
@@ -243,6 +243,13 @@ the usual column widths. A program reading the struct must check the bit, not co
   them; with a new soname it keeps loading the old library until it is built again.
 - The pkg-config files come from `src/bufrdeco/bufrdeco.pc.in` and `src/libraries/bufr2tac.pc.in`,
   filled by `configure` or by CMake with the same variable names (set in the top `CMakeLists.txt`).
+- `bufrnoaa` splits a NOAA archive (`sn.NNNN.bin`) byte by byte with a small state machine: a
+  header `****` + 10 digits + `****`, the line with the bulletin name (`IUKK02 AMMC 090000`), then
+  `BUFR` up to the length given in section 0, which must end with `7777`. Not every bulletin has a
+  BUFR (`NIL`), and some BUFR are cut short, so a new header can come in stage 4 (waiting for
+  `BUFR`) or in stage 5 (inside the BUFR). Both stages then go on with that header, because once
+  its marks have been read stage 0 cannot see them again. Inside a BUFR only the whole header
+  counts: a few bytes like `****0` also turn up in good binary data.
 - macOS ships bash 3.2: the test scripts avoid newer bash features.
 - Buffers are fixed size strings everywhere; use `snprintf`/`snprintf_append`, check the length
   before `strcpy` and remember the terminating zero (a name of 80 characters does not fit in
