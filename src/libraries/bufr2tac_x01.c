@@ -142,13 +142,13 @@ int syn_parse_x01(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
     case 15: // 0 01 015 . Station or site name
     case 18: // 0 01 018 . Short station or site name
     case 19: // 0 01 019 . Long station or site name
-        if (strlen(s->a->cval) <= 80) {
+        if (strlen(s->a->cval) < sizeof(aux)) {
             strcpy(aux, s->a->cval);
             adjust_string(aux);
-            strcpy(s->name, aux);
+            string_to_utf8(s->name, sizeof(s->name), aux); // names are not always ASCII, see string_to_utf8()
             s->mask |= SUBSET_MASK_HAVE_NAME;
         } else {
-            bufr2tac_set_error(s, 1, "syn_parse_x01()", "Station or site name length > 80. Cannot set s->name");
+            bufr2tac_set_error(s, 1, "syn_parse_x01()", "Station or site name length >= 80. Cannot set s->name");
         }
         break;
 
@@ -235,13 +235,13 @@ int buoy_parse_x01(struct buoy_chunks* b, struct bufr2tac_subset_state* s)
         break;
 
     case 15: // 0 01 015. Station or site name
-        if (strlen(s->a->cval) <= 80) {
+        if (strlen(s->a->cval) < sizeof(aux)) {
             strcpy(aux, s->a->cval);
             adjust_string(aux);
-            strcpy(s->name, aux);
+            string_to_utf8(s->name, sizeof(s->name), aux); // names are not always ASCII, see string_to_utf8()
             s->mask |= SUBSET_MASK_HAVE_NAME;
         } else {
-            bufr2tac_set_error(s, 1, "buoy_parse_x01()", "Station or site name length > 80. Cannot set s->name");
+            bufr2tac_set_error(s, 1, "buoy_parse_x01()", "Station or site name length >= 80. Cannot set s->name");
         }
         break;
 
@@ -363,14 +363,14 @@ int climat_parse_x01(struct climat_chunks* c, struct bufr2tac_subset_state* s)
     case 15: // 0 01 015 . Station or site name
     case 18: // 0 01 018 . Short station or site name
     case 19: // 0 01 019 . Long station or site name
-        if (strlen(s->a->cval) <= 80) {
+        if (strlen(s->a->cval) < 80) {
             char aux[80];
             strcpy(aux, s->a->cval);
             adjust_string(aux);
-            strcpy(s->name, aux);
+            string_to_utf8(s->name, sizeof(s->name), aux); // names are not always ASCII, see string_to_utf8()
             s->mask |= SUBSET_MASK_HAVE_NAME;
         } else {
-            bufr2tac_set_error(s, 1, "climat_parse_x01()", "Station or site name length > 80. Cannot set s->name");
+            bufr2tac_set_error(s, 1, "climat_parse_x01()", "Station or site name length >= 80. Cannot set s->name");
         }
         break;
 
@@ -500,13 +500,13 @@ int temp_parse_x01(struct temp_chunks* t, struct bufr2tac_subset_state* s)
     case 15: // 0 01 015 . Station or site name
     case 18: // 0 01 018 . Short station or site name
     case 19: // 0 01 019 . Long station or site name
-        if (strlen(s->a->cval) <= 80) {
+        if (strlen(s->a->cval) < sizeof(aux)) {
             strcpy(aux, s->a->cval);
             adjust_string(aux);
-            strcpy(s->name, aux);
+            string_to_utf8(s->name, sizeof(s->name), aux); // names are not always ASCII, see string_to_utf8()
             s->mask |= SUBSET_MASK_HAVE_NAME;
         } else {
-            bufr2tac_set_error(s, 1, "temp_parse_x01()", "Station or site name length > 80. Cannot set s->name");
+            bufr2tac_set_error(s, 1, "temp_parse_x01()", "Station or site name length >= 80. Cannot set s->name");
         }
         break;
 

@@ -70,6 +70,10 @@ and `CMakeLists.txt` (`project(... VERSION ...)`).
 
 ## Architecture
 
+For how the code works inside (operators and compressed data in bufrdeco, the subset state and
+the chunks of libbufr2tac, output formats, tests) see [docs/INTERNALS.md](docs/INTERNALS.md). Keep
+it up to date when a change adds or alters one of those mechanisms.
+
 The pipeline is a strict two-stage decode:
 
 ```

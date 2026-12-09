@@ -245,29 +245,13 @@ int parse_subset_as_buoy ( struct metreport *m, struct bufr2tac_subset_state *s,
   buoy_YYYYMMDDHHmm_to_JMMYYGGgg ( b );
   b->mask |= BUOY_EXT;
 
-  // Fill some metreport fields
-  if ( s->mask & SUBSET_MASK_HAVE_LATITUDE )
+  // Fill some metreport fields. A position out of range is a fatal error for a buoy
+  if ( ( ( s->mask & SUBSET_MASK_HAVE_LATITUDE ) && fabs ( s->lat ) > 90.0 ) ||
+       ( ( s->mask & SUBSET_MASK_HAVE_LONGITUDE ) && fabs ( s->lon ) > 180.0 ) )
     {
-      if ( fabs ( s->lat ) <= 90.0 )
-        {
-          m->g.lat = s->lat;
-        }
-      else
-        {
-          return 1;  // Bad latitude. Fatal error
-        }
+      return 1;
     }
-  if ( s->mask & SUBSET_MASK_HAVE_LONGITUDE )
-    {
-      if ( fabs ( s->lon ) <= 180.0 )
-        {
-          m->g.lon = s->lon;
-        }
-      else
-        {
-          return 1;  // bad longitude. Fatal error
-        }
-    }
+  met_geo_set_position ( &m->g, s );
   if ( s->mask & SUBSET_MASK_HAVE_ALTITUDE )
     {
       m->g.alt = s->alt;

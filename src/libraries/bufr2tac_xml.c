@@ -24,6 +24,27 @@
 #include "bufr2tac.h"
 
 /*!
+  \fn static void print_xml_string ( FILE *f, const char *s )
+  \brief Prints a string as xml text, with '&', '<' and '>' escaped
+  \param [in] f File pointer to output stream
+  \param [in] s String to print
+*/
+static void print_xml_string ( FILE *f, const char *s )
+{
+  for ( ; *s; s++ )
+    {
+      if ( *s == '&' )
+        fputs ( "&amp;", f );
+      else if ( *s == '<' )
+        fputs ( "&lt;", f );
+      else if ( *s == '>' )
+        fputs ( "&gt;", f );
+      else
+        fputc ( *s, f );
+    }
+}
+
+/*!
   \fn int print_xml_alphanum(FILE *f, const char *type, const char *alphanum, const struct metreport *m)
   \brief Prints a single alphanumeric report in XML format
   \param [in] f File pointer to output stream
@@ -39,7 +60,9 @@ int print_xml_alphanum ( FILE *f, const char *type, const char *alphanum, const 
   // print GTS_HEADER
   if ( m->h != NULL )
     {
-      fprintf ( f, "<bufrfile>%s</bufrfile>\n",m->h->filename );
+      fprintf ( f, "<bufrfile>" );
+      print_xml_string ( f, m->h->filename );
+      fprintf ( f, "</bufrfile>\n" );
       fprintf ( f, " <gts_header>%s %s %s %s</gts_header>\n",m->h->bname, m->h->center, m->h->dtrel, m->h->order );
     }
   // print DATE AND TIME
@@ -53,14 +76,22 @@ int print_xml_alphanum ( FILE *f, const char *type, const char *alphanum, const 
     }
   if ( strlen ( m->g.name ) )
     {
-      fprintf ( f, "  <name>%s</name>\n", m->g.name );
+      fprintf ( f, "  <name>" );
+      print_xml_string ( f, m->g.name );
+      fprintf ( f, "</name>\n" );
     }
   if ( strlen ( m->g.country ) )
     {
-      fprintf ( f, "  <country>%s</country>\n", m->g.country );
+      fprintf ( f, "  <country>" );
+      print_xml_string ( f, m->g.country );
+      fprintf ( f, "</country>\n" );
     }
-  fprintf ( f, "  <latitude>%.6lf</latitude>\n", m->g.lat );
-  fprintf ( f, "  <longitude>%.6lf</longitude>\n", m->g.lon );
+  // elements omitted when the position is unknown, see met_geo_set_position()
+  if ( m->g.mask & MET_GEO_HAVE_POSITION )
+    {
+      fprintf ( f, "  <latitude>%.6lf</latitude>\n", m->g.lat );
+      fprintf ( f, "  <longitude>%.6lf</longitude>\n", m->g.lon );
+    }
   fprintf ( f, "  <altitude>%.1lf</altitude>\n", m->g.alt );
   fprintf ( f, " </geo>\n" );
   fprintf ( f, " <report>%s=</report>\n", alphanum );

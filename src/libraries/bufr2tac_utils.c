@@ -141,6 +141,79 @@ char* charray_to_string(char* s, const unsigned char* buf, size_t size)
 }
 
 /*!
+  \fn char * string_to_utf8 ( char *target, size_t dim, const char *source )
+  \brief Copies a string from a BUFR CCITT IA5 element as valid UTF-8
+  \param [out] target Pointer to the result
+  \param [in] dim Size of target, terminating zero included
+  \param [in] source String to copy
+  \return Pointer to target
+
+  CCITT IA5 (BUFR text elements such as 0 01 015) is 7-bit ASCII, but some centres write other bytes
+  in the station names, and the JSON, XML and CSV outputs must be valid UTF-8. Examples of a day of
+  real data (2026-12-04):
+  - UTF-8 names cut in the middle of a character, because the element has a fixed width in bytes
+    (0 01 015 is 20 characters) and the encoder fills it byte by byte: "Kolgrafarfjar\xc3\xb0arbr\xc3".
+  - ISO 8859-1 (Latin-1) names: "\xd1A\xd1A", that is NANA with both N with tilde.
+
+  Rules, byte by byte:
+  - ASCII is copied, but control characters (0x00-0x1f, 0x7f) become blanks.
+  - A valid UTF-8 character is copied as is. Its first byte gives its length: 0xc2-0xdf two bytes,
+    0xe0-0xef three, 0xf0-0xf4 four; the others must be 0x80-0xbf. 0xc0, 0xc1 and 0xf5-0xff never
+    start a character.
+  - A UTF-8 character cut by the end of the string is dropped.
+  - Any other byte is taken as ISO 8859-1, the most common legacy charset in the names, and written
+    as its two-byte UTF-8 form. The C1 controls of ISO 8859-1 (0x80-0x9f) become '?'.
+  - If target is full, the copy stops before a character that does not fit, never in the middle.
+*/
+char* string_to_utf8(char* target, size_t dim, const char* source)
+{
+    const unsigned char* c = (const unsigned char*)source;
+    size_t used = 0, n, i;
+    unsigned char b[4];
+
+    if (dim == 0) {
+        return target;
+    }
+    while (*c) {
+        if (*c < 0x20 || *c == 0x7f) {
+            b[0] = ' '; // control character
+            n = 1;
+            c++;
+        } else if (*c < 0x80) {
+            b[0] = *c++;
+            n = 1;
+        } else {
+            // length of the UTF-8 character from its first byte, 0 if it cannot start one
+            n = (*c >= 0xc2 && *c <= 0xdf) ? 2 : (*c >= 0xe0 && *c <= 0xef) ? 3 : (*c >= 0xf0 && *c <= 0xf4) ? 4 : 0;
+            for (i = 1; i < n && c[i] >= 0x80 && c[i] <= 0xbf; i++)
+                ;
+            if (n && i == n) {
+                memcpy(b, c, n); // valid UTF-8 character
+                c += n;
+            } else if (n && c[i] == 0) {
+                break; // UTF-8 character cut at the end
+            } else if (*c < 0xa0) {
+                b[0] = '?'; // C1 control character of ISO 8859-1
+                n = 1;
+                c++;
+            } else {
+                b[0] = 0xc0 | (*c >> 6); // ISO 8859-1 0xa0-0xff is U+00A0-U+00FF, two bytes in UTF-8
+                b[1] = 0x80 | (*c & 0x3f);
+                n = 2;
+                c++;
+            }
+        }
+        if (used + n >= dim) {
+            break;
+        }
+        memcpy(target + used, b, n);
+        used += n;
+    }
+    target[used] = '\0';
+    return target;
+}
+
+/*!
   \fn char * adjust_string(char *s)
   \brief Suppress trailing blanks of a string
   \param [in,out] s String to process (modified in place)
@@ -542,4 +615,30 @@ int guess_gts_header(struct gts_header* h, const char* f)
     }
 
     return 1;
+}
+
+/*!
+  \fn void met_geo_set_position(struct met_geo *g, const struct bufr2tac_subset_state *s)
+  \brief Sets the latitude and longitude of a report from the subset state
+  \param [out] g Pointer to the \ref met_geo of the report
+  \param [in] s Pointer to the subset state, with the position read from 0 05 001/002 and 0 06 001/002
+
+  A land SYNOP (AAXX) can be coded without the position of the station: the TAC does not carry it,
+  the index IIiii identifies the station. Then latitude and longitude are set to \ref MET_GEO_MISSING
+  and the bit \ref MET_GEO_HAVE_POSITION of g->mask is cleared, so that JSON, XML and CSV print them
+  as unknown and a program reading the text output (-G) sees -999 and not a false position 0, 0.
+  Both values must be known and valid, otherwise none is given.
+*/
+void met_geo_set_position(struct met_geo* g, const struct bufr2tac_subset_state* s)
+{
+    if ((s->mask & SUBSET_MASK_HAVE_LATITUDE) && (s->mask & SUBSET_MASK_HAVE_LONGITUDE) &&
+        fabs(s->lat) <= 90.0 && fabs(s->lon) <= 180.0) {
+        g->lat = s->lat;
+        g->lon = s->lon;
+        g->mask |= MET_GEO_HAVE_POSITION;
+    } else {
+        g->lat = MET_GEO_MISSING;
+        g->lon = MET_GEO_MISSING;
+        g->mask &= ~MET_GEO_HAVE_POSITION;
+    }
 }

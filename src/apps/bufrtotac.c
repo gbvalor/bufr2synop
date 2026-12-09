@@ -108,6 +108,7 @@ int GTS_HEADER; /*!< If == 1 GTS header have been guessed from filename */
 int XML; /*!< If == 1 then output is in xml format */
 int JSON; /*!< If == 1 then output is in json format */
 int CSV; /*!< If == 1 then output is in csv format */
+int CSV_HEADER; /*!< If == 1 then the csv header line is already printed */
 int EXTRACT; /*!< if != 0 then the decoder tries to extract an embebed bufr in a file seraching for a first '7777' after first 'BUFR' */
 int ECMWF; /*!< If == 1 then use tables from ECMWF package */
 int HTML; /*!< If == 1 then output is in HTML format */
@@ -331,8 +332,12 @@ int main ( int argc, char *argv[] )
                 }
               else if ( CSV )
                 {
-                  if ( SUBSET == 0 )
-                    fprintf ( OUT, "TYPE,FILE,DATETIME,INDEX,NAME,COUNTRY,LATITUDE,LONGITUDE,ALTITUDE,REPORT\n" );
+                  // one header line for all the output
+                  if ( CSV_HEADER == 0 )
+                    {
+                      print_csv_header ( OUT );
+                      CSV_HEADER = 1;
+                    }
                   print_csv ( OUT, &REPORT );
                 }
               else if ( HTML )

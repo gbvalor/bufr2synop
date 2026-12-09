@@ -352,6 +352,20 @@ struct bufr2tac_subset_state {
 };
 
 /*!
+  \def MET_GEO_MISSING
+  \brief Value of latitude and longitude of a \ref met_geo when the BUFR does not give them. It is the
+  same value that ogimet (GEO_MISSING in filsql) uses for an unknown position, and it fits in the
+  widths of the text output (-999.000 and -999.0000)
+*/
+#define MET_GEO_MISSING (-999.0)
+
+/*!
+  \def MET_GEO_HAVE_POSITION
+  \brief Bit of \ref met_geo mask: latitude and longitude are known
+*/
+#define MET_GEO_HAVE_POSITION (1)
+
+/*!
    \struct met_geo
    \brief Geographic meta information
 */
@@ -360,9 +374,10 @@ struct met_geo {
     char index[16]; /*!< The index indetifier of place, if any */
     char name[80]; /*!< The common name of place */
     char country[80]; /*!< The country name, if known */
-    double lat; /*!< Latitude in degrees. North positive */
-    double lon; /*!< Longitude in degrees. East positive */
+    double lat; /*!< Latitude in degrees. North positive. \ref MET_GEO_MISSING if unknown */
+    double lon; /*!< Longitude in degrees. East positive. \ref MET_GEO_MISSING if unknown */
     double alt; /*!< Altitude in metres */
+    int mask; /*!< Bits MET_GEO_HAVE_* with the data that are known */
 };
 
 /*!
@@ -562,6 +577,22 @@ char* charray_to_string(char* s, const unsigned char* buf, size_t size);
   \return Pointer to adjusted string
 */
 char* adjust_string(char* s);
+
+/*!
+  \fn void met_geo_set_position(struct met_geo *g, const struct bufr2tac_subset_state *s)
+  \brief Sets the position of a report from the subset state, or marks it as unknown
+*/
+
+/*!
+  \fn char * string_to_utf8(char *target, size_t dim, const char *source)
+  \brief Copies a string from a BUFR CCITT IA5 element as valid UTF-8
+  \param [out] target Pointer to the result
+  \param [in] dim Size of target, terminating zero included
+  \param [in] source String to copy
+  \return Pointer to target
+*/
+char* string_to_utf8(char* target, size_t dim, const char* source);
+void met_geo_set_position(struct met_geo* g, const struct bufr2tac_subset_state* s);
 
 /*!
   \fn char * get_explained_table_val(char *expl, size_t dim, const char tablec[MAXLINES_TABLEC][92], size_t nlines_tablec, const struct bufr_descriptor *d, int ival)
@@ -1767,6 +1798,14 @@ int print_temp_raw_wind_shear_data(const struct temp_raw_wind_shear_data* w);
   \return 0 on success, 1 on error
 */
 int print_csv(FILE* f, const struct metreport* m);
+
+/*!
+  \fn int print_csv_header(FILE *f)
+  \brief Prints the header line of the csv output, with the columns written by \ref print_csv
+  \param [in] f File pointer to output stream
+  \return 0 on success
+*/
+int print_csv_header(FILE* f);
 
 /*!
   \fn int print_json(FILE *f, const struct metreport *m)

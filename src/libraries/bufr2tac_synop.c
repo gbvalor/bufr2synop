@@ -256,20 +256,22 @@ int parse_subset_as_synop(struct metreport* m, struct bufr2tac_subset_state* s, 
         return 1;
     }
 
-    // Station coordinates are mandatory
-    if (((s->mask & SUBSET_MASK_HAVE_LATITUDE) == 0) || 
-        ((s->mask & SUBSET_MASK_HAVE_LONGITUDE) == 0))
+    // Station coordinates are mandatory, but for a land station (AAXX) with index IIiii: its TAC does
+    // not carry them (OOXX and BBXX do, in 99LaLaLa QcLoLoLoLo). Some centres send land SYNOP without
+    // them; met_geo_set_position() then marks the position as unknown
+    if (!(strcmp(s->type_report, "AAXX") == 0 && (s->mask & SUBSET_MASK_HAVE_WMO_ID)) &&
+        (((s->mask & SUBSET_MASK_HAVE_LATITUDE) == 0) || ((s->mask & SUBSET_MASK_HAVE_LONGITUDE) == 0)))
     {
         snprintf(err, ERR_SIZE, "bufr2tac: %s(): lack of mandatory station coordinates", __func__);
         return 1;
     }
 
-    // Date and time descriptors are mandatory
+    // Date and hour are mandatory. The minute is not: YYGG needs only the hour, and a missing minute
+    // is taken as 00 in the final adjust below
     if (((s->mask & SUBSET_MASK_HAVE_YEAR) == 0) || 
         ((s->mask & SUBSET_MASK_HAVE_MONTH) == 0) || 
         ((s->mask & SUBSET_MASK_HAVE_DAY) == 0) || 
-        ((s->mask & SUBSET_MASK_HAVE_HOUR) == 0) || 
-        ((s->mask & SUBSET_MASK_HAVE_MINUTE) == 0)) {
+        ((s->mask & SUBSET_MASK_HAVE_HOUR) == 0)) {
         snprintf(err, ERR_SIZE, "bufr2tac: %s(): lack of mandatory date/time descriptor in sequence", __func__);
         return 1;
     }
@@ -425,12 +427,7 @@ int parse_subset_as_synop(struct metreport* m, struct bufr2tac_subset_state* s, 
         m->g.index[5] = 0;
     } 
 
-    if (s->mask & SUBSET_MASK_HAVE_LATITUDE) {
-        m->g.lat = s->lat;
-    }
-    if (s->mask & SUBSET_MASK_HAVE_LONGITUDE) {
-        m->g.lon = s->lon;
-    }
+    met_geo_set_position(&m->g, s);
     if (s->mask & SUBSET_MASK_HAVE_ALTITUDE) {
         m->g.alt = s->alt;
         if (strcmp(s->type_report, "AAXX") == 0) {

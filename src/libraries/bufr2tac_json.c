@@ -24,6 +24,25 @@
 #include "bufr2tac.h"
 
 /*!
+  \fn static void print_json_string ( FILE *f, const char *s )
+  \brief Prints the content of a json string, with '"', '\\' and control characters escaped
+  \param [in] f File pointer to output stream
+  \param [in] s String to print
+*/
+static void print_json_string ( FILE *f, const char *s )
+{
+  for ( ; *s; s++ )
+    {
+      if ( *s == '"' || *s == '\\' )
+        fprintf ( f, "\\%c", *s );
+      else if ( ( unsigned char ) *s < 0x20 )
+        fprintf ( f, "\\u%04x", ( unsigned char ) *s );
+      else
+        fputc ( *s, f );
+    }
+}
+
+/*!
   \fn int print_json_alphanum(FILE *f, const char *type, const char *alphanum, const struct metreport *m)
   \brief Prints a single alphanumeric report in JSON format
   \param [in] f File pointer to output stream
@@ -37,7 +56,9 @@ int print_json_alphanum ( FILE *f, const char *type, const char *alphanum, const
   fprintf ( f, " { \n  \"type\": \"%s\",\n", type );
   if ( m->h != NULL )
     {
-      fprintf ( f, "  \"bufrfile\": \"%s\",\n", m->h->filename );
+      fprintf ( f, "  \"bufrfile\": \"" );
+      print_json_string ( f, m->h->filename );
+      fprintf ( f, "\",\n" );
       fprintf ( f, "  \"gts_header\": \"%s %s %s %s\",\n", m->h->bname, m->h->center, m->h->dtrel, m->h->order );
     }
   fprintf ( f, "  \"observation_datetime\": \"%s\",\n", m->t.datime );
@@ -48,14 +69,27 @@ int print_json_alphanum ( FILE *f, const char *type, const char *alphanum, const
     }
   if ( strlen ( m->g.name ) )
     {
-      fprintf ( f, "    \"name\": \"%s\",\n", m->g.name );
+      fprintf ( f, "    \"name\": \"" );
+      print_json_string ( f, m->g.name );
+      fprintf ( f, "\",\n" );
     }
   if ( strlen ( m->g.country ) )
     {
-      fprintf ( f, "    \"country\": \"%s\",\n", m->g.country );
+      fprintf ( f, "    \"country\": \"" );
+      print_json_string ( f, m->g.country );
+      fprintf ( f, "\",\n" );
     }
-  fprintf ( f, "    \"latitude\": %.6lf,\n", m->g.lat );
-  fprintf ( f, "    \"longitude\": %.6lf,\n", m->g.lon );
+  if ( m->g.mask & MET_GEO_HAVE_POSITION )
+    {
+      fprintf ( f, "    \"latitude\": %.6lf,\n", m->g.lat );
+      fprintf ( f, "    \"longitude\": %.6lf,\n", m->g.lon );
+    }
+  else
+    {
+      // unknown position (land SYNOP without it), see met_geo_set_position()
+      fprintf ( f, "    \"latitude\": null,\n" );
+      fprintf ( f, "    \"longitude\": null,\n" );
+    }
   fprintf ( f, "    \"altitude\": %.1lf\n", m->g.alt );
   fprintf ( f, "    },\n" );
   fprintf ( f, "  \"report\": \"%s\"\n", alphanum );
@@ -71,34 +105,33 @@ int print_json_alphanum ( FILE *f, const char *type, const char *alphanum, const
 */
 int print_json ( FILE *f, const struct metreport *m )
 {
-  // A report with more than one part (e.g. TEMP TTAA/TTBB/TTCC/TTDD) needs a JSON array to
-  // hold them; a single-part report keeps the plain object shape used since json output
-  // was introduced, so existing single-part consumers see no change.
-  int multipart = ( m->alphanum2[0] || m->alphanum3[0] || m->alphanum4[0] );
+  // Output shape, one object per subset:
+  //   one part (SYNOP, BUOY...):  {"metreport" : { "type": ..., "report": ... } }
+  //   several parts (TEMP A-D):  {"metreport" : [ {...}, {...} ] }
+  // The parts are in m->alphanum..alphanum4 and any of them can be empty (e.g. a TEMP without
+  // part A), so the commas go between the parts actually printed. A subset without any part
+  // prints nothing: an empty {"metreport" : } is not valid JSON.
+  const char *type[4] = { m->type, m->type2, m->type3, m->type4 };
+  const char *alphanum[4] = { m->alphanum, m->alphanum2, m->alphanum3, m->alphanum4 };
+  int i, nparts = 0, n = 0;
 
-  fprintf ( f, "{\"metreport\" :%s", multipart ? " [" : "" );
-  if ( m->alphanum[0] )
+  for ( i = 0; i < 4; i++ )
     {
-      print_json_alphanum ( f, m->type, m->alphanum, m );
+      if ( alphanum[i][0] )
+        nparts++;
     }
+  if ( nparts == 0 )
+    return 0;
 
-  if ( m->alphanum2[0] ) //TTBB
+  fprintf ( f, "{\"metreport\" :%s", nparts > 1 ? " [" : "" );
+  for ( i = 0; i < 4; i++ )
     {
-      fprintf ( f, "," );
-      print_json_alphanum ( f, m->type2, m->alphanum2, m );
+      if ( alphanum[i][0] == 0 )
+        continue;
+      if ( n++ )
+        fprintf ( f, "," );
+      print_json_alphanum ( f, type[i], alphanum[i], m );
     }
-
-  if ( m->alphanum3[0] ) //TTCC
-    {
-      fprintf ( f, "," );
-      print_json_alphanum ( f, m->type3, m->alphanum3, m );
-    }
-  if ( m->alphanum4[0] ) //TTDD
-    {
-      fprintf ( f, "," );
-      print_json_alphanum ( f, m->type4, m->alphanum4, m );
-    }
-
-  fprintf ( f, "%s\n}\n", multipart ? " ]" : "" );
+  fprintf ( f, "%s\n}\n", nparts > 1 ? " ]" : "" );
   return 0;
 }

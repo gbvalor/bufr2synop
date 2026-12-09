@@ -304,12 +304,7 @@ int parse_subset_as_temp(struct metreport* m, struct bufr2tac_subset_state* s, s
         strcpy(m->g.index, t->a.s1.IIIII);
     }
 
-    if (s->mask & SUBSET_MASK_HAVE_LATITUDE) {
-        m->g.lat = s->lat;
-    }
-    if (s->mask & SUBSET_MASK_HAVE_LONGITUDE) {
-        m->g.lon = s->lon;
-    }
+    met_geo_set_position(&m->g, s);
     if (s->mask & SUBSET_MASK_HAVE_ALTITUDE) {
         m->g.alt = s->alt;
     }
