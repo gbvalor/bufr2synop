@@ -16,7 +16,7 @@ CMAKE_MINIMUM_REQUIRED (VERSION 3.10)
 cmake_policy(SET CMP0048 NEW)
 
 # Establecemos la version 
-project (bufr2synop LANGUAGES C VERSION 0.45.0)
+project (bufr2synop LANGUAGES C VERSION 0.45.1)
 
 # ABI version of libbufrdeco and libbufr2tac: the number in their soname (libbufrdeco.so.N). It does
 # not follow the version of the project. Raise it, here and in configure.ac, when a release breaks
