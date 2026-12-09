@@ -281,10 +281,17 @@ int temp_parse_x07(struct temp_chunks* t, struct bufr2tac_subset_state* s)
         snprintf(t->b.s1.h0h0h0h0, sizeof(t->b.s1.h0h0h0h0), "%04.0lf", s->val);
         snprintf(t->c.s1.h0h0h0h0, sizeof(t->c.s1.h0h0h0h0), "%04.0lf", s->val);
         snprintf(t->d.s1.h0h0h0h0, sizeof(t->d.s1.h0h0h0h0), "%04.0lf", s->val);
+        // the altitude of the station, as in a SYNOP
+        s->alt = s->val;
+        s->mask |= SUBSET_MASK_HAVE_ALTITUDE;
         break;
 
     case 31: // 0 07 031 . Height of barometer above msl
-        s->alt = s->val;
+        // only when the height of the station ground is not known
+        if ((s->mask & SUBSET_MASK_HAVE_ALTITUDE) == 0) {
+            s->alt = s->val;
+            s->mask |= SUBSET_MASK_HAVE_ALTITUDE;
+        }
         break;
 
     default:
