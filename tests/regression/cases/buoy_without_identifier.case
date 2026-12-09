@@ -1,0 +1,6 @@
+# BUOY (3 15 008) coded as data category 0 and without identifier (0 01 087 missing). The template
+# gives the type, but without A1bwnbnbnb there is no BUOY: no TAC, and the reason on stderr.
+INPUT=20261204000012_IODB01_EBUM_032340_BBB_f200.bufr
+ARGS="-D 1"
+GOLDEN=buoy_without_identifier.stdout
+GOLDEN_ERR=buoy_without_identifier.stderr
