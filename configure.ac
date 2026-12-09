@@ -51,7 +51,9 @@ esac
 VISIBILITY_CFLAGS=
 AC_MSG_CHECKING([whether $CC accepts -fvisibility=hidden])
 save_CFLAGS="$CFLAGS"
-CFLAGS="$CFLAGS -fvisibility=hidden -Werror"
+# test the flag alone: CFLAGS may hold -Wno-stringop-truncation, which clang does not know, and
+# -Werror would turn that warning into a false "no"
+CFLAGS="-fvisibility=hidden -Werror"
 AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[__attribute__((visibility("default"))) int f(void);]], [[]])],
   [VISIBILITY_CFLAGS="-fvisibility=hidden"; AC_MSG_RESULT([yes])],
   [AC_MSG_RESULT([no])])
