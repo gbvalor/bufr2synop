@@ -1,0 +1,5 @@
+# PILOT by pressure with several subsets, most of them NIL without date or position, which give no TAC.
+# Only Parts C and D have data.
+INPUT=20261209125423_IUJC03_VTBB_091200.bufr
+ARGS=""
+GOLDEN=pilot_nil_subsets.tac

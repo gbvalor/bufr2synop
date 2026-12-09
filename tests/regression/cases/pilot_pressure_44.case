@@ -1,0 +1,5 @@
+# PILOT by pressure (3 09 050) with a4 = 0 (pressure instrument): 44 standard levels, 21212 nnPPP
+# in Part B and the greatest wind at the top of the sounding as 66PmPmPm.
+INPUT=20261209020001_IUJX00_FAPR_082300_BBB_46ad.bufr
+ARGS=""
+GOLDEN=pilot_pressure_44.tac

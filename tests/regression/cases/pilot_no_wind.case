@@ -1,0 +1,6 @@
+# PILOT by pressure from Pakistan: NIL subsets without levels or without any wind give no TAC, and
+# with -D 1 the reason.
+INPUT=20261209003804_IUJD11_OPKC_090000.bufr
+ARGS="-D 1"
+GOLDEN=pilot_no_wind.tac
+GOLDEN_ERR=pilot_no_wind.err

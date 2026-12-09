@@ -1,0 +1,4 @@
+# PILOT with -j: the four parts as the array of a multi-part metreport.
+INPUT=20261209005340_IUJA01_CWLT_090000.bufr
+ARGS="-j"
+GOLDEN=pilot_json.json

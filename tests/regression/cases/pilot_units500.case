@@ -1,0 +1,5 @@
+# PILOT by heights from Region IV reaching 30 km: altitudes from 30 000 m in units of 500 m with
+# indicator 8 (Regional practice 4/32.4.2).
+INPUT=20261209132705_IUJB01_CWSE_091200.bufr
+ARGS=""
+GOLDEN=pilot_units500.tac

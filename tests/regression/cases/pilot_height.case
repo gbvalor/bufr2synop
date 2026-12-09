@@ -1,0 +1,5 @@
+# PILOT by heights (3 09 051) from Canada: 55 standard levels, Part B and D in units of 300 m
+# (9tnu1u2u3) with the station as u1 = /, split at the altitude of the 100 hPa standard level.
+INPUT=20261209005340_IUJA01_CWLT_090000.bufr
+ARGS=""
+GOLDEN=pilot_height.tac
