@@ -18,6 +18,14 @@ cmake_policy(SET CMP0048 NEW)
 # Establecemos la version 
 project (bufr2synop LANGUAGES C VERSION 0.44.1)
 
+# ABI version of libbufrdeco and libbufr2tac: the number in their soname (libbufrdeco.so.N). It does
+# not follow the version of the project. Raise it, here and in configure.ac, when a release breaks
+# the ABI: a public struct (struct bufrdeco, struct metreport and its chunks...) or a macro that sets
+# its size changes, or a public function changes its prototype or is removed. Then the programs built
+# with the old version keep using the old library until they are built again, instead of running with
+# a library that does not match them. Adding functions or fixing code does not change it.
+set(LIB_SOVERSION 1)
+
 #Definitions needed to generate config.h
 SET(PACKAGE_NAME "${PROJECT_NAME}")
 SET(PACKAGE_VERSION "${PROJECT_VERSION}")

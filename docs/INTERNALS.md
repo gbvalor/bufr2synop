@@ -234,6 +234,13 @@ the usual column widths. A program reading the struct must check the bit, not co
   mark builds fine but fails when a program links with it. Both build systems also make a static
   library with every function (CMake does not install it); the unit tests link with it because
   they call internal functions. libbufr2tac may only call the public functions of libbufrdeco.
+- The soname of both libraries (`libbufrdeco.so.N`) is `LIB_SOVERSION`, set in `CMakeLists.txt`
+  and in `configure.ac` (the CI checks they agree), and it does not follow the version of the
+  project. Raise it in a release that breaks the ABI: any change to a public struct (`struct
+  bufrdeco`, `struct metreport` and its chunks...) or to a macro that gives its size, or a public
+  function that changes its prototype or goes away. Programs often have these structs as their own
+  variables, so a program built with the old headers would run with a library that writes past
+  them; with a new soname it keeps loading the old library until it is built again.
 - The pkg-config files come from `src/bufrdeco/bufrdeco.pc.in` and `src/libraries/bufr2tac.pc.in`,
   filled by `configure` or by CMake with the same variable names (set in the top `CMakeLists.txt`).
 - macOS ships bash 3.2: the test scripts avoid newer bash features.

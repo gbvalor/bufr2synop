@@ -27,6 +27,7 @@ libbufrdeco_la_SOURCES = bufrdeco.h bufrdeco.c bufrdeco_read.c bufrdeco_tableB.c
 	bufrdeco_json.c bufrdeco_offsets.c
  
 libbufrdeco_la_LIBADD = -lm
+libbufrdeco_la_LDFLAGS = -version-info $(LIB_SOVERSION):0:0
 
 pkgconfigdir = $(libdir)/pkgconfig
 pkgconfig_DATA = bufrdeco.pc

@@ -30,7 +30,14 @@ add_library(bufrdeco_static STATIC $<TARGET_OBJECTS:bufrdeco_objects>)
 set_target_properties(bufrdeco_static PROPERTIES OUTPUT_NAME bufrdeco)
 SET_TARGET_PROPERTIES (bufrdeco PROPERTIES 
                        VERSION ${PROJECT_VERSION} 
-                       SOVERSION ${PROJECT_VERSION_MAJOR})
+                       SOVERSION ${LIB_SOVERSION})
+# macOS records SOVERSION as the compatibility version of the library, and its current version must
+# not be lower (older dyld refuses to load it): N.minor.patch instead of the project version
+if (APPLE)
+  set_target_properties(bufrdeco PROPERTIES
+                        MACHO_COMPATIBILITY_VERSION ${LIB_SOVERSION}
+                        MACHO_CURRENT_VERSION ${LIB_SOVERSION}.${PROJECT_VERSION_MINOR}.${PROJECT_VERSION_PATCH})
+endif()
 
 INSTALL(FILES bufrdeco.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR} PERMISSIONS OWNER_WRITE OWNER_READ GROUP_READ WORLD_READ)
   
