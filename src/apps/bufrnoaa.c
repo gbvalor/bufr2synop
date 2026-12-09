@@ -372,6 +372,20 @@ int main ( int argc, char *argv[] )
                   nerr++;
                   break;
                 }
+              // a bulletin without BUFR, such as 'NIL=': the four marks of the next header come
+              // before 'BUFR'. Start that header here, as in stage 0, or its BUFR would be written
+              // with the name of this bulletin
+              if ( is_head_custom ( &b[0] , HEADER_MARK ) )
+                {
+                  memset ( &header[0], 0, 64 * sizeof ( unsigned char ) );
+                  header[0] = HEADER_MARK;
+                  header[1] = HEADER_MARK;
+                  header[2] = HEADER_MARK;
+                  header[3] = HEADER_MARK;
+                  nh = 4;
+                  STAGE = 1;
+                  break;
+                }
               if ( is_bufr ( &b[0] ) )
                 {
                   STAGE = 5;

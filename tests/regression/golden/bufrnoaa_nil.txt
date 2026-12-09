@@ -1,0 +1,3 @@
+ISND21_LIIB_182000_RRB
+IUTC14_EKMI_182018
+Found 2 bufr reports. Selected: 2. Wrong: 0
