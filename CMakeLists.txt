@@ -44,6 +44,10 @@ if (APPLE)
   set(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE)
 endif()
 
+# Default flags of the project. The flags given by the user (cmake -DCMAKE_C_FLAGS=...) go after
+# them, so that they are kept and can override these (e.g. -fsanitize=... in the CI job, or -O0)
+set(USER_C_FLAGS "${CMAKE_C_FLAGS}")
+
 # Check if default compiler is Clang based 
 if (CMAKE_C_COMPILER_ID MATCHES "Clang")
   # using Clang compiler
@@ -86,6 +90,8 @@ ELSE()
   MESSAGE(STATUS "${compiler_id_message}")
   set(USING_GCC 1) 
 ENDIF()
+
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${USER_C_FLAGS}")
 
 # Summary of compiler options
 MESSAGE(STATUS "  CMAKE_C_COMPILER:   ${CMAKE_C_COMPILER}")

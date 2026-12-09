@@ -108,6 +108,10 @@ jobs:
       - name: Build
         run: cmake --build build -j"$(nproc)"
 
+      # the job is worthless if the flags were lost on the way (CMakeLists.txt used to overwrite them)
+      - name: Check the build is instrumented
+        run: ldd build/src/apps/bufrtotac | grep -q libasan && ldd build/src/apps/bufrtotac | grep -q libubsan
+
       - name: Run unit tests
         run: CFLAGS="$SAN_FLAGS" tests/unit/run.sh
 
