@@ -96,34 +96,33 @@ int print_json_alphanum ( FILE *f, const char *type, const char *alphanum, const
 */
 int print_json ( FILE *f, const struct metreport *m )
 {
-  // A report with more than one part (e.g. TEMP TTAA/TTBB/TTCC/TTDD) needs a JSON array to
-  // hold them; a single-part report keeps the plain object shape used since json output
-  // was introduced, so existing single-part consumers see no change.
-  int multipart = ( m->alphanum2[0] || m->alphanum3[0] || m->alphanum4[0] );
+  // Output shape, one object per subset:
+  //   one part (SYNOP, BUOY...):  {"metreport" : { "type": ..., "report": ... } }
+  //   several parts (TEMP A-D):  {"metreport" : [ {...}, {...} ] }
+  // The parts are in m->alphanum..alphanum4 and any of them can be empty (e.g. a TEMP without
+  // part A), so the commas go between the parts actually printed. A subset without any part
+  // prints nothing: an empty {"metreport" : } is not valid JSON.
+  const char *type[4] = { m->type, m->type2, m->type3, m->type4 };
+  const char *alphanum[4] = { m->alphanum, m->alphanum2, m->alphanum3, m->alphanum4 };
+  int i, nparts = 0, n = 0;
 
-  fprintf ( f, "{\"metreport\" :%s", multipart ? " [" : "" );
-  if ( m->alphanum[0] )
+  for ( i = 0; i < 4; i++ )
     {
-      print_json_alphanum ( f, m->type, m->alphanum, m );
+      if ( alphanum[i][0] )
+        nparts++;
     }
+  if ( nparts == 0 )
+    return 0;
 
-  if ( m->alphanum2[0] ) //TTBB
+  fprintf ( f, "{\"metreport\" :%s", nparts > 1 ? " [" : "" );
+  for ( i = 0; i < 4; i++ )
     {
-      fprintf ( f, "," );
-      print_json_alphanum ( f, m->type2, m->alphanum2, m );
+      if ( alphanum[i][0] == 0 )
+        continue;
+      if ( n++ )
+        fprintf ( f, "," );
+      print_json_alphanum ( f, type[i], alphanum[i], m );
     }
-
-  if ( m->alphanum3[0] ) //TTCC
-    {
-      fprintf ( f, "," );
-      print_json_alphanum ( f, m->type3, m->alphanum3, m );
-    }
-  if ( m->alphanum4[0] ) //TTDD
-    {
-      fprintf ( f, "," );
-      print_json_alphanum ( f, m->type4, m->alphanum4, m );
-    }
-
-  fprintf ( f, "%s\n}\n", multipart ? " ]" : "" );
+  fprintf ( f, "%s\n}\n", nparts > 1 ? " ]" : "" );
   return 0;
 }
