@@ -61,6 +61,7 @@ extern "C" {
 #include "bufrdeco.h"
 #include "metbuoy.h"
 #include "metclimat.h"
+#include "metpilot.h"
 #include "metsynop.h"
 #include "mettemp.h"
 // #define DEBUG
@@ -411,6 +412,7 @@ struct metreport {
     struct buoy_chunks buoy; /*!< The possible parsed buoy */
     struct temp_chunks temp; /*!< The possible parsed temp */
     struct climat_chunks climat; /*!< The pssible parsed climat */
+    struct pilot_chunks pilot; /*!< The possible parsed pilot */
     char type[8]; /*!< The type of report as MiMiMjMj */
     char alphanum[REPORT_LENGTH]; /*!< The alphanumeric report */
     char type2[8]; /*!< The type of report of part 2 as MiMiMjMj */

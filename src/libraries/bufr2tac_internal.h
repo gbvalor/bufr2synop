@@ -98,6 +98,13 @@ void bufr2tac_clean_synop_chunks(struct synop_chunks* s);
 void bufr2tac_clean_temp_chunks(struct temp_chunks* t);
 
 /*!
+  \fn void bufr2tac_clean_pilot_chunks(struct pilot_chunks *p)
+  \brief Clean/reset all data in a pilot_chunks structure
+  \param [in,out] p Pointer to pilot_chunks structure to clean
+*/
+void bufr2tac_clean_pilot_chunks(struct pilot_chunks* p);
+
+/*!
   \fn void bufr2tac_clean_climat_chunks(struct climat_chunks *c)
   \brief Clean/reset all data in a climat_chunks structure
   \param [in,out] c Pointer to climat_chunks structure to clean
