@@ -33,6 +33,6 @@ libbufr2tac_la_LIBADD = $(top_builddir)/src/bufrdeco/libbufrdeco.la -lm
 
 pkgconfigdir = $(libdir)/pkgconfig
 pkgconfig_DATA = bufr2tac.pc
-AM_CFLAGS = -W -Wall
+AM_CFLAGS = -W -Wall $(VISIBILITY_CFLAGS)
 
 EXTRA_DIST = CMakeLists.txt bufr2tac.pc.in

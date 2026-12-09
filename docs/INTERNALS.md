@@ -211,6 +211,9 @@ the usual column widths. A program reading the struct must check the bit, not co
   `golden/`. `--record` writes the goldens again: check the diff of every golden that changes. The
   path of the tables in the output is written as `TABLES/`, so the goldens do not depend on where
   the repository is.
+- `tests/check_exports.sh [build_dir]`: checks that each shared library exports exactly the
+  functions marked in its public header (so that `-fvisibility=hidden` is not lost by a change in
+  the build).
 - Real data: a change to the TAC should be checked by running the old and the new `bufrtotac` on a
   large sample of real BUFR (one whole day, all hours, all types) and reading the reports that
   change; most mistakes only show with real data from many centres.
@@ -225,7 +228,12 @@ the usual column widths. A program reading the struct must check the bit, not co
   and `bufr2tac_internal.h` add the functions and globals that the sources of the library share;
   they are not installed. The sources of a library and the unit tests include the internal header;
   the apps only the public one. A new function that programs must call goes to the public header,
-  any other to the internal one.
+  marked with `BUFRDECO_API` or `BUFR2TAC_API`; any other goes to the internal one.
+- The libraries are compiled with `-fvisibility=hidden`: the shared libraries export only the
+  functions marked with `BUFRDECO_API`/`BUFR2TAC_API`. A function of the public header without the
+  mark builds fine but fails when a program links with it. Both build systems also make a static
+  library with every function (CMake does not install it); the unit tests link with it because
+  they call internal functions. libbufr2tac may only call the public functions of libbufrdeco.
 - The pkg-config files come from `src/bufrdeco/bufrdeco.pc.in` and `src/libraries/bufr2tac.pc.in`,
   filled by `configure` or by CMake with the same variable names (set in the top `CMakeLists.txt`).
 - macOS ships bash 3.2: the test scripts avoid newer bash features.

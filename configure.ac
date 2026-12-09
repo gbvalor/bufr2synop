@@ -41,5 +41,17 @@ case "${CC}" in
 esac
 }
 
+# The libraries export only the functions marked with BUFRDECO_API or BUFR2TAC_API in their
+# public headers: the rest are compiled with hidden visibility (src/*/Makefile.am)
+VISIBILITY_CFLAGS=
+AC_MSG_CHECKING([whether $CC accepts -fvisibility=hidden])
+save_CFLAGS="$CFLAGS"
+CFLAGS="$CFLAGS -fvisibility=hidden -Werror"
+AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[__attribute__((visibility("default"))) int f(void);]], [[]])],
+  [VISIBILITY_CFLAGS="-fvisibility=hidden"; AC_MSG_RESULT([yes])],
+  [AC_MSG_RESULT([no])])
+CFLAGS="$save_CFLAGS"
+AC_SUBST([VISIBILITY_CFLAGS])
+
 AC_CONFIG_FILES([Makefile src/Makefile src/apps/Makefile src/bufrdeco/Makefile src/bufrdeco/bufrdeco.pc src/libraries/Makefile src/libraries/bufr2tac.pc src/scripts/Makefile examples/Makefile share/Makefile])
 AC_OUTPUT 

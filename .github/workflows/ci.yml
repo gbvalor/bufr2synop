@@ -46,6 +46,9 @@ jobs:
       - name: Run regression suite
         run: tests/regression/run.sh
 
+      - name: Check exported symbols
+        run: tests/check_exports.sh build0
+
       # share/Makefile.am lists the tables one by one while CMake installs them with a glob: check
       # that the autotools install has every file of share/
       - name: Check installed tables
@@ -86,6 +89,9 @@ jobs:
 
       - name: Run regression suite
         run: tests/regression/run.sh
+
+      - name: Check exported symbols
+        run: tests/check_exports.sh
 
   # Builds with AddressSanitizer (with LeakSanitizer) and UndefinedBehaviorSanitizer and runs all the
   # tests: a buffer overflow, a use after free, a leak or undefined behaviour while decoding the test

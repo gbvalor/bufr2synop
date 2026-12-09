@@ -31,6 +31,6 @@ libbufrdeco_la_LIBADD = -lm
 pkgconfigdir = $(libdir)/pkgconfig
 pkgconfig_DATA = bufrdeco.pc
 
-AM_CFLAGS = -W -Wall
+AM_CFLAGS = -W -Wall $(VISIBILITY_CFLAGS)
 
 EXTRA_DIST = CMakeLists.txt bufrdeco.pc.in

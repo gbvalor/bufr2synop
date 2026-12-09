@@ -33,6 +33,22 @@ extern "C" {
 #define _GNU_SOURCE
 #endif
 
+/*!
+  \def BUFR2TAC_API
+  \brief Marks a function of the public API of libbufr2tac
+
+  The library is built with -fvisibility=hidden, so only the functions declared with this mark are
+  exported from the shared library; the rest (declared in bufr2tac_internal.h) are not visible to
+  programs. In a program that includes the header the mark is harmless.
+*/
+#ifndef BUFR2TAC_API
+#if defined(__GNUC__) && __GNUC__ >= 4
+#define BUFR2TAC_API __attribute__((visibility("default")))
+#else
+#define BUFR2TAC_API
+#endif
+#endif
+
 #include <getopt.h>
 #include <math.h>
 #include <stdio.h>
@@ -421,7 +437,7 @@ struct metreport {
   \param [out] version_patch Pointer to integer for patch version number
   \return Pointer to version string on success, NULL on error
 */
-char* bufr2tac_get_version(char* version, size_t dversion, char* build, size_t dbuild, char* builder, size_t dbuilder,
+BUFR2TAC_API char* bufr2tac_get_version(char* version, size_t dversion, char* build, size_t dbuild, char* builder, size_t dbuilder,
     int* version_major, int* version_minor, int* version_patch);
 
 /* Error/debug functions */
@@ -433,7 +449,7 @@ char* bufr2tac_get_version(char* version, size_t dversion, char* build, size_t d
   \param [in] debug_level Debug level (0=no output, 1=errors only, 2=all entries)
   \return 0 on success
 */
-int bufr2tac_print_error(const struct bufr2tac_error_stack* e, int debug_level);
+BUFR2TAC_API int bufr2tac_print_error(const struct bufr2tac_error_stack* e, int debug_level);
 
 /*!
   \fn int bufr2tac_set_debug_level(int level)
@@ -441,7 +457,7 @@ int bufr2tac_print_error(const struct bufr2tac_error_stack* e, int debug_level);
   \param [in] level Debug level (0=no debug, higher=more verbose)
   \return Previous debug level
 */
-int bufr2tac_set_debug_level(int level);
+BUFR2TAC_API int bufr2tac_set_debug_level(int level);
 
 /*!
   \fn int bufr2tac_set_strict_mode(int mode)
@@ -449,7 +465,7 @@ int bufr2tac_set_debug_level(int level);
   \param [in] mode Strict mode to set (0=permissive, 1=strict)
   \return 0 on success
 */
-int bufr2tac_set_strict_mode(int mode);
+BUFR2TAC_API int bufr2tac_set_strict_mode(int mode);
 
 
 /*!
@@ -457,7 +473,7 @@ int bufr2tac_set_strict_mode(int mode);
   \brief Clean/reset all data in a metreport structure
   \param [in,out] m Pointer to metreport structure to clean
 */
-void bufr2tac_clean_metreport(struct metreport* m);
+BUFR2TAC_API void bufr2tac_clean_metreport(struct metreport* m);
 
 /*!
   \fn int descriptor_to_integer(int *id, const struct bufr_descriptor *d)
@@ -466,7 +482,7 @@ void bufr2tac_clean_metreport(struct metreport* m);
   \param [in] d Pointer to descriptor structure
   \return 0 on success, 1 on error
 */
-int descriptor_to_integer(int* id, const struct bufr_descriptor* d);
+BUFR2TAC_API int descriptor_to_integer(int* id, const struct bufr_descriptor* d);
 
 /*!
   \fn void met_geo_set_position(struct met_geo *g, const struct bufr2tac_subset_state *s)
@@ -485,14 +501,14 @@ int descriptor_to_integer(int* id, const struct bufr_descriptor* d);
   \param [out] err Buffer for error messages
   \return 0 on success, 1 on error
 */
-int parse_subset_sequence(struct metreport* m, struct bufr_subset_sequence_data* sq, struct bufr2tac_subset_state* st,
+BUFR2TAC_API int parse_subset_sequence(struct metreport* m, struct bufr_subset_sequence_data* sq, struct bufr2tac_subset_state* st,
     const int* kdtlst, size_t nlst, const int* ksec1, char* err);
 
 /*!
   \fn int bufr2tac_parse_subset(struct metreport *m, struct bufr2tac_subset_state *st, struct bufrdeco *b, char *err)
   \brief Gets the TAC of the subset just decoded by bufrdeco. See its definition in bufr2tac_sqparse.c
 */
-int bufr2tac_parse_subset(struct metreport* m, struct bufr2tac_subset_state* st, struct bufrdeco* b, char* err);
+BUFR2TAC_API int bufr2tac_parse_subset(struct metreport* m, struct bufr2tac_subset_state* st, struct bufrdeco* b, char* err);
 
 /*!
   \fn int guess_gts_header(struct gts_header *h, const char *f)
@@ -501,7 +517,7 @@ int bufr2tac_parse_subset(struct metreport* m, struct bufr2tac_subset_state* st,
   \param [in] f Filename string
   \return 0 on success, 1 on error
 */
-int guess_gts_header(struct gts_header* h, const char* f);
+BUFR2TAC_API int guess_gts_header(struct gts_header* h, const char* f);
 
 // Output format functions
 
@@ -512,7 +528,7 @@ int guess_gts_header(struct gts_header* h, const char* f);
   \param [in] m Pointer to metreport structure
   \return 0 on success, 1 on error
 */
-int print_csv(FILE* f, const struct metreport* m);
+BUFR2TAC_API int print_csv(FILE* f, const struct metreport* m);
 
 /*!
   \fn int print_csv_header(FILE *f)
@@ -520,7 +536,7 @@ int print_csv(FILE* f, const struct metreport* m);
   \param [in] f File pointer to output stream
   \return 0 on success
 */
-int print_csv_header(FILE* f);
+BUFR2TAC_API int print_csv_header(FILE* f);
 
 /*!
   \fn int print_json(FILE *f, const struct metreport *m)
@@ -529,7 +545,7 @@ int print_csv_header(FILE* f);
   \param [in] m Pointer to metreport structure
   \return 0 on success, 1 on error
 */
-int print_json(FILE* f, const struct metreport* m);
+BUFR2TAC_API int print_json(FILE* f, const struct metreport* m);
 
 /*!
   \fn int print_xml(FILE *f, const struct metreport *m)
@@ -538,7 +554,7 @@ int print_json(FILE* f, const struct metreport* m);
   \param [in] m Pointer to metreport structure
   \return 0 on success, 1 on error
 */
-int print_xml(FILE* f, const struct metreport* m);
+BUFR2TAC_API int print_xml(FILE* f, const struct metreport* m);
 
 /*!
   \fn int print_plain(FILE *f, const struct metreport *m)
@@ -547,7 +563,7 @@ int print_xml(FILE* f, const struct metreport* m);
   \param [in] m Pointer to metreport structure
   \return 0 on success, 1 on error
 */
-int print_plain(FILE* f, const struct metreport* m);
+BUFR2TAC_API int print_plain(FILE* f, const struct metreport* m);
 
 /*!
   \fn int print_html(FILE *f, const struct metreport *m)
@@ -556,7 +572,7 @@ int print_plain(FILE* f, const struct metreport* m);
   \param [in] m Pointer to metreport structure
   \return 0 on success, 1 on error
 */
-int print_html(FILE* f, const struct metreport* m);
+BUFR2TAC_API int print_html(FILE* f, const struct metreport* m);
 
 #ifndef PATH_MAX
 #define PATH_MAX 1024
