@@ -26,7 +26,7 @@
 #define CONFIG_H
 #endif
 
-#include "bufrdeco.h"
+#include "bufrdeco_internal.h"
 
 #ifdef DEBUG_TIME
 clock_t bufrdeco_clock_start, bufrdeco_clock_end;

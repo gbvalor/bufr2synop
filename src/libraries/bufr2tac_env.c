@@ -21,7 +21,7 @@
  \file bufr2tac_env.c
  \brief file with the code to set environments
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 char BUFR_TABLES_DIRENV[PATH_MAX];  
 

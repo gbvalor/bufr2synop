@@ -21,7 +21,7 @@
  \file bufr2tac_x07.c
  \brief decodes the descriptors with X = 07 (Vertical Position)
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \fn char * grad_to_ec ( char *target, size_t lmax, double grad )

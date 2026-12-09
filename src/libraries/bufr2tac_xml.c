@@ -21,7 +21,7 @@
  \file bufr2tac_xml.c
  \brief Output a struct \ref metreport in xml form
 */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \fn static void print_xml_string ( FILE *f, const char *s )

@@ -1,7 +1,7 @@
 /*
  * Unit tests for the SYNOP printing functions (bufr2tac_print_synop.c).
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 #include "unit.h"
 
 /* Not declared in bufr2tac.h, but exported by libbufr2tac. */

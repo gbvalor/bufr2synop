@@ -1,7 +1,7 @@
 /*
  * Unit tests for the instrumentation descriptors (bufr2tac_x02.c).
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 #include "unit.h"
 
 /*

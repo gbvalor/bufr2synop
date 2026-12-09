@@ -7,7 +7,7 @@
  * translated (WMO-No. 306, Vol. I.1, Regulation 18.2.5). Also im of TEMP
  * MOBIL (0 33 024, code table 1845).
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 #include "unit.h"
 
 static struct buoy_chunks b;

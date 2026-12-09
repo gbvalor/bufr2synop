@@ -3,7 +3,7 @@
  * ICE ciSibiDizi of section 2 (WMO-No. 306, Regulations 12.3.5 and 12.3.7, code tables
  * 0439, 0639, 0739, 1751, 3551, 3739 and 5239).
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 #include "unit.h"
 
 static struct synop_chunks syn;

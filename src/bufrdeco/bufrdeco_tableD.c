@@ -21,7 +21,7 @@
  \file bufrdeco_tableD.c
  \brief file with the code to read table D data (code and flag tables)
  */
-#include "bufrdeco.h"
+#include "bufrdeco_internal.h"
 
 struct bufr_tableD_csv_row {
     char key[8];

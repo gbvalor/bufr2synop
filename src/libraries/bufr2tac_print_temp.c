@@ -21,7 +21,7 @@
  \file bufr2tac_print_temp.c
  \brief file with the code to print the results in case of temp reposrt
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \fn int print_temp_raw_data ( struct temp_raw_data *r )

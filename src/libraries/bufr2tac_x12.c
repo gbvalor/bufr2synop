@@ -21,7 +21,7 @@
  \file bufr2tac_x12.c
  \brief decodes the descriptors with X = 12 (Temperature)
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \brief Macro to check if a temperature value is within valid air temperature limits

@@ -21,7 +21,7 @@
  \file bufrdeco_print_html.c
  \brief file with the code to print data or any output from library decobufr in html format
  */
-#include "bufrdeco.h"
+#include "bufrdeco_internal.h"
 
 /*!
   \fn int sprint_sec0_info_html( char *target, size_t lmax, const struct bufrdeco *b )

@@ -1,7 +1,7 @@
 /*
  * Unit tests for the temperature descriptors and code tables (bufr2tac_x12.c).
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 #include "unit.h"
 
 /* DnDn of a dew-point depression dpd (Celsius) at T = 15 C. */

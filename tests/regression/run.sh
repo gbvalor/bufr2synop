@@ -139,7 +139,9 @@ for case_file in "${case_files[@]}"; do
     # Intentionally unquoted: ARGS is a space-separated list of extra flags
     # (e.g. "-p 0"), and this avoids bash-3.2's "unbound variable" trap on
     # empty arrays under `set -u` (macOS ships bash 3.2 as /bin/bash).
-    ( cd "$REPO_ROOT" && "$BUFRTOTAC" -i "$rel_input" -t "$TABLES_DIR" $ARGS ) > "$tmp_out" 2> "$tmp_err"
+    # "|| rc=$?": under set -e a crash or a sanitizer exit would end the whole run without a word
+    rc=0
+    ( cd "$REPO_ROOT" && "$BUFRTOTAC" -i "$rel_input" -t "$TABLES_DIR" $ARGS ) > "$tmp_out" 2> "$tmp_err" || rc=$?
     # the tables path (printed with -V) depends on the machine
     sed "s#${TABLES_DIR}#TABLES/#g" "$tmp_out" > "$tmp_diff" && cat "$tmp_diff" > "$tmp_out"
 
@@ -155,6 +157,18 @@ for case_file in "${case_files[@]}"; do
     fi
 
     case_status=0
+    # bufrtotac ends with 0 in every case, also when it gives no TAC
+    if [ "$rc" -ne 0 ]; then
+        echo "FAIL $case_name: bufrtotac exit status $rc"
+        case_status=1
+    fi
+    # A sanitizer build (CI job "sanitizers") reports on stderr and may not change stdout at all
+    # (e.g. a leak found at exit), so look for its reports in every case, with or without GOLDEN_ERR
+    if grep -qE "ERROR: (Address|Leak|Memory|Thread)Sanitizer|runtime error:" "$tmp_err"; then
+        echo "FAIL $case_name: sanitizer report on stderr"
+        grep -E -m 5 "ERROR: |runtime error:|^ +#[0-9]+ " "$tmp_err" | sed 's/^/    /'
+        case_status=1
+    fi
     check_stream "$golden" "$tmp_out" "stdout" "$case_name" || case_status=1
     if [ -n "$GOLDEN_ERR" ]; then
         check_stream "$GOLDEN_DIR/$GOLDEN_ERR" "$tmp_err" "stderr" "$case_name" || case_status=1

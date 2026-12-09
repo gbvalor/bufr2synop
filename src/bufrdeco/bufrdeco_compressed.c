@@ -21,7 +21,7 @@
  \file bufrdeco_compressed.c
  \brief This file has the code to deal with compressed bufr reports
 */
-#include "bufrdeco.h"
+#include "bufrdeco_internal.h"
 
 /*!
   \fn int bufrdeco_parse_compressed ( struct bufrdeco_compressed_data_references *r, struct bufrdeco *b )

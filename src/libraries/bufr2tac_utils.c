@@ -22,7 +22,7 @@
   \brief file with the utility routines for binary bufr2tac
 */
 #include <stdarg.h>
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \fn size_t snprintf_append ( char *buf, size_t used, size_t lmax, const char *fmt, ... )

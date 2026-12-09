@@ -21,7 +21,7 @@
  \file bufr2tac_error.c
  \brief This file has the code for functions to manage errors in bufr2tac library
 */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \fn int bufr2tac_push_error(struct bufr2tac_error_stack* e, int severity, const char* description)

@@ -26,7 +26,7 @@
 #define CONFIG_H
 #endif
 
-#include "bufrdeco.h"
+#include "bufrdeco_internal.h"
 
 /*!
   \fn int bufrdeco_parse_f2_descriptor ( struct bufrdeco_subset_sequence_data *s, const struct bufr_descriptor *d, struct bufrdeco *b )

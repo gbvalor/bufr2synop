@@ -25,8 +25,11 @@ BUFR file
 
 `bufrtotac` (src/apps/bufrtotac.c) drives it: for each BUFR file it calls `bufrdeco_read_bufr()`,
 then for each subset `bufrdeco_get_target_subset_sequence_data()` (values of that subset) and
-`bufrtotac_parse_subset_sequence()` (bufrtotac_io.c, which calls `parse_subset_sequence()` of the
-library to get the TAC), and prints `REPORT` in the chosen format.
+`bufrtotac_parse_subset_sequence()` (bufrtotac_io.c, which sets the options of the run in the report
+and calls `bufr2tac_parse_subset()` of the library to get the TAC), and prints `REPORT` in the
+chosen format. `bufr2tac_parse_subset()` is the entry point for any program that decodes with
+libbufrdeco: it turns the descriptors of Section 3 into integers, takes the data category and the
+international subcategory of Section 1 and calls `parse_subset_sequence()`.
 
 A good reading order: `bufrtotac.c` -> `bufrtotac_io.c` -> `bufr2tac_sqparse.c` -> `bufr2tac_synop.c` -> one handler,
 e.g. `bufr2tac_x12.c` (temperatures) -> `bufr2tac_print_synop.c`.
@@ -208,6 +211,9 @@ the usual column widths. A program reading the struct must check the bit, not co
   `golden/`. `--record` writes the goldens again: check the diff of every golden that changes. The
   path of the tables in the output is written as `TABLES/`, so the goldens do not depend on where
   the repository is.
+- `tests/check_exports.sh [build_dir]`: checks that each shared library exports exactly the
+  functions marked in its public header (so that `-fvisibility=hidden` is not lost by a change in
+  the build).
 - Real data: a change to the TAC should be checked by running the old and the new `bufrtotac` on a
   large sample of real BUFR (one whole day, all hours, all types) and reading the reports that
   change; most mistakes only show with real data from many centres.
@@ -215,7 +221,28 @@ the usual column widths. A program reading the struct must check the bit, not co
 ## 6. Pitfalls
 
 - The two build systems list the sources separately (`CMakeLists.txt` and `Makefile.am`): a new
-  `.c` file must go into both.
+  `.c` file must go into both. The same with the tables: CMake installs `share/` with a glob, but
+  `share/Makefile.am` lists every file, so a new table must be added there (the CI job checks it).
+- Each library has two headers. `bufrdeco.h` and `bufr2tac.h` (with the `met*.h` of the report
+  types) are the public API, installed, and declare only what programs use. `bufrdeco_internal.h`
+  and `bufr2tac_internal.h` add the functions and globals that the sources of the library share;
+  they are not installed. The sources of a library and the unit tests include the internal header;
+  the apps only the public one. A new function that programs must call goes to the public header,
+  marked with `BUFRDECO_API` or `BUFR2TAC_API`; any other goes to the internal one.
+- The libraries are compiled with `-fvisibility=hidden`: the shared libraries export only the
+  functions marked with `BUFRDECO_API`/`BUFR2TAC_API`. A function of the public header without the
+  mark builds fine but fails when a program links with it. Both build systems also make a static
+  library with every function (CMake does not install it); the unit tests link with it because
+  they call internal functions. libbufr2tac may only call the public functions of libbufrdeco.
+- The soname of both libraries (`libbufrdeco.so.N`) is `LIB_SOVERSION`, set in `CMakeLists.txt`
+  and in `configure.ac` (the CI checks they agree), and it does not follow the version of the
+  project. Raise it in a release that breaks the ABI: any change to a public struct (`struct
+  bufrdeco`, `struct metreport` and its chunks...) or to a macro that gives its size, or a public
+  function that changes its prototype or goes away. Programs often have these structs as their own
+  variables, so a program built with the old headers would run with a library that writes past
+  them; with a new soname it keeps loading the old library until it is built again.
+- The pkg-config files come from `src/bufrdeco/bufrdeco.pc.in` and `src/libraries/bufr2tac.pc.in`,
+  filled by `configure` or by CMake with the same variable names (set in the top `CMakeLists.txt`).
 - macOS ships bash 3.2: the test scripts avoid newer bash features.
 - Buffers are fixed size strings everywhere; use `snprintf`/`snprintf_append`, check the length
   before `strcpy` and remember the terminating zero (a name of 80 characters does not fit in

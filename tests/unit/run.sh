@@ -14,12 +14,16 @@
 #   BUFR2TAC_TEST_BUILD   build tree to test (default: build/ from CMake,
 #                         then build0/ from autotools)
 #   CC                    C compiler (default: cc)
+#   CFLAGS                extra compiler flags, e.g. the -fsanitize=... the
+#                         libraries were built with (the CI sanitizer job)
 
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 CC="${CC:-cc}"
+# word splitting wanted: CFLAGS may hold several flags
+read -r -a EXTRA_CFLAGS <<<"${CFLAGS:-}"
 
 # has_lib DIR NAME: true if DIR holds a real NAME library (.a, .so or .dylib)
 has_lib() {
@@ -76,7 +80,7 @@ fail=0
 for src in "$SCRIPT_DIR"/test_*.c; do
     name="$(basename "$src" .c)"
     exe="$WORK_DIR/$name"
-    if ! "$CC" -std=gnu99 -Wall -Wextra -o "$exe" "$src" \
+    if ! "$CC" -std=gnu99 -Wall -Wextra ${EXTRA_CFLAGS[@]+"${EXTRA_CFLAGS[@]}"} -o "$exe" "$src" \
         -I"$REPO_ROOT/src/libraries" -I"$REPO_ROOT/src/bufrdeco" \
         "${LINK_LIBS[@]}"; then
         echo "FAIL $name (does not compile)"

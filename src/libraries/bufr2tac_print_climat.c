@@ -21,7 +21,7 @@
  \file bufr2tac_print_climat.c
  \brief file with the code to print the results for climat reports
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \fn size_t print_climat_sec0 (char **sec0, size_t lmax, const struct climat_chunks *cl)

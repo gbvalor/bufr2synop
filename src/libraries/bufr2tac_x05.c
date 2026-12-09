@@ -21,7 +21,7 @@
  \file bufr2tac_x05.c
  \brief decodes the descriptors with X = 05 (Position-1)
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \fn char * grad_to_D ( char *D, size_t lmax, double grad )

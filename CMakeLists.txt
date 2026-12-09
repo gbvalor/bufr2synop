@@ -16,7 +16,15 @@ CMAKE_MINIMUM_REQUIRED (VERSION 3.10)
 cmake_policy(SET CMP0048 NEW)
 
 # Establecemos la version 
-project (bufr2synop LANGUAGES C VERSION 0.44.1)
+project (bufr2synop LANGUAGES C VERSION 0.45.0)
+
+# ABI version of libbufrdeco and libbufr2tac: the number in their soname (libbufrdeco.so.N). It does
+# not follow the version of the project. Raise it, here and in configure.ac, when a release breaks
+# the ABI: a public struct (struct bufrdeco, struct metreport and its chunks...) or a macro that sets
+# its size changes, or a public function changes its prototype or is removed. Then the programs built
+# with the old version keep using the old library until they are built again, instead of running with
+# a library that does not match them. Adding functions or fixing code does not change it.
+set(LIB_SOVERSION 1)
 
 #Definitions needed to generate config.h
 SET(PACKAGE_NAME "${PROJECT_NAME}")
@@ -43,6 +51,10 @@ list (APPEND dir_libs "/usr/lib" "/usr/local/lib")
 if (APPLE)
   set(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE)
 endif()
+
+# Default flags of the project. The flags given by the user (cmake -DCMAKE_C_FLAGS=...) go after
+# them, so that they are kept and can override these (e.g. -fsanitize=... in the CI job, or -O0)
+set(USER_C_FLAGS "${CMAKE_C_FLAGS}")
 
 # Check if default compiler is Clang based 
 if (CMAKE_C_COMPILER_ID MATCHES "Clang")
@@ -86,6 +98,8 @@ ELSE()
   MESSAGE(STATUS "${compiler_id_message}")
   set(USING_GCC 1) 
 ENDIF()
+
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${USER_C_FLAGS}")
 
 # Summary of compiler options
 MESSAGE(STATUS "  CMAKE_C_COMPILER:   ${CMAKE_C_COMPILER}")
@@ -175,6 +189,15 @@ add_custom_command(
 # a los subdirectorios
 include(GNUInstallDirs)
 include (CPack)
+
+# Variables of the pkg-config templates src/bufrdeco/bufrdeco.pc.in and src/libraries/bufr2tac.pc.in,
+# with the same names configure gives them
+set(prefix "${CMAKE_INSTALL_PREFIX}")
+set(exec_prefix "\${prefix}")
+set(libdir "${CMAKE_INSTALL_FULL_LIBDIR}")
+set(includedir "${CMAKE_INSTALL_FULL_INCLUDEDIR}")
+set(datarootdir "${CMAKE_INSTALL_FULL_DATAROOTDIR}")
+set(datadir "${CMAKE_INSTALL_FULL_DATADIR}")
 
 add_subdirectory(src)
 add_subdirectory(share)

@@ -21,7 +21,7 @@
  \file bufr2tac_x11.c
  \brief decodes the descriptors with X = 11 (wind)
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \fn int iw_is_knots ( const char *iw )

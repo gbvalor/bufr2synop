@@ -21,7 +21,7 @@
  \file bufr2tac_x04.c
  \brief decodes the descriptors with X = 04 (date and time)
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \fn int time_period_duration ( const struct bufr2tac_subset_state *s )

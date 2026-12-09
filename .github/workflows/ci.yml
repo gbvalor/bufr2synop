@@ -46,6 +46,26 @@ jobs:
       - name: Run regression suite
         run: tests/regression/run.sh
 
+      - name: Check exported symbols
+        run: tests/check_exports.sh build0
+
+      # the ABI version is set in CMakeLists.txt and in configure.ac: check they agree
+      - name: Check the soname
+        if: runner.os == 'Linux'
+        run: |
+          n=$(sed -n 's/^set(LIB_SOVERSION \([0-9]*\)).*/\1/p' CMakeLists.txt)
+          objdump -p build0/src/bufrdeco/.libs/libbufrdeco.so | grep -E "SONAME +libbufrdeco.so.$n\$"
+          objdump -p build0/src/libraries/.libs/libbufr2tac.so | grep -E "SONAME +libbufr2tac.so.$n\$"
+
+      # share/Makefile.am lists the tables one by one while CMake installs them with a glob: check
+      # that the autotools install has every file of share/
+      - name: Check installed tables
+        run: |
+          make -C build0 install DESTDIR="$PWD/inst" >/dev/null
+          tables="$(find "$PWD/inst" -type d -name bufr2synop -path '*/share/*')"
+          # only the tables: the example BUFR files are installed in the same directory
+          diff <(cd share && find . -type f -name '*.csv' | sort) <(cd "$tables" && find . -type f -name '*.csv' | sort)
+
   cmake:
     strategy:
       fail-fast: false
@@ -74,6 +94,40 @@ jobs:
 
       - name: Run unit tests
         run: tests/unit/run.sh
+
+      - name: Run regression suite
+        run: tests/regression/run.sh
+
+      - name: Check exported symbols
+        run: tests/check_exports.sh
+
+  # Builds with AddressSanitizer (with LeakSanitizer) and UndefinedBehaviorSanitizer and runs all the
+  # tests: a buffer overflow, a use after free, a leak or undefined behaviour while decoding the test
+  # files fails the job, even when the TAC output is right. run.sh fails a case on any sanitizer
+  # report on stderr or a non-zero exit status.
+  sanitizers:
+    runs-on: ubuntu-latest
+    env:
+      SAN_FLAGS: -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g
+      UBSAN_OPTIONS: print_stacktrace=1
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y cmake build-essential
+
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_FLAGS="$SAN_FLAGS"
+
+      - name: Build
+        run: cmake --build build -j"$(nproc)"
+
+      # the job is worthless if the flags were lost on the way (CMakeLists.txt used to overwrite them)
+      - name: Check the build is instrumented
+        run: ldd build/src/apps/bufrtotac | grep -q libasan && ldd build/src/apps/bufrtotac | grep -q libubsan
+
+      - name: Run unit tests
+        run: CFLAGS="$SAN_FLAGS" tests/unit/run.sh
 
       - name: Run regression suite
         run: tests/regression/run.sh

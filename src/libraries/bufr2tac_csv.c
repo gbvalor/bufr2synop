@@ -21,7 +21,7 @@
  \file bufr2tac_csv.c
  \brief Output a struct \ref metreport in csv labeled form
 */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \fn static void print_csv_field ( FILE *f, const char *s )

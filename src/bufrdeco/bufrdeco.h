@@ -33,6 +33,22 @@ extern "C" {
 #define _GNU_SOURCE
 #endif
 
+/*!
+  \def BUFRDECO_API
+  \brief Marks a function of the public API of libbufrdeco
+
+  The library is built with -fvisibility=hidden, so only the functions declared with this mark are
+  exported from the shared library; the rest (declared in bufrdeco_internal.h) are not visible to
+  programs. In a program that includes the header the mark is harmless.
+*/
+#ifndef BUFRDECO_API
+#if defined(__GNUC__) && __GNUC__ >= 4
+#define BUFRDECO_API __attribute__((visibility("default")))
+#else
+#define BUFRDECO_API
+#endif
+#endif
+
 // Uncomment following line to get timimgs in debug phase
 // #define DEBUG_TIME
 
@@ -1104,210 +1120,86 @@ struct bufrdeco {
     FILE* err; /*!< Stream used for error output. By default 'stderr' */
 };
 
-extern const char DEFAULT_BUFRTABLES_ECMWF_DIR1[];
-extern const char DEFAULT_BUFRTABLES_ECMWF_DIR2[];
-extern const char DEFAULT_BUFRTABLES_WMO_CSV_DIR1[];
-extern const char DEFAULT_BUFRTABLES_WMO_CSV_DIR2[];
-extern const double pow10pos[8];
-extern const double pow10neg[8];
-extern const int32_t pow10pos_int[10];
-extern const struct bufr_descriptor DESCRIPTOR_ROOT;
-
 /************ Main API functions **************/
-char* bufrdeco_get_version(char* version, size_t dversion, char* build, size_t dbuild, char* builder, size_t dbuilder,
+BUFRDECO_API char* bufrdeco_get_version(char* version, size_t dversion, char* build, size_t dbuild, char* builder, size_t dbuilder,
     int* version_major, int* version_minor, int* version_patch);
-int bufrdeco_parse_tree(struct bufrdeco* b);
-int bufrdeco_init(struct bufrdeco* b);
-int bufrdeco_close(struct bufrdeco* b);
-int bufrdeco_reset(struct bufrdeco* b);
-int bufrdeco_set_tables_dir(struct bufrdeco* b, const char* tables_dir);
-int bufrdeco_set_out_stream(FILE* out, struct bufrdeco* b);
-int bufrdeco_set_err_stream(FILE* err, struct bufrdeco* b);
-int bufrdeco_get_bufr(struct bufrdeco* b, char* filename);
-struct bufrdeco_subset_sequence_data* bufrdeco_get_target_subset_sequence_data(buf_t nset, struct bufrdeco* b);
-int bufrdeco_read_subset_offset_bits(struct bufrdeco* b, char* filename);
-int bufrdeco_write_subset_offset_bits(struct bufrdeco* b, const char* filename);
-int bufrdeco_read_subset_offset_bits_universal(struct bufrdeco* b, const char* filename);
-int bufrdeco_write_subset_offset_bits_be(struct bufrdeco* b, const char* filename);
-
-// Memory funcions
-int bufrdeco_init_expanded_tree(struct bufrdeco_expanded_tree** t);
-int bufrdeco_free_expanded_tree(struct bufrdeco_expanded_tree** t);
-int bufrdeco_init_tables(struct bufr_tables** t);
-int bufrdeco_free_tables(struct bufr_tables** t);
-int bufrdeco_substitute_tables(struct bufr_tables** replaced, struct bufr_tables* source, struct bufrdeco* b);
-int bufrdeco_init_subset_sequence_data(struct bufrdeco_subset_sequence_data* ba);
-int bufrdeco_clean_subset_sequence_data(struct bufrdeco_subset_sequence_data* ba);
-int bufrdeco_free_subset_sequence_data(struct bufrdeco_subset_sequence_data* ba);
-int bufrdeco_increase_data_array(struct bufrdeco_subset_sequence_data* s);
-int bufrdeco_increase_subset_sequence_data_count(struct bufrdeco_subset_sequence_data* d, struct bufrdeco* b);
-int bufrdeco_free_compressed_data_references(struct bufrdeco_compressed_data_references* rf);
-int bufrdeco_init_compressed_data_references(struct bufrdeco_compressed_data_references* rf);
-int bufrdeco_increase_compressed_ref_array(struct bufrdeco_compressed_data_references* r);
-int bufrdeco_increase_data_array(struct bufrdeco_subset_sequence_data* s);
-int bufrdeco_store_tables(struct bufr_tables** t, struct bufr_tables_cache* c, uint8_t ver, uint8_t local_ver, uint8_t centre, uint8_t subcentre);
-int bufrdeco_cache_tables_search(const struct bufr_tables_cache* c, uint8_t ver, uint8_t local_ver, uint8_t centre, uint8_t subcentre);
-int bufrdeco_free_cache_tables(struct bufr_tables_cache* c);
-int bufrdeco_add_event_to_bitacora(struct bufrdeco* b, const struct bufrdeco_decode_subset_event* event);
-int bufrdeco_init_subset_bitacora(struct bufrdeco* b);
-int bufrdeco_increase_decode_subset_bitacora_array(struct bufrdeco_decode_subset_bitacora* dsb);
-int bufrdeco_free_decode_subset_bitacora(struct bufrdeco_decode_subset_bitacora* dsb);
-int bufrdeco_pop_associated_field(struct bufrdeco_associated_field* popped, struct bufrdeco_associated_field_stack* afs);
-int bufrdeco_push_associated_field(const struct bufrdeco_associated_field* pushed, struct bufrdeco_associated_field_stack* afs);
-int bufrdeco_add_associated_field(const struct bufrdeco_associated_field* added, struct bufrdeco_associated_field_array* afa);
+BUFRDECO_API int bufrdeco_parse_tree(struct bufrdeco* b);
+BUFRDECO_API int bufrdeco_init(struct bufrdeco* b);
+BUFRDECO_API int bufrdeco_close(struct bufrdeco* b);
+BUFRDECO_API int bufrdeco_reset(struct bufrdeco* b);
+BUFRDECO_API int bufrdeco_set_tables_dir(struct bufrdeco* b, const char* tables_dir);
+BUFRDECO_API int bufrdeco_set_out_stream(FILE* out, struct bufrdeco* b);
+BUFRDECO_API int bufrdeco_set_err_stream(FILE* err, struct bufrdeco* b);
+BUFRDECO_API struct bufrdeco_subset_sequence_data* bufrdeco_get_target_subset_sequence_data(buf_t nset, struct bufrdeco* b);
+BUFRDECO_API int bufrdeco_read_subset_offset_bits(struct bufrdeco* b, char* filename);
+BUFRDECO_API int bufrdeco_write_subset_offset_bits(struct bufrdeco* b, const char* filename);
+BUFRDECO_API int bufrdeco_read_subset_offset_bits_universal(struct bufrdeco* b, const char* filename);
+BUFRDECO_API int bufrdeco_write_subset_offset_bits_be(struct bufrdeco* b, const char* filename);
 
 // Read bufr functions
-int bufrdeco_read_bufr(struct bufrdeco* b, char* filename);
-int bufrdeco_extract_bufr(struct bufrdeco* b, char* filename, const char* bufr_xout);
-int bufrdeco_read_buffer(struct bufrdeco* b, uint8_t* bufrx, buf_t size);
-int bufrdeco_fast_read_sec_0_1_3(struct bufr_sec0* s0, struct bufr_sec1* s1, struct bufr_sec3 *s3, char* filename, char* error, size_t error_size);
-int bufrdeco_get_sec_0_1_3_from_buffer(struct bufr_sec0* s0, struct bufr_sec1* s1, struct bufr_sec3 *s3, const uint8_t* buff, size_t size, char* error, size_t error_size);
+BUFRDECO_API int bufrdeco_read_bufr(struct bufrdeco* b, char* filename);
+BUFRDECO_API int bufrdeco_extract_bufr(struct bufrdeco* b, char* filename, const char* bufr_xout);
+BUFRDECO_API int bufrdeco_read_buffer(struct bufrdeco* b, uint8_t* bufrx, buf_t size);
+BUFRDECO_API int bufrdeco_fast_read_sec_0_1_3(struct bufr_sec0* s0, struct bufr_sec1* s1, struct bufr_sec3 *s3, char* filename, char* error, size_t error_size);
+BUFRDECO_API int bufrdeco_get_sec_0_1_3_from_buffer(struct bufr_sec0* s0, struct bufr_sec1* s1, struct bufr_sec3 *s3, const uint8_t* buff, size_t size, char* error, size_t error_size);
 
 
 // Read bufr WMO csv table files
-int get_wmo_tablenames(struct bufrdeco* b);
-int bufr_read_tableB(struct bufrdeco* b);
-int bufr_read_tableC(struct bufrdeco* b);
-int bufr_read_tableD(struct bufrdeco* b);
-int bufr_read_tables(struct bufrdeco* b);
-char* csv_quoted_string(char* out, char* in);
-int parse_csv_line(int* nt, char* tk[], char* lin);
+BUFRDECO_API char* csv_quoted_string(char* out, char* in);
+BUFRDECO_API int parse_csv_line(int* nt, char* tk[], char* lin);
 
 // Print and output functions
-int print_bufrdeco_compressed_ref(const struct bufrdeco_compressed_ref* r, buf_t index);
-int fprint_bufrdeco_compressed_ref(FILE* f, const struct bufrdeco_compressed_ref* r, buf_t index);
-int print_bufrdeco_compressed_data_references(struct bufrdeco_compressed_data_references* r);
-int fprint_bufrdeco_compressed_data_references(FILE* f, struct bufrdeco_compressed_data_references* r);
-int print_sec0_info(struct bufrdeco* b);
-int print_sec1_info(struct bufrdeco* b);
-int print_sec3_info(struct bufrdeco* b);
-int print_sec4_info(struct bufrdeco* b);
-int sprint_sec0_info(char* target, size_t lmax, struct bufrdeco* b);
-int sprint_sec1_info(char* target, size_t lmax, struct bufrdeco* b);
-int sprint_sec3_info(char* target, size_t lmax, struct bufrdeco* b);
-int sprint_sec4_info(char* target, size_t lmax, struct bufrdeco* b);
-int sprint_sec0_info_html(char* target, size_t lmax, const struct bufrdeco* b);
-int sprint_sec1_info_html(char* target, size_t lmax, const struct bufrdeco* b);
-int sprint_sec3_info_html(char* target, size_t lmax, const struct bufrdeco* b);
-int sprint_sec4_info_html(char* target, size_t lmax, const struct bufrdeco* b);
-int bufrdeco_print_tree(struct bufrdeco* b);
-int bufrdeco_fprint_tree(FILE* f, struct bufrdeco* b);
-int bufrdeco_print_atom_data_stdout(struct bufr_atom_data* a);
-int bufrdeco_print_atom_data_file(FILE* f, struct bufr_atom_data* a);
-int bufrdeco_print_subset_sequence_data(struct bufrdeco_subset_sequence_data* s);
-int bufrdeco_print_subset_sequence_data_html(struct bufrdeco_subset_sequence_data* s);
-int bufrdeco_print_subset_sequence_data_tagged_html(struct bufrdeco_subset_sequence_data* s, const char* id);
-int bufrdeco_fprint_subset_sequence_data_html(FILE* f, struct bufrdeco_subset_sequence_data* s);
-int bufrdeco_fprint_subset_sequence_data_tagged_html(FILE* f, struct bufrdeco_subset_sequence_data* s, const char* id);
-int bufrdeco_fprint_subset_sequence_data(FILE* f, struct bufrdeco_subset_sequence_data* s);
-char* bufrdeco_print_atom_data(char* target, size_t lmax, struct bufr_atom_data* a);
-char* bufrdeco_print_atom_data_html(char* target, size_t lmax, struct bufr_atom_data* a, uint32_t ss);
-char* get_formatted_value_from_escale(char* fmt, size_t dim, int32_t escale, double val);
-char* get_formatted_value_from_escale2(char* fmt, size_t dim, int32_t escale, double val);
-int bufrdeco_print_event(const struct bufrdeco_decode_subset_event* e, const struct bufrdeco* b);
-
-// To parse. General
-int bufrdeco_parse_tree_recursive(struct bufrdeco* b, struct bufr_sequence* father, buf_t father_idesc, const char* key);
-int bufrdeco_decode_data_subset(struct bufrdeco* b);
-int bufrdeco_decode_subset_data_recursive(struct bufrdeco_subset_sequence_data* d, struct bufr_sequence* l, struct bufrdeco* b);
-int bufrdeco_decode_replicated_subsequence(struct bufrdeco_subset_sequence_data* d, struct bufr_replicator* r, struct bufrdeco* b);
-int bufrdeco_parse_f2_descriptor(struct bufrdeco_subset_sequence_data* s, const struct bufr_descriptor* d, struct bufrdeco* b);
-
-// To parse compressed bufr
-int bufrdeco_parse_compressed(struct bufrdeco_compressed_data_references* r, struct bufrdeco* b);
-int bufrdeco_parse_compressed_recursive(struct bufrdeco_compressed_data_references* r, struct bufr_sequence* l, struct bufrdeco* b);
-int bufr_decode_subset_data_compressed(struct bufrdeco_subset_sequence_data* s, struct bufrdeco_compressed_data_references* r,
-    struct bufrdeco* b);
-int bufrdeco_decode_replicated_subsequence_compressed(struct bufrdeco_compressed_data_references* r, struct bufr_replicator* rep,
-    struct bufrdeco* b);
-int bufrdeco_parse_f2_compressed(struct bufrdeco_compressed_data_references* r, struct bufr_descriptor* d, struct bufrdeco* b);
-int bufrdeco_tableB_compressed(struct bufrdeco_compressed_ref* r, struct bufrdeco* b, struct bufr_descriptor* d, int mode);
-int bufrdeco_get_atom_data_from_compressed_data_ref(struct bufr_atom_data* a, struct bufrdeco_compressed_ref* r,
-    buf_t subset, struct bufrdeco* b);
-int bufrdeco_increase_compressed_data_references_count(struct bufrdeco_compressed_data_references* r, struct bufrdeco* b);
+BUFRDECO_API int print_bufrdeco_compressed_data_references(struct bufrdeco_compressed_data_references* r);
+BUFRDECO_API int fprint_bufrdeco_compressed_data_references(FILE* f, struct bufrdeco_compressed_data_references* r);
+BUFRDECO_API int print_sec0_info(struct bufrdeco* b);
+BUFRDECO_API int print_sec1_info(struct bufrdeco* b);
+BUFRDECO_API int print_sec3_info(struct bufrdeco* b);
+BUFRDECO_API int print_sec4_info(struct bufrdeco* b);
+BUFRDECO_API int sprint_sec0_info(char* target, size_t lmax, struct bufrdeco* b);
+BUFRDECO_API int sprint_sec1_info(char* target, size_t lmax, struct bufrdeco* b);
+BUFRDECO_API int sprint_sec3_info(char* target, size_t lmax, struct bufrdeco* b);
+BUFRDECO_API int sprint_sec4_info(char* target, size_t lmax, struct bufrdeco* b);
+BUFRDECO_API int sprint_sec0_info_html(char* target, size_t lmax, const struct bufrdeco* b);
+BUFRDECO_API int sprint_sec1_info_html(char* target, size_t lmax, const struct bufrdeco* b);
+BUFRDECO_API int sprint_sec3_info_html(char* target, size_t lmax, const struct bufrdeco* b);
+BUFRDECO_API int sprint_sec4_info_html(char* target, size_t lmax, const struct bufrdeco* b);
+BUFRDECO_API int bufrdeco_print_tree(struct bufrdeco* b);
+BUFRDECO_API int bufrdeco_fprint_tree(FILE* f, struct bufrdeco* b);
+BUFRDECO_API int bufrdeco_print_subset_sequence_data(struct bufrdeco_subset_sequence_data* s);
+BUFRDECO_API int bufrdeco_print_subset_sequence_data_html(struct bufrdeco_subset_sequence_data* s);
+BUFRDECO_API int bufrdeco_print_subset_sequence_data_tagged_html(struct bufrdeco_subset_sequence_data* s, const char* id);
+BUFRDECO_API int bufrdeco_fprint_subset_sequence_data_html(FILE* f, struct bufrdeco_subset_sequence_data* s);
+BUFRDECO_API int bufrdeco_fprint_subset_sequence_data_tagged_html(FILE* f, struct bufrdeco_subset_sequence_data* s, const char* id);
+BUFRDECO_API int bufrdeco_fprint_subset_sequence_data(FILE* f, struct bufrdeco_subset_sequence_data* s);
 
 // To get parsed data
-struct bufrdeco_subset_sequence_data* bufrdeco_get_subset_sequence_data(struct bufrdeco* b);
+BUFRDECO_API struct bufrdeco_subset_sequence_data* bufrdeco_get_subset_sequence_data(struct bufrdeco* b);
 
 // To parse and print data and tree in json format
-buf_t bufrdeco_print_json_sec0(FILE* out, const struct bufrdeco* b);
-buf_t bufrdeco_print_json_sec1(FILE* out, const struct bufrdeco* b);
-buf_t bufrdeco_print_json_sec2(FILE* out, const struct bufrdeco* b);
-buf_t bufrdeco_print_json_sec3(FILE* out, const struct bufrdeco* b);
-buf_t bufrdeco_print_json_tree(struct bufrdeco* b);
-buf_t bufrdeco_print_json_tree_recursive(FILE* out, struct bufrdeco* b, struct bufr_sequence* seq);
-buf_t bufrdeco_print_json_subset_data_prologue(FILE* out, const struct bufrdeco* b);
-buf_t bufrdeco_print_json_subset_data_epilogue(FILE* out);
-buf_t bufrdeco_print_json_object_atom_data(FILE* out, struct bufr_atom_data* a, buf_t index_data, const struct bufrdeco* b, const char* aux);
-buf_t bufrdeco_print_json_object_operator_descriptor(FILE* out, const struct bufr_descriptor* d, const char* aux);
-buf_t bufrdeco_print_json_object_replicator_descriptor(FILE* out, const struct bufr_descriptor* d, const char* aux);
-buf_t bufrdeco_print_json_object_event_data(FILE* out, struct bufr_atom_data* a, const struct bufrdeco_decode_subset_event* event, struct bufrdeco* b, const char* add);
-buf_t bufrdeco_print_json_sequence_descriptor_header(FILE* out, const struct bufr_sequence* seq);
-buf_t bufrdeco_print_json_sequence_descriptor_final(FILE* out);
-buf_t bufrdeco_print_json_separator(FILE* out);
-buf_t bufrdeco_print_json_scape_string_cvals(FILE* out, const char* source);
-buf_t bufrdeco_print_json_subset_data_epilogue(FILE* out);
-buf_t bufrdeco_print_json_subset_data(struct bufrdeco* b);
-
-// Functions to get bits of data
-uint32_t two_bytes_to_uint32(const uint8_t* source);
-uint32_t three_bytes_to_uint32(const uint8_t* source);
-uint32_t get_bits_as_uint32_t(uint32_t* target, uint8_t* has_data, uint8_t* source, buf_t* bit0_offset,
-    buf_t bit_length);
-uint32_t get_bits_as_char_array(char* target, uint8_t* has_data, uint8_t* source, buf_t* bit0_offset,
-    buf_t bit_length);
-
-// Utilities for tables
-char* bufrdeco_explained_table_val(char* expl, size_t dim, struct bufr_tableC* tc, uint32_t* index,
-    const struct bufr_descriptor* d, uint32_t ival);
-char* bufrdeco_explained_flag_val(char* expl, size_t dim, struct bufr_tableC* tc, const struct bufr_descriptor* d,
-    uint64_t ival, uint8_t nbits);
-char* bufrdeco_explained_table_csv_val(char* expl, size_t dim, struct bufr_tableC* tc, uint32_t* index,
-    struct bufr_descriptor* d, uint32_t ival);
-char* bufrdeco_explained_flag_csv_val(char* expl, size_t dim, struct bufr_tableC* tc, struct bufr_descriptor* d,
-    uint64_t ival, uint8_t nbits);
-int bufrdeco_tableD_get_descriptors_array(struct bufr_sequence* s, struct bufrdeco* b,
-    const char* key);
-int bufrdeco_tableB_val(struct bufr_atom_data* a, struct bufrdeco* b, const struct bufr_descriptor* d, buf_t mode);
-int bufr_find_tableB_index(buf_t* index, struct bufr_tableB* tb, const char* key);
-void bufr_restore_original_tableB_references(struct bufr_tableB* tb);
-int get_table_b_reference_from_uint32_t(int32_t* target, uint8_t bits, uint32_t source);
-int bufrdeco_tableD_get_descriptors_array(struct bufr_sequence* s, struct bufrdeco* b, const char* key);
-int bufr_find_tableC_csv_index(buf_t* index, struct bufr_tableC* tc, const char* key, uint32_t code);
-char* bufrdeco_get_f2_descriptor_explanation(char* e, size_t dim, const struct bufr_descriptor* d);
-
-// utilities for bitmaps
-int bufrdeco_allocate_bitmap(struct bufrdeco* b);
-int bufrdeco_clean_bitmaps(struct bufrdeco* b);
-int bufrdeco_free_bitmap_array(struct bufrdeco_bitmap_array* a);
-int bufrdeco_add_to_bitmap(struct bufrdeco_bitmap* bm, buf_t index_to, buf_t index_by);
-int bufrdeco_get_bitmaped_info(struct bufrdeco_bitmap_related_vars* brv, uint32_t target, struct bufrdeco* b);
+BUFRDECO_API buf_t bufrdeco_print_json_tree(struct bufrdeco* b);
+BUFRDECO_API buf_t bufrdeco_print_json_subset_data(struct bufrdeco* b);
 
 // utilities for descriptors
-int two_bytes_to_descriptor(struct bufr_descriptor* d, const uint8_t* source);
-int uint32_t_to_descriptor(struct bufr_descriptor* d, uint32_t id);
-int is_a_delayed_descriptor(const struct bufr_descriptor* d);
-int is_a_local_descriptor(const struct bufr_descriptor* d);
-int is_a_short_delayed_descriptor(const struct bufr_descriptor* d);
+BUFRDECO_API int uint32_t_to_descriptor(struct bufr_descriptor* d, uint32_t id);
 
 // Utilities for strings
-char* bufr_adjust_string(char* s);
-char* bufr_charray_to_string(char* s, const char* buf, size_t size);
-char* strcat_safe(char* dst, const char* src, size_t n);
+BUFRDECO_API char* bufr_adjust_string(char* s);
+BUFRDECO_API char* bufr_charray_to_string(char* s, const char* buf, size_t size);
+BUFRDECO_API char* strcat_safe(char* dst, const char* src, size_t n);
 
 // I/O of bit offset for subsets
-int bufr_read_subset_offset_bits(FILE* f, struct bufrdeco_subset_bit_offsets* off);
-int bufr_write_subset_offset_bits(FILE* f, const struct bufrdeco_subset_bit_offsets* off);
-int bufr_read_subset_offset_bits_universal(FILE* f, struct bufrdeco_subset_bit_offsets* off);
-int bufr_write_subset_offset_bits_be(FILE* f, const struct bufrdeco_subset_bit_offsets* off);
-size_t bufr_subset_offset_bits_binary_size(const struct bufrdeco_subset_bit_offsets* off);
-int bufr_write_subset_offset_bits_to_buffer(uint8_t* buffer, size_t buffer_size, size_t* used_size,
+BUFRDECO_API int bufr_read_subset_offset_bits(FILE* f, struct bufrdeco_subset_bit_offsets* off);
+BUFRDECO_API int bufr_write_subset_offset_bits(FILE* f, const struct bufrdeco_subset_bit_offsets* off);
+BUFRDECO_API int bufr_read_subset_offset_bits_universal(FILE* f, struct bufrdeco_subset_bit_offsets* off);
+BUFRDECO_API int bufr_write_subset_offset_bits_be(FILE* f, const struct bufrdeco_subset_bit_offsets* off);
+BUFRDECO_API size_t bufr_subset_offset_bits_binary_size(const struct bufrdeco_subset_bit_offsets* off);
+BUFRDECO_API int bufr_write_subset_offset_bits_to_buffer(uint8_t* buffer, size_t buffer_size, size_t* used_size,
     const struct bufrdeco_subset_bit_offsets* off);
-int bufr_read_subset_offset_bits_from_buffer(const uint8_t* buffer, size_t buffer_size,
+BUFRDECO_API int bufr_read_subset_offset_bits_from_buffer(const uint8_t* buffer, size_t buffer_size,
     struct bufrdeco_subset_bit_offsets* off);
-int bufr_write_subset_offset_bits_be_to_buffer(uint8_t* buffer, size_t buffer_size, size_t* used_size,
+BUFRDECO_API int bufr_write_subset_offset_bits_be_to_buffer(uint8_t* buffer, size_t buffer_size, size_t* used_size,
     const struct bufrdeco_subset_bit_offsets* off);
-int bufr_read_subset_offset_bits_universal_from_buffer(const uint8_t* buffer, size_t buffer_size,
+BUFRDECO_API int bufr_read_subset_offset_bits_universal_from_buffer(const uint8_t* buffer, size_t buffer_size,
     struct bufrdeco_subset_bit_offsets* off);
 
 #ifdef __cplusplus

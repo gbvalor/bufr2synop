@@ -21,7 +21,7 @@
  \file bufrdeco_print.c
  \brief file with the code to print data or any output from library decobufr
  */
-#include "bufrdeco.h"
+#include "bufrdeco_internal.h"
 
 /*!
   \fn int sprint_sec0_info( char *target, size_t lmax, struct bufrdeco *b )

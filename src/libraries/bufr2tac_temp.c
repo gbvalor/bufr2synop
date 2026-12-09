@@ -21,7 +21,7 @@
  \file bufr2tac_temp.c
  \brief file with the code to parse a sequence as a FM-35 TEMP, FM-36 TEMP SHIP, FM-37 TEMP DROP, FM-38 TEMP MOBIL
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \fn char *guess_WMO_region_temp(struct synop_chunks *syn)

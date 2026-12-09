@@ -21,7 +21,7 @@
  \file bufrdeco_wmo.c
  \brief This file has the code to read bufr files from WMO csv files
 */
-#include "bufrdeco.h"
+#include "bufrdeco_internal.h"
 
 /*!
    And these are the default directories when using WMO csv table files

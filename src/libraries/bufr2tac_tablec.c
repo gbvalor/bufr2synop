@@ -21,7 +21,7 @@
  \file bufr2tac_tablec.c
  \brief file with the code to read table C data (code and flag tables)
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \fn char * get_ecmwf_tablename(char *target, char type, const char *bufrtables_dir, const int ksec1[40])
