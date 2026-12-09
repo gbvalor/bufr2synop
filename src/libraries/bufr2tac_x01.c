@@ -21,7 +21,7 @@
  \file bufr2tac_x01.c
  \brief decodes the descriptors with X = 01 (station index, name and country)
 */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 #include <ctype.h>
 
 /*!

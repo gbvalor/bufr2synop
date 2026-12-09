@@ -21,7 +21,7 @@
  \file bufr2tac_x14.c
  \brief decodes the descriptors with X = 14 (Radiation)
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \fn int check_kj_m2(double val)

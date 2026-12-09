@@ -158,6 +158,10 @@ and the directory of the installed BUFR tables, with the final '/' that `bufrtot
 With a prefix other than */usr* or */usr/local*, add *PREFIX/lib/pkgconfig* to `PKG_CONFIG_PATH`. In
 CMake, `pkg_check_modules(BUFR2TAC REQUIRED bufr2tac)` from `FindPkgConfig` gives the same flags.
 
+The API is what the installed headers declare: *bufrdeco.h* (decode a BUFR, get the data of each
+subset, print it) and *bufr2tac.h* (get the TAC of a subset decoded by bufrdeco with
+`bufr2tac_parse_subset()`, and print it with `print_plain()`, `print_json()`, `print_csv()`...).
+
 ## EXAMPLES OF USE ##
 
 In a working dir we want to get a **BUFR** archive from **NOAA GTS gateway** and see the reports we can extract

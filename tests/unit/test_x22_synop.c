@@ -1,7 +1,7 @@
 /*
  * Unit tests for the SHIP/SYNOP oceanographic descriptors (bufr2tac_x22.c).
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 #include "unit.h"
 
 static struct synop_chunks syn;

@@ -16,6 +16,8 @@ METASOURCES = AUTO
 AM_CPPFLAGS= $(all_includes)
 
 include_HEADERS = bufrdeco.h
+# not installed: declarations shared only by the sources of the library
+noinst_HEADERS = bufrdeco_internal.h
 
 lib_LTLIBRARIES = libbufrdeco.la
 

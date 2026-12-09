@@ -21,7 +21,7 @@
  \file bufr2tac_sqparse.c
  \brief file with the code to parse a sequence of descriptors for a subset
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \fn int find_descriptor(const int *haystack, size_t nlst, int needle)

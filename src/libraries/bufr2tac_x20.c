@@ -21,7 +21,7 @@
  \file bufr2tac_x20.c
  \brief decodes the descriptors with X = 20 (Observed phenomena)
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \fn char * percent_to_okta ( char *target, size_t lmax, double perc )

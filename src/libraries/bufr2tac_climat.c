@@ -21,7 +21,7 @@
  \file bufr2tac_climat.c
  \brief file with the code to parse a sequence as a FM-71 XII CLIMAT and FM-72 XII CLIMAT SHIP
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 
 

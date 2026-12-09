@@ -26,7 +26,7 @@
 # define CONFIG_H
 #endif
 
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 int BUFR2TAC_DEBUG_LEVEL = 0; /*!< Set debug level. 0 -> no debug. 1 -> debug. 2 -> verbose debug */
 int BUFR2TAC_STRICT_MODE = 0; /*!< Set strict/permissive mode. 1 -> strict mode. 0 -> permissive mode */

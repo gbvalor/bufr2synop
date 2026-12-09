@@ -21,7 +21,7 @@
  \file bufrdeco_read.c
  \brief This file has the code to read bufr files
 */
-#include "bufrdeco.h"
+#include "bufrdeco_internal.h"
 
 /*!
   \fn int bufrdeco_read_bufr ( struct bufrdeco *b,  char *filename )

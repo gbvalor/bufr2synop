@@ -21,7 +21,7 @@
  \file bufrdeco_offsets.c
  \brief This file has the code for binary serialization of subset bit offsets
 */
-#include "bufrdeco.h"
+#include "bufrdeco_internal.h"
 #include <sys/stat.h>
 
 /*!

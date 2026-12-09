@@ -21,7 +21,7 @@
  \file bufrdeco_tableB.c
  \brief file with the code to read table B data (code and flag tables)
  */
-#include "bufrdeco.h"
+#include "bufrdeco_internal.h"
 
 #define BUFR_TABLEB_CHANGED_BITS (1)
 #define BUFR_TABLEB_CHANGED_SCALE (2)

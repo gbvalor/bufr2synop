@@ -21,7 +21,7 @@
  \file bufr2tac_x33.c
  \brief decodes the descriptors with X = 33 (Quality data)
 */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \fn int buoy_parse_x33 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )

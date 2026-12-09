@@ -1,7 +1,7 @@
 /*
  * Unit tests for the TEMP functions (bufr2tac_temp.c, bufr2tac_print_temp.c).
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 #include "unit.h"
 
 static struct temp_chunks t;

@@ -21,7 +21,7 @@
  \file bufrdeco_memory.c
  \brief This file has the memory stufs for library bufrdeco
 */
-#include "bufrdeco.h"
+#include "bufrdeco_internal.h"
 
 /*!
   \fn int bufrdeco_init_tables ( struct bufr_tables **t )

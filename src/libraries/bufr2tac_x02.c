@@ -21,7 +21,7 @@
  \file bufr2tac_x02.c
  \brief decodes the descriptors with X = 02 (intrumentation and station type)
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \fn char * wind_instrument_to_iw ( char *iw, size_t lmax, int flags )

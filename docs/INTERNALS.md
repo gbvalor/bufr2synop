@@ -220,6 +220,12 @@ the usual column widths. A program reading the struct must check the bit, not co
 - The two build systems list the sources separately (`CMakeLists.txt` and `Makefile.am`): a new
   `.c` file must go into both. The same with the tables: CMake installs `share/` with a glob, but
   `share/Makefile.am` lists every file, so a new table must be added there (the CI job checks it).
+- Each library has two headers. `bufrdeco.h` and `bufr2tac.h` (with the `met*.h` of the report
+  types) are the public API, installed, and declare only what programs use. `bufrdeco_internal.h`
+  and `bufr2tac_internal.h` add the functions and globals that the sources of the library share;
+  they are not installed. The sources of a library and the unit tests include the internal header;
+  the apps only the public one. A new function that programs must call goes to the public header,
+  any other to the internal one.
 - The pkg-config files come from `src/bufrdeco/bufrdeco.pc.in` and `src/libraries/bufr2tac.pc.in`,
   filled by `configure` or by CMake with the same variable names (set in the top `CMakeLists.txt`).
 - macOS ships bash 3.2: the test scripts avoid newer bash features.

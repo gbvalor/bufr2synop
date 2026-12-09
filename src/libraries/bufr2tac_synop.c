@@ -21,7 +21,7 @@
  \file bufr2tac_synop.c
  \brief file with the code to parse a sequence as a SYNOP FM-12, FM-13 and FM-14
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \fn int synop_YYYYMMDDHHmm_to_YYGG(struct synop_chunks *syn)

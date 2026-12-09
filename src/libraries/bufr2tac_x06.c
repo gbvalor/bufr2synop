@@ -21,7 +21,7 @@
  \file bufr2tac_x06.c
  \brief decodes the descriptors with X = 06 (Horizontal Position-2)
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 
 /*!

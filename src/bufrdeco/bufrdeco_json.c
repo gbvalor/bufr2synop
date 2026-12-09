@@ -21,7 +21,7 @@
  \file bufrdeco_json.c
  \brief This file has the code which functions to print BUFR data in json format
 */
-#include "bufrdeco.h"
+#include "bufrdeco_internal.h"
 
 /*!
  * \fn buf_t bufrdeco_print_json_scape_string_cvals ( FILE *out, char *source )

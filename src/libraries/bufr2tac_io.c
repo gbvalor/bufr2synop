@@ -22,7 +22,7 @@
  \brief file with the i/o code for binary bufr2tac
  */
 
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \fn int read_bufr(unsigned char *bufr, const char *filename, int *length)

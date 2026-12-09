@@ -1,7 +1,7 @@
 /*
  * Unit tests for the location descriptors (bufr2tac_x07.c).
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 #include "unit.h"
 
 /*

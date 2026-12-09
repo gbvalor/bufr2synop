@@ -21,7 +21,7 @@
  \file bufrdeco_utils.c
  \brief This file has the code of useful routines for library bufrdeco
 */
-#include "bufrdeco.h"
+#include "bufrdeco_internal.h"
 
 uint8_t bitf[8] = {0x80,0x40,0x20,0x10,0x08,0x04,0x02,0x01}; /*!< Mask a single bit of a byte */
 uint8_t biti[8] = {0xFF,0x7f,0x3f,0x1F,0x0F,0x07,0x03,0x01}; /*!< Mask remaining bits in a byte (less significant) */

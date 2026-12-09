@@ -1,7 +1,7 @@
 /*
  * Unit tests for the SYNOP consistency functions (bufr2tac_synop.c).
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 #include "unit.h"
 
 static struct synop_chunks syn;

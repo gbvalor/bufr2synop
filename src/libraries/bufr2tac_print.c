@@ -21,7 +21,7 @@
  \file bufr2tac_print.c
  \brief file with the code to print the results
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \fn  int print_plain ( FILE *f, struct metreport *m )

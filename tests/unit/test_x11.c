@@ -1,7 +1,7 @@
 /*
  * Unit tests for the wind descriptors and code tables (bufr2tac_x11.c).
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 #include "unit.h"
 
 static struct synop_chunks syn;

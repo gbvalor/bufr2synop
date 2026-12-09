@@ -21,7 +21,7 @@
  \file bufrdeco_tree.c
  \brief This file has the code which parse sequences in a bufr
 */
-#include "bufrdeco.h"
+#include "bufrdeco_internal.h"
 
 /*!
   \fn int get_unexpanded_descriptor_array_from_sec3 ( struct bufr_sequence *s, struct bufrdeco *b )

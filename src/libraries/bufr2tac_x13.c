@@ -21,7 +21,7 @@
  \file bufr2tac_x13.c
  \brief decodes the descriptors with X = 13 . Precipitation and hidrology
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \fn int precipitation_is_valid ( double r )

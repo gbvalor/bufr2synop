@@ -21,7 +21,7 @@
  \file bufr2tac_x22.c
  \brief decodes the descriptors with X = 22 (oceanographic data)
 */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \fn char * m_to_HwHw ( char *target, size_t lmax, double h )

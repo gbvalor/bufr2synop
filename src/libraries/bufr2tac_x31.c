@@ -21,7 +21,7 @@
  \file bufr2tac_x31.c
  \brief decodes the descriptors with X = 31 (Control)
 */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 
 /*!

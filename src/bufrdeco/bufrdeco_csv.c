@@ -21,7 +21,7 @@
  \file bufrdeco_csv.c
  \brief This file has the code of useful routines for read or write csv formatted lines
 */
-#include "bufrdeco.h"
+#include "bufrdeco_internal.h"
 
 #define CSV_WAIT_ITEM 1
 #define CSV_FINISHED_ITEM 2

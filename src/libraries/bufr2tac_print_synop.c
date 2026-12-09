@@ -21,7 +21,7 @@
  \file bufr2tac_print.c
  \brief file with the code to print the results
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \fn size_t print_synop_sec0 (char **sec0, size_t lmax, const struct synop_chunks *syn)

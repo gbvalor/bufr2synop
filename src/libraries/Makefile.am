@@ -16,6 +16,8 @@ METASOURCES = AUTO
 AM_CPPFLAGS= $(all_includes)  -I$(top_srcdir)/src/bufrdeco
 
 include_HEADERS = bufr2tac.h metbuoy.h metsynop.h mettemp.h metclimat.h metcommon.h
+# not installed: declarations shared only by the sources of the library
+noinst_HEADERS = bufr2tac_internal.h
 
 lib_LTLIBRARIES = libbufr2tac.la
 

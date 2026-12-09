@@ -21,7 +21,7 @@
  \file bufrdeco_data.c
  \brief This file has the code which extract data from a bufr
 */
-#include "bufrdeco.h"
+#include "bufrdeco_internal.h"
 
 
 /*!

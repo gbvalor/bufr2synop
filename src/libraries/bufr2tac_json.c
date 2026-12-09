@@ -21,7 +21,7 @@
  \file bufr2tac_json.c
  \brief Output a struct \ref metreport in json form
 */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \fn static void print_json_string ( FILE *f, const char *s )

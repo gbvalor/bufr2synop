@@ -1,7 +1,7 @@
 /*
  * Unit tests for the cloud, visibility and weather descriptors (bufr2tac_x20.c).
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 #include "unit.h"
 
 /*

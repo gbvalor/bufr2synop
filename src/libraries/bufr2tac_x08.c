@@ -24,7 +24,7 @@
   As there is no significance information in synop we use this descriptors as
   off/on interruptor.
 */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \fn int syn_parse_x08 ( const struct synop_chunks *syn, struct bufr2tac_subset_state *s )

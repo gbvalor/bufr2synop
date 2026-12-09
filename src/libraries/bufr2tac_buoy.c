@@ -21,7 +21,7 @@
  \file bufr2tac_buoy.c
  \brief file with the code to parse buoy FM-18 sequences
  */
-#include "bufr2tac.h"
+#include "bufr2tac_internal.h"
 
 /*!
   \fn int buoy_YYYYMMDDHHmm_to_JMMYYGGgg(struct buoy_chunks *b)
