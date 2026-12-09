@@ -266,12 +266,12 @@ int parse_subset_as_synop(struct metreport* m, struct bufr2tac_subset_state* s, 
         return 1;
     }
 
-    // Date and time descriptors are mandatory
+    // Date and hour are mandatory. The minute is not: YYGG needs only the hour, and a missing minute
+    // is taken as 00 in the final adjust below
     if (((s->mask & SUBSET_MASK_HAVE_YEAR) == 0) || 
         ((s->mask & SUBSET_MASK_HAVE_MONTH) == 0) || 
         ((s->mask & SUBSET_MASK_HAVE_DAY) == 0) || 
-        ((s->mask & SUBSET_MASK_HAVE_HOUR) == 0) || 
-        ((s->mask & SUBSET_MASK_HAVE_MINUTE) == 0)) {
+        ((s->mask & SUBSET_MASK_HAVE_HOUR) == 0)) {
         snprintf(err, ERR_SIZE, "bufr2tac: %s(): lack of mandatory date/time descriptor in sequence", __func__);
         return 1;
     }

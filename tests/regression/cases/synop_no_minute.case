@@ -1,0 +1,5 @@
+# SYNOP (61052) whose BUFR gives the minute of observation as missing: YYGG needs only the hour, so
+# the minute is taken as 00.
+INPUT=20261204011412_ISNH45_DRRN_040100.bufr
+ARGS=""
+GOLDEN=synop_no_minute.tac
