@@ -111,7 +111,8 @@ int syn_parse_x01(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
         if (strlen(s->a->cval) < 16) {
             strcpy(aux, s->a->cval);
             adjust_string(aux);
-            if (aux[0] == '\xff')
+            // missing (all bits set) or blank: some centres (e.g. WIIX) send the call sign as spaces
+            if (aux[0] == '\xff' || aux[0] == '\0')
                 break;
             if (strlen(aux) < 10) {
                 strcpy(syn->s0.D_D, aux);
@@ -127,7 +128,8 @@ int syn_parse_x01(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
         if (strlen(s->a->cval) < 16) {
             strcpy(aux, s->a->cval);
             adjust_string(aux);
-            if (aux[0] == '\xff')
+            // missing (all bits set) or blank: some centres (e.g. WIIX) send the call sign as spaces
+            if (aux[0] == '\xff' || aux[0] == '\0')
                 break;
             if (strlen(aux) < 10) {
                 strcpy(syn->s0.D_D, aux);
