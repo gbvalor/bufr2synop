@@ -54,8 +54,28 @@ static void test_section_in_small_buffer(void)
   CHECK(b[10] == 'X', "nothing written beyond lmax");
 }
 
+/*
+ * Station names from BUFR are copied as valid UTF-8: UTF-8 kept, a character cut at the end
+ * removed, other bytes taken as ISO 8859-1 (C1 controls as '?'), controls as blanks, and only
+ * whole characters when there is no room.
+ */
+static void test_string_to_utf8(void)
+{
+  char out[80];
+
+  CHECK_STR(string_to_utf8(out, sizeof(out), "MONA"), "MONA", "ascii");
+  CHECK_STR(string_to_utf8(out, sizeof(out), "Kolgrafarfjar\xc3\xb0" "arbr\xc3"),
+            "Kolgrafarfjar\xc3\xb0" "arbr", "UTF-8 character cut at the end");
+  CHECK_STR(string_to_utf8(out, sizeof(out), "\xd1" "A\xd1" "A"), "\xc3\x91" "A\xc3\x91" "A", "ISO 8859-1");
+  CHECK_STR(string_to_utf8(out, sizeof(out), "A\x92" "B"), "A?B", "C1 control");
+  CHECK_STR(string_to_utf8(out, sizeof(out), "A\tB"), "A B", "control character");
+  CHECK_STR(string_to_utf8(out, 4, "\xc3\xb1\xc3\xb1"), "\xc3\xb1", "no room, whole characters");
+  CHECK_STR(string_to_utf8(out, sizeof(out), "\xe2\x82\xac"), "\xe2\x82\xac", "3 bytes");
+}
+
 int main(void)
 {
+  test_string_to_utf8();
   test_snprintf_append();
   test_section_in_small_buffer();
   return unit_result();

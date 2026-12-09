@@ -564,6 +564,16 @@ char* charray_to_string(char* s, const unsigned char* buf, size_t size);
 char* adjust_string(char* s);
 
 /*!
+  \fn char * string_to_utf8(char *target, size_t dim, const char *source)
+  \brief Copies a string from a BUFR CCITT IA5 element as valid UTF-8
+  \param [out] target Pointer to the result
+  \param [in] dim Size of target, terminating zero included
+  \param [in] source String to copy
+  \return Pointer to target
+*/
+char* string_to_utf8(char* target, size_t dim, const char* source);
+
+/*!
   \fn char * get_explained_table_val(char *expl, size_t dim, const char tablec[MAXLINES_TABLEC][92], size_t nlines_tablec, const struct bufr_descriptor *d, int ival)
   \brief Get explanation from table C for a given descriptor value
   \param [out] expl Buffer where to write explanation

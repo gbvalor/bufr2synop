@@ -24,6 +24,25 @@
 #include "bufr2tac.h"
 
 /*!
+  \fn static void print_json_string ( FILE *f, const char *s )
+  \brief Prints the content of a json string, with '"', '\\' and control characters escaped
+  \param [in] f File pointer to output stream
+  \param [in] s String to print
+*/
+static void print_json_string ( FILE *f, const char *s )
+{
+  for ( ; *s; s++ )
+    {
+      if ( *s == '"' || *s == '\\' )
+        fprintf ( f, "\\%c", *s );
+      else if ( ( unsigned char ) *s < 0x20 )
+        fprintf ( f, "\\u%04x", ( unsigned char ) *s );
+      else
+        fputc ( *s, f );
+    }
+}
+
+/*!
   \fn int print_json_alphanum(FILE *f, const char *type, const char *alphanum, const struct metreport *m)
   \brief Prints a single alphanumeric report in JSON format
   \param [in] f File pointer to output stream
@@ -37,7 +56,9 @@ int print_json_alphanum ( FILE *f, const char *type, const char *alphanum, const
   fprintf ( f, " { \n  \"type\": \"%s\",\n", type );
   if ( m->h != NULL )
     {
-      fprintf ( f, "  \"bufrfile\": \"%s\",\n", m->h->filename );
+      fprintf ( f, "  \"bufrfile\": \"" );
+      print_json_string ( f, m->h->filename );
+      fprintf ( f, "\",\n" );
       fprintf ( f, "  \"gts_header\": \"%s %s %s %s\",\n", m->h->bname, m->h->center, m->h->dtrel, m->h->order );
     }
   fprintf ( f, "  \"observation_datetime\": \"%s\",\n", m->t.datime );
@@ -48,11 +69,15 @@ int print_json_alphanum ( FILE *f, const char *type, const char *alphanum, const
     }
   if ( strlen ( m->g.name ) )
     {
-      fprintf ( f, "    \"name\": \"%s\",\n", m->g.name );
+      fprintf ( f, "    \"name\": \"" );
+      print_json_string ( f, m->g.name );
+      fprintf ( f, "\",\n" );
     }
   if ( strlen ( m->g.country ) )
     {
-      fprintf ( f, "    \"country\": \"%s\",\n", m->g.country );
+      fprintf ( f, "    \"country\": \"" );
+      print_json_string ( f, m->g.country );
+      fprintf ( f, "\",\n" );
     }
   fprintf ( f, "    \"latitude\": %.6lf,\n", m->g.lat );
   fprintf ( f, "    \"longitude\": %.6lf,\n", m->g.lon );
