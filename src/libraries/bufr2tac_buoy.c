@@ -229,6 +229,14 @@ int parse_subset_as_buoy ( struct metreport *m, struct bufr2tac_subset_state *s,
       return 1;
     }
 
+  // The identifier A1bwnbnbnb (0 01 003/020/005, 0 01 015 or 0 01 087) is mandatory: the WIGOS id alone
+  // cannot be put in the TAC
+  if ( ( s->mask & SUBSET_MASK_HAVE_WMO_ID ) == 0 || b->s0.nbnbnb[0] == '\0' )
+    {
+      snprintf ( err, ERR_SIZE, "bufr2tac: parse_subset_as_buoy(): lack of mandatory buoy identifier" );
+      return 1;
+    }
+
   // copy WIGOS ID, if any 
   memcpy(&m->g.wid, &m->buoy.wid, sizeof (struct wigos_id) );
   

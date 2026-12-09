@@ -117,7 +117,10 @@ Section 1 (`ksec1[5]`: 0 surface land, 1 surface sea, 2 upper air), the local su
 3 07 092 or 3 07 096 -> SYNOP, 3 08 009 -> SHIP, 3 15 008 -> BUOY, 3 09 052 -> TEMP,
 3 07 071-3 07 073 -> CLIMAT. The order of the
 checks matters: the explicit sequences go before the fallbacks on the subcategory, which many
-centres leave unset. If nothing matches, the subset gives "Cannot find the report type".
+centres leave unset. Some centres put a wrong data category, so when the category gives no type
+the templates that can only be a buoy (3 15 008/009) or a ship (3 08 009/014) decide it. If nothing
+matches, the subset gives "Cannot find the report type" ("The data category N is not parsed" for
+categories above 2).
 
 ### 3.2 Walking the subset: `struct bufr2tac_subset_state`
 

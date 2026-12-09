@@ -165,14 +165,30 @@ int parse_subset_sequence ( struct metreport *m, struct bufr_subset_sequence_dat
         }
       break;
     default:
-      snprintf ( err, ERR_SIZE, "The data category %d is not parsed at the moment", ksec1[5] );
-      return 1;
+      break;
     }
-  
-  
+
+  // Some centres put a wrong data category in Section 1 (e.g. EBUM buoys with 3 15 008 as category 0,
+  // WIIX ships with 3 08 014 as category 31). When the category gives no type, these templates,
+  // which can only be a buoy or a ship, decide it
   if ( st->type_report[0] == '\0' )
     {
-      snprintf ( err, ERR_SIZE, "Cannot find the report type\n" );
+      if ( find_descriptor ( kdtlst, nlst, 315008 ) || find_descriptor ( kdtlst, nlst, 315009 ) )
+        {
+          strcpy ( st->type_report, "ZZYY" );  // FM-18 buoy
+        }
+      else if ( find_descriptor ( kdtlst, nlst, 308009 ) || find_descriptor ( kdtlst, nlst, 308014 ) )
+        {
+          strcpy ( st->type_report, "BBXX" );  // FM-13 ship
+        }
+    }
+
+  if ( st->type_report[0] == '\0' )
+    {
+      if ( ksec1[5] > 2 )
+        snprintf ( err, ERR_SIZE, "The data category %d is not parsed at the moment", ksec1[5] );
+      else
+        snprintf ( err, ERR_SIZE, "Cannot find the report type\n" );
       return 1;
     }
 

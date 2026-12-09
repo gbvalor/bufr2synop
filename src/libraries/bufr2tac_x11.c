@@ -714,10 +714,12 @@ int temp_parse_x11 ( const struct temp_chunks *t, struct bufr2tac_subset_state *
           else
             {
 #ifdef BUFR2TAC_CHECK_LIMITS
+              // a bad value loses only the wind of this level, not the whole sounding (as in SYNOP). The
+              // error is kept, so strict mode (-p 0) still rejects the report
               if ( s->val < 0.0 || s->val > 360.0 ) {
-                  if (BUFR2TAC_DEBUG_LEVEL > 0)
-                      bufr2tac_set_error(s, 2, "temp_parse_x11()", "Bad wind direction");
-                  return 1;
+                  bufr2tac_set_error(s, 2, "temp_parse_x11()", "Bad wind direction");
+                  s->r->raw[s->r->n - 1].dd = MISSING_REAL;
+                  break;
               }
 #endif
               s->r->raw[s->r->n - 1].dd = s->val;
@@ -735,10 +737,12 @@ int temp_parse_x11 ( const struct temp_chunks *t, struct bufr2tac_subset_state *
           else
             {
 #ifdef BUFR2TAC_CHECK_LIMITS
+              // a bad value loses only the wind of this level, not the whole sounding (as in SYNOP). The
+              // error is kept, so strict mode (-p 0) still rejects the report
               if ( s->val < 0.0 || s->val > BUFR2TAC_MAX_WIND_SPEED ) {
-                  if (BUFR2TAC_DEBUG_LEVEL > 0)
-                      bufr2tac_set_error(s, 2, "temp_parse_x11()", "Bad wind speed");
-                  return 1;
+                  bufr2tac_set_error(s, 2, "temp_parse_x11()", "Bad wind speed");
+                  s->r->raw[s->r->n - 1].ff = MISSING_REAL;
+                  break;
               }
 #endif
               s->r->raw[s->r->n - 1].ff = s->val;

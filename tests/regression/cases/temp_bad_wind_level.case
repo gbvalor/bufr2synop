@@ -1,0 +1,5 @@
+# TEMP (VGDC, 41923) with a wind speed of 205.6 m/s in one level, out of limits. Only the wind of
+# that level is lost; the rest of the sounding is coded, as SYNOP does with a bad value.
+INPUT=20261204131649_IUSC02_VGDC_041200.bufr
+ARGS=""
+GOLDEN=temp_bad_wind_level.tac

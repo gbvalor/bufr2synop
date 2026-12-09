@@ -1,0 +1,7 @@
+# SHIP (3 08 014) coded as data category 31, with the call sign 0 01 011 sent as spaces and only
+# the WIGOS id. The template gives the type, but without D....D there is no SHIP: no TAC, and the
+# reason on stderr.
+INPUT=20261204181702_IOXG00_WIIX_040000_BBB_1460.bufr
+ARGS="-D 1"
+GOLDEN=ship_blank_call_sign.stdout
+GOLDEN_ERR=ship_blank_call_sign.stderr

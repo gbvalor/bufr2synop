@@ -296,6 +296,13 @@ int parse_subset_as_synop(struct metreport* m, struct bufr2tac_subset_state* s, 
         }
     }
 
+    // A ship or mobile station needs its call sign D....D (0 01 010/011): the WIGOS id alone cannot be
+    // put in the TAC
+    if ((strcmp(s->type_report, "BBXX") == 0 || strcmp(s->type_report, "OOXX") == 0) && syn->s0.D_D[0] == '\0') {
+        snprintf(err, ERR_SIZE, "bufr2tac: %s(): lack of mandatory ship or mobile station identifier", __func__);
+        return 1;
+    }
+
     /****** Second pass. Global results and consistence analysis ************/
     // ss and sw say the sign and the method of measurement (code tables 3850 and 3855). Until now they
     // have only the sign
