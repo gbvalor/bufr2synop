@@ -616,3 +616,29 @@ int guess_gts_header(struct gts_header* h, const char* f)
 
     return 1;
 }
+
+/*!
+  \fn void met_geo_set_position(struct met_geo *g, const struct bufr2tac_subset_state *s)
+  \brief Sets the latitude and longitude of a report from the subset state
+  \param [out] g Pointer to the \ref met_geo of the report
+  \param [in] s Pointer to the subset state, with the position read from 0 05 001/002 and 0 06 001/002
+
+  A land SYNOP (AAXX) can be coded without the position of the station: the TAC does not carry it,
+  the index IIiii identifies the station. Then latitude and longitude are set to \ref MET_GEO_MISSING
+  and the bit \ref MET_GEO_HAVE_POSITION of g->mask is cleared, so that JSON, XML and CSV print them
+  as unknown and a program reading the text output (-G) sees -999 and not a false position 0, 0.
+  Both values must be known and valid, otherwise none is given.
+*/
+void met_geo_set_position(struct met_geo* g, const struct bufr2tac_subset_state* s)
+{
+    if ((s->mask & SUBSET_MASK_HAVE_LATITUDE) && (s->mask & SUBSET_MASK_HAVE_LONGITUDE) &&
+        fabs(s->lat) <= 90.0 && fabs(s->lon) <= 180.0) {
+        g->lat = s->lat;
+        g->lon = s->lon;
+        g->mask |= MET_GEO_HAVE_POSITION;
+    } else {
+        g->lat = MET_GEO_MISSING;
+        g->lon = MET_GEO_MISSING;
+        g->mask &= ~MET_GEO_HAVE_POSITION;
+    }
+}

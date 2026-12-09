@@ -1,0 +1,6 @@
+# Land SYNOP (AAXX 38201) whose BUFR has the station index but no latitude and longitude. The
+# TAC does not need them, so it is coded and the position is unknown (MET_GEO_MISSING).
+# JSON: latitude and longitude null.
+INPUT=20261204001002_ISMX00_RUMS_031800_RRB_90b1.bufr
+ARGS="-j"
+GOLDEN=synop_no_position_json.json

@@ -73,9 +73,38 @@ static void test_string_to_utf8(void)
   CHECK_STR(string_to_utf8(out, sizeof(out), "\xe2\x82\xac"), "\xe2\x82\xac", "3 bytes");
 }
 
+/*
+ * met_geo_set_position() gives the position only when latitude and longitude
+ * are both known and valid; otherwise MET_GEO_MISSING and no mask bit.
+ */
+static void test_met_geo_set_position(void)
+{
+  static struct bufr2tac_subset_state s;
+  struct met_geo g;
+
+  memset(&g, 0, sizeof(g));
+  s.lat = 40.5;
+  s.lon = -3.25;
+  s.mask = SUBSET_MASK_HAVE_LATITUDE | SUBSET_MASK_HAVE_LONGITUDE;
+  met_geo_set_position(&g, &s);
+  CHECK(g.lat == 40.5 && g.lon == -3.25, "known position");
+  CHECK(g.mask & MET_GEO_HAVE_POSITION, "known position: mask bit");
+
+  s.mask = SUBSET_MASK_HAVE_LATITUDE;
+  met_geo_set_position(&g, &s);
+  CHECK(g.lat == MET_GEO_MISSING && g.lon == MET_GEO_MISSING, "no longitude: both missing");
+  CHECK((g.mask & MET_GEO_HAVE_POSITION) == 0, "no longitude: no mask bit");
+
+  s.mask = SUBSET_MASK_HAVE_LATITUDE | SUBSET_MASK_HAVE_LONGITUDE;
+  s.lat = 91.0;
+  met_geo_set_position(&g, &s);
+  CHECK((g.mask & MET_GEO_HAVE_POSITION) == 0, "latitude out of range");
+}
+
 int main(void)
 {
   test_string_to_utf8();
+  test_met_geo_set_position();
   test_snprintf_append();
   test_section_in_small_buffer();
   return unit_result();

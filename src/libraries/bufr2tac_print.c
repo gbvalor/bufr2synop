@@ -78,7 +78,11 @@ size_t print_geo ( char **geo,  size_t lmax, const struct metreport *m )
   size_t used;
   char sep = '|';
   
-  used = snprintf(*geo, lmax, "%8.4lf %9.4lf %6.1lf%c", m->g.lat, m->g.lon, m->g.alt, sep);
+  if (m->g.mask & MET_GEO_HAVE_POSITION)
+    used = snprintf(*geo, lmax, "%8.4lf %9.4lf %6.1lf%c", m->g.lat, m->g.lon, m->g.alt, sep);
+  else
+    // unknown position: MET_GEO_MISSING with 3 decimals in latitude, so the columns keep their width
+    used = snprintf(*geo, lmax, "%8.3lf %9.4lf %6.1lf%c", MET_GEO_MISSING, MET_GEO_MISSING, m->g.alt, sep);
   *geo += used;
   return used;
 }

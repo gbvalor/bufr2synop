@@ -86,8 +86,12 @@ int print_xml_alphanum ( FILE *f, const char *type, const char *alphanum, const 
       print_xml_string ( f, m->g.country );
       fprintf ( f, "</country>\n" );
     }
-  fprintf ( f, "  <latitude>%.6lf</latitude>\n", m->g.lat );
-  fprintf ( f, "  <longitude>%.6lf</longitude>\n", m->g.lon );
+  // elements omitted when the position is unknown, see met_geo_set_position()
+  if ( m->g.mask & MET_GEO_HAVE_POSITION )
+    {
+      fprintf ( f, "  <latitude>%.6lf</latitude>\n", m->g.lat );
+      fprintf ( f, "  <longitude>%.6lf</longitude>\n", m->g.lon );
+    }
   fprintf ( f, "  <altitude>%.1lf</altitude>\n", m->g.alt );
   fprintf ( f, " </geo>\n" );
   fprintf ( f, " <report>%s=</report>\n", alphanum );

@@ -79,8 +79,17 @@ int print_json_alphanum ( FILE *f, const char *type, const char *alphanum, const
       print_json_string ( f, m->g.country );
       fprintf ( f, "\",\n" );
     }
-  fprintf ( f, "    \"latitude\": %.6lf,\n", m->g.lat );
-  fprintf ( f, "    \"longitude\": %.6lf,\n", m->g.lon );
+  if ( m->g.mask & MET_GEO_HAVE_POSITION )
+    {
+      fprintf ( f, "    \"latitude\": %.6lf,\n", m->g.lat );
+      fprintf ( f, "    \"longitude\": %.6lf,\n", m->g.lon );
+    }
+  else
+    {
+      // unknown position (land SYNOP without it), see met_geo_set_position()
+      fprintf ( f, "    \"latitude\": null,\n" );
+      fprintf ( f, "    \"longitude\": null,\n" );
+    }
   fprintf ( f, "    \"altitude\": %.1lf\n", m->g.alt );
   fprintf ( f, "    },\n" );
   fprintf ( f, "  \"report\": \"%s\"\n", alphanum );

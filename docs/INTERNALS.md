@@ -189,6 +189,13 @@ are right.
 The station names come from CCITT IA5 elements that are not always ASCII; `string_to_utf8()`
 turns them into valid UTF-8 when they are read, and the JSON and XML printers escape them.
 
+The position may be unknown: a land SYNOP (AAXX) with index IIiii is coded even when the BUFR gives
+no latitude and longitude, because its TAC does not carry them. `met_geo_set_position()` then sets
+both to `MET_GEO_MISSING` (-999, the value ogimet's filsql uses as GEO_MISSING) and clears
+`MET_GEO_HAVE_POSITION` in `m->g.mask`. The printers look at that bit: JSON gives `null`, CSV
+empty fields, XML omits the elements, and the text output with `-G` prints `-999.000 -999.0000` in
+the usual column widths. A program reading the struct must check the bit, not compare with 0.
+
 ## 5. Tests
 
 - `tests/unit/run.sh`: one C program per area (`test_x12.c`…), with the `CHECK`/`CHECK_STR` macros

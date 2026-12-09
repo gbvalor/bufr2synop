@@ -86,7 +86,12 @@ int print_csv_alphanum ( FILE *f, const char *type, const char *alphanum, const 
   print_csv_field ( f, m->g.index );
   print_csv_field ( f, m->g.name );
   print_csv_field ( f, m->g.country );
-  fprintf ( f, "%.6lf,%.6lf,%.1lf,", m->g.lat, m->g.lon, m->g.alt );
+  // empty latitude and longitude when the position is unknown, see met_geo_set_position()
+  if ( m->g.mask & MET_GEO_HAVE_POSITION )
+    fprintf ( f, "%.6lf,%.6lf,", m->g.lat, m->g.lon );
+  else
+    fprintf ( f, ",," );
+  fprintf ( f, "%.1lf,", m->g.alt );
   // the report is the last column, no comma after it
   fprintf ( f, "\"%s\"\n", alphanum );
   return 0;
