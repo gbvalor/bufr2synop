@@ -1,0 +1,6 @@
+# TEMP of WSSS (48698) from GitHub issue #14, reported as an overflow in 2022. It decodes in all the
+# output modes without errors of AddressSanitizer, UndefinedBehaviorSanitizer or _FORTIFY_SOURCE;
+# the case keeps it that way and checks the four parts A-D.
+INPUT=20221005125057_IUSG01_WSSS_051200.bufr
+ARGS=""
+GOLDEN=temp_issue14_wsss.tac
