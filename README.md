@@ -15,6 +15,9 @@ At the moment includes the following reports:
 - FM 13-XIV SHIP
 - FM 14-XIV SYNOP MOBIL
 - FM 18-XII BUOY
+- FM 32-XI  PILOT
+- FM 33-XI  PILOT SHIP
+- FM 34-XI  PILOT MOBIL
 - FM 35-XI  TEMP
 - FM 36-XI  TEMP SHIP
 - FM 38-XI  TEMP MOBIL

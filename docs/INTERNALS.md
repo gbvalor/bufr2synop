@@ -118,6 +118,7 @@ does not print anything itself.
 Section 1 (`ksec1[5]`: 0 surface land, 1 surface sea, 2 upper air), the local subcategory
 (`ksec1[6]`) and the sequences found in Section 3 (`kdtlst`), e.g. 3 07 079-3 07 086, 3 07 091,
 3 07 092 or 3 07 096 -> SYNOP, 3 08 009 -> SHIP, 3 15 008 -> BUOY, 3 09 052 -> TEMP,
+3 09 050 or 3 09 051 -> PILOT,
 3 07 071-3 07 073 -> CLIMAT. The order of the
 checks matters: the explicit sequences go before the fallbacks on the subcategory, which many
 centres leave unset. Some centres put a wrong data category, so when the category gives no type
@@ -127,7 +128,7 @@ categories above 2).
 
 ### 3.2 Walking the subset: `struct bufr2tac_subset_state`
 
-`parse_subset_as_synop()` (and its BUOY, TEMP and CLIMAT twins) walks the values of the subset in
+`parse_subset_as_synop()` (and its BUOY, TEMP, PILOT and CLIMAT twins) walks the values of the subset in
 order and passes each one to the handler of its class X: `syn_parse_x12()` for 0 12 xxx, and so on
 (`bufr2tac_xNN.c`, one function per report type in each file). The handlers share a state struct,
 because the meaning of a value often depends on values seen before it:
@@ -152,7 +153,7 @@ omission of 7wwW1W2, ix and iw, vs of 222Dsvs in the units of iw…
 ### 3.3 Chunks: the groups before they are printed
 
 The result of the handlers is a `*_chunks` struct per report type (`metsynop.h`, `metbuoy.h`,
-`mettemp.h`, `metclimat.h`): one small string per TAC symbol, e.g. `syn->s1.TTT`, `syn->s4.l[i].Ct`.
+`mettemp.h`, `metpilot.h`, `metclimat.h`): one small string per TAC symbol, e.g. `syn->s1.TTT`, `syn->s4.l[i].Ct`.
 
 - An empty string means "not set": the group is omitted or written with `/`.
 - `/` written by a handler means "known not to be available".
@@ -182,11 +183,45 @@ The BUFR date is UTC (`timegm()`). The hour used for the rules (e.g. 5EEEiE only
 with errors gives no report; in permissive mode (default) the report is coded with the values that
 are right.
 
+### 3.7 TEMP and PILOT soundings
+
+A sounding is parsed in two steps. `temp_parse_sequence()` (bufr2tac_temp.c) walks the subset and
+puts each level in a `struct temp_raw_data` (`s->r`) and each wind shear level in a
+`struct temp_raw_wind_shear_data` (`s->w`), as they come in the BUFR. Then `parse_temp_raw_data()`
+or `parse_pilot_raw_data()` choose the levels of each part from the flags of 0 08 042 (bit 1 is the
+most significant one: surface is 131072, see `TEMP_POINT_MASK_*` in mettemp.h).
+
+- 0 04 086 (time since launch) is the first element of a level, so `temp_parse_x04()` opens a new
+  level there. A level whose flags are 0 is overwritten by the next one: high resolution BUFR have
+  thousands of levels without significance. In a PILOT a missing 0 08 042 (wind profilers give it
+  only at the first level) is taken as a significant wind level in `temp_parse_x08()`, otherwise
+  the whole profile would collapse into one level.
+- The PILOT templates (3 09 050 by pressure, 3 09 051 by height, B/C 20) have the same descriptors
+  as the TEMP ones but 0 07 009, so `parse_subset_as_pilot()` (bufr2tac_pilot.c) calls
+  `temp_parse_sequence()` with a scratch `temp_chunks` and copies section 1 from it. `m->temp` is
+  not used by a PILOT.
+- A PILOT by heights has no pressure at its standard levels. The first level with the standard
+  flag is matched with the nearest standard surface in the standard atmosphere, and the next ones
+  with the next surfaces (850, 700, 500 … hPa). The altitude of the one matched with 100 hPa splits
+  Parts A/B from C/D; without it, 16 600 m (Regional practices 1/32.1 and 2/32.1).
+- 44 or 55 in section 2: 55 for heights approximating the standard surfaces. Stations with a
+  theodolite, radar or GPS also send their standard levels by pressure (3 09 050), so 44 is used only
+  with a4 = 0 (pressure instrument) or unknown.
+- Section 4 of Parts B and D by height (9tnu1u2u3): one level per unit of 300 m (500 m with indicator
+  8 from 30 000 m in Regions I, III and IV). When two levels round to the same unit the regional
+  fixed level is kept, then a maximum wind or the top, then the nearest one. The station level is
+  u1 = / and shares the group with the next two levels; some centres flag it only as significant,
+  so the first level of Part B at the elevation of the station (±30 m) is taken as it.
+- The parts with wind data are printed in `m->alphanum` … `m->alphanum4` (bufr2tac_print_pilot.c),
+  so the output formats need nothing specific. The winds are in m/s and 50 is never added to YY.
+  GG is the launch time rounded to the hour, as the Manual defines it, not the nominal hour some
+  centres send.
+
 ## 4. Outputs
 
 - **Plain**: one line per TAC part, as `YYYYMMDDHHmm TYPE groups=`.
 - **JSON** (`-j`): one object per subset, `{"metreport" : {...}}`, or `{"metreport" : [ ... ]}`
-  when the subset has several parts (TEMP A-D). A subset without any report prints nothing.
+  when the subset has several parts (TEMP or PILOT A-D). A subset without any report prints nothing.
 - **CSV** (`-c`): one header line, then one line per part with the columns `TYPE, FILE,
   GTS_HEADER, DATETIME, INDEX, NAME, COUNTRY, LATITUDE, LONGITUDE, ALTITUDE, REPORT`, quoted as in
   RFC 4180.
