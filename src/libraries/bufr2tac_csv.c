@@ -24,64 +24,71 @@
 #include "bufr2tac.h"
 
 /*!
+  \fn static void print_csv_field ( FILE *f, const char *s )
+  \brief Prints a quoted csv field, with the double quotes in it doubled (RFC 4180), and a comma after it
+  \param [in] f File pointer to output stream
+  \param [in] s String to print. Nothing between the commas if it is empty
+*/
+static void print_csv_field ( FILE *f, const char *s )
+{
+  if ( s[0] )
+    {
+      fputc ( '"', f );
+      for ( ; *s; s++ )
+        {
+          if ( *s == '"' )
+            fputc ( '"', f );
+          fputc ( *s, f );
+        }
+      fputc ( '"', f );
+    }
+  fputc ( ',', f );
+}
+
+/*!
+  \fn int print_csv_header ( FILE *f )
+  \brief Prints the header line of the csv output, with the columns written by \ref print_csv
+  \param [in] f File pointer to output stream
+  \return 0 on success
+*/
+int print_csv_header ( FILE *f )
+{
+  fprintf ( f, "TYPE,FILE,GTS_HEADER,DATETIME,INDEX,NAME,COUNTRY,LATITUDE,LONGITUDE,ALTITUDE,REPORT\n" );
+  return 0;
+}
+
+/*!
   \fn int print_csv_alphanum(FILE *f, const char *type, const char *alphanum, const struct metreport *m)
   \brief Prints a single alphanumeric report in CSV format
   \param [in] f File pointer to output stream
   \param [in] type Report type string
-  \param [in] alphanum Alphanumeric report string
+  \param [in] alphanum Alphanumeric report string, already ended with '='
   \param [in] m Pointer to struct \ref metreport containing the data
   \return 0 on success
 */
 int print_csv_alphanum ( FILE *f, const char *type, const char *alphanum, const struct metreport *m )
 {
-  // prints header
-  fprintf ( f, "\"%s\",", type );
-  // print GTS_HEADER
+  char aux[64];
+
+  print_csv_field ( f, type );
+  // file and GTS header
   if ( m->h != NULL )
     {
-      fprintf ( f, "\"%s\",",m->h->filename );
-      fprintf ( f, "\"%s %s %s %s\",",m->h->bname, m->h->center, m->h->dtrel, m->h->order );
+      print_csv_field ( f, m->h->filename );
+      snprintf ( aux, sizeof ( aux ), "%s %s %s %s", m->h->bname, m->h->center, m->h->dtrel, m->h->order );
+      print_csv_field ( f, aux );
     }
   else
     {
       fprintf ( f, ",," );
     }
-  // print DATE AND TIME
-  fprintf ( f, "\"%s\",",m->t.datime );
-
-  // Geo data
-  if ( strlen ( m->g.index ) )
-    {
-      fprintf ( f, "\"%s\",", m->g.index );
-    }
-  else
-    {
-      fprintf ( f, "," );
-    }
-
-  if ( strlen ( m->g.name ) )
-    {
-      fprintf ( f, "\"%s\",", m->g.name );
-    }
-  else
-    {
-      fprintf ( f, "," );
-    }
-
-
-  if ( strlen ( m->g.country ) )
-    {
-      fprintf ( f, "\"%s\",", m->g.country );
-    }
-  else
-    {
-      fprintf ( f, "," );
-    }
-
-  fprintf ( f, "%.6lf,", m->g.lat );
-  fprintf ( f, "%.6lf,", m->g.lon );
-  fprintf ( f, "%.1lf,", m->g.alt );
-  fprintf ( f, "\"%s=\"\n", alphanum );
+  print_csv_field ( f, m->t.datime );
+  print_csv_field ( f, m->g.index );
+  print_csv_field ( f, m->g.name );
+  print_csv_field ( f, m->g.country );
+  fprintf ( f, "%.6lf,%.6lf,%.1lf,", m->g.lat, m->g.lon, m->g.alt );
+  // the report is the last column, no comma after it
+  fprintf ( f, "\"%s\"\n", alphanum );
   return 0;
 }
 

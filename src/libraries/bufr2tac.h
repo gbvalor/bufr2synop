@@ -1769,6 +1769,14 @@ int print_temp_raw_wind_shear_data(const struct temp_raw_wind_shear_data* w);
 int print_csv(FILE* f, const struct metreport* m);
 
 /*!
+  \fn int print_csv_header(FILE *f)
+  \brief Prints the header line of the csv output, with the columns written by \ref print_csv
+  \param [in] f File pointer to output stream
+  \return 0 on success
+*/
+int print_csv_header(FILE* f);
+
+/*!
   \fn int print_json(FILE *f, const struct metreport *m)
   \brief Print metreport in JSON format
   \param [in] f File pointer where to write output
