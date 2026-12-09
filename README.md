@@ -158,9 +158,9 @@ or
 
         su -c "/sbin/ldconfig"
 
-The shared libraries have their own ABI version in the soname: *libbufrdeco.so.1* and *libbufr2tac.so.1*
-since version 0.45.0. It changes only when a release breaks the ABI. Programs built against an older soname
-(such as *libbufrdeco.so.0*) keep running with the old library, which stays installed: rebuild them to use
+The shared libraries have their own ABI version in the soname: *libbufrdeco.so.2* and *libbufr2tac.so.2*
+since version 0.46.0 (*.so.1* in 0.45). It changes only when a release breaks the ABI. Programs built against an older soname
+(such as *libbufr2tac.so.1*) keep running with the old library, which stays installed: rebuild them to use
 the new one.
 
 ### Using the libraries from another program ###
