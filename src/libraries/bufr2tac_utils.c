@@ -23,6 +23,7 @@
 */
 #include <stdarg.h>
 #include "bufr2tac_internal.h"
+#include <limits.h> // after bufr2tac_internal.h, which sets the feature test macros (strptime)
 
 /*!
   \fn size_t snprintf_append ( char *buf, size_t used, size_t lmax, const char *fmt, ... )
@@ -285,6 +286,25 @@ int YYYYMMDDHHmm_to_met_datetime(struct met_datetime* t, const char* source)
     strcpy(t->datime, source);
     t->t = timegm(&t->tim);
     return 0;
+}
+
+/*!
+  \fn int bufr2tac_value_to_int(double v)
+  \brief Converts the value of a descriptor to int
+  \param [in] v The value, as given by libbufrdeco
+  \return (int) v, or MISSING_INTEGER if v is missing (MISSING_REAL), not a number or out of the range of int
+
+  A cast (int) of a double out of the range of int is undefined behaviour in C (C11 6.3.1.4), and a missing
+  value is 1.7e38. Each parser sets s->ival with this function for every value, also the missing ones,
+  whose handlers look at DESCRIPTOR_VALUE_MISSING before using it.
+*/
+int bufr2tac_value_to_int(double v)
+{
+    // written so that a NaN fails the test too
+    if (v != MISSING_REAL && v > (double)INT_MIN - 1.0 && v < (double)INT_MAX + 1.0) {
+        return (int)v;
+    }
+    return MISSING_INTEGER;
 }
 
 /*!

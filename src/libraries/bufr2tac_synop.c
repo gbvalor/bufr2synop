@@ -161,7 +161,7 @@ int parse_subset_as_synop(struct metreport* m, struct bufr2tac_subset_state* s, 
         if (sq->sequence[is].desc.x == 8) {
             s->i = is;
             s->a = &sq->sequence[is];
-            s->ival = (int)sq->sequence[is].val;
+            s->ival = bufr2tac_value_to_int(sq->sequence[is].val);
             s->val = sq->sequence[is].val;
             syn_parse_x08(syn, s);
         }
@@ -171,7 +171,7 @@ int parse_subset_as_synop(struct metreport* m, struct bufr2tac_subset_state* s, 
         }
 
         s->i = is;
-        s->ival = (int)(sq->sequence[is].val);
+        s->ival = bufr2tac_value_to_int(sq->sequence[is].val);
         s->val = sq->sequence[is].val;
         s->a = &sq->sequence[is];
         if (is > 0) {

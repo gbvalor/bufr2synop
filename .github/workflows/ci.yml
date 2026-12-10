@@ -104,11 +104,13 @@ jobs:
   # Builds with AddressSanitizer (with LeakSanitizer) and UndefinedBehaviorSanitizer and runs all the
   # tests: a buffer overflow, a use after free, a leak or undefined behaviour while decoding the test
   # files fails the job, even when the TAC output is right. run.sh fails a case on any sanitizer
-  # report on stderr or a non-zero exit status.
+  # report on stderr or a non-zero exit status. gcc leaves float-cast-overflow out of -fsanitize=undefined
+  # (clang does not), so it is named: a cast of a value out of range, such as a missing value (1.7e38)
+  # to int, is undefined behaviour too.
   sanitizers:
     runs-on: ubuntu-latest
     env:
-      SAN_FLAGS: -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g
+      SAN_FLAGS: -fsanitize=address,undefined,float-cast-overflow -fno-sanitize-recover=undefined,float-cast-overflow -fno-omit-frame-pointer -g
       UBSAN_OPTIONS: print_stacktrace=1
     steps:
       - uses: actions/checkout@v4

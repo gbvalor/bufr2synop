@@ -71,7 +71,7 @@ int temp_parse_sequence(struct temp_chunks* t, struct bufr2tac_subset_state* s, 
 
     for (is = 0; is < sq->nd; is++) {
         s->i = is;
-        s->ival = (int)sq->sequence[is].val;
+        s->ival = bufr2tac_value_to_int(sq->sequence[is].val);
         s->val = sq->sequence[is].val;
         s->a = &sq->sequence[is];
         if (is > 0) {
