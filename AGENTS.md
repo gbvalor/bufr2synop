@@ -65,8 +65,16 @@ what the code currently produces. A bug fix should come with a test that fails b
 tests/unit/run.sh
 ```
 
-Version number is set in exactly two places that must stay in sync: `configure.ac` (`AC_INIT`)
-and `CMakeLists.txt` (`project(... VERSION ...)`).
+## Releasing a version
+
+- The version number is in three places that must stay in sync: `CMakeLists.txt`
+  (`project(... VERSION ...)`), `configure.ac` (`AC_INIT`) and `Doxyfile` (`PROJECT_NUMBER`).
+- The section "Not released yet" of `NEWS` gets the number and the date of the version.
+- `LIB_SOVERSION` (in `CMakeLists.txt` and `configure.ac`) goes up only when the version breaks the
+  ABI of the libraries; the comment next to it in `CMakeLists.txt` gives the rule.
+- The documentation at https://gbvalor.github.io/bufr2synop/ is the branch `gh-pages`, published
+  by GitHub Pages. After the tag, run `doxygen` in the root of the sources and replace the whole
+  content of `gh-pages` with `html/`, in a commit "Updated doxygen documentation to version X.Y.Z".
 
 ## Architecture
 

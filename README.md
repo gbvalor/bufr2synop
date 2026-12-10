@@ -207,8 +207,9 @@ Besides `print_plain()`, a report can be printed with `print_json()`, `print_csv
 ## Documentation
 
 - The manual pages of the programs, in `docs/man/`.
-- The reference of the libraries, generated from the comments of the code. Run `doxygen` in the
-  root of the sources and open `html/index.html`.
+- The reference of the libraries, generated from the comments of the code, at
+  <https://gbvalor.github.io/bufr2synop/>. To build it yourself, run `doxygen` in the root of
+  the sources and open `html/index.html`.
 - [docs/INTERNALS.md](docs/INTERNALS.md), how the code works inside, for whoever wants to change
   it.
 - [AGENTS.md](AGENTS.md), the layout of the sources, how to build and test, and the conventions
