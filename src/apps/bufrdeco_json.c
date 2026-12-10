@@ -41,10 +41,12 @@ int LAST_SUBSET; /*!< Last subset to parse */
 void print_usage ( void )
 {
   printf ( "Usage: \n" );
-  printf ( "bufrdeco_test -i input_file [-h][more optional args...]\n" );
+  printf ( "bufrdeco_json -i input_file [-h][more optional args...]\n" );
+  // nothing is printed unless one of -J, -T or -0 ... -4 is given
+  printf ( "   At least one of -J, -T, -0, -1, -2, -3 or -4 is needed: without them nothing is printed\n" );
   printf ( "   -h Print this help\n" );
   printf ( "   -i Input file. Complete input path file for bufr file\n" );
-  printf ( "   -J. Information, tree and data in json format. Equivalent to option -E01234\n" );
+  printf ( "   -J. Information, tree and data in json format. Equivalent to options -01234T\n" );
   printf ( "   -S first..last . Print only results for subsets in range first..last (First subset available is 0). Default is all subsets\n" );
   printf ( "   -T. Print expanded tree in json format\n" );
   printf ( "   -X. Extract first BUFR buffer found in input file (from first 'BUFR' item to next '7777')\n" );

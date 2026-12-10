@@ -366,10 +366,11 @@ The binary bufrdeco_json is built to get data from a bufr report in json format 
 
     bufrdeco_json -h
     Usage:
-    bufrdeco_test -i input_file [-h][more optional args...]
+    bufrdeco_json -i input_file [-h][more optional args...]
+       At least one of -J, -T, -0, -1, -2, -3 or -4 is needed: without them nothing is printed
        -h Print this help
        -i Input file. Complete input path file for bufr file
-       -J. Information, tree and data in json format. Equivalent to option -E01234
+       -J. Information, tree and data in json format. Equivalent to options -01234T
        -S first..last . Print only results for subsets in range first..last (First subset available is 0). Default is all subsets
        -T. Print expanded tree in json format
        -X. Extract first BUFR buffer found in input file (from first 'BUFR' item to next '7777')
