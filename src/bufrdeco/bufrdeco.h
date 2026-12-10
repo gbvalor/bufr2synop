@@ -386,7 +386,7 @@ typedef int32_t ibuf_t;
 
 /*!
  * \def Exp10
- * \biref Macro inplementation of exp10() function to avoid problems in some SO
+ * \brief Macro inplementation of exp10() function to avoid problems in some SO
  */
 #define Exp10(_a_) exp(M_LN10*(_a_))
 
@@ -683,7 +683,7 @@ struct bufrdeco_expanded_tree {
 #define BUFRDECO_EVENT_REPLICATOR_DESCRIPTOR_BITMASK (8)
 
 /*!
- * \def BUFRDECO_EVENT_SEQUENCE_FINAL_BITMASK_BITMASK
+ * \def BUFRDECO_EVENT_SEQUENCE_FINAL_BITMASK
  * \brief Bitmask for struct \ref bufrdeco_decode_subset_event which marks the final of a descriptor sequence
  */
 #define BUFRDECO_EVENT_SEQUENCE_FINAL_BITMASK (16)
@@ -713,7 +713,7 @@ struct bufrdeco_expanded_tree {
 #define BUFRDECO_EVENT_DATA_DIFF_STAT_BITMASK (256)
 
 /*!
- * \def BUFRDECO_EVENT_DATA_SUBSTITUTE_BITMASK
+ * \def BUFRDECO_EVENT_DATA_SUBSITUTE_BITMASK
  * \brief Bitmask for struct \ref bufrdeco_decode_subset_event which marks a substituded data
  */
 #define BUFRDECO_EVENT_DATA_SUBSITUTE_BITMASK (512)
@@ -782,7 +782,7 @@ struct bufrdeco_decode_subset_event {
                     */
     buf_t iaux[9]; /*!< Auxiliar array of indexes, used in replications.
                         In all cases:
-                           [0] index of sequence in expanded tree. Is the member iseq in a struct \ref bufr_seq
+                           [0] index of sequence in expanded tree. Is the member iseq in a struct \ref bufr_sequence
                            [1] index of var (qualifier, first stat, or diff stat) according with mask
                            [6] index in array of associated field plus one. (No associated = 0)
                            [7] Reserved

@@ -41,7 +41,7 @@ const char SELF[] = "eccodes_local_to_bufrdeco";
 #define MAX_LINE 8192
 
 /*!
- \srtuct strlist
+ \struct strlist
  \brief Simple dynamic array of strings 
 */
 struct strlist

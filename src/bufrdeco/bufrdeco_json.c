@@ -49,7 +49,7 @@ buf_t bufrdeco_print_json_scape_string_cvals ( FILE *out, const char *source )
 }
 
 /*!
- * \fn buf_t bufrdeco_print_subset_data_prologue (FILE *out,  struct bufrdeco *b )
+ * \fn buf_t bufrdeco_print_json_subset_data_prologue ( FILE *out, const struct bufrdeco *b )
  * \brief Prints the prologue of object with a subset data in json format
  * \param [in] out Output stream opened by caller
  * \param [in] b Pointer to active struct \ref bufrdeco
@@ -68,8 +68,8 @@ buf_t bufrdeco_print_json_subset_data_prologue ( FILE *out,  const struct bufrde
 }
 
 /*!
- * \fn buf_t bufrdeco_print_subset_data_epilogue ( FILE *out )
- * \brief Prints the prologue of object with a subset data in json format
+ * \fn buf_t bufrdeco_print_json_subset_data_epilogue ( FILE *out )
+ * \brief Prints the epilogue of object with a subset data in json format
  * \param [in] out Output stream opened by caller
  *
  * \return The amount of bytes sent to out
@@ -499,8 +499,8 @@ buf_t bufrdeco_print_json_tree_recursive ( FILE *out, struct bufrdeco *b, struct
 }
 
 /*!
-  \fn int bufrdeco_print_tree ( struct bufrdeco *b )
-  \brief Print a tree of descriptors
+  \fn buf_t bufrdeco_print_json_tree ( struct bufrdeco *b )
+  \brief Print the expanded tree of descriptors in json format
   \param [in,out] b Pointer to a basic container struct \ref bufrdeco
   \return The amount of bytes sent to out
 */

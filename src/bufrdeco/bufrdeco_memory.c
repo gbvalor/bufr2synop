@@ -528,7 +528,7 @@ int bufrdeco_init_subset_bitacora ( struct bufrdeco *b)
 }
 
 /*!
-  \fn int bufrdeco_increase_subset_bitacora_array ( struct bufrdeco_deocde_subset_bitacora *dsb )
+  \fn int bufrdeco_increase_decode_subset_bitacora_array ( struct bufrdeco_decode_subset_bitacora *dsb )
   \brief doubles the allocated space for a struct \ref bufrdeco_decode_subset_bitacora whenever is posible
   \param [in,out] dsb Pointer to source struct \ref bufrdeco_decode_subset_bitacora
   \return 0 when success, otherwise return 1 and the struct is unmodified
@@ -561,8 +561,8 @@ int bufrdeco_increase_decode_subset_bitacora_array ( struct bufrdeco_decode_subs
 }
 
 /*!
-  \fn int bufrdeco_free_subset_data_registry ( struct bufrdeco_subset_data_registry *sdr )
-  \brief Free the memory allocated for array of indexes \ref bufrdeco_subset_data_registry
+  \fn int bufrdeco_free_decode_subset_bitacora ( struct bufrdeco_decode_subset_bitacora *dsb )
+  \brief Free the memory allocated for a struct \ref bufrdeco_decode_subset_bitacora
   \param [in,out] dsb Pointer to the target struct \ref bufrdeco_decode_subset_bitacora to free
   \return If succeeded return 0, otherwise 1
 */

@@ -368,7 +368,7 @@ int bufr_write_subset_offset_bits_be_to_buffer ( uint8_t *buffer, size_t buffer_
  * \param [out] off         Pointer to the struct \ref bufrdeco_subset_bit_offsets where data will be stored
  * \return 0 on success, 1 if the format cannot be determined or the buffer is inconsistent
  *
- * The detection heuristic is the same as in \ref bufr_read_subset_offset_bits_universal: the first 4 bytes are
+ * The detection heuristic is the same as in \ref bufr_read_subset_offset_bits_universal(): the first 4 bytes are
  * interpreted as both BE and LE, constrained by \ref BUFR_MAX_SUBSETS, and ambiguous cases are resolved using the
  * exact expected total buffer size. If both interpretations remain valid, BE is preferred.
  */

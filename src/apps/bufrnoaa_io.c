@@ -74,8 +74,11 @@ void print_usage ( void )
   \fn char *bufrnoaa_get_version(char *version, size_t version_size, char *build, size_t build_size, char *builder, size_t builder_size, int *version_major, int *version_minor, int *version_patch)
   \brief Get strings with version information and build date and time
   \param [out] version  pointer to string with version as result if not NULL
+  \param [in] version_size size of version
   \param [out] build pointer to string with compiler and compilation date and time if not NULL 
+  \param [in] build_size size of build
   \param [out] builder pointer to string with builder utility. 'cmake' or 'autotools' if not NULL 
+  \param [in] builder_size size of builder
   \param [out] version_major pointer to string with version_major component if not NULL
   \param [out] version_minor pointer to string with version_minor component if not NULL
   \param [out] version_patch pointer to string with version_patch component if not NULL

@@ -25,9 +25,9 @@
     header: in the form '****NNNNNNN****
     new line
     Name: This is taken as name
-    \r\r\n
+    CR CR LF
     bufr report
-    \r\r\n
+    CR CR LF
 
     First, it parses bufr reports from file with path included with argument -i
 

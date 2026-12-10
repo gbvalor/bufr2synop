@@ -98,7 +98,7 @@ int is_endb ( const unsigned char *b )
 
 /*!
    \fn int timeval_substract (struct timeval *result, struct timeval *x, struct timeval *y)
-   \brief Subtract the `struct timeval' values X and Y,  storing the result in RESULT.
+   \brief Subtract the struct timeval values X and Y, storing the result in RESULT.
    \param [out] result pointer to a struct timeval where to set the result
    \param [in] x pointer to struct timeval as X in (X - Y)
    \param [in,out] y pointer to struct timeval as Y in (X - Y)

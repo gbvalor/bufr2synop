@@ -123,8 +123,8 @@ int print_xml_alphanum ( FILE *f, const char *type, const char *alphanum, const 
   \param [in] f File pointer to output stream
   \return 0 on success
 
-  An xml document has one root element, so the <metreport> elements written by \ref print_xml go inside
-  <metreports>. Call it once before the first \ref print_xml, and \ref print_xml_footer after the last one.
+  An xml document has one root element, so the \<metreport\> elements written by \ref print_xml go inside
+  \<metreports\>. Call it once before the first \ref print_xml, and \ref print_xml_footer after the last one.
 */
 int print_xml_header ( FILE *f )
 {
