@@ -1,0 +1,5 @@
+# XML output of a TEMP: one well-formed document, with a <metreport> element for each of the parts
+# TTAA, TTBB, TTCC and TTDD inside the root <metreports>.
+INPUT=20160402121749_IUSH01_DRRN_021100.bufr
+ARGS="-x"
+GOLDEN=temp_xml.xml

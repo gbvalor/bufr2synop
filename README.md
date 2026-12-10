@@ -179,7 +179,8 @@ CMake, `pkg_check_modules(BUFR2TAC REQUIRED bufr2tac)` from `FindPkgConfig` give
 
 The API is what the installed headers declare: *bufrdeco.h* (decode a BUFR, get the data of each
 subset, print it) and *bufr2tac.h* (get the TAC of a subset decoded by bufrdeco with
-`bufr2tac_parse_subset()`, and print it with `print_plain()`, `print_json()`, `print_csv()`...).
+`bufr2tac_parse_subset()`, and print it with `print_plain()`, `print_json()`, `print_csv()`, or
+`print_xml()` between `print_xml_header()` and `print_xml_footer()`...).
 
 ## EXAMPLES OF USE ##
 

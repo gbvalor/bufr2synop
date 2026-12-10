@@ -1,4 +1,5 @@
-# XML output: one <metreport> per report, each report ended with one '=' only.
+# XML output: one well-formed document, with a <metreport> element per report inside the root
+# <metreports>, each report ended with one '=' only.
 INPUT=20141018211119_ISIN03_EGRR_182100.bufr
 ARGS="-x -S 0..2"
 GOLDEN=synop_xml.xml

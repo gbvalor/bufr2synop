@@ -559,6 +559,23 @@ BUFR2TAC_API int print_json(FILE* f, const struct metreport* m);
 BUFR2TAC_API int print_xml(FILE* f, const struct metreport* m);
 
 /*!
+  \fn int print_xml_header(FILE *f)
+  \brief Print the xml declaration and the opening tag of the root element <metreports>, once before the
+  first \ref print_xml
+  \param [in] f File pointer to output stream
+  \return 0 on success
+*/
+BUFR2TAC_API int print_xml_header(FILE* f);
+
+/*!
+  \fn int print_xml_footer(FILE *f)
+  \brief Print the closing tag of the root element <metreports>, once after the last \ref print_xml
+  \param [in] f File pointer to output stream
+  \return 0 on success
+*/
+BUFR2TAC_API int print_xml_footer(FILE* f);
+
+/*!
   \fn int print_plain(FILE *f, const struct metreport *m)
   \brief Print metreport in plain text format
   \param [in] f File pointer where to write output
