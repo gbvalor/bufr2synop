@@ -19,7 +19,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">bufr2synop<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">bufr2synop<span id="projectnumber">&#160;1.0.1</span>
    </div>
   </td>
  </tr>
@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>  <span class="comment">// Check about parsed tree</span></div>
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>  <span class="keywordflow">if</span> ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ad7fa6f29977ceceff224c214a23aa839">tree</a> == NULL || b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ad7fa6f29977ceceff224c214a23aa839">tree</a>-&gt;<a class="code hl_variable" href="structbufrdeco__expanded__tree.html#a3089b13b06e3c10e88f31f65b4119507">nseq</a> == 0 )</div>
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    {</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>      snprintf ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a>, sizeof ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a> ), <span class="stringliteral">&quot;%s(): Try to parse compressed data without parsed tree\n&quot;</span>, __func__ );</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>      snprintf ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a>, sizeof ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a> ), <span class="stringliteral">&quot;%s(): The tree of descriptors is not parsed: call bufrdeco_parse_tree() after reading the BUFR\n&quot;</span>, __func__ );</div>
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>      <span class="keywordflow">return</span> 1;</div>
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    }</div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>

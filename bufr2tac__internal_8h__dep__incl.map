@@ -1,79 +1,73 @@
 <map id="src/libraries/bufr2tac_internal.h" name="src/libraries/bufr2tac_internal.h">
-<area shape="rect" id="Node000001" title="Declarations shared by the source files of libbufr2tac, not part of its API." alt="" coords="3076,5,3216,46"/>
+<area shape="rect" id="Node000001" title="Declarations shared by the source files of libbufr2tac, not part of its API." alt="" coords="2804,5,2944,46"/>
 <area shape="rect" id="Node000002" href="$bufr2tac_8c.html" title="This file has the code for functions to get information about library bufr2tac, and global vars." alt="" coords="5,102,156,127"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="3058,27,2512,30,1674,37,1228,45,806,57,443,74,169,97,129,103,128,98,168,91,442,69,806,52,1227,40,1674,32,2512,24,3063,27"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2786,27,2285,31,1526,40,1123,48,743,60,416,76,169,97,129,104,128,98,168,91,415,70,743,54,1123,43,1526,34,2284,26,2791,27"/>
 <area shape="rect" id="Node000003" href="$bufr2tac__buoy_8c.html" title="file with the code to parse buoy FM&#45;18 sequences" alt="" coords="180,94,320,135"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="3058,27,2539,30,1748,37,1328,45,932,57,590,74,333,97,320,98,320,93,332,91,590,69,932,52,1328,40,1748,32,2539,24,3063,27"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="2786,27,2311,31,1600,40,1224,48,869,60,563,76,333,97,320,99,320,93,332,91,563,71,869,55,1223,43,1600,35,2311,26,2791,27"/>
 <area shape="rect" id="Node000004" href="$bufr2tac__climat_8c.html" title="file with the code to parse a sequence as a FM&#45;71 XII CLIMAT and FM&#45;72 XII CLIMAT SHIP" alt="" coords="344,94,484,135"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="3058,27,2565,31,1823,39,1429,47,1058,59,738,75,497,97,484,99,484,93,496,91,738,70,1058,53,1429,42,1823,33,2565,25,3063,27"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="2786,27,2339,32,1675,42,1325,50,995,62,711,77,497,97,484,99,484,93,496,91,711,72,995,56,1325,45,1675,36,2339,27,2791,27"/>
 <area shape="rect" id="Node000005" href="$bufr2tac__csv_8c.html" title="Output a struct metreport in csv labeled form." alt="" coords="508,94,648,135"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="3058,27,2592,32,1898,41,1530,49,1184,61,886,76,661,97,648,99,648,93,660,91,885,71,1184,55,1530,43,1897,35,2592,26,3063,27"/>
-<area shape="rect" id="Node000006" href="$bufr2tac__env_8c.html" title="file with the code to set environments" alt="" coords="672,94,812,135"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="3058,27,2620,33,1973,42,1632,51,1311,62,1034,77,825,97,812,99,812,93,824,91,1033,72,1310,57,1632,45,1973,37,2620,27,3063,27"/>
-<area shape="rect" id="Node000007" href="$bufr2tac__error_8c.html" title="This file has the code for functions to manage errors in bufr2tac library." alt="" coords="836,94,976,135"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="3058,27,2648,34,2048,44,1436,64,1180,78,987,97,976,98,976,93,987,91,1180,73,1436,58,2048,39,2648,28,3064,27"/>
-<area shape="rect" id="Node000008" href="$bufr2tac__io_8c.html" title="file with the i/o code for binary bufr2tac" alt="" coords="1000,102,1167,127"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="3058,28,2681,37,2137,49,1584,69,1354,82,1179,97,1137,104,1136,98,1179,91,1353,76,1584,64,2137,44,2681,32,3063,28"/>
-<area shape="rect" id="Node000009" href="$bufr2tac__json_8c.html" title="Output a struct metreport in json form." alt="" coords="1191,94,1330,135"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="3058,28,2709,36,2212,48,1711,68,1502,81,1343,97,1331,99,1330,93,1343,91,1501,76,1710,63,2212,43,2709,31,3063,28"/>
-<area shape="rect" id="Node000010" href="$bufr2tac__mrproper_8c.html" title="file with the code to clean and init structures" alt="" coords="1355,94,1494,135"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="3058,28,2738,38,2289,50,1838,70,1650,82,1508,97,1495,99,1494,93,1507,91,1649,77,1837,65,2289,45,2738,32,3063,28"/>
-<area shape="rect" id="Node000011" href="$bufr2tac__pilot_8c.html" title="file with the code to parse a sequence as a FM 32 PILOT, FM 33 PILOT SHIP or FM 34 PILOT MOBIL" alt="" coords="1519,94,1658,135"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="3058,29,2366,53,1965,72,1798,83,1672,97,1659,99,1658,93,1671,91,1797,78,1964,66,2366,47,3063,29"/>
-<area shape="rect" id="Node000012" href="$bufr2tac__print_8c.html" title="file with the code to print the results" alt="" coords="1683,94,1822,135"/>
-<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="3058,26,2845,30,2542,38,2191,59,2011,75,1836,97,1823,99,1822,93,1835,91,2011,70,2191,54,2541,33,2845,25,3063,26"/>
-<area shape="rect" id="Node000013" href="$bufr2tac__print__buoy_8c.html" title="file with the code to print the results for buoy reports" alt="" coords="1847,94,1986,135"/>
-<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="3058,27,2870,33,2606,43,2305,63,2150,78,2000,97,1987,99,1986,93,1999,91,2150,72,2304,57,2606,37,2870,28,3063,27"/>
-<area shape="rect" id="Node000014" href="$bufr2tac__print__climat_8c.html" title="file with the code to print the results for climat reports" alt="" coords="2011,94,2150,135"/>
-<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="3058,28,2895,36,2672,47,2419,66,2164,97,2151,99,2150,93,2163,91,2418,61,2671,42,2895,31,3064,28"/>
-<area shape="rect" id="Node000015" href="$bufr2tac__print__pilot_8c.html" title="file with the code to print the four parts of a FM 32 PILOT, FM 33 PILOT SHIP or FM 34 PILOT MOBIL" alt="" coords="2175,94,2314,135"/>
-<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="3063,30,2738,51,2533,70,2328,97,2315,99,2314,93,2327,91,2533,65,2737,46,3058,30"/>
-<area shape="rect" id="Node000016" href="$bufr2tac__print__synop_8c.html" title=" " alt="" coords="2339,94,2478,135"/>
-<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="3063,32,2805,56,2648,74,2492,97,2479,99,2478,94,2491,91,2648,69,2805,51,3058,32"/>
-<area shape="rect" id="Node000017" href="$bufr2tac__print__temp_8c.html" title="file with the code to print the results in case of temp reposrt" alt="" coords="2503,94,2642,135"/>
-<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="3063,36,2874,62,2656,97,2643,99,2642,94,2655,91,2874,57,3058,36"/>
-<area shape="rect" id="Node000018" href="$bufr2tac__sqparse_8c.html" title="file with the code to parse a sequence of descriptors for a subset" alt="" coords="2667,94,2806,135"/>
-<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="3063,44,2820,97,2807,99,2807,94,2819,91,3058,44"/>
-<area shape="rect" id="Node000019" href="$bufr2tac__synop_8c.html" title="file with the code to parse a sequence as a SYNOP FM&#45;12, FM&#45;13 and FM&#45;14" alt="" coords="2831,94,2970,135"/>
-<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="3079,51,2957,96,2956,91,3073,52"/>
-<area shape="rect" id="Node000020" href="$bufr2tac__tablec_8c.html" title="file with the code to read table C data (code and flag tables)" alt="" coords="2995,94,3134,135"/>
-<area shape="poly" id="edge19_Node000001_Node000020" title=" " alt="" coords="3119,56,3084,96,3082,91,3115,59"/>
-<area shape="rect" id="Node000021" href="$bufr2tac__temp_8c.html" title="file with the code to parse a sequence as a FM&#45;35 TEMP, FM&#45;36 TEMP SHIP, FM&#45;37 TEMP DROP,..." alt="" coords="3159,94,3298,135"/>
-<area shape="poly" id="edge20_Node000001_Node000021" title=" " alt="" coords="3176,55,3212,95,3207,93,3174,60"/>
-<area shape="rect" id="Node000022" href="$bufr2tac__utils_8c.html" title="file with the utility routines for binary bufr2tac" alt="" coords="3323,94,3462,135"/>
-<area shape="poly" id="edge21_Node000001_Node000022" title=" " alt="" coords="3216,49,3339,94,3334,93,3216,54"/>
-<area shape="rect" id="Node000023" href="$bufr2tac__x01_8c.html" title="decodes the descriptors with X = 01 (station index, name and country)" alt="" coords="3487,94,3626,135"/>
-<area shape="poly" id="edge22_Node000001_Node000023" title=" " alt="" coords="3231,41,3474,91,3489,97,3484,96,3473,97,3230,46"/>
-<area shape="rect" id="Node000024" href="$bufr2tac__x02_8c.html" title="decodes the descriptors with X = 02 (intrumentation and station type)" alt="" coords="3651,94,3790,135"/>
-<area shape="poly" id="edge23_Node000001_Node000024" title=" " alt="" coords="3231,34,3418,57,3638,91,3653,97,3648,96,3637,97,3418,62,3231,39"/>
-<area shape="rect" id="Node000025" href="$bufr2tac__x04_8c.html" title="decodes the descriptors with X = 04 (date and time)" alt="" coords="3815,94,3954,135"/>
-<area shape="poly" id="edge24_Node000001_Node000025" title=" " alt="" coords="3231,30,3488,51,3645,69,3802,91,3817,96,3812,96,3801,97,3644,74,3487,56,3231,35"/>
-<area shape="rect" id="Node000026" href="$bufr2tac__x05_8c.html" title="decodes the descriptors with X = 05 (Position&#45;1)" alt="" coords="3979,94,4118,135"/>
-<area shape="poly" id="edge25_Node000001_Node000026" title=" " alt="" coords="3231,27,3555,46,3760,65,3966,91,3981,96,3976,96,3965,97,3759,70,3555,51,3231,33"/>
-<area shape="rect" id="Node000027" href="$bufr2tac__x06_8c.html" title="decodes the descriptors with X = 06 (Horizontal Position&#45;2)" alt="" coords="4143,94,4282,135"/>
-<area shape="poly" id="edge26_Node000001_Node000027" title=" " alt="" coords="3231,26,3397,31,3621,41,3874,61,4130,91,4145,96,4140,96,4129,97,3874,66,3621,47,3397,36,3231,31"/>
-<area shape="rect" id="Node000028" href="$bufr2tac__x07_8c.html" title="decodes the descriptors with X = 07 (Vertical Position)" alt="" coords="4307,94,4446,135"/>
-<area shape="poly" id="edge27_Node000001_Node000028" title=" " alt="" coords="3231,24,3422,28,3686,37,3988,57,4143,72,4294,91,4309,96,4304,96,4293,97,4142,78,3988,63,3686,43,3422,33,3231,30"/>
-<area shape="rect" id="Node000029" href="$bufr2tac__x08_8c.html" title="decodes the descriptors with X = 08 (Significance Qualifiers)" alt="" coords="4471,94,4610,135"/>
-<area shape="poly" id="edge28_Node000001_Node000029" title=" " alt="" coords="3231,24,3447,25,3751,33,4102,54,4282,70,4458,91,4473,96,4468,96,4457,97,4282,75,4102,59,3751,38,3447,30,3231,29"/>
-<area shape="rect" id="Node000030" href="$bufr2tac__x10_8c.html" title="decodes the descriptors with X = 10 (air pressure)" alt="" coords="4635,94,4774,135"/>
-<area shape="poly" id="edge29_Node000001_Node000030" title=" " alt="" coords="3231,26,3927,47,4328,66,4495,78,4622,91,4637,96,4632,96,4621,97,4495,83,4328,72,3927,53,3231,32"/>
-<area shape="rect" id="Node000031" href="$bufr2tac__x11_8c.html" title="decodes the descriptors with X = 11 (wind)" alt="" coords="4799,94,4938,135"/>
-<area shape="poly" id="edge30_Node000001_Node000031" title=" " alt="" coords="3231,26,3554,32,4004,45,4455,65,4644,77,4786,91,4801,96,4796,96,4785,97,4643,82,4455,70,4003,50,3554,38,3231,31"/>
-<area shape="rect" id="Node000032" href="$bufr2tac__x12_8c.html" title="decodes the descriptors with X = 12 (Temperature)" alt="" coords="4963,94,5102,135"/>
-<area shape="poly" id="edge31_Node000001_Node000032" title=" " alt="" coords="3231,25,3583,31,4080,43,4582,63,4792,76,4950,91,4965,96,4960,96,4950,97,4791,81,4582,68,4080,48,3583,36,3231,31"/>
-<area shape="rect" id="Node000033" href="$bufr2tac__x13_8c.html" title="decodes the descriptors with X = 13 . Precipitation and hidrology" alt="" coords="5127,94,5266,135"/>
-<area shape="poly" id="edge32_Node000001_Node000033" title=" " alt="" coords="3231,25,3612,30,4156,41,4709,61,4940,75,5114,91,5129,96,5124,96,5114,97,4939,80,4709,66,4156,46,3611,35,3231,30"/>
-<area shape="rect" id="Node000034" href="$bufr2tac__x14_8c.html" title="decodes the descriptors with X = 14 (Radiation)" alt="" coords="5291,94,5430,135"/>
-<area shape="poly" id="edge33_Node000001_Node000034" title=" " alt="" coords="3231,25,3640,29,4232,39,4835,59,5088,73,5278,91,5293,96,5288,96,5278,97,5087,79,4835,64,4232,45,3640,34,3231,30"/>
-<area shape="rect" id="Node000035" href="$bufr2tac__x20_8c.html" title="decodes the descriptors with X = 20 (Observed phenomena)" alt="" coords="5455,94,5594,135"/>
-<area shape="poly" id="edge34_Node000001_Node000035" title=" " alt="" coords="3231,25,3667,28,4307,37,4644,46,4962,57,5235,72,5442,91,5457,96,5452,96,5442,97,5235,78,4961,63,4644,51,4306,43,3666,33,3231,30"/>
-<area shape="rect" id="Node000036" href="$bufr2tac__x22_8c.html" title="decodes the descriptors with X = 22 (oceanographic data)" alt="" coords="5619,94,5758,135"/>
-<area shape="poly" id="edge35_Node000001_Node000036" title=" " alt="" coords="3231,24,3695,27,4382,35,4746,44,5088,56,5383,71,5606,91,5621,96,5616,96,5606,97,5383,76,5088,61,4746,49,4382,41,3695,32,3231,30"/>
-<area shape="rect" id="Node000037" href="$bufr2tac__x31_8c.html" title="decodes the descriptors with X = 31 (Control)" alt="" coords="5783,94,5922,135"/>
-<area shape="poly" id="edge36_Node000001_Node000037" title=" " alt="" coords="3231,24,3722,26,4457,34,4847,42,5214,54,5531,70,5770,91,5785,96,5780,96,5770,97,5531,75,5214,59,4847,47,4457,39,3722,31,3231,30"/>
-<area shape="rect" id="Node000038" href="$bufr2tac__x33_8c.html" title="decodes the descriptors with X = 33 (Quality data)" alt="" coords="5947,94,6086,135"/>
-<area shape="poly" id="edge37_Node000001_Node000038" title=" " alt="" coords="3231,24,3749,25,4532,32,4948,40,5340,52,5679,69,5934,91,5949,96,5944,96,5934,97,5679,74,5340,57,4948,45,4532,37,3749,30,3231,29"/>
-<area shape="rect" id="Node000039" href="$bufr2tac__xml_8c.html" title="Output a struct metreport in xml form." alt="" coords="6111,94,6250,135"/>
-<area shape="poly" id="edge38_Node000001_Node000039" title=" " alt="" coords="3231,24,3776,24,4607,30,5049,38,5466,50,5827,68,5976,79,6098,91,6113,96,6108,96,6098,97,5975,84,5826,73,5466,56,5049,43,4607,35,3776,29,3231,29"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="2786,27,2367,34,1751,44,1122,64,859,78,661,97,648,99,648,93,660,91,859,73,1122,58,1751,38,2366,28,2791,27"/>
+<area shape="rect" id="Node000006" href="$bufr2tac__error_8c.html" title="This file has the code for functions to manage errors in bufr2tac library." alt="" coords="672,94,812,135"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="2786,28,2395,35,1827,45,1248,65,1007,79,825,97,812,99,812,93,824,91,1007,74,1248,60,1826,40,2395,29,2792,28"/>
+<area shape="rect" id="Node000007" href="$bufr2tac__json_8c.html" title="Output a struct metreport in json form." alt="" coords="836,94,976,135"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="2786,28,2423,36,1903,47,1375,67,1155,81,989,97,976,99,976,93,988,91,1155,75,1375,62,1902,42,2423,30,2792,28"/>
+<area shape="rect" id="Node000008" href="$bufr2tac__mrproper_8c.html" title="file with the code to clean and init structures" alt="" coords="1000,94,1140,135"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="2786,28,2451,37,1978,49,1502,69,1303,82,1153,97,1140,99,1140,93,1152,91,1303,76,1501,64,1978,44,2451,32,2791,28"/>
+<area shape="rect" id="Node000009" href="$bufr2tac__pilot_8c.html" title="file with the code to parse a sequence as a FM 32 PILOT, FM 33 PILOT SHIP or FM 34 PILOT MOBIL" alt="" coords="1164,94,1304,135"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="2786,29,2055,51,1629,71,1451,83,1317,97,1304,99,1304,93,1316,91,1451,78,1628,65,2055,46,2791,29"/>
+<area shape="rect" id="Node000010" href="$bufr2tac__print_8c.html" title="file with the code to print the results" alt="" coords="1328,94,1468,135"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="2786,29,2132,54,1756,73,1599,84,1481,97,1468,99,1468,93,1480,91,1599,79,1755,67,2132,48,2791,29"/>
+<area shape="rect" id="Node000011" href="$bufr2tac__print__buoy_8c.html" title="file with the code to print the results for buoy reports" alt="" coords="1492,94,1632,135"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="2786,27,2585,31,2302,40,1975,61,1808,76,1645,97,1632,99,1632,93,1644,91,1808,71,1975,55,2301,35,2585,26,2791,27"/>
+<area shape="rect" id="Node000012" href="$bufr2tac__print__climat_8c.html" title="file with the code to print the results for climat reports" alt="" coords="1656,94,1796,135"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="2786,28,2610,34,2366,45,2089,64,1947,79,1809,97,1796,99,1796,93,1808,91,1947,74,2088,59,2366,39,2610,29,2791,28"/>
+<area shape="rect" id="Node000013" href="$bufr2tac__print__pilot_8c.html" title="file with the code to print the four parts of a FM 32 PILOT, FM 33 PILOT SHIP or FM 34 PILOT MOBIL" alt="" coords="1820,94,1960,135"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="2792,29,2636,38,2433,49,2204,68,1973,97,1960,99,1960,93,1972,91,2203,63,2432,44,2636,32,2786,29"/>
+<area shape="rect" id="Node000014" href="$bufr2tac__print__synop_8c.html" title=" " alt="" coords="1984,94,2124,135"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="2791,31,2499,54,2318,72,2137,97,2124,99,2124,94,2136,91,2318,67,2498,49,2786,31"/>
+<area shape="rect" id="Node000015" href="$bufr2tac__print__temp_8c.html" title="file with the code to print the results in case of temp reposrt" alt="" coords="2148,94,2288,135"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="2791,34,2567,59,2434,76,2301,97,2288,99,2288,94,2300,91,2433,71,2567,54,2786,34"/>
+<area shape="rect" id="Node000016" href="$bufr2tac__sqparse_8c.html" title="file with the code to parse a sequence of descriptors for a subset" alt="" coords="2312,94,2452,135"/>
+<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="2791,39,2638,66,2465,97,2452,99,2452,94,2464,91,2637,60,2786,40"/>
+<area shape="rect" id="Node000017" href="$bufr2tac__synop_8c.html" title="file with the code to parse a sequence as a SYNOP FM&#45;12, FM&#45;13 and FM&#45;14" alt="" coords="2476,94,2616,135"/>
+<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="2792,49,2616,97,2615,92,2786,50"/>
+<area shape="rect" id="Node000018" href="$bufr2tac__temp_8c.html" title="file with the code to parse a sequence as a FM&#45;35 TEMP, FM&#45;36 TEMP SHIP, FM&#45;37 TEMP DROP,..." alt="" coords="2640,94,2780,135"/>
+<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="2826,53,2748,96,2746,91,2820,54"/>
+<area shape="rect" id="Node000019" href="$bufr2tac__utils_8c.html" title="file with the utility routines for binary bufr2tac" alt="" coords="2804,94,2944,135"/>
+<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="2876,60,2876,95,2872,92,2872,63"/>
+<area shape="rect" id="Node000020" href="$bufr2tac__x01_8c.html" title="decodes the descriptors with X = 01 (station index, name and country)" alt="" coords="2968,94,3108,135"/>
+<area shape="poly" id="edge19_Node000001_Node000020" title=" " alt="" coords="2925,51,3003,94,2998,93,2924,56"/>
+<area shape="rect" id="Node000021" href="$bufr2tac__x02_8c.html" title="decodes the descriptors with X = 02 (intrumentation and station type)" alt="" coords="3132,94,3272,135"/>
+<area shape="poly" id="edge20_Node000001_Node000021" title=" " alt="" coords="2959,47,3135,95,3129,94,2958,52"/>
+<area shape="rect" id="Node000022" href="$bufr2tac__x04_8c.html" title="decodes the descriptors with X = 04 (date and time)" alt="" coords="3296,94,3436,135"/>
+<area shape="poly" id="edge21_Node000001_Node000022" title=" " alt="" coords="2959,37,3111,60,3284,91,3298,97,3293,96,3283,97,3110,66,2959,42"/>
+<area shape="rect" id="Node000023" href="$bufr2tac__x05_8c.html" title="decodes the descriptors with X = 05 (Position&#45;1)" alt="" coords="3460,94,3600,135"/>
+<area shape="poly" id="edge22_Node000001_Node000023" title=" " alt="" coords="2959,31,3181,54,3314,71,3448,91,3462,97,3457,96,3447,97,3314,76,3180,59,2959,37"/>
+<area shape="rect" id="Node000024" href="$bufr2tac__x06_8c.html" title="decodes the descriptors with X = 06 (Horizontal Position&#45;2)" alt="" coords="3624,94,3764,135"/>
+<area shape="poly" id="edge23_Node000001_Node000024" title=" " alt="" coords="2959,28,3249,49,3430,67,3612,91,3626,96,3621,96,3611,97,3429,72,3249,54,2959,34"/>
+<area shape="rect" id="Node000025" href="$bufr2tac__x07_8c.html" title="decodes the descriptors with X = 07 (Vertical Position)" alt="" coords="3788,94,3928,135"/>
+<area shape="poly" id="edge24_Node000001_Node000025" title=" " alt="" coords="2959,26,3112,32,3315,44,3545,63,3776,91,3790,96,3785,96,3775,97,3544,68,3315,49,3112,38,2959,32"/>
+<area shape="rect" id="Node000026" href="$bufr2tac__x08_8c.html" title="decodes the descriptors with X = 08 (Significance Qualifiers)" alt="" coords="3952,94,4092,135"/>
+<area shape="poly" id="edge25_Node000001_Node000026" title=" " alt="" coords="2959,25,3138,29,3382,39,3659,59,3801,74,3940,91,3954,96,3949,96,3939,97,3800,79,3659,64,3381,45,3138,34,2959,30"/>
+<area shape="rect" id="Node000027" href="$bufr2tac__x10_8c.html" title="decodes the descriptors with X = 10 (air pressure)" alt="" coords="4116,94,4256,135"/>
+<area shape="poly" id="edge26_Node000001_Node000027" title=" " alt="" coords="2959,24,3162,26,3446,35,3773,55,3940,71,4104,91,4118,96,4113,96,4103,97,3939,76,3772,61,3446,40,3162,31,2959,29"/>
+<area shape="rect" id="Node000028" href="$bufr2tac__x11_8c.html" title="decodes the descriptors with X = 11 (wind)" alt="" coords="4280,94,4420,135"/>
+<area shape="poly" id="edge27_Node000001_Node000028" title=" " alt="" coords="2959,26,3616,48,3992,67,4149,79,4268,91,4282,96,4277,96,4267,97,4148,84,3992,73,3616,54,2959,32"/>
+<area shape="rect" id="Node000029" href="$bufr2tac__x12_8c.html" title="decodes the descriptors with X = 12 (Temperature)" alt="" coords="4444,94,4584,135"/>
+<area shape="poly" id="edge28_Node000001_Node000029" title=" " alt="" coords="2959,26,3693,46,4119,65,4297,78,4432,91,4446,96,4441,96,4431,97,4297,83,4119,71,3693,51,2959,31"/>
+<area shape="rect" id="Node000030" href="$bufr2tac__x13_8c.html" title="decodes the descriptors with X = 13 . Precipitation and hidrology" alt="" coords="4608,94,4748,135"/>
+<area shape="poly" id="edge29_Node000001_Node000030" title=" " alt="" coords="2959,26,3297,32,3770,44,4246,64,4445,76,4596,91,4610,96,4605,96,4595,97,4445,82,4246,69,3769,49,3297,37,2959,31"/>
+<area shape="rect" id="Node000031" href="$bufr2tac__x14_8c.html" title="decodes the descriptors with X = 14 (Radiation)" alt="" coords="4772,94,4912,135"/>
+<area shape="poly" id="edge30_Node000001_Node000031" title=" " alt="" coords="2959,25,3325,30,3845,42,4373,62,4593,75,4759,91,4774,96,4769,96,4759,97,4593,81,4373,67,3845,47,3324,36,2959,31"/>
+<area shape="rect" id="Node000032" href="$bufr2tac__x20_8c.html" title="decodes the descriptors with X = 20 (Observed phenomena)" alt="" coords="4936,94,5076,135"/>
+<area shape="poly" id="edge31_Node000001_Node000032" title=" " alt="" coords="2959,25,3353,29,3921,40,4499,60,4741,74,4923,91,4938,96,4933,96,4923,97,4741,79,4499,65,3921,45,3353,35,2959,30"/>
+<area shape="rect" id="Node000033" href="$bufr2tac__x22_8c.html" title="decodes the descriptors with X = 22 (oceanographic data)" alt="" coords="5100,94,5240,135"/>
+<area shape="poly" id="edge32_Node000001_Node000033" title=" " alt="" coords="2959,25,3381,28,3997,38,4626,58,4889,73,5087,91,5102,96,5097,96,5087,97,4889,78,4626,64,3997,44,3381,34,2959,30"/>
+<area shape="rect" id="Node000034" href="$bufr2tac__x31_8c.html" title="decodes the descriptors with X = 31 (Control)" alt="" coords="5264,94,5404,135"/>
+<area shape="poly" id="edge33_Node000001_Node000034" title=" " alt="" coords="2959,24,3409,27,4073,36,4423,45,4752,56,5037,72,5251,91,5266,96,5261,96,5251,97,5037,77,4752,62,4423,50,4072,42,3409,32,2959,30"/>
+<area shape="rect" id="Node000035" href="$bufr2tac__x33_8c.html" title="decodes the descriptors with X = 33 (Quality data)" alt="" coords="5428,94,5568,135"/>
+<area shape="poly" id="edge34_Node000001_Node000035" title=" " alt="" coords="2959,24,3437,26,4148,35,4524,43,4879,55,5185,71,5415,91,5430,96,5425,96,5415,97,5184,76,4879,60,4524,48,4148,40,3437,31,2959,30"/>
+<area shape="rect" id="Node000036" href="$bufr2tac__xml_8c.html" title="Output a struct metreport in xml form." alt="" coords="5592,94,5732,135"/>
+<area shape="poly" id="edge35_Node000001_Node000036" title=" " alt="" coords="2959,24,3463,25,4222,33,4625,41,5005,53,5332,69,5579,91,5594,96,5589,96,5579,97,5332,75,5004,58,4625,46,4222,38,3463,30,2959,29"/>
 </map>

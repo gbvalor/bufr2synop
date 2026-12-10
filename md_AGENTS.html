@@ -19,7 +19,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">bufr2synop<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">bufr2synop<span id="projectnumber">&#160;1.0.1</span>
    </div>
   </td>
  </tr>
@@ -85,8 +85,15 @@ Regression testing</h1>
 Unit testing</h1>
 <p><span class="tt">tests/unit/run.sh</span> compiles every <span class="tt">tests/unit/test_*.c</span> against the already built libraries (CMake <span class="tt">build/</span> first, then autotools <span class="tt">build0/</span>; override with <span class="tt">BUFR2TAC_TEST_BUILD</span>) and runs it. Each test is a standalone program using the <span class="tt">CHECK</span>/<span class="tt">CHECK_STR</span> macros of <span class="tt">tests/unit/unit.h</span>. Use them for pure functions such as BUFR value → TAC code table conversions or the <span class="tt">print_*</span> functions, with expected values taken from WMO-No. 306, not from what the code currently produces. A bug fix should come with a test that fails before it.</p>
 <div class="fragment"><div class="line">tests/unit/run.sh</div>
-</div><!-- fragment --><p>Version number is set in exactly two places that must stay in sync: <span class="tt">configure.ac</span> (<span class="tt">AC_INIT</span>) and <span class="tt">CMakeLists.txt</span> (<span class="tt">project(... VERSION ...)</span>).</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+Releasing a version</h1>
+<ul>
+<li>The version number is in three places that must stay in sync: <span class="tt">CMakeLists.txt</span> (<span class="tt">project(... VERSION ...)</span>), <span class="tt">configure.ac</span> (<span class="tt">AC_INIT</span>) and <span class="tt">Doxyfile</span> (<span class="tt">PROJECT_NUMBER</span>).</li>
+<li>The section "Not released yet" of <span class="tt">NEWS</span> gets the number and the date of the version.</li>
+<li><span class="tt">LIB_SOVERSION</span> (in <span class="tt">CMakeLists.txt</span> and <span class="tt">configure.ac</span>) goes up only when the version breaks the ABI of the libraries; the comment next to it in <span class="tt">CMakeLists.txt</span> gives the rule.</li>
+<li>The documentation at <a href="https://gbvalor.github.io/bufr2synop/">https://gbvalor.github.io/bufr2synop/</a> is the branch <span class="tt">gh-pages</span>, published by GitHub Pages. After the tag, run <span class="tt">doxygen</span> in the root of the sources and replace the whole content of <span class="tt">gh-pages</span> with <span class="tt">html/</span>, in a commit "Updated doxygen documentation to version X.Y.Z".</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
 Architecture</h1>
 <p>For how the code works inside (operators and compressed data in bufrdeco, the subset state and the chunks of libbufr2tac, output formats, tests) see <a class="el" href="md_docs_2INTERNALS.html" title="bufr2synop internals">docs/INTERNALS.md</a>. Keep it up to date when a change adds or alters one of those mechanisms.</p>
 <p>The pipeline is a strict two-stage decode:</p>
@@ -106,7 +113,7 @@ Architecture</h1>
 <li><b><span class="tt">src/scripts/</span></b> — shell helper scripts (<span class="tt">prepare_TableA/B/C/D</span>, <span class="tt">bufrdeco_check</span>, <span class="tt">fix_double_quotes</span>) used when preparing/checking table data, not part of the runtime pipeline.</li>
 <li><b><span class="tt">examples/</span></b> — sample BUFR files referenced by the README's usage walkthrough; useful as manual regression inputs when there's no automated test suite (diff <span class="tt">bufrtotac -i &lt;file&gt;</span> output before/after a change).</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
 Conventions specific to this codebase</h1>
 <ul>
 <li>Global mutable state in <span class="tt">bufrtotac.c</span> (e.g. <span class="tt">struct <a class="el" href="structbufrdeco.html" title="This struct contains all needed data to parse and decode a BUFR file.">bufrdeco</a> BUFR</span>, <span class="tt">struct <a class="el" href="structmetreport.html" title="all the information for a meteorological report in WMO text format from a BUFR file">metreport</a> REPORT</span>) is intentional for this single-threaded CLI tool — don't refactor it into thread-safe/reentrant form without a stated reason.</li>

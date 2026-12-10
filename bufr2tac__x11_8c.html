@@ -19,7 +19,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">bufr2synop<span id="projectnumber">&#160;1.0.0</span>
+   <div id="projectname">bufr2synop<span id="projectnumber">&#160;1.0.1</span>
    </div>
   </td>
  </tr>
@@ -478,7 +478,7 @@ Here is the caller graph for this function:</div>
   </table>
   </dd>
 </dl>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md36"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md37"></a>
 TAC</h1>
 <p>FM 12 SYNOP, FM 13 SHIP, FM 14 SYNOP MOBIL, FM 18 BUOY, FM 35 TEMP, FM 36 TEMP SHIP, FM 37 TEMP DROP, FM 38 TEMP MOBIL</p>
 <p>dd True direction, in tens of degrees, from which wind is blowing (or will blow). (Code table 0877; stations within 1° of the North Pole use Code table 0878) (FM 12, FM 13, FM 14, FM 18, ... (1) When encoding wind direction that has been rounded off to the nearest 5°, the hundreds and tens figures of this rounded direction shall be reported by dd and the units figure shall be added to the hundreds figure of the wind speed. (2) Stations within 1° of the South Pole shall use Code table 0877 for reporting wind direction. These stations shall orient their azimuth rings so that the ring's zero coincides with the Greenwich meridian, e.g. wind from 0° longitude is coded 36, from 90°E longitude is coded 09, from 180° longitude is coded 18, and from 90°W longitude is coded 27, etc.</p>
@@ -487,7 +487,7 @@ TAC</h1>
 <p>dw1dw1 dw2dw2 True direction, in tens of degrees, from which swell waves are coming. (Code table 0877) (FM 12, FM 13, FM 14)</p>
 <p>d0d0 ... dndn True direction, in tens of degrees, towards which sea current at selected and/or significant depths starting with the sea surface is moving. (Code table 0877) (FM 18, FM 64)</p>
 <p>Code table 0877: Direction in two figures 00 Calm 01 5° – 14° .. 36 355° – 4°</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md37"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md38"></a>
 BUFR</h1>
 <pre class="fragment">0 11 001 Wind direction
 0 11 011 Wind direction at 10 m

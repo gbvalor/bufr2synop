@@ -1,7 +1,0 @@
-<map id="get_ecmwf_tablename" name="get_ecmwf_tablename">
-<area shape="rect" id="Node000001" title="Get the complete pathname of a table file needed by a bufr message." alt="" coords="149,29,301,55"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="253,14,244,10,225,8,207,10,197,15,195,20,200,30,195,28,190,21,193,11,205,5,225,3,246,5,258,15"/>
-<area shape="rect" id="Node000002" href="$bufr2tac__tablec_8c.html#a7cd1cd38dfb37438c93dca02491e0933" title="read a Table C file with code TABLE and flag descriptors" alt="" coords="5,29,101,55"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="131,42,101,45,101,40,136,42"/>
-<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="81,14,72,10,53,8,35,10,26,15,24,20,29,29,23,29,18,21,22,11,34,5,53,3,74,5,86,14"/>
-</map>
