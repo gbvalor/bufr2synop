@@ -73,7 +73,7 @@ int bufrdeco_decode_data_subset ( struct bufrdeco *b )
   // Check about parsed tree
   if ( b->tree == NULL || b->tree->nseq == 0 )
     {
-      snprintf ( b->error, sizeof ( b->error ), "%s(): Try to parse compressed data without parsed tree\n", __func__ );
+      snprintf ( b->error, sizeof ( b->error ), "%s(): The tree of descriptors is not parsed: call bufrdeco_parse_tree() after reading the BUFR\n", __func__ );
       return 1;
     }
 
