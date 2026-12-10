@@ -180,6 +180,10 @@ int main ( int argc, char *argv[] )
   /**** Set bufr tables dir ****/
   strcpy ( BUFR.bufrtables_dir, BUFRTABLES_DIR );
 
+  // one xml document for all the files and subsets: a single root element, closed after the loop
+  if ( XML && ! NOTAC )
+    print_xml_header ( OUT );
+
   /**** Big loop. a cycle per file. Get input filenames from LISTOFFILES[] ****/
   while ( get_bufrfile_path ( INPUTFILE, OFFSETFILE, ERR ) )
     {
@@ -325,9 +329,7 @@ int main ( int argc, char *argv[] )
               // And here print the results
               if ( XML )
                 {
-                  if ( SUBSET == 0 )
-                    fprintf ( OUT, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" );
-                  print_xml ( stdout, &REPORT );
+                  print_xml ( OUT, &REPORT );
                 }
               else if ( JSON )
                 {
@@ -376,7 +378,10 @@ int main ( int argc, char *argv[] )
     } // End of big loop parsing files
 
   bufrdeco_close ( &BUFR );
-  
+
+  if ( XML && ! NOTAC )
+    print_xml_footer ( OUT );
+
   // Close the file if needed
   if (OUTPUTFILE[0])
     fclose (OUT);

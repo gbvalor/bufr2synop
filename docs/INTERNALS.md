@@ -225,7 +225,12 @@ most significant one: surface is 131072, see `TEMP_POINT_MASK_*` in mettemp.h).
 - **CSV** (`-c`): one header line, then one line per part with the columns `TYPE, FILE,
   GTS_HEADER, DATETIME, INDEX, NAME, COUNTRY, LATITUDE, LONGITUDE, ALTITUDE, REPORT`, quoted as in
   RFC 4180.
-- **XML** (`-x`) and HTML.
+- **XML** (`-x`): one document for the whole run. `print_xml_header()` writes the declaration
+  and opens the root `<metreports>`, `print_xml()` writes a `<metreport type="...">` element per
+  part, and `print_xml_footer()` closes the root, so a program that calls `print_xml()` must call
+  the other two once, before and after. `tests/regression/run.sh` checks the xml goldens with
+  `xmllint`.
+- **HTML**.
 
 The station names come from CCITT IA5 elements that are not always ASCII; `string_to_utf8()`
 turns them into valid UTF-8 when they are read, and the JSON and XML printers escape them.
