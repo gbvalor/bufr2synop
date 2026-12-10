@@ -350,7 +350,10 @@ int bufrdeco_decode_subset_data_recursive ( struct bufrdeco_subset_sequence_data
           // case of delayed replicator description and data
           if ( seq->lseq[i].x == 31 && ( seq->lseq[i].y == 11 || seq->lseq[i].y == 12 ) )
             {
-              b->state.data_repetition_factor = ( buf_t ) d->sequence[d->nd].val;
+              // a missing factor (1.7e38) does not fit in buf_t: casting it is undefined behaviour,
+              // so it gives no repetition
+              b->state.data_repetition_factor = ( d->sequence[d->nd].mask & DESCRIPTOR_VALUE_MISSING ) ?
+                                                0 : ( buf_t ) d->sequence[d->nd].val;
             }
 
 
@@ -359,8 +362,11 @@ int bufrdeco_decode_subset_data_recursive ( struct bufrdeco_subset_sequence_data
                seq->lseq[i].x == 31 && seq->lseq[i].y == 21 )
             {
               // Set the extracted val to
-              b->state.associated.afield[b->state.associated.nd - 1].val = a->val;
-              b->assoc.afield[b->state.associated.nd - 1].val = a->val;
+              // 0 31 021 has 6 bits: a missing value is kept as 63, as the compressed data do (rf->ref0),
+              // because casting 1.7e38 to uint8_t is undefined behaviour
+              b->state.associated.afield[b->state.associated.nd - 1].val =
+                ( a->mask & DESCRIPTOR_VALUE_MISSING ) ? 63 : ( uint8_t ) a->val;
+              b->assoc.afield[b->state.associated.nd - 1].val = b->state.associated.afield[b->state.associated.nd - 1].val;
               strcpy ( b->state.associated.afield[b->state.associated.nd - 1].cval, a->ctable );
             }
 
@@ -681,23 +687,6 @@ int bufrdeco_decode_replicated_subsequence ( struct bufrdeco_subset_sequence_dat
                   break;
                 }
 
-              a = & ( d->sequence[d->nd] ); // to write easily
-
-              // case of delayed replicator description and data
-              if ( l->lseq[i].x == 31 && ( l->lseq[i].y == 11 || l->lseq[i].y == 12 ) )
-                b->state.data_repetition_factor = ( buf_t ) d->sequence[d->nd].val;
-
-
-              //case of defining an associated field meaning (operator 0 31 021)
-              if ( b->state.associated.nd &&
-                   l->lseq[i].x == 31 && l->lseq[i].y == 21 )
-                {
-                  // Set the extracted val to
-                  b->state.associated.afield[b->state.associated.nd - 1].val = a->val;
-                  //b->assoc.afield[b->assoc.nd - 1].val = a->val;
-                  strcpy ( b->state.associated.afield[b->state.associated.nd - 1].cval, a->ctable );
-                }
-
               // Check about associated bit fields already defined
               //
               // Note that the associated fields are not prefixed onto the data described by 0 31 YYY
@@ -744,6 +733,24 @@ int bufrdeco_decode_replicated_subsequence ( struct bufrdeco_subset_sequence_dat
               if ( bufrdeco_tableB_val ( a, b, & ( l->lseq[i] ), 0 ) )
                 {
                   return 1;
+                }
+
+              // 0 31 011, 0 31 012 and 0 31 021 are looked at once their value is decoded, as in
+              // bufrdeco_decode_subset_data_recursive(): a qualifier of class 31 has no associated field
+
+              // case of delayed replicator description and data. A missing factor gives no repetition,
+              // because casting 1.7e38 to buf_t is undefined behaviour
+              if ( l->lseq[i].x == 31 && ( l->lseq[i].y == 11 || l->lseq[i].y == 12 ) )
+                b->state.data_repetition_factor = ( a->mask & DESCRIPTOR_VALUE_MISSING ) ? 0 : ( buf_t ) a->val;
+
+              //case of defining an associated field meaning (operator 0 31 021)
+              if ( b->state.associated.nd &&
+                   l->lseq[i].x == 31 && l->lseq[i].y == 21 )
+                {
+                  // 0 31 021 has 6 bits: a missing value is kept as 63, see bufrdeco_decode_subset_data_recursive()
+                  b->state.associated.afield[b->state.associated.nd - 1].val =
+                    ( a->mask & DESCRIPTOR_VALUE_MISSING ) ? 63 : ( uint8_t ) a->val;
+                  strcpy ( b->state.associated.afield[b->state.associated.nd - 1].cval, a->ctable );
                 }
 
               // Case of defining bitmap 0 31 031 (NOTE that a defining bitmap must be under a replication interval)
