@@ -1,3 +1,12 @@
+bufr2synop ChangeLog
+====================
+
+Since 2016 the detailed record of changes is the git history of the repository
+(git log), where each commit says what changed and why, and each version is a tag.
+NEWS summarises what changed in each version.
+
+The entries below are the ones written before that.
+
 * Sun Apr 03 2016 Guillermo Ballester Valor <gbvalor@gmail.com>
 Added suport for the following TAC codes
   - FM 12-XIV SYNOP

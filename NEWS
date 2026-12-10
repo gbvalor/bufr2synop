@@ -1,3 +1,149 @@
-Sun Oct 19 2014
----------------
-After an initial local development, the project has been imported to github
+bufr2synop NEWS
+===============
+
+What changed in each version, newest first. The full record is the git history (git log); each
+version is a tag of the repository. "TAC" is the Traditional Alphanumeric Code of the reports
+(SYNOP, TEMP...), as described in the WMO Manual on Codes (WMO-No. 306).
+
+Not released yet
+----------------
+
+- bufrdeco: the name of the file read is kept, so the data output of bufrdeco_json (-4) gives it
+  in "BUFR File", which was empty.
+- bufrdeco_json: the help gave a wrong program name and a non-existent option -E.
+- CI: actions/checkout v7.
+
+0.48.0 (2026-12-10)
+-------------------
+
+- PILOT: a subset with station, date and time but without any wind is a NIL report, printed as
+  PPAA ... NIL= and PPBB ... NIL=. A subset without date still gives no TAC.
+
+0.47.0 (2026-12-10)
+-------------------
+
+- The xml output (-x) is one well-formed document: a root element <metreports>, the type
+  attribute quoted and every text escaped. New functions print_xml_header() and
+  print_xml_footer() in libbufr2tac; the soname is still .so.2.
+- bufrtotac: with -x the reports went to stdout instead of the -o file, and the xml declaration
+  was repeated for every file of a list (-I).
+- Tests check with xmllint that the xml output is well-formed.
+
+0.46.1 (2026-12-10)
+-------------------
+
+- libbufrdeco: in a replicated subsequence, the delayed repetition factor (0 31 011, 0 31 012)
+  and the associated field significance (0 31 021) were read before being decoded.
+- libbufrdeco and libbufr2tac: a missing value (1.7e38) is no longer cast to an integer type,
+  which is undefined behaviour in C.
+- CI: the sanitizer job also checks casts out of range (float-cast-overflow).
+
+0.46.0 (2026-12-09)
+-------------------
+
+- New: PILOT reports (FM 32 PILOT, FM 33 PILOT SHIP, FM 34 PILOT MOBIL) from BUFR templates
+  3 09 050 (pressure) and 3 09 051 (height), as parts PPAA, PPBB, PPCC and PPDD.
+- The soname of both libraries goes from .so.1 to .so.2: struct metreport has a new member.
+  Programs must be rebuilt.
+- TEMP and PILOT: the altitude of the station was always 0.0 in the json, csv and xml outputs.
+- xml: every report ended with '=='.
+- TEMP: memory leak when strict mode (-p 0) rejected a subset.
+
+0.45.1 (2026-12-09)
+-------------------
+
+- bufrnoaa: after a bulletin without BUFR (NIL) the next BUFR took the name of the empty
+  bulletin, and a BUFR cut short lost the next bulletin (#16).
+
+0.45.0 (2026-12-09)
+-------------------
+
+- Public API: bufrdeco.h and bufr2tac.h declare only the functions meant for programs, and the
+  libraries export only those. The rest moved to internal headers that are not installed.
+- The soname has its own ABI version: .so.1 (it was .so.0).
+- pkg-config files for libbufrdeco and libbufr2tac.
+- bufr2tac_parse_subset() turns a subset decoded with libbufrdeco into a struct metreport.
+- CI with AddressSanitizer and UndefinedBehaviorSanitizer.
+
+0.44.0 - 0.44.1 (2026-12-09)
+----------------------------
+
+- Land SYNOP without the station position (only IIiii) or without the minute of observation
+  are coded. struct metreport changed size (met_geo.mask, MET_GEO_MISSING).
+- csv output with a header line and one '=' at the end; valid json for subsets without report;
+  station names as valid UTF-8, escaped in json and xml.
+- SHIP and BUOY need their identifier; report type from the buoy and ship templates.
+- TEMP: a bad wind loses only its level.
+- docs/INTERNALS.md, a guide to the code for new readers.
+
+0.39.0 - 0.43.0 (2026-10-01 to 2026-12-07)
+------------------------------------------
+
+A review of the TAC against the Manual on Codes (WMO-No. 306), each change checked with a whole
+day of real BUFR from every centre, and a test suite that runs in CI.
+
+- SYNOP/SHIP: PPPP and ppp rounded instead of truncated; code tables 1677 (hshs), 2700 (cloud
+  amounts), 3570 (RR), 3870 (ss) and 4077 (tt); ix for automatic and manned stations; 7wwW1W2
+  no longer lost in SHIP; wind in knots or m/s by iw; one 910ff per gust; H'H' in hundreds of
+  metres; regional groups of Regions II and IV; FM 13 SHIP and FM 14 SYNOP MOBIL detection.
+- New groups: 5EEEiE and 54g0sndT in SYNOP section 3, one N'C'H'H'Ct per cloud layer, SHIP
+  ss/sw, VV in the decile 90-99, SHIP icing 6IsEsEsRs and ICE, BUOY 29UUU and section 4.
+- bufrtotac -P prints the non-mandatory groups of SYNOP section 1.
+- TEMP: only standard isobaric surfaces in section 2, Part C levels in whole hPa and none above
+  10 hPa, DnDn (code table 0777), and a bad level does not lose the whole sounding.
+- BUOY and CLIMAT: quality indicators (code tables 3334 and 3302), nominal time, section 3 without
+  empty levels, CLIMAT reference period years and days of extremes, CLIMAT with a WIGOS
+  identifier and no IIiii.
+- libbufrdeco: operators 2 01, 2 03 and 2 07 with compressed data; the tables directory is kept
+  across bufrdeco_reset().
+- bufrdeco_json prints every subset by default and accepts -S.
+- Regression suite (tests/regression/run.sh) and unit tests (tests/unit/run.sh), in CI with CMake
+  and autotools on Linux and macOS.
+
+0.26 - 0.38 (2023-07 to 2026-09)
+--------------------------------
+
+- WMO BUFR tables up to version 46, local tables (Master Local BUFR tables).
+- bufrtotac: option -B to write the BUFR extracted with -X; option -p to check the values.
+- Builds with CMake on macOS; headers usable from C++; portable replacements for strlcpy and
+  strlcat; safer string functions everywhere.
+- Fixes for malformed BUFR (wrong section lengths, double free), for TEMP and PILOT levels near
+  100 hPa, and for hours rounded with a local time zone.
+- FM 13 SHIP guessed from data category 1.
+
+0.15 - 0.25 (2022-03 to 2023-03)
+--------------------------------
+
+- json output of the decoded BUFR in libbufrdeco; the program bufrdeco_test is renamed
+  bufrdeco_json.
+- Option -X to decode a BUFR embedded in a file.
+- All the operator descriptors of BUFR (also 2 21, 2 41, 2 42 and 2 43) in libbufrdeco.
+- A cache of BUFR tables for many files in one call, and reading and writing the bit offsets of
+  the subsets.
+- WIGOS identifiers; error and debug messages by level (BUFR2TAC_DEBUG_LEVEL).
+- The bufrdc library of ECMWF is no longer used; CMake build alongside autotools.
+- WMO BUFR tables up to version 40.
+
+0.9 - 0.14 (2017-01 to 2022-02)
+-------------------------------
+
+- bufrtotac: option -n (parse the BUFR without TAC) and -S (range of subsets); html output.
+- bufrnoaa: option -2 for another NOAA archive format.
+- bufrdeco_read_buffer() to decode a BUFR in memory.
+- Bit-maps and associated fields; fixes for compressed BUFR.
+- SYNOP sequence 3 07 182; WMO BUFR tables up to version 37.
+- configure option --enable-bufrdc: without it the package no longer needs the ECMWF library.
+
+0.4 - 0.8 (2015-04 to 2017-01)
+------------------------------
+
+- First releases: SYNOP, SHIP, SYNOP MOBIL, BUOY, TEMP (also SHIP and MOBIL) and CLIMAT from BUFR.
+- libbufrdeco, a light BUFR decoder, first with the ECMWF tables and then with the WMO csv tables.
+- SYNOP sections 3 and 4, regional groups of Regions I to IV, 4a3ppp, 58ppp/59ppp, 29UUU and
+  4E'sss.
+- bufrnoaa, to split the BUFR archives of NOAA.
+
+2014-10-19
+----------
+
+After an initial local development, the project has been imported to GitHub.
