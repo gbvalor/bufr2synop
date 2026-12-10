@@ -53,6 +53,9 @@ int bufrdeco_read_bufr(struct bufrdeco* b, char* filename)
         return 1;
     }
 
+    // kept for the outputs (e.g. "BUFR File" of the json data), also when no GTS header is guessed
+    strncpy_safe(b->header.filename, filename, sizeof(b->header.filename));
+
     /* Alloc nedeed memory for bufr */
     if (S_ISREG(st.st_mode) || S_ISLNK(st.st_mode)) {
         if ((bufrx = (uint8_t*)calloc(1, st.st_size + 4)) == NULL) {
@@ -124,6 +127,9 @@ int bufrdeco_extract_bufr(struct bufrdeco* b, char* filename, const char* bufr_x
         snprintf(b->error, sizeof(b->error), "%s(): cannot stat file '%s'\n", __func__, filename);
         return 1;
     }
+
+    // kept for the outputs (e.g. "BUFR File" of the json data), also when no GTS header is guessed
+    strncpy_safe(b->header.filename, filename, sizeof(b->header.filename));
 
     /* Alloc nedeed memory for bufr */
     if (S_ISREG(st.st_mode) || S_ISLNK(st.st_mode)) {
