@@ -10,7 +10,7 @@
 #  configure.ac for bufr2synop project
 #
 
-AC_INIT([bufr2synop],[0.47.0])
+AC_INIT([bufr2synop],[0.48.0])
 AC_CONFIG_SRCDIR([src/apps/bufrtotac.c])
 
 # ABI version of the libraries, the N of libbufrdeco.so.N: the same as LIB_SOVERSION of
