@@ -1,5 +1,10 @@
 <map id="buoy_parse_x33" name="buoy_parse_x33">
-<area shape="rect" id="node1" title="Parse a expanded descriptor with X = 33." alt="" coords="5,5,123,31"/>
-<area shape="rect" id="node2" href="$bufr2tac__error_8c.html#a223ffc74b013e1d1abe6f5cc5fe1148b" title=" " alt="" coords="171,5,297,31"/>
-<area shape="rect" id="node3" href="$bufr2tac__error_8c.html#a6b6066c2f1fd1085397ee9c294ac2948" title=" " alt="" coords="345,5,483,31"/>
+<area shape="rect" id="Node000001" title="Parse a expanded descriptor with X = 33 (Quality data)." alt="" coords="5,29,122,55"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="34,29,29,21,33,11,44,5,64,3,84,5,96,14,91,14,82,10,63,8,46,10,37,15,34,20,40,29"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__error_8c.html#a32f7d78d407d64299ac7cfe49964913c" title="Set an error with descriptor context information." alt="" coords="170,29,296,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,40,157,42,152,42,122,45"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="204,28,199,21,202,11,214,5,233,3,253,5,266,15,260,14,252,10,233,8,215,10,206,15,204,20,209,30"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__error_8c.html#a9ff8ce1ee14e61f46f19deb4d4a473ee" title="Push an error onto the error stack." alt="" coords="344,29,480,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="296,40,331,42,326,42,297,45"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="382,28,376,21,380,11,392,5,412,3,434,5,447,15,441,14,432,10,412,8,393,10,383,15,381,20,387,30"/>
 </map>

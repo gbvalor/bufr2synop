@@ -1,0 +1,11 @@
+<map id="src/libraries/metbuoy.h" name="src/libraries/metbuoy.h">
+<area shape="rect" id="Node000001" title="Main header file for buoy related tasks." alt="" coords="52,5,204,31"/>
+<area shape="rect" id="Node000002" href="$metcommon_8h.html" title="Main header file for common report structures." alt="" coords="76,79,180,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,29,131,64,126,62,127,34"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,153,70,178"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="115,105,66,145,63,141,110,106"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="94,153,162,178"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="130,103,131,138,126,136,126,107"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="186,153,244,178"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="144,103,191,143,186,143,142,108"/>
+</map>

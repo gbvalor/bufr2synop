@@ -1,4 +1,5 @@
 <map id="bufrdeco_bitmap_array" name="bufrdeco_bitmap_array">
-<area shape="rect" id="node1" title="Stores all structs bufrdeco_bitmap for a bufr bitmap." alt="" coords="5,93,160,119"/>
-<area shape="rect" id="node2" href="$structbufrdeco__bitmap.html" title="Stores all needed data for a bufr bitmap." alt="" coords="23,5,142,31"/>
+<area shape="rect" id="Node000001" title="Stores all structs bufrdeco_bitmap for a bufr bitmap." alt="" coords="5,102,159,128"/>
+<area shape="rect" id="Node000002" href="$structbufrdeco__bitmap.html" title="Stores all needed data for a bufr bitmap." alt="" coords="23,5,141,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="84,45,85,102,79,101,80,48"/>
 </map>

@@ -1,0 +1,7 @@
+<map id="bufr_read_subset_offset_bits_universal" name="bufr_read_subset_offset_bits_universal">
+<area shape="rect" id="Node000001" title="Read a struct bufrdeco_subset_bit_offsets from a file, auto&#45;detecting the byte order." alt="" coords="203,29,364,70"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="315,13,304,10,283,8,264,10,252,15,248,20,250,30,245,27,243,19,249,10,263,5,283,3,305,5,320,14"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__offsets_8c.html#abcc8aad43b600e62e38f6f2785957d82" title="Read the subset bit&#45;offset array from a file, auto&#45;detecting whether it was written in big&#45;endian (po..." alt="" coords="5,29,155,70"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="184,50,155,52,155,47,190,49"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="111,14,101,10,80,8,61,10,49,15,45,20,47,29,41,28,39,19,46,10,59,5,80,3,102,5,117,13"/>
+</map>

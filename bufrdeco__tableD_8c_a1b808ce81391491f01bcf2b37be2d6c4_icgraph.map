@@ -1,7 +1,16 @@
 <map id="bufr_find_tableD_index" name="bufr_find_tableD_index">
-<area shape="rect" id="node1" title=" " alt="" coords="671,37,825,62"/>
-<area shape="rect" id="node2" href="$bufrdeco__tableD_8c.html#af2e31aa084634a953baf8e1db501dc36" title="get the descriptors array for a descriptor sequence defined in table D with F = 3" alt="" coords="480,29,623,69"/>
-<area shape="rect" id="node3" href="$bufrdeco__tree_8c.html#a83133afb16c01bc2c5c8649df1892b79" title="Parse the descriptor tree in a recursive way." alt="" coords="292,29,432,69"/>
-<area shape="rect" id="node4" href="$bufrdeco_8c.html#adc93880205e1dfb437cd0a438e2ad469" title="Parse the tree of descriptors without expand the replicators." alt="" coords="104,37,244,62"/>
-<area shape="rect" id="node5" href="$apps_2bufrdeco__json_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,37,56,62"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="569,82,724,108"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="679,67,669,63,646,61,626,63,615,68,613,73,618,83,613,81,607,74,611,64,625,58,647,56,671,58,684,68"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__tableD_8c.html#af2e31aa084634a953baf8e1db501dc36" title="get the descriptors array for a descriptor sequence defined in table D with F = 3" alt="" coords="380,75,521,115"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="551,95,522,98,521,92,556,95"/>
+<area shape="poly" id="edge9_Node000002_Node000002" title=" " alt="" coords="480,59,470,56,451,53,433,55,422,60,418,66,420,75,415,73,413,65,419,56,432,50,451,48,471,50,485,59"/>
+<area shape="rect" id="Node000003" href="$bufrdeco__internal_8h.html#a95598c43e44148be2e1de4c9c6827697" title=" " alt="" coords="196,29,329,70"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="362,74,329,68,329,63,367,74"/>
+<area shape="rect" id="Node000004" href="$bufrdeco__tree_8c.html#a83133afb16c01bc2c5c8649df1892b79" title="Parse the descriptor tree in a recursive way." alt="" coords="193,119,332,159"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="368,115,333,125,332,120,362,115"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="291,14,281,10,262,8,245,10,234,15,230,20,232,30,227,28,225,19,231,10,243,5,262,3,283,5,296,14"/>
+<area shape="poly" id="edge8_Node000004_Node000004" title=" " alt="" coords="291,103,281,100,262,97,245,99,234,104,230,110,231,119,227,117,225,109,231,100,243,94,262,92,283,94,296,103"/>
+<area shape="rect" id="Node000005" href="$bufrdeco_8c.html#adc93880205e1dfb437cd0a438e2ad469" title="Parse the tree of descriptors without expand the replicators." alt="" coords="5,126,145,152"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="175,139,145,142,145,136,180,139"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="106,111,96,107,75,105,55,107,45,111,43,117,48,126,43,126,37,118,41,108,54,102,75,100,98,102,111,111"/>
 </map>

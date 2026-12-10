@@ -1,0 +1,7 @@
+<map id="bufrdeco_increase_subset_sequence_data_count" name="bufrdeco_increase_subset_sequence_data_count">
+<area shape="rect" id="Node000001" title="Increment the count of a struct bufrdeco_subset_sequence_data." alt="" coords="5,29,179,70"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="51,28,49,19,56,10,70,5,92,3,115,5,131,13,125,14,114,10,92,8,72,10,59,15,55,20,57,29"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__memory_8c.html#a62790f7e23547e63cfb6946e8b8971e0" title="doubles the allocated space for a struct bufrdeco_subset_sequence_data whenever is posible" alt="" coords="227,29,386,70"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,47,214,49,208,50,179,52"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="266,27,264,19,270,10,285,5,306,3,330,5,345,14,340,13,328,10,306,8,286,10,274,15,269,20,271,30"/>
+</map>

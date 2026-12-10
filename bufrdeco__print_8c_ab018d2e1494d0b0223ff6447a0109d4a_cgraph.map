@@ -1,5 +1,10 @@
 <map id="print_sec3_info" name="print_sec3_info">
-<area shape="rect" id="node1" title="Prints info from sec3." alt="" coords="5,5,116,31"/>
-<area shape="rect" id="node2" href="$bufrdeco__print_8c.html#a3b4f188f77d648b9b3e2f62e525e3681" title="Prints info from sec3." alt="" coords="164,5,281,31"/>
-<area shape="rect" id="node3" href="$bufrdeco__print__html_8c.html#acbb4a24286661372c6f90e86a7b91b69" title="Prints info from sec3 formatted as html." alt="" coords="329,5,479,31"/>
+<area shape="rect" id="Node000001" title="Prints info from sec3." alt="" coords="5,29,115,55"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="32,29,27,21,30,11,42,5,60,3,80,5,91,14,86,14,78,10,60,8,43,10,35,15,33,20,37,29"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__print_8c.html#a3b4f188f77d648b9b3e2f62e525e3681" title="Prints info from sec3." alt="" coords="163,29,279,55"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="115,40,150,42,145,42,115,45"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="193,28,188,21,191,11,203,5,221,3,240,5,252,15,247,14,239,10,221,8,204,10,195,15,193,20,198,30"/>
+<area shape="rect" id="Node000003" href="$bufrdeco__print__html_8c.html#aa38f98cfd3a63a66b2fd06dccc43c938" title="Prints info from sec3 formatted as html." alt="" coords="327,29,475,55"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="279,40,314,42,309,42,279,45"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="371,28,365,21,368,11,381,5,401,3,423,5,436,15,431,14,421,10,401,8,382,10,372,15,370,20,375,30"/>
 </map>

@@ -1,0 +1,7 @@
+<map id="print_temp_a_sec4" name="print_temp_a_sec4">
+<area shape="rect" id="Node000001" title="Prints the section 4 of part A of a TEMP report." alt="" coords="5,29,137,55"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="42,29,37,21,40,11,52,5,71,3,92,5,104,14,99,14,90,10,71,8,53,10,44,15,42,20,47,29"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__utils_8c.html#a442b1f014f3e09c1be581e77ac8cfeb4" title="Appends a formatted string at buf + used, without going beyond lmax." alt="" coords="185,29,298,55"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="137,40,172,42,166,42,137,45"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="212,28,207,21,210,11,222,5,241,3,262,5,274,15,269,14,260,10,241,8,224,10,214,15,212,20,217,30"/>
+</map>

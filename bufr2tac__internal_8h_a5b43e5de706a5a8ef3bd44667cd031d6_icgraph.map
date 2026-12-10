@@ -1,0 +1,13 @@
+<map id="bufr2tac_set_print_bitmask_from_metreport" name="bufr2tac_set_print_bitmask_from_metreport">
+<area shape="rect" id="Node000001" title="Set the print bitmask for a metreport based on bufr2tac settings." alt="" coords="593,29,763,70"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="708,13,698,10,678,8,659,10,648,15,644,20,645,30,641,27,639,19,645,10,658,5,678,3,699,5,714,14"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__print__synop_8c.html#aa42bc2bdc0d9f7d9639e861800b9ac50" title="Prints a complete synop report into a string." alt="" coords="417,37,545,62"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="575,50,546,52,546,47,581,50"/>
+<area shape="poly" id="edge7_Node000002_Node000002" title=" " alt="" coords="513,22,503,18,481,15,461,17,450,22,448,28,453,38,448,35,442,28,446,18,459,12,481,10,505,13,518,23"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__sqparse_8c.html#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="207,37,369,62"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="399,50,369,52,369,47,404,50"/>
+<area shape="poly" id="edge6_Node000003_Node000003" title=" " alt="" coords="320,22,310,18,288,15,268,17,257,22,254,28,260,37,255,35,249,28,253,18,266,12,288,10,312,13,325,22"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,37,159,62"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="188,50,159,52,159,47,194,49"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="116,22,106,18,82,15,60,17,49,22,46,28,52,36,47,37,41,28,45,18,59,12,82,10,107,13,122,22"/>
+</map>

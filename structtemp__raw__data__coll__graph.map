@@ -1,4 +1,5 @@
 <map id="temp_raw_data" name="temp_raw_data">
-<area shape="rect" id="node1" title="Stores the array of all data profile points as it in bufr sequence." alt="" coords="23,93,134,119"/>
-<area shape="rect" id="node2" href="$structtemp__raw__point__data.html" title="Stores data of a sounding profile in raw format, as given in bufr." alt="" coords="5,5,152,31"/>
+<area shape="rect" id="Node000001" title="Stores the array of all data profile points as it in bufr sequence." alt="" coords="23,102,133,128"/>
+<area shape="rect" id="Node000002" href="$structtemp__raw__point__data.html" title="Stores data of a sounding profile in raw format, as given in bufr." alt="" coords="5,5,151,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="80,45,81,102,75,101,76,48"/>
 </map>

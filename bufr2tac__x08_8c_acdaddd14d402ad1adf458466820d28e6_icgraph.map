@@ -1,7 +1,13 @@
 <map id="climat_parse_x08" name="climat_parse_x08">
-<area shape="rect" id="node1" title="Parse a expanded descriptor with X = 08." alt="" coords="732,13,856,38"/>
-<area shape="rect" id="node2" href="$bufr2tac__climat_8c.html#a9a64417498c5d0c1c66d9006e2ff8a45" title=" " alt="" coords="521,13,684,38"/>
-<area shape="rect" id="node3" href="$bufr2tac__sqparse_8c.html#a7b839bfd63c95d7fdbad26be3c1d86be" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="311,13,473,38"/>
-<area shape="rect" id="node4" href="$bufrtotac__io_8c.html#a156a5e3480972b5590b8ec744ba32252" title=" " alt="" coords="104,5,263,45"/>
-<area shape="rect" id="node5" href="$bufrtotac_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,13,56,38"/>
+<area shape="rect" id="Node000001" title="Parse a expanded descriptor with X = 08 (Significance qualifiers)." alt="" coords="627,29,751,55"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="720,14,710,10,689,8,669,10,658,15,656,20,662,30,657,28,651,21,654,11,668,5,689,3,712,5,725,15"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__climat_8c.html#a9a64417498c5d0c1c66d9006e2ff8a45" title=" " alt="" coords="417,29,579,55"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="609,42,580,45,580,40,615,42"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="529,14,520,10,498,8,478,10,467,15,465,20,471,30,466,28,460,21,464,11,477,5,498,3,521,5,535,15"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__sqparse_8c.html#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="207,29,369,55"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="399,42,370,45,370,40,404,42"/>
+<area shape="poly" id="edge7_Node000003_Node000003" title=" " alt="" coords="322,14,312,10,288,8,266,10,255,15,252,20,258,30,253,28,247,21,251,11,265,5,288,3,313,5,327,15"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,29,159,55"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="188,42,159,45,159,40,194,42"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="116,15,106,10,82,8,60,10,49,15,46,20,52,29,47,29,41,21,45,11,59,5,82,3,107,5,122,15"/>
 </map>

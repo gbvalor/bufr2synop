@@ -1,0 +1,19 @@
+<map id="bufr_subset_offset_bits_binary_size" name="bufr_subset_offset_bits_binary_size">
+<area shape="rect" id="Node000001" title="Return the number of bytes needed to store a bufrdeco_subset_bit_offsets in binary form." alt="" coords="630,119,760,159"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="725,103,715,100,695,97,677,99,666,104,661,110,663,119,658,117,656,109,662,100,675,94,695,92,716,94,730,103"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__offsets_8c.html#a6a0645cc33e20628fc7686eb2319f772" title="Read a bufrdeco_subset_bit_offsets from a legacy native&#45;endian binary buffer." alt="" coords="420,29,581,70"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="638,111,581,85,554,73,554,68,583,81,643,111"/>
+<area shape="rect" id="Node000003" href="$bufrdeco__offsets_8c.html#a83422232dc98db91ffe323a06221edef" title="Write a bufrdeco_subset_bit_offsets to a caller&#45;provided binary buffer in portable big&#45;endian format." alt="" coords="418,119,582,159"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="612,139,583,142,583,136,617,139"/>
+<area shape="rect" id="Node000006" href="$bufrdeco__offsets_8c.html#a808aa2c35dbeb88604834af09f8cba3c" title="Write a bufrdeco_subset_bit_offsets to a caller&#45;provided binary buffer in legacy native&#45;endian format..." alt="" coords="418,208,582,249"/>
+<area shape="poly" id="edge10_Node000001_Node000006" title=" " alt="" coords="638,166,547,210,545,205,632,167"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="530,14,520,10,500,8,482,10,471,15,466,20,468,30,463,28,461,19,467,10,480,5,500,3,521,5,536,14"/>
+<area shape="poly" id="edge9_Node000003_Node000003" title=" " alt="" coords="530,103,520,100,500,97,482,99,471,104,466,110,468,119,463,117,461,109,467,100,480,94,500,92,521,94,535,103"/>
+<area shape="rect" id="Node000004" href="$bufrdeco__offsets_8c.html#ac4f55373509d24310a133328944b9e53" title="Write a struct bufrdeco_subset_bit_offsets to a file in portable big&#45;endian format." alt="" coords="206,119,370,159"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="400,139,371,142,370,136,405,139"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="320,103,309,100,288,97,268,99,256,104,252,110,254,119,249,117,247,109,253,100,267,94,288,92,310,94,325,103"/>
+<area shape="rect" id="Node000005" href="$bufrdeco__offsets_8c.html#a7c6af97310d19e5de20c6a572a055b3b" title="Write the subset bit&#45;offset array of a non&#45;compressed BUFR to a file in portable big&#45;endian format." alt="" coords="5,119,158,159"/>
+<area shape="poly" id="edge7_Node000004_Node000005" title=" " alt="" coords="188,140,158,142,157,136,193,138"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="114,104,102,100,81,97,62,99,50,104,46,110,48,118,42,118,40,109,47,100,61,94,82,92,104,94,119,102"/>
+<area shape="poly" id="edge11_Node000006_Node000006" title=" " alt="" coords="530,192,520,189,500,187,482,189,471,193,466,199,468,209,463,206,461,198,467,189,480,183,500,181,521,184,535,193"/>
+</map>

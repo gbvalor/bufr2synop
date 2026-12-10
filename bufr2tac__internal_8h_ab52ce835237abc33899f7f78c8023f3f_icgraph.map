@@ -1,0 +1,29 @@
+<map id="bufr2tac_error_severity_count" name="bufr2tac_error_severity_count">
+<area shape="rect" id="Node000001" title="Count the number of errors with a specific severity in the error stack." alt="" coords="627,168,782,209"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="736,153,725,149,704,147,685,149,673,154,669,160,670,169,666,166,663,159,670,150,684,144,705,142,727,144,742,153"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__buoy_8c.html#ad8bb92861ee8db76f664f8fa8923a099" title=" " alt="" coords="420,29,576,55"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="675,156,633,111,607,88,578,68,557,58,557,53,581,64,610,84,637,108,681,157"/>
+<area shape="rect" id="Node000005" href="$bufr2tac__climat_8c.html#a9a64417498c5d0c1c66d9006e2ff8a45" title=" " alt="" coords="417,103,579,128"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="637,162,578,142,547,132,547,126,580,137,642,162"/>
+<area shape="rect" id="Node000006" href="$bufr2tac__pilot_8c.html#ad34a860d034aa790d2c58fac62c8ae5f" title="parses a subset sequence as a FM 32 PILOT, FM 33 PILOT SHIP or FM 34 PILOT MOBIL report" alt="" coords="422,176,574,202"/>
+<area shape="poly" id="edge11_Node000001_Node000006" title=" " alt="" coords="609,189,575,191,574,186,614,188"/>
+<area shape="rect" id="Node000007" href="$bufr2tac__synop_8c.html#a3178eb404dc66ceccd7a08a3c719c2aa" title="parses a subset sequence as an Land fixed SYNOP FM&#45;12, SHIP FM&#45;13 or SYNOP&#45;mobil FM&#45;14 report" alt="" coords="417,249,579,275"/>
+<area shape="poly" id="edge14_Node000001_Node000007" title=" " alt="" coords="634,214,538,251,536,246,628,215"/>
+<area shape="rect" id="Node000008" href="$bufr2tac__temp_8c.html#a592db452b503cfcb75c74616ffe39548" title=" " alt="" coords="420,323,576,348"/>
+<area shape="poly" id="edge17_Node000001_Node000008" title=" " alt="" coords="671,218,581,290,525,325,523,320,578,285,666,220"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="533,15,522,10,498,8,476,10,465,15,462,20,469,29,463,29,457,21,461,11,475,5,498,3,524,5,538,14"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__sqparse_8c.html#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="207,176,369,202"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="424,63,418,68,381,94,348,125,301,178,297,174,344,121,378,90,416,64,428,60"/>
+<area shape="poly" id="edge7_Node000003_Node000003" title=" " alt="" coords="322,161,312,157,288,155,266,157,255,161,252,167,258,176,253,175,247,167,251,158,265,151,288,149,313,152,327,161"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,176,159,202"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="189,190,160,191,158,186,194,188"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="116,162,106,157,82,155,60,157,49,161,46,167,52,175,47,176,41,167,45,158,59,151,82,149,107,152,121,160"/>
+<area shape="poly" id="edge10_Node000005_Node000003" title=" " alt="" coords="433,134,418,142,323,178,321,173,416,137,438,132"/>
+<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="532,88,522,84,498,81,476,83,465,88,462,93,468,103,463,102,457,94,461,84,475,78,498,76,524,79,538,88"/>
+<area shape="poly" id="edge13_Node000006_Node000003" title=" " alt="" coords="404,189,370,191,369,186,409,188"/>
+<area shape="poly" id="edge12_Node000006_Node000006" title=" " alt="" coords="533,161,522,157,498,155,476,157,465,161,462,167,468,176,463,175,457,167,461,158,475,151,498,149,524,152,538,161"/>
+<area shape="poly" id="edge16_Node000007_Node000003" title=" " alt="" coords="442,244,327,205,328,200,447,243"/>
+<area shape="poly" id="edge15_Node000007_Node000007" title=" " alt="" coords="533,234,522,230,498,228,476,230,465,235,462,240,468,250,463,248,457,241,461,231,475,225,498,223,524,225,538,235"/>
+<area shape="poly" id="edge19_Node000008_Node000003" title=" " alt="" coords="457,314,415,290,304,205,306,200,419,285,463,315"/>
+<area shape="poly" id="edge18_Node000008_Node000008" title=" " alt="" coords="533,307,522,304,498,301,476,303,465,308,462,313,468,323,463,321,457,314,461,304,475,298,498,296,524,299,538,308"/>
+</map>

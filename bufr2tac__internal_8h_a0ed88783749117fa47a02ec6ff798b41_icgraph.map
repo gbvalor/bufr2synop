@@ -1,0 +1,16 @@
+<map id="temperature_change_to_dT" name="temperature_change_to_dT">
+<area shape="rect" id="Node000001" title="Sets dT (code table 0822) from a temperature change." alt="" coords="785,29,924,70"/>
+<area shape="poly" id="edge9_Node000001_Node000001" title=" " alt="" coords="881,13,872,10,854,8,838,10,829,14,825,20,826,30,822,27,820,19,825,10,837,5,854,3,873,5,886,14"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__x12_8c.html#a7f1ed15f5027409b984c5b94b3538269" title="Parse a expanded descriptor with X = 12 (temperature)." alt="" coords="627,37,737,62"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="767,50,737,52,737,47,772,50"/>
+<area shape="poly" id="edge8_Node000002_Node000002" title=" " alt="" coords="710,21,701,18,682,15,664,17,655,22,652,28,657,38,653,35,647,28,651,19,663,12,682,10,703,13,715,22"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__synop_8c.html#a3178eb404dc66ceccd7a08a3c719c2aa" title="parses a subset sequence as an Land fixed SYNOP FM&#45;12, SHIP FM&#45;13 or SYNOP&#45;mobil FM&#45;14 report" alt="" coords="417,37,579,62"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="609,50,580,52,580,47,614,50"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="528,21,519,18,498,15,479,17,469,22,466,28,472,38,467,35,461,28,465,19,477,12,498,10,520,13,533,22"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__sqparse_8c.html#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="207,37,369,62"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="399,50,370,52,370,47,404,50"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="322,22,312,18,288,15,266,17,255,22,252,28,258,37,253,35,247,28,251,18,265,12,288,10,313,13,327,22"/>
+<area shape="rect" id="Node000005" href="$bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,37,159,62"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="188,50,159,52,159,47,194,49"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="116,22,106,18,82,15,60,17,49,22,46,28,52,36,47,37,41,28,45,18,59,12,82,10,107,13,122,22"/>
+</map>

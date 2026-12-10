@@ -1,0 +1,5 @@
+<map id="bufrdeco_decode_subset_bitacora" name="bufrdeco_decode_subset_bitacora">
+<area shape="rect" id="Node000001" title="store all the history and events of a decoding subset" alt="" coords="5,117,172,158"/>
+<area shape="rect" id="Node000002" href="$structbufrdeco__decode__subset__event.html" title="A struct with an event when decoding a subset data in a bufr report." alt="" coords="5,5,172,46"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,60,91,117,86,116,86,63"/>
+</map>

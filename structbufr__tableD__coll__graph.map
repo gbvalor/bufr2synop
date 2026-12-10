@@ -1,4 +1,5 @@
 <map id="bufr_tableD" name="bufr_tableD">
-<area shape="rect" id="node1" title="Store a table D readed from a file formated and named as ECMWF bufrdc package." alt="" coords="49,93,139,119"/>
-<area shape="rect" id="node2" href="$structbufr__tableD__decoded__item.html" title="Store parameters for a line in table D (sequence of descritors)" alt="" coords="5,5,183,31"/>
+<area shape="rect" id="Node000001" title="Store a table D readed from a file formated and named as ECMWF bufrdc package." alt="" coords="49,102,138,128"/>
+<area shape="rect" id="Node000002" href="$structbufr__tableD__decoded__item.html" title="Store parameters for a line in table D (sequence of descritors)." alt="" coords="5,5,182,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,45,96,102,91,101,91,48"/>
 </map>

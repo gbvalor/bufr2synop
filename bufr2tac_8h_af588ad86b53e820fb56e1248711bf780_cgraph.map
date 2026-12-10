@@ -1,0 +1,7 @@
+<map id="print_json" name="print_json">
+<area shape="rect" id="Node000001" title="prints a struct metreport in json format" alt="" coords="5,29,83,55"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="17,29,12,21,15,11,26,5,44,3,63,5,74,14,69,14,61,10,44,8,28,10,19,15,17,20,22,28"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__json_8c.html#a24ba8af81ae3de6871c5234983bb9ab4" title="Prints a single alphanumeric report in JSON format." alt="" coords="131,29,271,55"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="83,40,118,42,112,43,83,45"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="174,28,169,21,172,11,183,5,201,3,220,5,231,15,226,14,218,10,201,8,185,10,176,15,174,20,179,30"/>
+</map>

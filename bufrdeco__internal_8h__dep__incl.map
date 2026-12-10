@@ -1,0 +1,37 @@
+<map id="src/bufrdeco/bufrdeco_internal.h" name="src/bufrdeco/bufrdeco_internal.h">
+<area shape="rect" id="Node000001" title="Declarations shared by the source files of libbufrdeco, not part of its API." alt="" coords="1419,5,1566,46"/>
+<area shape="rect" id="Node000002" href="$bufrdeco_8c.html" title="This file has the code for library bufrdeco API functions." alt="" coords="5,102,164,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1401,27,1187,32,882,41,532,61,353,77,177,97,137,103,136,98,176,91,352,72,532,56,882,36,1187,27,1406,27"/>
+<area shape="rect" id="Node000003" href="$bufrdeco__compressed_8c.html" title="This file has the code to deal with compressed bufr reports." alt="" coords="188,94,336,135"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1401,28,1212,34,950,44,651,64,498,78,349,97,336,99,336,93,348,91,498,73,651,58,950,39,1212,28,1406,27"/>
+<area shape="rect" id="Node000004" href="$bufrdeco__csv_8c.html" title="This file has the code of useful routines for read or write csv formatted lines." alt="" coords="360,94,508,135"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1401,29,1239,37,1019,48,771,68,521,97,508,99,508,93,520,91,770,62,1019,43,1238,32,1406,29"/>
+<area shape="rect" id="Node000005" href="$bufrdeco__data_8c.html" title="This file has the code which extract data from a bufr." alt="" coords="532,94,680,135"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="1401,31,1088,53,890,71,692,97,680,99,679,93,691,91,890,66,1088,47,1406,30"/>
+<area shape="rect" id="Node000006" href="$bufrdeco__f2_8c.html" title="file with the code to process some of the operations in B for F = 2" alt="" coords="703,102,879,127"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="1406,35,1171,61,892,97,851,104,850,98,891,91,1170,56,1400,35"/>
+<area shape="rect" id="Node000007" href="$bufrdeco__json_8c.html" title="This file has the code which functions to print BUFR data in json format." alt="" coords="903,94,1050,135"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="1406,39,1245,66,1064,97,1051,99,1050,94,1063,91,1244,60,1400,40"/>
+<area shape="rect" id="Node000008" href="$bufrdeco__memory_8c.html" title="This file has the memory stufs for library bufrdeco." alt="" coords="1075,94,1222,135"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="1406,49,1223,97,1222,92,1401,50"/>
+<area shape="rect" id="Node000009" href="$bufrdeco__offsets_8c.html" title="This file has the code for binary serialization of subset bit offsets." alt="" coords="1247,94,1394,135"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="1443,53,1360,96,1359,91,1437,54"/>
+<area shape="rect" id="Node000010" href="$bufrdeco__print_8c.html" title="file with the code to print data or any output from library decobufr" alt="" coords="1419,94,1566,135"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="1494,60,1494,95,1491,92,1491,63"/>
+<area shape="rect" id="Node000011" href="$bufrdeco__print__html_8c.html" title="file with the code to print data or any output from library decobufr in html format" alt="" coords="1591,94,1738,135"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="1546,51,1628,94,1623,93,1544,56"/>
+<area shape="rect" id="Node000012" href="$bufrdeco__read_8c.html" title="This file has the code to read bufr files." alt="" coords="1763,94,1910,135"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="1582,47,1765,95,1760,94,1581,52"/>
+<area shape="rect" id="Node000013" href="$bufrdeco__tableB_8c.html" title="file with the code to read table B data (code and flag tables)" alt="" coords="1935,94,2082,135"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="1582,37,1741,60,1922,91,1937,97,1932,96,1921,97,1740,66,1582,42"/>
+<area shape="rect" id="Node000014" href="$bufrdeco__tableC_8c.html" title="file with the code to read table C data (code and flag tables)" alt="" coords="2107,94,2254,135"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="1582,31,1814,54,1954,71,2094,91,2109,96,2104,96,2093,97,1954,76,1814,59,1582,37"/>
+<area shape="rect" id="Node000015" href="$bufrdeco__tableD_8c.html" title="file with the code to read table D data (code and flag tables)" alt="" coords="2279,94,2426,135"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="1582,28,1886,48,2076,67,2266,91,2281,96,2276,96,2265,97,2075,72,1885,54,1582,34"/>
+<area shape="rect" id="Node000016" href="$bufrdeco__tree_8c.html" title="This file has the code which parse sequences in a bufr." alt="" coords="2451,94,2598,135"/>
+<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="1582,26,1742,32,1956,44,2196,63,2438,91,2453,96,2448,96,2437,97,2196,68,1955,49,1742,37,1582,32"/>
+<area shape="rect" id="Node000017" href="$bufrdeco__utils_8c.html" title="This file has the code of useful routines for library bufrdeco." alt="" coords="2623,94,2770,135"/>
+<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="1582,25,1769,29,2025,39,2316,59,2465,73,2610,91,2625,96,2620,96,2609,97,2464,79,2315,64,2024,45,1769,34,1582,30"/>
+<area shape="rect" id="Node000018" href="$bufrdeco__wmo_8c.html" title="This file has the code to read bufr files from WMO csv files." alt="" coords="2795,94,2942,135"/>
+<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="1582,24,1795,26,2093,35,2435,55,2611,71,2782,91,2797,96,2792,96,2781,97,2610,76,2435,61,2093,40,1795,31,1582,29"/>
+</map>

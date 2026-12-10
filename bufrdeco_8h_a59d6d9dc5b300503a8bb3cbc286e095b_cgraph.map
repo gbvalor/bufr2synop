@@ -1,0 +1,7 @@
+<map id="bufr_read_subset_offset_bits_from_buffer" name="bufr_read_subset_offset_bits_from_buffer">
+<area shape="rect" id="Node000001" title="Read a bufrdeco_subset_bit_offsets from a legacy native&#45;endian binary buffer." alt="" coords="5,29,167,70"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="49,28,47,19,53,10,66,5,86,3,107,5,121,13,116,14,106,10,86,8,68,10,57,15,53,20,54,29"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__offsets_8c.html#aa65b005e745c430e227837a61befc817" title="Return the number of bytes needed to store a bufrdeco_subset_bit_offsets in binary form." alt="" coords="215,29,344,70"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="167,47,202,49,196,50,167,52"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="243,27,241,19,247,10,260,5,279,3,300,5,314,14,309,13,299,10,279,8,261,10,250,15,246,20,247,30"/>
+</map>

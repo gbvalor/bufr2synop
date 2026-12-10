@@ -1,0 +1,7 @@
+<map id="region_ii_24h_RRR" name="region_ii_24h_RRR">
+<area shape="rect" id="Node000001" title="Puts a 24&#45;hour precipitation in the group 6RRRtR of section 1 of a Region II report." alt="" coords="5,29,140,55"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="44,29,39,21,42,11,54,5,73,3,93,5,105,14,99,14,91,10,72,8,55,10,46,15,44,20,49,29"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__x13_8c.html#a22828b01e395a197febed8889c68c16c" title="Converts a precipitation in Kg/m2 into a RRR string." alt="" coords="188,29,289,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,40,175,42,170,42,140,45"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="210,28,205,21,208,11,220,5,238,3,259,5,270,15,265,14,257,10,238,8,221,10,212,15,210,20,215,30"/>
+</map>

@@ -1,0 +1,4 @@
+<map id="bufr_read_subset_offset_bits_from_buffer" name="bufr_read_subset_offset_bits_from_buffer">
+<area shape="rect" id="Node000001" title="Read a bufrdeco_subset_bit_offsets from a legacy native&#45;endian binary buffer." alt="" coords="5,29,167,70"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="110,14,102,10,86,8,71,10,62,14,59,20,60,29,55,28,53,19,58,11,69,5,86,3,104,5,116,14"/>
+</map>

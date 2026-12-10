@@ -1,5 +1,16 @@
 <map id="buoy_parse_x11" name="buoy_parse_x11">
-<area shape="rect" id="node1" title="Parse a expanded descriptor with X = 11." alt="" coords="5,5,123,31"/>
-<area shape="rect" id="node2" href="$bufr2tac__error_8c.html#a223ffc74b013e1d1abe6f5cc5fe1148b" title=" " alt="" coords="171,5,297,31"/>
-<area shape="rect" id="node3" href="$bufr2tac__error_8c.html#a6b6066c2f1fd1085397ee9c294ac2948" title=" " alt="" coords="345,5,483,31"/>
+<area shape="rect" id="Node000001" title="Parse a expanded descriptor with X = 11 (wind)." alt="" coords="5,103,122,128"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="34,103,29,94,33,84,44,78,64,76,84,79,96,87,91,88,82,84,63,81,46,83,37,88,34,93,40,102"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__error_8c.html#a32f7d78d407d64299ac7cfe49964913c" title="Set an error with descriptor context information." alt="" coords="170,29,296,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="90,100,169,64,184,60,180,62,171,69,93,105"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__x11_8c.html#afac1b19711b4fa478877aa5f6a5f6e1f" title="Encode dd from ival according to WMO code table 0877." alt="" coords="171,103,294,128"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="122,113,158,114,153,117,123,118"/>
+<area shape="rect" id="Node000005" href="$bufr2tac__x11_8c.html#a1c49983d69488a133ee5ec989aae2187" title="Check if the indicator iw (code table 1855) gives the wind speed in knots." alt="" coords="188,176,278,202"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="96,126,189,168,185,171,95,132"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="204,29,199,21,202,11,214,5,233,3,253,5,266,14,260,14,252,10,233,8,215,10,206,15,204,20,209,29"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__error_8c.html#a9ff8ce1ee14e61f46f19deb4d4a473ee" title="Push an error onto the error stack." alt="" coords="344,29,480,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="296,40,331,41,326,43,297,45"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="382,28,376,21,380,11,392,5,412,3,434,5,447,14,441,14,432,10,412,8,393,10,383,15,381,20,387,30"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="204,102,199,94,202,84,214,78,233,76,253,79,266,88,260,87,252,84,233,81,215,83,206,88,204,93,209,103"/>
+<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="204,175,199,167,202,158,214,152,233,149,253,152,266,161,260,160,252,157,233,155,215,157,206,161,204,167,209,177"/>
 </map>

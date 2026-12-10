@@ -1,8 +1,19 @@
 <map id="bufrdeco_fprint_tree_recursive" name="bufrdeco_fprint_tree_recursive">
-<area shape="rect" id="node1" title="Print a tree of descriptors to a file in a recursive way." alt="" coords="5,85,143,125"/>
-<area shape="rect" id="node2" href="$bufrdeco__tableB_8c.html#a2876ca4764d32d82b9cf2ada66001095" title="found a descriptor index in a struct bufr_tableB" alt="" coords="203,5,357,31"/>
-<area shape="rect" id="node4" href="$bufrdeco__f2_8c.html#aeeb87adbf48f29af58a448c7354d5075" title=" " alt="" coords="191,55,369,95"/>
-<area shape="rect" id="node5" href="$bufrdeco__utils_8c.html#ac1a6900782df9782c8e1b5d1b373db13" title="check if a descriptor is a delayed descriptor" alt="" coords="199,120,361,145"/>
-<area shape="rect" id="node6" href="$bufrdeco__utils_8c.html#aecab28a7bcc79da2d78872c77ec3e5fc" title="check if a descriptor is a short delayed descriptor" alt="" coords="213,170,347,210"/>
-<area shape="rect" id="node3" href="$bufrdeco__utils_8c.html#a21db34de4334426d1c212ffdabee02cb" title="parse an integer with a descriptor fom bufr ECWMF libary" alt="" coords="417,5,568,31"/>
+<area shape="rect" id="Node000001" title="Print a tree of descriptors to a file in a recursive way." alt="" coords="5,144,142,185"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="34,144,33,135,39,126,53,120,74,118,96,120,110,128,105,130,94,125,73,123,54,125,42,130,38,136,40,144"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__tableB_8c.html#a2876ca4764d32d82b9cf2ada66001095" title="found a descriptor index in a struct bufr_tableB" alt="" coords="202,29,356,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,142,134,103,188,65,206,59,202,63,191,70,137,107,96,146"/>
+<area shape="rect" id="Node000004" href="$bufrdeco__f2_8c.html#add3b1aea87c4940f5725e052b6fa5af5" title=" " alt="" coords="190,103,368,144"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="141,149,177,143,172,146,143,153"/>
+<area shape="rect" id="Node000005" href="$bufrdeco__utils_8c.html#aecb1a0593a6ae418726559289d3dd8c8" title=" " alt="" coords="198,192,360,218"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="142,176,197,187,192,189,143,181"/>
+<area shape="rect" id="Node000006" href="$bufrdeco__utils_8c.html#a3e66f351c8b0dad3c8f2243d8cf5f114" title=" " alt="" coords="212,266,346,306"/>
+<area shape="poly" id="edge10_Node000001_Node000006" title=" " alt="" coords="110,183,232,256,227,259,109,188"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="244,29,238,21,242,11,256,5,279,3,304,5,318,14,313,15,302,10,279,8,257,10,246,15,243,20,249,29"/>
+<area shape="rect" id="Node000003" href="$bufrdeco__utils_8c.html#a21db34de4334426d1c212ffdabee02cb" title="parse an integer with a descriptor fom bufr ECWMF libary" alt="" coords="416,29,565,55"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="355,40,403,41,398,43,356,45"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="455,29,448,21,453,11,467,5,491,3,517,5,531,14,526,15,515,10,491,8,468,10,456,15,454,20,460,29"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="240,102,238,93,244,84,258,79,279,77,301,79,316,87,311,88,300,84,279,82,259,84,248,88,243,94,245,103"/>
+<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="244,191,238,183,242,174,256,167,279,165,304,168,318,177,313,177,302,173,279,171,257,173,246,177,243,183,249,192"/>
+<area shape="poly" id="edge11_Node000006_Node000006" title=" " alt="" coords="240,264,238,256,244,247,258,241,279,239,301,242,316,251,311,250,300,247,279,244,259,246,248,251,243,257,245,267"/>
 </map>

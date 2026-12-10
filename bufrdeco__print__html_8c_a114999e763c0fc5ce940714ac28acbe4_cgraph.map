@@ -1,0 +1,13 @@
+<map id="bufrdeco_print_subset_sequence_data_tagged_html" name="bufrdeco_print_subset_sequence_data_tagged_html">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,29,200,70"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="57,28,55,19,62,10,78,5,103,3,129,5,146,13,140,14,127,10,102,8,79,10,65,15,60,21,62,29"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__print__html_8c.html#a30cc256c52dd520c093294f78e75420b" title=" " alt="" coords="248,29,442,70"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,47,235,50,230,50,200,52"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="305,27,302,19,309,10,323,5,345,3,368,5,384,14,378,13,367,10,345,8,324,10,312,15,307,20,309,30"/>
+<area shape="rect" id="Node000003" href="$bufrdeco__print__html_8c.html#a99e93ae78944243f8b005576613eb772" title="print the data in a struct bufr_atom_data to a string as cells of table rows" alt="" coords="490,29,629,70"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="442,47,477,50,472,50,442,52"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="524,27,522,19,528,10,541,5,560,3,580,5,594,14,588,13,579,10,560,8,542,10,531,15,527,20,529,30"/>
+<area shape="rect" id="Node000004" href="$bufrdeco__utils_8c.html#a88b737b3781a33d306d2a53bf07ee350" title="gets a string with formatted value depending of scale" alt="" coords="677,29,817,70"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="630,47,665,50,659,50,630,52"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="712,27,709,19,715,10,728,5,747,3,767,5,781,14,776,13,766,10,747,8,729,10,719,15,715,20,716,30"/>
+</map>

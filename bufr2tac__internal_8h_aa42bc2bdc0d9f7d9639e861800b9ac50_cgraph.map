@@ -1,0 +1,46 @@
+<map id="print_synop_report" name="print_synop_report">
+<area shape="rect" id="Node000001" title="Prints a complete synop report into a string." alt="" coords="5,354,134,380"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="36,355,30,346,34,336,47,330,70,328,94,330,107,338,102,341,92,335,69,333,49,335,38,340,35,345,41,353"/>
+<area shape="rect" id="Node000002" href="$bufr2tac_8c.html#a5b43e5de706a5a8ef3bd44667cd031d6" title="Set the print bitmask for a metreport based on bufr2tac settings." alt="" coords="182,29,351,70"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="70,353,78,303,96,230,110,190,129,151,152,113,180,80,186,77,183,82,184,83,156,116,134,153,115,192,101,232,83,304,75,354"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__print_8c.html#a852b4bf1e6f7bd33ebe34407a1e0b3f5" title=" " alt="" coords="229,118,304,144"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="71,353,83,314,104,260,136,203,156,176,180,153,216,137,213,141,183,157,160,180,140,205,108,262,88,316,76,354"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__print__synop_8c.html#ad8c3f1ca25ac7c0e915183f5ff6fc8dd" title="Prints the synop section 0 (header)." alt="" coords="205,192,328,217"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="77,352,117,296,146,263,180,234,206,222,202,226,183,239,150,267,121,299,81,355"/>
+<area shape="rect" id="Node000005" href="$bufr2tac__utils_8c.html#a442b1f014f3e09c1be581e77ac8cfeb4" title="Appends a formatted string at buf + used, without going beyond lmax." alt="" coords="405,390,518,416"/>
+<area shape="poly" id="edge31_Node000001_Node000005" title=" " alt="" coords="80,352,121,313,149,293,181,278,228,263,267,257,306,261,352,278,383,297,410,323,449,377,443,377,406,326,380,302,350,283,305,266,267,262,229,268,183,283,152,297,125,317,84,355"/>
+<area shape="rect" id="Node000006" href="$bufr2tac__print__synop_8c.html#aa09b86e061e5a1fc59726ed71c25ae75" title="Prints the synop section 1." alt="" coords="205,317,328,342"/>
+<area shape="poly" id="edge10_Node000001_Node000006" title=" " alt="" coords="132,353,191,342,187,346,135,357"/>
+<area shape="rect" id="Node000007" href="$bufr2tac__print__synop_8c.html#a1e9ddbf9429baeedb01293fbb043123a" title="Prints the synop section 2." alt="" coords="205,610,328,636"/>
+<area shape="poly" id="edge13_Node000001_Node000007" title=" " alt="" coords="75,378,91,416,113,467,144,522,184,573,222,602,216,603,180,577,140,525,108,469,86,418,75,383"/>
+<area shape="rect" id="Node000010" href="$bufr2tac__print__synop_8c.html#ad5429bc3d979791b5a2b909396a3276f" title="Prints the synop section 3." alt="" coords="205,390,328,416"/>
+<area shape="poly" id="edge20_Node000001_Node000010" title=" " alt="" coords="133,376,191,387,187,390,135,381"/>
+<area shape="rect" id="Node000011" href="$bufr2tac__print__synop_8c.html#af4e0d9220582f493808d6a8d56a17ce1" title="Prints the synop section 4." alt="" coords="205,464,328,489"/>
+<area shape="poly" id="edge23_Node000001_Node000011" title=" " alt="" coords="95,378,231,454,227,457,95,383"/>
+<area shape="rect" id="Node000012" href="$bufr2tac__print__synop_8c.html#abcc1b1bc73b762b35ac1b72a17706e1a" title="Prints the synop section 5." alt="" coords="205,537,328,562"/>
+<area shape="poly" id="edge26_Node000001_Node000012" title=" " alt="" coords="79,378,122,435,151,468,183,500,225,529,220,530,180,504,147,472,118,438,79,383"/>
+<area shape="rect" id="Node000013" href="$bufr2tac__print_8c.html#afabb3b6bb435f1e7ef28b5fe66814129" title=" " alt="" coords="214,684,318,709"/>
+<area shape="poly" id="edge29_Node000001_Node000013" title=" " alt="" coords="73,378,85,428,105,498,137,576,158,613,184,647,200,661,220,676,214,676,196,666,180,650,154,616,132,578,100,500,80,429,73,383"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="229,29,227,19,233,10,247,5,266,3,288,5,302,13,297,15,286,10,266,8,248,10,237,15,233,20,234,29"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="233,118,227,110,231,100,244,94,266,92,290,94,304,103,299,104,289,99,266,97,246,99,235,104,232,109,238,117"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="233,191,227,183,231,173,244,167,266,165,290,168,304,176,299,178,289,173,266,170,246,172,235,177,232,182,238,191"/>
+<area shape="poly" id="edge8_Node000004_Node000005" title=" " alt="" coords="317,215,353,234,386,267,414,305,452,376,446,376,409,308,382,271,349,238,318,220"/>
+<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="428,389,423,382,426,372,440,366,462,364,486,366,499,375,494,376,484,371,462,369,441,371,430,376,428,381,434,390"/>
+<area shape="poly" id="edge12_Node000006_Node000005" title=" " alt="" coords="318,341,352,351,422,382,417,384,350,356,319,346"/>
+<area shape="poly" id="edge11_Node000006_Node000006" title=" " alt="" coords="233,317,227,308,231,298,244,292,266,290,290,293,304,301,299,303,289,298,266,295,246,297,235,302,232,308,238,316"/>
+<area shape="poly" id="edge15_Node000007_Node000005" title=" " alt="" coords="297,607,324,592,349,573,381,538,408,498,446,432,450,428,412,501,385,541,353,577,327,597,300,612"/>
+<area shape="poly" id="edge14_Node000007_Node000007" title=" " alt="" coords="233,609,227,602,231,592,244,586,266,584,290,586,304,596,299,595,289,591,266,589,246,591,235,596,232,601,238,610"/>
+<area shape="rect" id="Node000008" href="$bufr2tac__x20_8c.html#a2633bb7477e0b4a027e368359b3904f4" title="Checks if group ciSibiDizi of a SHIP must be printed: sea ice (ci 1&#45;9) or ice of land origin (bi 1&#45;9)..." alt="" coords="404,573,519,598"/>
+<area shape="poly" id="edge16_Node000007_Node000008" title=" " alt="" coords="328,609,391,599,386,600,329,614"/>
+<area shape="rect" id="Node000009" href="$bufr2tac__x20_8c.html#a32b3d0b911178138285d692f6671b537" title="Checks if group 6IsEsEsRs of a SHIP reports ice accretion: Is known, EsEs over 0 or Rs 1&#45;4." alt="" coords="399,646,524,672"/>
+<area shape="poly" id="edge18_Node000007_Node000009" title=" " alt="" coords="329,632,386,644,381,645,329,637"/>
+<area shape="poly" id="edge17_Node000008_Node000008" title=" " alt="" coords="429,572,423,564,426,554,440,548,462,546,486,549,499,558,494,558,484,554,462,551,441,553,430,558,428,564,434,573"/>
+<area shape="poly" id="edge19_Node000009_Node000009" title=" " alt="" coords="429,645,423,638,426,628,440,622,462,620,486,622,499,632,494,631,484,627,462,625,441,627,430,632,428,637,434,647"/>
+<area shape="poly" id="edge22_Node000010_Node000005" title=" " alt="" coords="328,400,392,402,387,404,329,406"/>
+<area shape="poly" id="edge21_Node000010_Node000010" title=" " alt="" coords="233,390,227,382,231,372,244,366,266,364,290,366,304,375,299,376,289,371,266,369,246,371,235,376,232,381,238,390"/>
+<area shape="poly" id="edge25_Node000011_Node000005" title=" " alt="" coords="302,461,413,420,409,423,304,465"/>
+<area shape="poly" id="edge24_Node000011_Node000011" title=" " alt="" coords="233,463,227,455,231,445,244,439,266,437,290,440,304,448,299,449,289,445,266,442,246,444,235,449,232,454,238,463"/>
+<area shape="poly" id="edge28_Node000012_Node000005" title=" " alt="" coords="293,534,349,499,396,461,435,428,439,425,400,465,353,504,295,539"/>
+<area shape="poly" id="edge27_Node000012_Node000012" title=" " alt="" coords="233,536,227,528,231,518,244,512,266,510,290,513,304,522,299,522,289,518,266,515,246,517,235,522,232,528,238,537"/>
+<area shape="poly" id="edge30_Node000013_Node000013" title=" " alt="" coords="233,682,227,675,231,665,244,659,266,657,290,660,304,669,299,668,289,665,266,662,246,664,235,669,232,674,238,684"/>
+</map>

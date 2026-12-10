@@ -1,0 +1,7 @@
+<map id="print_synop_sec5" name="print_synop_sec5">
+<area shape="rect" id="Node000001" title="Prints the synop section 5." alt="" coords="5,29,129,55"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="38,29,33,21,37,11,48,5,67,3,87,5,99,14,94,14,85,10,67,8,50,10,41,15,39,20,44,29"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__utils_8c.html#a442b1f014f3e09c1be581e77ac8cfeb4" title="Appends a formatted string at buf + used, without going beyond lmax." alt="" coords="177,29,290,55"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="129,40,164,42,158,42,129,45"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="205,28,200,21,203,11,214,5,233,3,254,5,265,15,260,14,252,10,233,8,216,10,207,15,205,20,210,30"/>
+</map>

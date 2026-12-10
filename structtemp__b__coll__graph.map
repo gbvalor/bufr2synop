@@ -1,11 +1,19 @@
 <map id="temp_b" name="temp_b">
-<area shape="rect" id="node1" title="Contains part B of a TEMP REPORT." alt="" coords="353,181,419,207"/>
-<area shape="rect" id="node2" href="$structreport__date__ext.html" title="contains extensions, not in wmo. Date/time UTC information" alt="" coords="5,93,119,119"/>
-<area shape="rect" id="node3" href="$structtemp__b__sec1.html" title="Stores section 1 for parts B of a TEMP report." alt="" coords="143,93,243,119"/>
-<area shape="rect" id="node4" href="$structtemp__bd__sec5.html" title="Section 5 for parts B and D of a TEMP report." alt="" coords="267,93,374,119"/>
-<area shape="rect" id="node5" href="$structtemp__th__point.html" title="Store temperature and dewpoint depresion data in a TEMP report." alt="" coords="266,5,370,31"/>
-<area shape="rect" id="node6" href="$structtemp__bd__sec6.html" title="Section 6 for parts B and D of a TEMP report." alt="" coords="398,93,505,119"/>
-<area shape="rect" id="node7" href="$structtemp__wind__point.html" title="Store wind data in a TEMP report." alt="" coords="394,5,514,31"/>
-<area shape="rect" id="node8" href="$structtemp__sec7.html" title="Section 7 for a part of TEMP report." alt="" coords="529,93,616,119"/>
-<area shape="rect" id="node9" href="$structtemp__b__sec8.html" title="Section 8 for part B a TEMP report." alt="" coords="640,93,740,119"/>
+<area shape="rect" id="Node000001" title="Contains part B of a TEMP REPORT." alt="" coords="349,199,413,224"/>
+<area shape="rect" id="Node000002" href="$structreport__date__ext.html" title="contains extensions, not in wmo. Date/time UTC information" alt="" coords="5,102,117,128"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,130,243,172,351,202,346,203,241,177,110,136"/>
+<area shape="rect" id="Node000003" href="$structtemp__b__sec1.html" title="Stores section 1 for parts B of a TEMP report." alt="" coords="141,102,240,128"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="229,132,359,197,354,199,228,138"/>
+<area shape="rect" id="Node000004" href="$structtemp__bd__sec5.html" title="Section 5 for parts B and D of a TEMP report." alt="" coords="264,102,370,128"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="335,138,375,199,370,197,332,143"/>
+<area shape="rect" id="Node000005" href="$structtemp__th__point.html" title="Store temperature and dewpoint depresion data in a TEMP report." alt="" coords="263,5,366,31"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="317,44,319,103,314,100,313,48"/>
+<area shape="rect" id="Node000006" href="$structtemp__bd__sec6.html" title="Section 6 for parts B and D of a TEMP report." alt="" coords="394,102,501,128"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="433,139,391,200,388,196,428,141"/>
+<area shape="rect" id="Node000007" href="$structtemp__wind__point.html" title="Store wind data in a TEMP report." alt="" coords="391,5,510,31"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="451,44,450,103,446,100,448,48"/>
+<area shape="rect" id="Node000008" href="$structtemp__sec7.html" title="Section 7 for a part of TEMP report." alt="" coords="525,102,610,128"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="533,135,406,201,404,196,528,135"/>
+<area shape="rect" id="Node000009" href="$structtemp__b__sec8.html" title="Section 8 for part B a TEMP report." alt="" coords="634,102,733,128"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="642,133,524,177,414,206,413,200,523,172,637,134"/>
 </map>

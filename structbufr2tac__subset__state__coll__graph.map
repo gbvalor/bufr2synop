@@ -1,13 +1,25 @@
 <map id="bufr2tac_subset_state" name="bufr2tac_subset_state">
-<area shape="rect" id="node1" title="stores information needed to parse a sequential list of expanded descriptors for a subset" alt="" coords="768,197,919,223"/>
-<area shape="rect" id="node2" href="$structbufr2tac__error__stack.html" title="A stack of structs bufr2tac_error." alt="" coords="543,32,684,57"/>
-<area shape="rect" id="node3" href="$structbufr2tac__error.html" title="Store an error/warning/info and its severity." alt="" coords="321,5,423,31"/>
-<area shape="rect" id="node4" href="$structbufr__atom__data.html" title="Contains all the information for a single data related with a descriptor in a expanded squence." alt="" coords="557,172,669,197"/>
-<area shape="rect" id="node5" href="$structbufr__descriptor.html" title="BUFR descriptor." alt="" coords="24,75,132,100"/>
-<area shape="rect" id="node6" href="$structbufr__sequence.html" title="Stores an unexpanded sequence of descriptors." alt="" coords="319,172,425,197"/>
-<area shape="rect" id="node7" href="$structbufr__sequence__index__range.html" title="range of indexes in a struct bufr_sequence where a condition must me chequed or marked,..." alt="" coords="5,174,151,214"/>
-<area shape="rect" id="node8" href="$structtemp__raw__data.html" title="Stores the array of all data profile points as it in bufr sequence." alt="" coords="558,221,669,247"/>
-<area shape="rect" id="node9" href="$structtemp__raw__point__data.html" title="Stores data of a sounding profile in raw format, as given in bufr." alt="" coords="299,221,445,247"/>
-<area shape="rect" id="node10" href="$structtemp__raw__wind__shear__data.html" title="array of Wind shear data points at a pressure level" alt="" coords="521,275,705,300"/>
-<area shape="rect" id="node11" href="$structtemp__raw__wind__shear__point.html" title="Wind shear data point at a pressure level." alt="" coords="296,271,448,311"/>
+<area shape="rect" id="Node000001" title="stores information needed to parse a sequential list of expanded descriptors for a subset" alt="" coords="783,216,934,242"/>
+<area shape="rect" id="Node000002" href="$structbufr2tac__error__stack.html" title="A stack of structs bufr2tac_error." alt="" coords="552,33,692,59"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="653,66,843,215,837,215,651,71"/>
+<area shape="rect" id="Node000003" href="$structbufr2tac__error.html" title="Store an error/warning/info and its severity." alt="" coords="327,5,428,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="443,23,554,37,549,39,444,28"/>
+<area shape="rect" id="Node000004" href="$structbufr__atom__data.html" title="Contains all the information for a single data related with a descriptor in a expanded squence." alt="" coords="566,189,677,215"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="693,207,786,220,780,221,693,213"/>
+<area shape="rect" id="Node000005" href="$structbufr__descriptor.html" title="BUFR descriptor." alt="" coords="24,87,131,112"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="146,90,212,86,290,87,373,94,454,112,497,128,539,148,604,189,599,189,536,153,495,133,452,117,372,99,290,92,212,91,148,95"/>
+<area shape="rect" id="Node000006" href="$structbufr__sequence.html" title="Stores an unexpanded sequence of descriptors." alt="" coords="324,193,430,219"/>
+<area shape="poly" id="edge8_Node000006_Node000005" title=" " alt="" coords="146,112,222,130,279,148,322,169,359,193,353,193,319,173,277,153,220,136,146,117"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="446,202,568,203,563,204,446,208"/>
+<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="356,176,363,169,377,167,391,169,399,175,401,185,397,195,393,191,396,184,395,178,389,174,377,172,365,174,359,180"/>
+<area shape="rect" id="Node000007" href="$structbufr__sequence__index__range.html" title="range of indexes in a struct bufr_sequence where a condition must me chequed or marked,..." alt="" coords="5,215,150,256"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="165,237,221,237,277,232,340,219,335,220,278,237,221,242,166,243"/>
+<area shape="rect" id="Node000008" href="$structtemp__raw__data.html" title="Stores the array of all data profile points as it in bufr sequence." alt="" coords="566,243,677,268"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="692,249,759,243,780,242,786,242,760,248,692,254"/>
+<area shape="rect" id="Node000009" href="$structtemp__raw__point__data.html" title="Stores data of a sounding profile in raw format, as given in bufr." alt="" coords="305,243,450,268"/>
+<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="465,253,569,255,563,256,466,258"/>
+<area shape="rect" id="Node000010" href="$structtemp__raw__wind__shear__data.html" title="array of Wind shear data points at a pressure level" alt="" coords="530,299,713,324"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="699,292,758,273,830,243,835,242,760,278,700,297"/>
+<area shape="rect" id="Node000011" href="$structtemp__raw__wind__shear__point.html" title="Wind shear data point at a pressure level." alt="" coords="302,292,453,333"/>
+<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="468,310,532,312,527,312,468,315"/>
 </map>

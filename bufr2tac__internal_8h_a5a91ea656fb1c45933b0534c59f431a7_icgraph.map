@@ -1,0 +1,24 @@
+<map id="time_period_duration" name="time_period_duration">
+<area shape="rect" id="Node000001" title="Get time period duration in seconds from time displacement descriptors." alt="" coords="785,103,926,128"/>
+<area shape="poly" id="edge15_Node000001_Node000001" title=" " alt="" coords="883,87,875,84,855,81,837,83,828,88,826,93,831,103,826,101,820,94,824,84,836,78,855,76,876,79,889,88"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__x12_8c.html#a7f1ed15f5027409b984c5b94b3538269" title="Parse a expanded descriptor with X = 12 (temperature)." alt="" coords="627,29,737,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="806,96,714,58,715,53,812,96"/>
+<area shape="rect" id="Node000006" href="$bufr2tac__x13_8c.html#a2647c457f4548120a3906acd6cb52eb8" title="Parse a expanded descriptor with X = 13 (precipitation and hydrology)." alt="" coords="627,103,737,128"/>
+<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="766,116,737,118,737,113,772,115"/>
+<area shape="rect" id="Node000007" href="$bufr2tac__x14_8c.html#a9decf760b2013c011940e4d61257113e" title="Parse a expanded descriptor with X = 14 (radiation)." alt="" coords="627,176,737,202"/>
+<area shape="poly" id="edge12_Node000001_Node000007" title=" " alt="" coords="811,134,715,178,714,173,806,135"/>
+<area shape="poly" id="edge8_Node000002_Node000002" title=" " alt="" coords="710,14,701,10,682,8,664,10,654,15,652,20,657,30,652,28,647,21,650,11,662,5,682,3,703,5,715,14"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__synop_8c.html#a3178eb404dc66ceccd7a08a3c719c2aa" title="parses a subset sequence as an Land fixed SYNOP FM&#45;12, SHIP FM&#45;13 or SYNOP&#45;mobil FM&#45;14 report" alt="" coords="417,103,579,128"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="636,61,533,105,532,100,631,62"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="528,87,519,84,498,81,479,83,469,88,466,93,472,103,467,101,461,94,465,84,477,78,498,76,520,79,533,88"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__sqparse_8c.html#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="207,103,369,128"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="399,116,370,118,369,113,404,115"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="322,88,312,84,288,81,266,83,255,88,252,93,258,103,253,102,247,94,251,84,265,78,288,76,313,79,327,88"/>
+<area shape="rect" id="Node000005" href="$bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,103,159,128"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="189,116,160,118,159,113,194,115"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="116,89,106,84,82,81,60,83,49,88,46,93,52,102,47,103,41,94,45,84,59,78,82,76,107,79,122,87"/>
+<area shape="poly" id="edge10_Node000006_Node000003" title=" " alt="" coords="609,116,580,118,580,113,614,115"/>
+<area shape="poly" id="edge11_Node000006_Node000006" title=" " alt="" coords="710,87,701,84,682,81,664,83,654,88,652,93,657,103,652,101,647,94,650,84,662,78,682,76,703,79,715,88"/>
+<area shape="poly" id="edge13_Node000007_Node000003" title=" " alt="" coords="631,170,532,131,533,126,636,170"/>
+<area shape="poly" id="edge14_Node000007_Node000007" title=" " alt="" coords="710,160,701,157,682,155,664,157,654,161,652,167,657,177,652,174,647,167,650,158,662,152,682,149,703,152,715,161"/>
+</map>

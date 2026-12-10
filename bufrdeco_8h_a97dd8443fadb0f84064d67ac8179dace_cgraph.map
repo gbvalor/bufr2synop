@@ -1,0 +1,43 @@
+<map id="bufrdeco_print_json_subset_data" name="bufrdeco_print_json_subset_data">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,534,140,574"/>
+<area shape="poly" id="edge23_Node000001_Node000001" title=" " alt="" coords="33,533,31,524,37,515,51,509,73,507,95,510,110,517,105,519,94,515,72,512,53,514,41,519,36,525,38,533"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__json_8c.html#ae77e6bb4c6ff8fc7b2d7222e46a21ee4" title=" " alt="" coords="214,176,348,217"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="76,533,89,484,112,417,144,343,186,273,209,247,237,224,235,229,212,250,190,276,148,345,117,419,94,485,81,534"/>
+<area shape="rect" id="Node000007" href="$bufrdeco__json_8c.html#a26bed381ada27678f9d468ba5563452d" title=" " alt="" coords="191,310,372,350"/>
+<area shape="poly" id="edge11_Node000001_Node000007" title=" " alt="" coords="78,532,93,496,116,450,147,403,186,362,195,357,192,361,189,365,151,406,120,453,98,498,83,534"/>
+<area shape="rect" id="Node000009" href="$bufrdeco__json_8c.html#aedc38ff9bd45cf8cd83181da7dcc495e" title=" " alt="" coords="188,399,375,440"/>
+<area shape="poly" id="edge15_Node000001_Node000009" title=" " alt="" coords="90,532,132,491,186,451,200,445,197,449,189,455,136,495,95,535"/>
+<area shape="rect" id="Node000010" href="$bufrdeco__json_8c.html#a158aa5bd5d71d3370fe6b9148bef7981" title="Print the comma &#39;,&#39; separator in an output." alt="" coords="214,488,348,529"/>
+<area shape="poly" id="edge17_Node000001_Node000010" title=" " alt="" coords="139,537,201,525,197,529,142,542"/>
+<area shape="rect" id="Node000011" href="$bufrdeco__json_8c.html#a4af4f83d73860998dfbfca384b54e04f" title=" " alt="" coords="192,578,371,618"/>
+<area shape="poly" id="edge19_Node000001_Node000011" title=" " alt="" coords="139,566,179,575,174,577,141,571"/>
+<area shape="rect" id="Node000012" href="$bufrdeco__json_8c.html#ad4a4bb3ce60a2737b04aa9fba71d0109" title=" " alt="" coords="207,666,356,722"/>
+<area shape="poly" id="edge21_Node000001_Node000012" title=" " alt="" coords="105,572,228,656,223,659,104,578"/>
+<area shape="rect" id="Node000013" href="$bufrdeco__json_8c.html#aad2df858b5c8ee7f077ca9fce737cbca" title="Prints the epilogue of object with a subset data in json format." alt="" coords="204,770,358,810"/>
+<area shape="poly" id="edge24_Node000001_Node000013" title=" " alt="" coords="83,572,125,648,155,692,189,732,226,761,221,762,186,736,150,695,121,651,83,577"/>
+<area shape="rect" id="Node000014" href="$bufrdeco__json_8c.html#a97bbbd154e8b5a62653edf37c3fbaeae" title="Prints the prologue of object with a subset data in json format." alt="" coords="204,859,359,900"/>
+<area shape="poly" id="edge26_Node000001_Node000014" title=" " alt="" coords="78,572,93,622,115,687,146,756,167,790,190,820,224,851,219,851,186,824,162,793,142,759,110,689,88,624,78,578"/>
+<area shape="poly" id="edge6_Node000002_Node000002" title=" " alt="" coords="242,176,240,167,246,158,260,152,281,150,304,152,319,160,314,162,303,157,281,155,262,157,250,162,245,168,247,176"/>
+<area shape="rect" id="Node000003" href="$bufrdeco__utils_8c.html#ae2667eaa0605459867e88af6219e9592" title="Supress trailing blanks of a string." alt="" coords="453,29,577,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="297,175,349,119,383,89,422,64,440,57,436,61,424,68,387,94,352,123,301,178"/>
+<area shape="rect" id="Node000004" href="$bufrdeco__utils_8c.html#ad639d36de3ddabe0efd59755690d278c" title="Get bitmap info searching into bitmaps." alt="" coords="423,103,607,128"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="329,174,422,138,449,131,445,135,424,143,333,178"/>
+<area shape="rect" id="Node000005" href="$bufrdeco__json_8c.html#ad8a40f3ee8d021b114f35d12190f0526" title=" " alt="" coords="445,176,585,217"/>
+<area shape="poly" id="edge7_Node000002_Node000005" title=" " alt="" coords="348,194,431,195,427,198,350,199"/>
+<area shape="rect" id="Node000006" href="$bufrdeco__utils_8c.html#a4659b01cee4a157aae8bf1b4e540b155" title="gets a string with formatted value depending of scale" alt="" coords="446,266,585,306"/>
+<area shape="poly" id="edge9_Node000002_Node000006" title=" " alt="" coords="336,215,448,259,443,261,337,220"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="476,29,469,21,473,11,489,5,515,3,544,5,560,14,555,15,542,11,515,8,490,10,477,15,474,20,481,29"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="476,103,469,94,473,84,489,78,515,76,544,79,560,87,555,89,542,84,515,81,490,83,477,88,474,93,481,102"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="471,175,469,167,476,157,492,152,515,150,540,152,557,160,552,162,539,157,515,155,493,157,479,162,474,168,476,176"/>
+<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="471,265,469,256,476,247,492,241,515,239,540,242,557,250,552,251,539,247,515,244,493,246,479,251,474,257,476,266"/>
+<area shape="poly" id="edge14_Node000007_Node000007" title=" " alt="" coords="242,309,240,300,246,291,260,285,281,283,304,286,319,293,314,295,303,291,281,288,262,290,250,295,245,301,247,309"/>
+<area shape="rect" id="Node000008" href="$bufrdeco__f2_8c.html#add3b1aea87c4940f5725e052b6fa5af5" title=" " alt="" coords="426,355,604,396"/>
+<area shape="poly" id="edge12_Node000007_Node000008" title=" " alt="" coords="371,345,413,354,408,356,373,350"/>
+<area shape="poly" id="edge13_Node000008_Node000008" title=" " alt="" coords="471,354,469,345,476,336,492,331,515,329,540,331,557,339,552,340,539,336,515,334,493,336,479,340,474,346,476,355"/>
+<area shape="poly" id="edge16_Node000009_Node000009" title=" " alt="" coords="242,398,240,389,246,380,260,375,281,373,304,375,319,383,314,384,303,380,281,378,262,380,250,384,245,390,247,399"/>
+<area shape="poly" id="edge18_Node000010_Node000010" title=" " alt="" coords="242,487,240,479,246,470,260,464,281,462,304,464,319,472,314,474,303,469,281,467,262,469,250,474,245,480,247,488"/>
+<area shape="poly" id="edge20_Node000011_Node000011" title=" " alt="" coords="242,577,240,568,246,559,260,553,281,551,304,554,319,562,314,563,303,559,281,556,262,558,250,563,245,569,247,578"/>
+<area shape="poly" id="edge22_Node000012_Node000012" title=" " alt="" coords="240,665,241,656,248,647,262,642,281,640,303,642,318,651,313,652,302,647,281,645,263,647,251,652,246,658,245,667"/>
+<area shape="poly" id="edge25_Node000013_Node000013" title=" " alt="" coords="242,768,240,760,246,751,260,745,281,743,304,746,319,754,314,754,303,751,281,748,262,750,250,755,245,761,247,770"/>
+<area shape="poly" id="edge27_Node000014_Node000014" title=" " alt="" coords="242,857,240,849,246,840,260,835,281,833,304,835,319,844,314,843,303,840,281,838,262,840,250,844,245,850,247,860"/>
+</map>

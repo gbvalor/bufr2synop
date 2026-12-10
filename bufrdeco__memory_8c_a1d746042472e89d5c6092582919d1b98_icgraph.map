@@ -1,7 +1,10 @@
 <map id="bufrdeco_init_expanded_tree" name="bufrdeco_init_expanded_tree">
-<area shape="rect" id="node1" title="Init a struct bufrdeco_expanded_tree allocating space." alt="" coords="260,31,448,56"/>
-<area shape="rect" id="node2" href="$bufrdeco_8c.html#af9cff1700125f2b6df2e7da8d628c8d5" title="Inits and allocate memory for a struct bufrdeco." alt="" coords="110,5,206,31"/>
-<area shape="rect" id="node4" href="$bufrdeco_8c.html#a3267bcf923b41d0dde9d4d8c8c5058d1" title="Reset an struct bufrdeco. This is needed when changing to another bufr." alt="" coords="104,55,212,80"/>
-<area shape="rect" id="node3" href="$apps_2bufrdeco__json_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,5,56,31"/>
-<area shape="rect" id="node5" href="$bufrtotac_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,55,56,80"/>
+<area shape="rect" id="Node000001" title="Init a struct bufrdeco_expanded_tree allocating space." alt="" coords="161,67,348,92"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="287,52,277,48,254,45,234,47,223,52,220,57,226,67,221,65,215,58,219,48,232,42,254,40,278,43,292,52"/>
+<area shape="rect" id="Node000002" href="$bufrdeco_8c.html#af9cff1700125f2b6df2e7da8d628c8d5" title="Inits and allocate memory for a struct bufrdeco." alt="" coords="11,29,107,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="167,64,107,54,107,49,171,62"/>
+<area shape="rect" id="Node000003" href="$bufrdeco_8c.html#a3267bcf923b41d0dde9d4d8c8c5058d1" title="Reset an struct bufrdeco. This is needed when changing to another bufr." alt="" coords="5,103,113,128"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="164,96,113,108,112,103,169,95"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="91,15,81,10,59,8,38,10,28,15,25,20,31,28,26,30,20,21,24,11,37,5,59,3,83,5,97,14"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="91,88,81,84,59,81,38,83,28,88,25,93,31,102,26,103,20,94,24,84,37,78,59,76,83,79,97,88"/>
 </map>

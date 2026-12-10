@@ -1,0 +1,40 @@
+<map id="pilot_chunks" name="pilot_chunks">
+<area shape="rect" id="Node000001" title="The whole PILOT report." alt="" coords="250,295,344,321"/>
+<area shape="rect" id="Node000002" href="$structmet__datetime.html" title="stores date and time reference of a report, commonly the observation time" alt="" coords="5,199,106,224"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,228,194,269,262,294,256,295,192,274,96,234"/>
+<area shape="rect" id="Node000003" href="$structwigos__id.html" title="WIGOS station identifier." alt="" coords="130,199,202,224"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="192,232,240,269,278,295,273,294,237,274,190,237"/>
+<area shape="rect" id="Node000004" href="$structpilot__a.html" title="Part A of a PILOT report." alt="" coords="450,199,509,224"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="445,231,321,297,319,292,440,232"/>
+<area shape="rect" id="Node000005" href="$structreport__date__ext.html" title="contains extensions, not in wmo. Date/time UTC information" alt="" coords="248,102,359,128"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="333,135,353,150,367,162,381,172,416,189,452,202,447,203,414,194,378,177,363,166,350,154,332,140"/>
+<area shape="rect" id="Node000011" href="$structpilot__b.html" title="Part B of a PILOT report." alt="" coords="226,199,285,224"/>
+<area shape="poly" id="edge11_Node000011_Node000005" title=" " alt="" coords="230,124,207,135,187,153,183,163,187,173,204,190,228,203,223,203,201,195,182,176,178,163,182,150,204,131,235,121"/>
+<area shape="rect" id="Node000014" href="$structpilot__c.html" title="Part C of a PILOT report." alt="" coords="602,199,661,224"/>
+<area shape="poly" id="edge16_Node000014_Node000005" title=" " alt="" coords="375,124,382,125,432,129,472,129,511,134,558,149,573,160,586,173,618,199,613,198,583,177,570,164,556,154,510,139,472,135,432,134,382,130,375,129"/>
+<area shape="rect" id="Node000015" href="$structpilot__d.html" title="Part D of a PILOT report." alt="" coords="310,199,369,224"/>
+<area shape="poly" id="edge21_Node000015_Node000005" title=" " alt="" coords="287,139,283,158,286,174,297,187,312,199,307,198,293,190,281,176,278,158,284,143"/>
+<area shape="rect" id="Node000006" href="$structpilot__sec1.html" title="Section 1 of any part of a PILOT report (the same groups in the four parts)." alt="" coords="394,102,474,128"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="448,139,476,199,471,197,445,144"/>
+<area shape="poly" id="edge12_Node000011_Node000006" title=" " alt="" coords="377,130,326,154,312,164,300,177,272,200,269,196,296,173,309,160,323,149,381,128"/>
+<area shape="poly" id="edge17_Node000014_Node000006" title=" " alt="" coords="490,124,604,149,622,173,631,200,626,197,617,176,601,154,490,129"/>
+<area shape="poly" id="edge22_Node000015_Node000006" title=" " alt="" coords="424,140,399,177,365,201,363,196,395,173,419,143"/>
+<area shape="rect" id="Node000007" href="$structpilot__ac__sec2.html" title="Section 2 of parts A and C of a PILOT report." alt="" coords="714,102,816,128"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="744,137,718,160,687,177,653,187,605,196,510,209,509,204,604,191,652,182,685,172,715,156,739,139"/>
+<area shape="poly" id="edge18_Node000014_Node000007" title=" " alt="" coords="772,141,772,160,764,176,742,195,715,206,687,212,662,214,661,209,687,207,714,201,739,191,760,173,766,159,768,145"/>
+<area shape="rect" id="Node000008" href="$structpilot__std__level__data.html" title="Wind at a standard isobaric surface, section 2 of parts A and C." alt="" coords="697,5,833,31"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="767,44,767,103,763,100,763,48"/>
+<area shape="rect" id="Node000009" href="$structpilot__ac__sec3.html" title="Section 3 of parts A and C of a PILOT report." alt="" coords="514,102,616,128"/>
+<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="546,138,492,200,489,196,542,140"/>
+<area shape="poly" id="edge19_Node000014_Node000009" title=" " alt="" coords="631,128,646,138,658,150,662,163,659,177,644,200,641,196,654,175,657,164,653,153,643,142,630,133"/>
+<area shape="rect" id="Node000010" href="$structpilot__max__wind__data.html" title="A maximum wind level, section 3 of parts A and C." alt="" coords="493,5,636,31"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="566,44,567,103,563,100,563,48"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="268,236,294,296,289,294,265,241"/>
+<area shape="rect" id="Node000012" href="$structpilot__bd__sec4.html" title="Section 4 of parts B and D of a PILOT report." alt="" coords="100,102,201,128"/>
+<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="147,141,149,159,155,173,182,185,228,201,223,202,180,190,152,177,144,160,145,146"/>
+<area shape="poly" id="edge23_Node000015_Node000012" title=" " alt="" coords="182,133,253,172,312,199,307,200,251,177,182,138"/>
+<area shape="rect" id="Node000013" href="$structpilot__wind__point.html" title="Wind at a fixed regional or significant level, section 4 of parts B and D." alt="" coords="93,5,207,31"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="151,44,153,102,148,101,149,49"/>
+<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="589,226,431,274,344,297,343,292,429,269,584,227"/>
+<area shape="poly" id="edge20_Node000001_Node000015" title=" " alt="" coords="330,237,304,297,300,293,326,240"/>
+</map>

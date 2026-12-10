@@ -1,0 +1,7 @@
+<map id="bufrdeco_increase_compressed_data_references_count" name="bufrdeco_increase_compressed_data_references_count">
+<area shape="rect" id="Node000001" title="Increment the count of a struct bufrdeco_compressed_data_references." alt="" coords="5,29,211,70"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="61,28,58,19,66,10,83,5,108,3,135,5,153,13,148,14,134,10,108,8,84,10,69,15,63,21,66,29"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__memory_8c.html#a36790e953ec9d1af5cd83e63bf744d8d" title="doubles the allocated space for a struct bufrdeco_compressed_data_references whenever is posible" alt="" coords="259,29,464,70"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="211,47,245,50,240,50,211,52"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="314,27,312,19,319,10,336,5,361,3,389,5,406,14,401,13,387,10,361,8,337,10,322,15,317,21,319,30"/>
+</map>

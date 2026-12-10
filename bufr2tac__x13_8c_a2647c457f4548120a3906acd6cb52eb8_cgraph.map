@@ -1,11 +1,35 @@
 <map id="syn_parse_x13" name="syn_parse_x13">
-<area shape="rect" id="node1" title="Parse a expanded descriptor with X = 13." alt="" coords="5,153,116,179"/>
-<area shape="rect" id="node2" href="$bufr2tac__error_8c.html#a223ffc74b013e1d1abe6f5cc5fe1148b" title=" " alt="" coords="186,5,313,31"/>
-<area shape="rect" id="node4" href="$bufr2tac__x04_8c.html#a94ed8d14cd9b222898681702dfdfde42" title="Get the rounded hour of a given date." alt="" coords="199,55,299,80"/>
-<area shape="rect" id="node5" href="$bufr2tac__x13_8c.html#ad4866c80b103fa5cceabab14d1d8fcad" title="converts a precipitation in Kg/m2 into a RRR string" alt="" coords="198,104,301,129"/>
-<area shape="rect" id="node6" href="$bufr2tac__x13_8c.html#a345a4f6854624a9f1c40020af8fbfb5d" title="converts a precipitation in Kg/m2 into a RRRR24 string" alt="" coords="186,153,313,179"/>
-<area shape="rect" id="node7" href="$bufr2tac__x13_8c.html#aaf47edfdb7fcef6e493ceee2afcd7a23" title="converts recent snow in m to ss (code table 3870)" alt="" coords="182,203,317,228"/>
-<area shape="rect" id="node8" href="$bufr2tac__x04_8c.html#a5ae35365caffb4fc87ce5534d9c517ee" title="Get time period duration in seconds." alt="" coords="178,252,321,277"/>
-<area shape="rect" id="node9" href="$bufr2tac__x13_8c.html#aedc50bb34d243aefdd8ec03c7e464ad6" title="converts tatal snow depth in m to sss (code table 3889)" alt="" coords="164,301,335,327"/>
-<area shape="rect" id="node3" href="$bufr2tac__error_8c.html#a6b6066c2f1fd1085397ee9c294ac2948" title=" " alt="" coords="383,5,520,31"/>
+<area shape="rect" id="Node000001" title="Parse a expanded descriptor with X = 13 (precipitation and hydrology)." alt="" coords="5,301,115,327"/>
+<area shape="poly" id="edge18_Node000001_Node000001" title=" " alt="" coords="28,302,22,293,26,283,39,277,60,275,83,277,96,285,91,287,81,282,60,280,40,282,30,287,28,292,33,300"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__error_8c.html#a32f7d78d407d64299ac7cfe49964913c" title="Set an error with descriptor context information." alt="" coords="184,29,310,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="60,301,67,256,84,192,114,124,135,92,161,64,172,58,169,62,164,68,140,95,119,126,89,194,73,257,65,302"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__x04_8c.html#a992a96c0233c176bd69b4fc0599b54a7" title="Get the rounded hour from a date, as GG (xx:30 is rounded to xx)." alt="" coords="198,103,297,128"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="63,300,97,228,125,184,161,145,185,132,182,136,164,150,129,187,101,230,68,302"/>
+<area shape="rect" id="Node000005" href="$bufr2tac__x13_8c.html#a22828b01e395a197febed8889c68c16c" title="Converts a precipitation in Kg/m2 into a RRR string." alt="" coords="398,300,499,326"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="65,300,79,274,99,243,127,213,161,189,207,171,247,166,287,172,333,189,365,208,393,233,434,287,429,287,389,237,362,213,331,194,285,177,247,171,209,176,164,194,131,217,104,246,83,277,70,302"/>
+<area shape="rect" id="Node000006" href="$bufr2tac__x13_8c.html#a92d4f499c8d770dad75d7fd8647f434e" title="Converts a precipitation in Kg/m2 into a RRRR24 string." alt="" coords="185,228,310,254"/>
+<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="84,299,162,262,182,257,178,261,164,267,88,303"/>
+<area shape="rect" id="Node000007" href="$bufr2tac__x13_8c.html#a270936f332076bb5213616d660830235" title="Checks if a precipitation in Kg/m2 is valid." alt="" coords="176,301,318,327"/>
+<area shape="poly" id="edge11_Node000001_Node000007" title=" " alt="" coords="114,312,162,312,158,316,117,317"/>
+<area shape="rect" id="Node000008" href="$bufr2tac__x13_8c.html#a1333c445e6fa0600067b65cef55fb285" title="Converts recent snow in m to ss (code table 3870)." alt="" coords="180,375,314,400"/>
+<area shape="poly" id="edge13_Node000001_Node000008" title=" " alt="" coords="95,325,200,367,196,370,96,330"/>
+<area shape="rect" id="Node000009" href="$bufr2tac__x13_8c.html#a2845732e09519e6d4869c7ae6ad49951" title="Puts a 24&#45;hour precipitation in the group 6RRRtR of section 1 of a Region II report." alt="" coords="180,448,314,474"/>
+<area shape="poly" id="edge15_Node000001_Node000009" title=" " alt="" coords="73,325,113,366,164,411,208,440,203,441,161,415,109,369,73,330"/>
+<area shape="rect" id="Node000010" href="$bufr2tac__x04_8c.html#a5a91ea656fb1c45933b0534c59f431a7" title="Get time period duration in seconds from time displacement descriptors." alt="" coords="177,521,318,547"/>
+<area shape="poly" id="edge19_Node000001_Node000010" title=" " alt="" coords="67,325,103,399,131,443,164,484,204,513,198,514,161,488,126,446,98,401,66,330"/>
+<area shape="rect" id="Node000011" href="$bufr2tac__x13_8c.html#aa4e70e2fa1e908366b71103e6860a430" title="Converts total snow depth in m to sss (code table 3889)." alt="" coords="163,595,332,620"/>
+<area shape="poly" id="edge21_Node000001_Node000011" title=" " alt="" coords="64,325,76,369,94,430,124,497,143,529,165,558,181,573,201,587,195,587,178,577,161,561,138,532,119,499,89,432,71,371,64,330"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="215,29,210,21,213,11,226,5,247,3,270,5,283,13,278,15,268,10,247,8,228,10,217,15,215,20,221,29"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__error_8c.html#a9ff8ce1ee14e61f46f19deb4d4a473ee" title="Push an error onto the error stack." alt="" coords="380,29,516,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="310,40,367,41,362,44,312,45"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="414,29,408,21,412,11,426,5,448,3,473,5,487,14,482,15,471,10,448,8,427,10,416,15,413,20,419,29"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="215,103,210,94,213,84,226,78,247,76,270,79,283,87,278,88,268,84,247,81,228,83,217,88,215,93,221,102"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="414,299,408,291,412,282,426,275,448,273,473,276,487,285,482,285,471,281,448,279,427,281,416,285,413,291,419,300"/>
+<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="215,228,210,219,213,210,226,204,247,201,270,204,283,212,278,213,268,209,247,207,228,209,217,213,215,219,221,227"/>
+<area shape="poly" id="edge12_Node000007_Node000007" title=" " alt="" coords="215,301,210,293,213,283,226,277,247,275,270,277,283,286,278,287,268,282,247,280,228,282,217,287,215,292,221,301"/>
+<area shape="poly" id="edge14_Node000008_Node000008" title=" " alt="" coords="215,374,210,366,213,356,226,350,247,348,270,351,283,359,278,360,268,356,247,353,228,355,217,360,215,365,221,374"/>
+<area shape="poly" id="edge16_Node000009_Node000005" title=" " alt="" coords="274,445,330,411,380,372,421,338,425,335,383,376,334,415,276,450"/>
+<area shape="poly" id="edge17_Node000009_Node000009" title=" " alt="" coords="215,447,210,439,213,430,226,424,247,421,270,424,283,433,278,433,268,429,247,427,228,429,217,433,215,439,221,448"/>
+<area shape="poly" id="edge20_Node000010_Node000010" title=" " alt="" coords="215,520,210,513,213,503,226,497,247,495,270,497,283,506,278,506,268,502,247,500,228,502,217,507,215,512,221,522"/>
+<area shape="poly" id="edge22_Node000011_Node000011" title=" " alt="" coords="216,593,210,586,213,576,226,570,247,568,270,571,283,580,278,579,268,576,247,573,228,575,217,580,215,585,220,595"/>
 </map>

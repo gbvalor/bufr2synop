@@ -1,0 +1,13 @@
+<map id="bufrdeco_print_json_object_atom_data" name="bufrdeco_print_json_object_atom_data">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,103,140,144"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="37,103,35,93,41,84,54,79,73,77,93,79,106,87,101,88,91,84,72,82,55,84,45,88,41,94,42,103"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__utils_8c.html#ae2667eaa0605459867e88af6219e9592" title="Supress trailing blanks of a string." alt="" coords="196,29,320,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,100,187,65,206,60,201,62,189,70,115,105"/>
+<area shape="rect" id="Node000003" href="$bufrdeco__json_8c.html#ad8a40f3ee8d021b114f35d12190f0526" title=" " alt="" coords="188,103,328,144"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="140,121,175,122,170,125,141,126"/>
+<area shape="rect" id="Node000004" href="$bufrdeco__utils_8c.html#a4659b01cee4a157aae8bf1b4e540b155" title="gets a string with formatted value depending of scale" alt="" coords="188,192,328,233"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="117,142,203,184,198,187,116,147"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="226,29,221,21,224,11,237,5,258,3,280,5,293,14,288,14,279,10,258,8,238,10,228,15,226,20,231,29"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="223,102,221,93,226,84,239,79,258,77,278,79,292,87,286,88,277,84,258,82,240,84,230,88,226,94,227,104"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="223,190,221,183,226,174,239,168,258,166,278,168,292,177,286,177,277,173,258,171,240,173,230,178,226,184,227,193"/>
+</map>

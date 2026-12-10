@@ -1,0 +1,4 @@
+<map id="bufr_subset_offset_bits_binary_size" name="bufr_subset_offset_bits_binary_size">
+<area shape="rect" id="Node000001" title="Return the number of bytes needed to store a bufrdeco_subset_bit_offsets in binary form." alt="" coords="5,29,135,70"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="44,28,43,20,47,11,56,5,70,3,85,5,94,14,89,14,83,10,70,8,58,10,51,14,49,20,50,29"/>
+</map>

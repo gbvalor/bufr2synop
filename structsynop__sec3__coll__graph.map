@@ -1,6 +1,9 @@
 <map id="synop_sec3" name="synop_sec3">
-<area shape="rect" id="node1" title="contains most of substrings from section 3 when a report is parsed with success" alt="" coords="13,181,105,207"/>
-<area shape="rect" id="node2" href="$structnub3.html" title="struct with info for a cloud group at section 3" alt="" coords="5,93,56,119"/>
-<area shape="rect" id="node3" href="$structdata9.html" title=" " alt="" coords="81,93,135,119"/>
-<area shape="rect" id="node4" href="$structmisc3.html" title="struct with mixed info for group SpSpspsp at section at section 3." alt="" coords="79,5,137,31"/>
+<area shape="rect" id="Node000001" title="contains most of substrings from section 3 when a report is parsed with success" alt="" coords="14,199,105,224"/>
+<area shape="rect" id="Node000002" href="$structnub3.html" title="struct with info for a cloud group at section 3" alt="" coords="5,102,55,128"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="34,141,42,174,54,198,49,198,37,176,31,146"/>
+<area shape="rect" id="Node000003" href="$structdata9.html" title=" " alt="" coords="79,102,133,128"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="96,141,68,200,63,197,91,142"/>
+<area shape="rect" id="Node000004" href="$structmisc3.html" title="struct with mixed info for group SpSpspsp at section at section 3." alt="" coords="78,5,134,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="107,44,109,102,103,101,105,49"/>
 </map>

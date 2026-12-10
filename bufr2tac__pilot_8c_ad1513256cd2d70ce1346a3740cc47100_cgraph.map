@@ -1,0 +1,4 @@
+<map id="parse_pilot_raw_wind_shear_data" name="parse_pilot_raw_wind_shear_data">
+<area shape="rect" id="Node000001" title="Sets the vertical wind shear (4vbvbvava) of the maximum wind levels of a PILOT." alt="" coords="5,29,152,70"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="50,28,49,20,53,11,63,5,79,3,95,5,106,14,100,14,93,10,78,8,65,10,57,14,54,20,55,29"/>
+</map>

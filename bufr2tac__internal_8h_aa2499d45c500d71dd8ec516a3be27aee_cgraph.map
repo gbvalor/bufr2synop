@@ -1,0 +1,19 @@
+<map id="syn_parse_x22" name="syn_parse_x22">
+<area shape="rect" id="Node000001" title="Parse a expanded descriptor with X = 22 (Oceanographic data)." alt="" coords="5,140,115,166"/>
+<area shape="poly" id="edge11_Node000001_Node000001" title=" " alt="" coords="31,140,26,131,30,122,41,116,60,113,80,116,92,124,87,126,78,121,60,119,43,121,34,125,32,131,37,139"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__error_8c.html#a32f7d78d407d64299ac7cfe49964913c" title="Set an error with descriptor context information." alt="" coords="163,29,289,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="72,138,110,102,161,64,173,60,169,64,164,68,114,106,76,141"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__x11_8c.html#afac1b19711b4fa478877aa5f6a5f6e1f" title="Encode dd from ival according to WMO code table 0877." alt="" coords="164,103,288,128"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="114,138,153,131,149,134,116,143"/>
+<area shape="rect" id="Node000005" href="$bufr2tac__x12_8c.html#abe38b5d72d5ac2e6041b1fdcd56d78c0" title="Converts a kelvin temperature value into a snTTT string." alt="" coords="167,176,285,202"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="115,162,154,172,149,174,116,167"/>
+<area shape="rect" id="Node000006" href="$bufr2tac__x22_8c.html#a013a39b27ccf97a3136c5eeb9af903a0" title="Convert a wave height in meters to the HwHw format (units of 0.5 m)." alt="" coords="177,249,274,275"/>
+<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="82,164,195,239,190,242,80,169"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="197,29,192,21,195,11,207,5,226,3,246,5,258,14,253,15,244,10,226,8,209,10,199,15,197,20,203,29"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__error_8c.html#a9ff8ce1ee14e61f46f19deb4d4a473ee" title="Push an error onto the error stack." alt="" coords="337,29,473,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="289,40,324,41,319,43,290,45"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="374,28,369,21,373,11,385,5,405,3,427,5,440,14,434,14,425,10,405,8,386,10,376,15,374,20,380,29"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="197,102,192,94,195,84,207,78,226,76,246,79,258,87,253,88,244,84,226,81,209,83,199,88,197,93,203,103"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="197,175,192,167,195,158,207,152,226,149,246,152,258,161,253,161,244,157,226,155,209,157,199,161,197,167,202,176"/>
+<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="197,248,192,241,195,231,207,225,226,223,246,225,258,235,253,234,244,230,226,228,209,230,199,235,197,240,202,250"/>
+</map>

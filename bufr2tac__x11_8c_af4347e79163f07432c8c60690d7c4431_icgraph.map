@@ -1,0 +1,20 @@
+<map id="secs_to_tt" name="secs_to_tt">
+<area shape="rect" id="Node000001" title="Get tt code (code table 4077) from seconds." alt="" coords="785,67,867,92"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="849,51,842,48,826,45,811,47,803,52,802,58,806,68,801,65,796,58,799,49,809,42,826,40,844,43,854,52"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__x11_8c.html#a2443dd0d8e43fa654267521fd3e3d0c2" title="Parse a expanded descriptor with X = 11 (wind)." alt="" coords="627,29,737,55"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="767,65,734,58,735,53,772,65"/>
+<area shape="rect" id="Node000006" href="$bufr2tac__x20_8c.html#a6303f60df17a2c5678aaf424b5c52f7c" title="Parse a expanded descriptor with X = 20 (observed phenomena)." alt="" coords="627,103,737,128"/>
+<area shape="poly" id="edge10_Node000001_Node000006" title=" " alt="" coords="772,93,736,105,736,99,767,94"/>
+<area shape="poly" id="edge9_Node000002_Node000002" title=" " alt="" coords="705,14,698,10,682,8,667,10,660,14,658,20,662,30,657,28,652,21,655,11,665,5,682,3,700,5,710,15"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__synop_8c.html#a3178eb404dc66ceccd7a08a3c719c2aa" title="parses a subset sequence as an Land fixed SYNOP FM&#45;12, SHIP FM&#45;13 or SYNOP&#45;mobil FM&#45;14 report" alt="" coords="417,67,579,92"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="615,56,565,69,564,64,609,57"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="528,51,519,48,498,45,479,47,469,52,466,57,472,67,467,65,461,58,465,48,477,42,498,40,520,43,533,52"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__sqparse_8c.html#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="207,67,369,92"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="399,80,370,82,369,77,404,79"/>
+<area shape="poly" id="edge8_Node000004_Node000004" title=" " alt="" coords="322,52,312,48,288,45,266,47,255,52,252,57,258,67,253,65,247,58,251,48,265,42,288,40,313,43,327,52"/>
+<area shape="rect" id="Node000005" href="$bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,67,159,92"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="189,80,159,82,159,77,194,79"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="116,52,106,48,82,45,60,47,49,52,46,57,52,66,47,67,41,58,45,48,59,42,82,40,107,43,122,52"/>
+<area shape="poly" id="edge11_Node000006_Node000003" title=" " alt="" coords="609,102,567,96,567,90,615,102"/>
+<area shape="poly" id="edge12_Node000006_Node000006" title=" " alt="" coords="705,87,698,84,682,81,667,83,660,88,658,94,662,104,657,101,652,94,655,85,665,78,682,76,700,79,710,88"/>
+</map>

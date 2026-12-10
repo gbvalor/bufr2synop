@@ -1,4 +1,7 @@
 <map id="guess_WMO_region_synop" name="guess_WMO_region_synop">
-<area shape="rect" id="node1" title="Try to find WMO region if it is not already set and WMO Block and number index are known." alt="" coords="5,5,188,31"/>
-<area shape="rect" id="node2" href="$bufr2tac__utils_8c.html#a294969d52c0ebb804a4ceaf8ae37379a" title="get WMO region A1 and Reg items from II and iii (WMO index)" alt="" coords="236,5,376,31"/>
+<area shape="rect" id="Node000001" title="Try to find WMO region if it is not already set and WMO Block and number index are known." alt="" coords="5,29,187,55"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="61,29,54,21,59,11,73,5,96,3,122,5,136,15,131,15,120,10,96,8,74,10,62,15,60,20,66,29"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__utils_8c.html#a294969d52c0ebb804a4ceaf8ae37379a" title="get WMO region A1 and Reg items from II and iii (WMO index)" alt="" coords="235,29,374,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,40,222,42,216,42,187,45"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="269,28,263,21,267,11,281,5,304,3,330,5,344,15,339,14,328,10,304,8,282,10,271,15,268,20,274,30"/>
 </map>

@@ -1,0 +1,23 @@
+<map id="synop_have_icing" name="synop_have_icing">
+<area shape="rect" id="Node000001" title="Checks if group 6IsEsEsRs of a SHIP reports ice accretion: Is known, EsEs over 0 or Rs 1&#45;4." alt="" coords="799,67,924,92"/>
+<area shape="poly" id="edge14_Node000001_Node000001" title=" " alt="" coords="889,51,881,48,861,45,843,47,834,52,832,57,837,67,832,65,826,58,830,48,842,42,861,40,882,43,895,52"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__print__synop_8c.html#a1e9ddbf9429baeedb01293fbb043123a" title="Prints the synop section 2." alt="" coords="627,29,751,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="781,63,751,58,751,53,787,63"/>
+<area shape="rect" id="Node000006" href="$bufr2tac__x20_8c.html#a6303f60df17a2c5678aaf424b5c52f7c" title="Parse a expanded descriptor with X = 20 (observed phenomena)." alt="" coords="634,103,744,128"/>
+<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="786,95,744,107,744,101,781,96"/>
+<area shape="poly" id="edge8_Node000002_Node000002" title=" " alt="" coords="717,14,708,10,689,8,671,10,662,15,659,20,664,30,660,28,654,21,658,11,670,5,689,3,710,5,722,15"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__print__synop_8c.html#aa42bc2bdc0d9f7d9639e861800b9ac50" title="Prints a complete synop report into a string." alt="" coords="434,29,562,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="610,42,563,45,562,40,615,42"/>
+<area shape="poly" id="edge7_Node000003_Node000003" title=" " alt="" coords="529,14,520,10,498,8,478,10,467,15,465,20,471,30,466,28,460,21,464,11,477,5,498,3,521,5,535,14"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__sqparse_8c.html#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="207,67,369,92"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="421,56,365,69,364,63,416,57"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="322,52,312,48,288,45,266,47,255,52,252,57,258,67,253,65,247,58,251,48,265,42,288,40,313,43,327,52"/>
+<area shape="rect" id="Node000005" href="$bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,67,159,92"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="189,80,159,82,159,77,194,79"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="116,52,106,48,82,45,60,47,49,52,46,57,52,66,47,67,41,58,45,48,59,42,82,40,107,43,122,52"/>
+<area shape="poly" id="edge13_Node000006_Node000006" title=" " alt="" coords="717,87,708,84,689,81,671,83,662,88,659,93,664,104,660,101,654,94,658,84,670,78,689,76,710,79,722,88"/>
+<area shape="rect" id="Node000007" href="$bufr2tac__synop_8c.html#a3178eb404dc66ceccd7a08a3c719c2aa" title="parses a subset sequence as an Land fixed SYNOP FM&#45;12, SHIP FM&#45;13 or SYNOP&#45;mobil FM&#45;14 report" alt="" coords="417,103,579,128"/>
+<area shape="poly" id="edge10_Node000006_Node000007" title=" " alt="" coords="616,116,580,118,580,113,621,115"/>
+<area shape="poly" id="edge12_Node000007_Node000004" title=" " alt="" coords="402,99,367,96,367,90,407,100"/>
+<area shape="poly" id="edge11_Node000007_Node000007" title=" " alt="" coords="529,87,520,84,498,81,478,83,467,88,465,93,471,103,466,101,460,94,464,84,477,78,498,76,521,79,535,88"/>
+</map>

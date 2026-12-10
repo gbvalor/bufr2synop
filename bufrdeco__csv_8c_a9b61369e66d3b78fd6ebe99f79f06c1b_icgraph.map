@@ -1,4 +1,4 @@
 <map id="csv_quoted_string" name="csv_quoted_string">
-<area shape="rect" id="node1" title="Transform a string to a quoted string to be inserted in a csv file." alt="" coords="104,5,232,31"/>
-<area shape="rect" id="node2" href="$build__bufrdeco__tables_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,5,56,31"/>
+<area shape="rect" id="Node000001" title="Transform a string to a quoted string to be inserted in a csv file." alt="" coords="5,29,133,55"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="89,14,83,10,69,8,56,10,49,14,48,20,52,29,46,29,43,21,45,11,54,5,69,3,85,5,94,14"/>
 </map>

@@ -1,4 +1,5 @@
 <map id="bufr_sec3" name="bufr_sec3">
-<area shape="rect" id="node1" title="Store a parsed sec3 from a bufr file including rawdata." alt="" coords="20,93,99,119"/>
-<area shape="rect" id="node2" href="$structbufr__descriptor.html" title="BUFR descriptor." alt="" coords="5,5,113,31"/>
+<area shape="rect" id="Node000001" title="Store a parsed sec3 from a bufr file including rawdata." alt="" coords="20,102,98,128"/>
+<area shape="rect" id="Node000002" href="$structbufr__descriptor.html" title="BUFR descriptor." alt="" coords="5,5,113,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="61,45,62,102,56,101,57,48"/>
 </map>

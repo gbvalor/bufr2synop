@@ -1,0 +1,4 @@
+<map id="bufrdeco_read_subset_offset_bits_universal" name="bufrdeco_read_subset_offset_bits_universal">
+<area shape="rect" id="Node000001" title="Read the subset bit&#45;offset array from a file, auto&#45;detecting whether it was written in big&#45;endian (po..." alt="" coords="5,29,155,70"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="102,14,95,10,80,8,66,10,58,14,55,20,56,29,51,28,50,19,54,11,65,5,80,3,97,5,108,14"/>
+</map>

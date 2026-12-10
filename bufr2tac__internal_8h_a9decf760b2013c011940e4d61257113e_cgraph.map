@@ -1,0 +1,19 @@
+<map id="syn_parse_x14" name="syn_parse_x14">
+<area shape="rect" id="Node000001" title="Parse a expanded descriptor with X = 14 (radiation)." alt="" coords="5,140,115,166"/>
+<area shape="poly" id="edge9_Node000001_Node000001" title=" " alt="" coords="30,140,25,131,28,122,40,116,60,113,81,116,93,124,88,126,79,121,60,119,42,121,32,125,30,131,35,139"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__error_8c.html#a32f7d78d407d64299ac7cfe49964913c" title="Set an error with descriptor context information." alt="" coords="170,29,296,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="71,138,109,102,161,64,174,60,170,63,164,68,113,106,75,142"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__x14_8c.html#af4bd28fb4d14bb8f7bdd0a6447338f65" title="Check if a radiation value can be wrote in J/cm2 using up to 4 chars." alt="" coords="184,103,282,128"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="114,139,171,128,167,131,116,143"/>
+<area shape="rect" id="Node000005" href="$bufr2tac__x14_8c.html#a40398fc72923e9bb1b8e41a53436f47c" title="Check if a radiation value can be wrote in Kj/m2 using up to 4 chars." alt="" coords="184,176,282,202"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="115,162,171,174,166,177,116,167"/>
+<area shape="rect" id="Node000006" href="$bufr2tac__x04_8c.html#a5a91ea656fb1c45933b0534c59f431a7" title="Get time period duration in seconds from time displacement descriptors." alt="" coords="163,249,304,275"/>
+<area shape="poly" id="edge10_Node000001_Node000006" title=" " alt="" coords="83,164,201,239,197,242,81,169"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="204,29,198,21,202,11,214,5,233,3,254,5,267,14,261,15,253,10,233,8,215,10,206,15,204,20,209,29"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__error_8c.html#a9ff8ce1ee14e61f46f19deb4d4a473ee" title="Push an error onto the error stack." alt="" coords="352,29,488,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="296,40,339,41,334,43,298,45"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="388,28,383,21,386,11,399,5,420,3,443,5,456,14,451,14,441,10,420,8,401,10,390,15,388,20,394,29"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="204,102,198,94,202,84,214,78,233,76,254,79,267,87,261,88,253,84,233,81,215,83,206,88,204,93,209,103"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="204,175,198,167,202,158,214,152,233,149,254,152,267,161,261,161,253,157,233,155,215,157,206,161,204,167,209,176"/>
+<area shape="poly" id="edge11_Node000006_Node000006" title=" " alt="" coords="204,248,198,241,202,231,214,225,233,223,254,225,267,235,261,234,253,230,233,228,215,230,206,235,204,240,209,250"/>
+</map>

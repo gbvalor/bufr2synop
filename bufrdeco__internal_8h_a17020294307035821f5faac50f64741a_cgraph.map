@@ -1,0 +1,10 @@
+<map id="bufrdeco_add_event_to_bitacora" name="bufrdeco_add_event_to_bitacora">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,71,144,111"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="35,70,34,61,40,52,54,46,75,44,97,46,112,54,106,56,95,52,74,49,55,51,43,56,39,62,41,70"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__memory_8c.html#a435f8aa5d1c1fac5acff81e197e88b06" title="doubles the allocated space for a struct bufrdeco_decode_subset_bitacora whenever is posible" alt="" coords="192,29,368,70"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="143,75,179,70,174,71,145,80"/>
+<area shape="rect" id="Node000003" href="$bufrdeco__print_8c.html#a9b08c1103995c2c210dacec0a3ac69fb" title=" " alt="" coords="209,118,351,144"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="144,102,198,114,193,115,144,107"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="241,28,239,19,245,10,259,5,280,3,302,5,317,14,312,14,301,10,280,8,260,10,249,15,244,20,246,30"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="245,117,239,110,243,100,257,94,280,92,305,94,319,104,314,103,303,99,280,97,258,99,247,104,244,109,250,119"/>
+</map>

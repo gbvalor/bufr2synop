@@ -1,4 +1,7 @@
 <map id="bufrdeco_clean_subset_sequence_data" name="bufrdeco_clean_subset_sequence_data">
-<area shape="rect" id="node1" title="Cleans a struct bufrdeco_subset_sequence_data." alt="" coords="5,5,161,45"/>
-<area shape="rect" id="node2" href="$bufrdeco__memory_8c.html#a119c6d89e7edbbe328149d2e0f91b0c3" title="Init a struct bufrdeco_subset_sequence_data." alt="" coords="209,5,352,45"/>
+<area shape="rect" id="Node000001" title="Cleans a struct bufrdeco_subset_sequence_data." alt="" coords="5,29,161,70"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="46,28,44,19,50,10,63,5,83,3,104,5,119,13,113,14,103,10,83,8,64,10,53,15,49,20,51,29"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__memory_8c.html#a119c6d89e7edbbe328149d2e0f91b0c3" title="Init a struct bufrdeco_subset_sequence_data." alt="" coords="209,29,350,70"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="161,47,196,49,191,50,161,52"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="242,27,240,19,246,10,259,5,279,3,301,5,315,14,310,13,299,10,279,8,261,10,250,15,245,20,247,30"/>
 </map>

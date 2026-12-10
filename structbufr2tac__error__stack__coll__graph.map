@@ -1,4 +1,5 @@
 <map id="bufr2tac_error_stack" name="bufr2tac_error_stack">
-<area shape="rect" id="node1" title="A stack of structs bufr2tac_error." alt="" coords="5,93,147,119"/>
-<area shape="rect" id="node2" href="$structbufr2tac__error.html" title="Store an error/warning/info and its severity." alt="" coords="25,5,127,31"/>
+<area shape="rect" id="Node000001" title="A stack of structs bufr2tac_error." alt="" coords="5,102,146,128"/>
+<area shape="rect" id="Node000002" href="$structbufr2tac__error.html" title="Store an error/warning/info and its severity." alt="" coords="25,5,126,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,45,78,102,73,101,73,48"/>
 </map>

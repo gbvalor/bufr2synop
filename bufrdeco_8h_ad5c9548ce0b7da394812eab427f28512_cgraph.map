@@ -1,0 +1,25 @@
+<map id="bufrdeco_reset" name="bufrdeco_reset">
+<area shape="rect" id="Node000001" title="Reset an struct bufrdeco. This is needed when changing to another bufr." alt="" coords="5,297,113,322"/>
+<area shape="poly" id="edge15_Node000001_Node000001" title=" " alt="" coords="25,297,19,288,23,278,37,272,59,270,83,273,97,281,92,283,82,278,59,275,38,277,27,282,25,288,31,296"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__memory_8c.html#a5b5f882b643f32686ecae247e71974ac" title="Free an allocated bitmap array." alt="" coords="184,29,330,70"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="60,296,69,255,87,197,116,135,136,107,159,81,171,73,168,78,162,85,140,110,121,138,92,199,74,256,65,297"/>
+<area shape="rect" id="Node000003" href="$bufrdeco__memory_8c.html#ada70fb2f449cb542b987acee73b8d494" title="Free the memory allocated for array of references in a struct bufrdeco_compressed_data_references." alt="" coords="168,119,346,159"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="64,295,99,236,126,201,159,170,171,165,167,169,162,174,130,204,103,239,69,297"/>
+<area shape="rect" id="Node000004" href="$bufrdeco__memory_8c.html#aafbd7ebab84d4f0415c5da309557d9b5" title="Free the memory allocated for a struct bufrdeco_decode_subset_bitacora." alt="" coords="182,208,332,249"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="83,294,160,258,177,253,174,256,162,263,87,298"/>
+<area shape="rect" id="Node000005" href="$bufrdeco__memory_8c.html#aae49b482b2986da2bc5971ee16e33048" title="Frees the allocated space for a struct bufrdeco_expanded_tree." alt="" coords="161,297,353,322"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="112,307,147,308,143,311,114,312"/>
+<area shape="rect" id="Node000006" href="$bufrdeco__memory_8c.html#a14e60e0905769f56485daf274c486d81" title="Free the memory for sequence array in a struct bufrdeco_subset_sequence_data." alt="" coords="184,371,330,411"/>
+<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="92,320,194,363,189,366,93,326"/>
+<area shape="rect" id="Node000007" href="$bufrdeco__memory_8c.html#a1d746042472e89d5c6092582919d1b98" title="Init a struct bufrdeco_expanded_tree allocating space." alt="" coords="163,460,350,485"/>
+<area shape="poly" id="edge11_Node000001_Node000007" title=" " alt="" coords="70,320,109,368,134,396,162,421,212,452,206,453,159,425,130,400,105,372,69,326"/>
+<area shape="rect" id="Node000008" href="$bufrdeco__memory_8c.html#a42a27bd5a2c991671d4b1e403486d6e3" title="Init struct bufrdeco_decode_subset_bitacora." alt="" coords="186,533,328,574"/>
+<area shape="poly" id="edge13_Node000001_Node000008" title=" " alt="" coords="65,320,100,401,127,451,163,496,199,525,193,525,159,500,123,454,95,403,64,326"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="219,28,217,19,223,10,237,5,257,3,278,5,293,13,287,15,277,10,257,8,238,10,227,15,223,20,224,29"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="219,118,217,109,223,100,237,94,257,92,278,94,293,102,287,104,277,100,257,97,238,99,227,104,223,110,224,118"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="219,207,217,198,223,189,237,183,257,181,278,184,293,192,287,193,277,189,257,187,238,189,227,193,223,199,224,208"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="223,296,217,288,221,278,235,272,257,270,281,273,295,282,290,283,280,278,257,275,236,277,225,282,223,288,229,296"/>
+<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="219,369,217,361,223,352,237,346,257,344,278,346,293,355,287,355,277,352,257,349,238,351,227,356,223,362,224,371"/>
+<area shape="poly" id="edge12_Node000007_Node000007" title=" " alt="" coords="223,459,217,451,221,441,235,435,257,433,281,436,295,445,290,445,280,441,257,438,236,440,225,445,223,450,228,460"/>
+<area shape="poly" id="edge14_Node000008_Node000008" title=" " alt="" coords="220,531,217,523,223,514,237,509,257,507,278,509,293,518,287,517,277,514,257,512,238,514,227,519,223,524,224,534"/>
+</map>

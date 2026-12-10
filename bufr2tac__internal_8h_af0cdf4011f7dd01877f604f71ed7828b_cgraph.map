@@ -1,0 +1,13 @@
+<map id="syn_parse_x07" name="syn_parse_x07">
+<area shape="rect" id="Node000001" title="Parse a expanded descriptor with X = 07 (Vertical position/heights)." alt="" coords="5,67,115,92"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="31,67,26,58,30,48,41,42,60,40,80,43,92,51,87,52,78,48,60,45,43,47,34,52,32,57,37,66"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__error_8c.html#a32f7d78d407d64299ac7cfe49964913c" title="Set an error with descriptor context information." alt="" coords="163,29,289,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="114,65,153,58,148,60,116,70"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__x07_8c.html#a3cd2fc2a56bac859dd69f02e88883ff8" title="Converts elevation angle in degrees to ec (code table 1004)." alt="" coords="183,103,268,128"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="115,89,171,102,165,104,115,94"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="197,28,192,21,195,11,207,5,226,3,246,5,258,14,253,14,244,10,226,8,209,10,199,15,197,20,202,30"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__error_8c.html#a9ff8ce1ee14e61f46f19deb4d4a473ee" title="Push an error onto the error stack." alt="" coords="337,29,473,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="289,40,324,42,319,43,290,45"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="375,28,369,21,373,11,385,5,405,3,427,5,440,14,434,14,425,10,405,8,386,10,376,15,374,20,380,30"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="197,101,192,94,195,84,207,78,226,76,246,79,258,88,253,87,244,84,226,81,209,83,199,88,197,93,202,103"/>
+</map>

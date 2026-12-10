@@ -1,4 +1,7 @@
 <map id="bufrdeco_clean_compressed_data_references" name="bufrdeco_clean_compressed_data_references">
-<area shape="rect" id="node1" title="Clean a struct bufrdeco_compressed_data_references." alt="" coords="5,5,193,45"/>
-<area shape="rect" id="node2" href="$bufrdeco__memory_8c.html#a683946b7b763416ffa9ab8849a608aaa" title="Init a struct bufrdeco_compressed_data_references." alt="" coords="241,5,416,45"/>
+<area shape="rect" id="Node000001" title="Clean a struct bufrdeco_compressed_data_references." alt="" coords="5,29,193,70"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="56,28,54,19,61,10,76,5,99,3,124,5,140,13,135,14,122,10,99,8,77,10,64,15,59,21,61,29"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__memory_8c.html#a683946b7b763416ffa9ab8849a608aaa" title="Init a struct bufrdeco_compressed_data_references." alt="" coords="241,29,414,70"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="193,47,228,49,222,50,193,52"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="285,27,282,19,289,10,304,5,327,3,352,5,368,14,363,13,351,10,327,8,306,10,292,15,287,21,289,30"/>
 </map>

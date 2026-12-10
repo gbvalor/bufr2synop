@@ -1,5 +1,10 @@
 <map id="print_bufrdeco_compressed_data_references" name="print_bufrdeco_compressed_data_references">
-<area shape="rect" id="node1" title="prints a struct bufrdeco_compressed_references" alt="" coords="5,5,188,45"/>
-<area shape="rect" id="node2" href="$bufrdeco__print_8c.html#a44fb02945ac5655e4cbd1b90151f52d5" title="prints a struct bufrdeco_compressed_ref" alt="" coords="236,13,440,38"/>
-<area shape="rect" id="node3" href="$bufrdeco__print_8c.html#a21bf227c5c112e694a556f6d421a0bc0" title="prints a struct bufrdeco_compressed_ref" alt="" coords="488,13,696,38"/>
+<area shape="rect" id="Node000001" title="prints a struct bufrdeco_compressed_references" alt="" coords="5,29,187,70"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="51,28,49,19,56,10,72,5,96,3,122,5,139,13,134,14,121,10,96,8,73,10,59,15,54,21,56,29"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__print_8c.html#aabaf27025d2b8efdce5b42b2a5183d89" title="prints a struct bufrdeco_compressed_ref" alt="" coords="235,37,438,62"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="187,47,222,49,216,50,187,52"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="296,36,289,28,293,18,310,12,336,10,366,13,382,23,377,22,365,18,336,15,311,18,297,22,294,28,301,37"/>
+<area shape="rect" id="Node000003" href="$bufrdeco__print_8c.html#a046fe5ea166dc020b52e2a33a074a3dc" title="prints a struct bufrdeco_compressed_ref" alt="" coords="486,37,693,62"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="438,47,473,50,468,50,439,52"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="548,35,540,28,545,18,562,12,590,10,621,13,638,23,633,22,620,18,590,15,563,18,548,22,545,28,552,37"/>
 </map>

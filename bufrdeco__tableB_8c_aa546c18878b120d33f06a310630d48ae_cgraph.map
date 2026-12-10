@@ -1,0 +1,10 @@
+<map id="bufr_restore_original_tableB_item" name="bufr_restore_original_tableB_item">
+<area shape="rect" id="Node000001" title="Restores the original table B parameters for a BUFR descriptor." alt="" coords="5,29,144,70"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="38,28,36,19,42,10,55,5,75,3,96,5,110,13,104,14,94,10,74,8,56,10,45,15,41,20,43,29"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__tableB_8c.html#a2876ca4764d32d82b9cf2ada66001095" title="found a descriptor index in a struct bufr_tableB" alt="" coords="192,37,345,62"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="144,47,179,49,174,50,144,52"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="236,35,229,28,233,18,247,12,268,10,292,13,306,22,300,22,291,18,268,15,248,17,237,22,235,28,240,37"/>
+<area shape="rect" id="Node000003" href="$bufrdeco__utils_8c.html#a21db34de4334426d1c212ffdabee02cb" title="parse an integer with a descriptor fom bufr ECWMF libary" alt="" coords="393,37,542,62"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="345,47,380,50,375,50,345,52"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="434,35,428,28,432,18,445,12,468,10,492,13,506,23,501,22,491,18,468,15,447,17,435,22,433,28,439,38"/>
+</map>

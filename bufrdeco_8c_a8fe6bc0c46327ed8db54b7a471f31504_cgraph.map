@@ -1,9 +1,25 @@
 <map id="bufrdeco_close" name="bufrdeco_close">
-<area shape="rect" id="node1" title="Free all allocated memory. Needed when no more task to do with bufrdeco library." alt="" coords="5,170,116,195"/>
-<area shape="rect" id="node2" href="$bufrdeco__memory_8c.html#a5b5f882b643f32686ecae247e71974ac" title="Free an allocated bitmap array." alt="" coords="187,5,334,45"/>
-<area shape="rect" id="node3" href="$bufrdeco__wmo_8c.html#a554ec62c68ff48925248a2fa4a919b3f" title="deallocate and clean a bufr_tables_cache" alt="" coords="189,69,332,109"/>
-<area shape="rect" id="node4" href="$bufrdeco__memory_8c.html#ada70fb2f449cb542b987acee73b8d494" title="Free the memory allocated for array of references in a struct bufrdeco_compressed_data_references." alt="" coords="171,133,350,173"/>
-<area shape="rect" id="node5" href="$bufrdeco__memory_8c.html#aae49b482b2986da2bc5971ee16e33048" title="Frees the allocated space for a struct bufrdeco_expanded_tree." alt="" coords="164,198,357,223"/>
-<area shape="rect" id="node6" href="$bufrdeco__memory_8c.html#a14e60e0905769f56485daf274c486d81" title="Free the memory for sequence array in a struct bufrdeco_subset_sequence_data." alt="" coords="187,248,334,288"/>
-<area shape="rect" id="node7" href="$bufrdeco__memory_8c.html#a2a95716a5863b3b9fa6ecfcf26f19d1e" title="Frees the allocated space for a struct bufr_tables." alt="" coords="189,313,332,338"/>
+<area shape="rect" id="Node000001" title="Free all allocated memory. Needed when no more task to do with bufrdeco library." alt="" coords="5,305,115,330"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="26,305,20,296,24,286,38,280,60,278,84,281,98,289,93,291,83,286,60,283,39,285,28,290,25,296,31,304"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__memory_8c.html#a5b5f882b643f32686ecae247e71974ac" title="Free an allocated bitmap array." alt="" coords="186,29,332,70"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="61,304,69,261,87,202,117,138,137,108,161,81,174,73,171,77,164,85,141,111,121,140,92,204,74,263,66,305"/>
+<area shape="rect" id="Node000003" href="$bufrdeco__wmo_8c.html#a554ec62c68ff48925248a2fa4a919b3f" title="deallocate and clean a bufr_tables_cache" alt="" coords="188,119,330,159"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="65,303,99,240,127,203,161,170,175,163,172,167,164,174,131,206,104,243,70,305"/>
+<area shape="rect" id="Node000004" href="$bufrdeco__memory_8c.html#ada70fb2f449cb542b987acee73b8d494" title="Free the memory allocated for array of references in a struct bufrdeco_compressed_data_references." alt="" coords="170,208,348,249"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="81,302,162,259,181,253,177,257,164,264,85,306"/>
+<area shape="rect" id="Node000005" href="$bufrdeco__memory_8c.html#aafbd7ebab84d4f0415c5da309557d9b5" title="Free the memory allocated for a struct bufrdeco_decode_subset_bitacora." alt="" coords="184,297,334,338"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="114,315,171,316,166,319,116,320"/>
+<area shape="rect" id="Node000006" href="$bufrdeco__memory_8c.html#aae49b482b2986da2bc5971ee16e33048" title="Frees the allocated space for a struct bufrdeco_expanded_tree." alt="" coords="163,386,355,412"/>
+<area shape="poly" id="edge10_Node000001_Node000006" title=" " alt="" coords="94,328,213,378,209,381,94,334"/>
+<area shape="rect" id="Node000007" href="$bufrdeco__memory_8c.html#a14e60e0905769f56485daf274c486d81" title="Free the memory for sequence array in a struct bufrdeco_subset_sequence_data." alt="" coords="186,460,332,501"/>
+<area shape="poly" id="edge12_Node000001_Node000007" title=" " alt="" coords="72,328,112,373,164,422,206,452,201,453,161,426,108,376,72,334"/>
+<area shape="rect" id="Node000008" href="$bufrdeco__memory_8c.html#a2a95716a5863b3b9fa6ecfcf26f19d1e" title="Frees the allocated space for a struct bufr_tables." alt="" coords="188,549,330,574"/>
+<area shape="poly" id="edge14_Node000001_Node000008" title=" " alt="" coords="65,328,79,365,99,412,128,464,165,510,185,527,208,542,203,542,182,531,161,514,123,467,95,415,74,367,65,333"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="221,28,219,19,225,10,239,5,259,3,280,5,295,13,290,15,279,10,259,8,240,10,229,15,224,20,226,29"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="221,118,219,109,225,100,239,94,259,92,280,94,295,102,290,104,279,100,259,97,240,99,229,104,224,110,226,118"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="221,207,219,198,225,189,239,183,259,181,280,184,295,192,290,193,279,189,259,187,240,189,229,193,224,199,226,208"/>
+<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="221,296,219,287,225,278,239,273,259,271,280,273,295,281,290,282,279,278,259,276,240,278,229,283,224,288,226,297"/>
+<area shape="poly" id="edge11_Node000006_Node000006" title=" " alt="" coords="225,386,219,378,223,368,237,362,259,360,283,362,297,371,292,372,282,367,259,365,238,367,227,372,224,377,230,386"/>
+<area shape="poly" id="edge13_Node000007_Node000007" title=" " alt="" coords="221,458,219,450,225,441,239,435,259,433,280,436,295,444,290,444,279,441,259,439,240,441,229,445,224,451,226,460"/>
+<area shape="poly" id="edge15_Node000008_Node000008" title=" " alt="" coords="225,547,219,540,223,530,237,524,259,522,283,525,297,534,292,534,282,530,259,527,238,529,227,534,224,540,230,549"/>
 </map>

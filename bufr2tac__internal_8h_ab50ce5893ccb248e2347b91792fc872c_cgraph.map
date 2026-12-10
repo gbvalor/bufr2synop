@@ -1,0 +1,28 @@
+<map id="bufr2tac_clean_climat_chunks" name="bufr2tac_clean_climat_chunks">
+<area shape="rect" id="Node000001" title="cleans a climat_chunks struct" alt="" coords="5,279,154,320"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="42,279,40,269,46,260,60,255,80,253,101,255,115,262,110,265,99,260,79,258,61,260,50,264,45,270,47,278"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__mrproper_8c.html#a28dd8d30e4e24eef6a0ffa3925169503" title="clean a climat_old struct" alt="" coords="217,29,336,55"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="83,278,97,234,120,176,154,116,175,89,200,64,207,61,204,65,203,68,179,92,158,119,125,179,102,236,88,279"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__mrproper_8c.html#a54342bafd76ecbe10d6ce23895f9121c" title="clean a climat_sec0 struct" alt="" coords="212,103,341,128"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="89,277,131,209,163,170,200,137,209,134,206,138,203,142,167,174,136,212,94,280"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__mrproper_8c.html#a3769224c88ce84963326eea92da157c0" title="clean a climat_sec1 struct" alt="" coords="212,176,341,202"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="103,277,147,243,200,210,215,206,211,210,203,215,150,248,107,281"/>
+<area shape="rect" id="Node000005" href="$bufr2tac__mrproper_8c.html#a8dddc5bd4811fea7c7110fc83d0bb281" title="clean a climat_sec2 struct" alt="" coords="212,249,341,275"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="153,283,198,276,194,279,156,288"/>
+<area shape="rect" id="Node000006" href="$bufr2tac__mrproper_8c.html#a8e621ef9ef712d6ed996f0ed71d969ad" title="clean a climat_sec3 struct" alt="" coords="212,323,341,348"/>
+<area shape="poly" id="edge10_Node000001_Node000006" title=" " alt="" coords="153,311,199,320,194,322,155,316"/>
+<area shape="rect" id="Node000007" href="$bufr2tac__mrproper_8c.html#ad9792691b704c700b50819dd5440e197" title="clean a climat_sec4 struct" alt="" coords="212,396,341,422"/>
+<area shape="poly" id="edge12_Node000001_Node000007" title=" " alt="" coords="118,318,241,387,236,390,118,323"/>
+<area shape="rect" id="Node000008" href="$bufr2tac__mrproper_8c.html#af94da6985ce67c544c1ea37b9e389689" title="clean a report_date_ext struct" alt="" coords="202,469,351,495"/>
+<area shape="poly" id="edge14_Node000001_Node000008" title=" " alt="" coords="97,318,144,372,203,432,241,460,235,461,200,436,140,376,96,323"/>
+<area shape="rect" id="Node000009" href="$bufr2tac__mrproper_8c.html#a341cd083e80044abfc80828f0106cd7b" title="clean a wigos_id struct" alt="" coords="221,543,332,568"/>
+<area shape="poly" id="edge16_Node000001_Node000009" title=" " alt="" coords="90,318,133,406,165,458,204,506,238,535,233,534,200,509,161,461,128,408,88,323"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="243,29,237,21,241,11,254,5,276,3,301,5,314,14,309,15,299,10,276,8,256,10,245,15,242,20,248,29"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="243,103,237,94,241,84,254,78,276,76,301,79,314,87,309,89,299,84,276,81,256,83,245,88,242,93,248,102"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="243,176,237,167,241,158,254,151,276,149,301,152,314,161,309,162,299,157,276,155,256,157,245,161,242,167,248,175"/>
+<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="243,249,237,241,241,231,254,225,276,223,301,225,314,234,309,235,299,230,276,228,256,230,245,235,242,240,248,249"/>
+<area shape="poly" id="edge11_Node000006_Node000006" title=" " alt="" coords="243,322,237,314,241,304,254,298,276,296,301,299,314,308,309,308,299,304,276,301,256,303,245,308,242,313,248,322"/>
+<area shape="poly" id="edge13_Node000007_Node000007" title=" " alt="" coords="243,395,237,387,241,378,254,371,276,369,301,372,314,381,309,381,299,377,276,375,256,377,245,381,242,387,248,396"/>
+<area shape="poly" id="edge15_Node000008_Node000008" title=" " alt="" coords="243,468,237,461,241,451,254,445,276,443,301,445,314,455,309,454,299,450,276,448,256,450,245,455,242,460,248,470"/>
+<area shape="poly" id="edge17_Node000009_Node000009" title=" " alt="" coords="243,541,237,534,241,524,254,518,276,516,301,519,314,528,309,527,299,524,276,521,256,523,245,528,242,533,248,543"/>
+</map>

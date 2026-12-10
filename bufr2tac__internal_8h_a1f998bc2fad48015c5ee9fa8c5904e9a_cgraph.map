@@ -1,0 +1,13 @@
+<map id="temp_parse_x05" name="temp_parse_x05">
+<area shape="rect" id="Node000001" title="Parse a expanded descriptor with X = 05 (Latitude and bearings)." alt="" coords="5,67,123,92"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="35,67,30,58,33,48,45,42,64,40,85,43,97,51,92,52,83,48,64,45,46,47,37,52,35,57,40,66"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__error_8c.html#a32f7d78d407d64299ac7cfe49964913c" title="Set an error with descriptor context information." alt="" coords="171,29,297,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,64,160,58,155,60,124,69"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__x06_8c.html#a74909e5468c2b878f7b0b061948b7696" title="Convert latitude and longitude to a MMM Marsden square string." alt="" coords="179,103,289,128"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="123,89,166,100,161,101,123,95"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="205,28,199,21,203,11,215,5,234,3,254,5,267,14,261,14,253,10,234,8,216,10,207,15,205,20,210,30"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__error_8c.html#a9ff8ce1ee14e61f46f19deb4d4a473ee" title="Push an error onto the error stack." alt="" coords="345,29,481,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="297,40,332,42,327,43,298,45"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="383,28,377,21,381,11,393,5,413,3,435,5,448,14,442,14,433,10,413,8,394,10,384,15,382,20,388,30"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="205,101,199,94,203,84,215,78,234,76,254,79,267,88,261,87,253,84,234,81,216,83,207,88,205,93,210,103"/>
+</map>

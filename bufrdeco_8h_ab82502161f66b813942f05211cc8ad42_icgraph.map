@@ -1,0 +1,4 @@
+<map id="bufr_write_subset_offset_bits_to_buffer" name="bufr_write_subset_offset_bits_to_buffer">
+<area shape="rect" id="Node000001" title="Write a bufrdeco_subset_bit_offsets to a caller&#45;provided binary buffer in legacy native&#45;endian format..." alt="" coords="5,29,170,70"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="112,14,104,10,87,8,72,10,63,14,59,20,61,29,56,28,54,19,59,11,71,5,88,3,106,5,118,14"/>
+</map>

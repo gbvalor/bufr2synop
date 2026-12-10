@@ -1,4 +1,7 @@
 <map id="guess_gts_header" name="guess_gts_header">
-<area shape="rect" id="node1" title="Guess the WMO GTS header from filename." alt="" coords="5,5,133,31"/>
-<area shape="rect" id="node2" href="$bufr2tac__utils_8c.html#a4ef4777dfa46d3929577005a97abc3f6" title="Split the report string into tokens." alt="" coords="181,5,291,31"/>
+<area shape="rect" id="Node000001" title="Guess the WMO GTS header from filename." alt="" coords="5,29,133,55"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="40,29,35,21,39,11,50,5,69,3,89,5,101,14,96,14,87,10,69,8,52,10,43,15,41,20,46,29"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__utils_8c.html#a7bb5c4cec32d471187e85b5899f9c0b9" title="Split the report string into tokens." alt="" coords="181,29,290,55"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="133,40,168,42,162,42,133,45"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="207,28,202,21,205,11,216,5,235,3,256,5,267,15,262,14,254,10,235,8,218,10,209,15,207,20,212,30"/>
 </map>

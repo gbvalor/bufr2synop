@@ -1,0 +1,4 @@
+<map id="print_xml_header" name="print_xml_header">
+<area shape="rect" id="Node000001" title="Prints the start of an xml document: the xml declaration and the opening tag of the root element." alt="" coords="5,29,126,55"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="84,14,78,10,65,8,53,10,47,14,46,20,49,29,44,29,40,21,43,11,51,5,66,3,81,5,90,14"/>
+</map>

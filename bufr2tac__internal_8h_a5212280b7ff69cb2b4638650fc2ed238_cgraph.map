@@ -1,0 +1,19 @@
+<map id="buoy_parse_x01" name="buoy_parse_x01">
+<area shape="rect" id="Node000001" title="Parse a expanded descriptor with X = 01 (Station identification)." alt="" coords="5,140,122,166"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="33,140,27,131,31,122,43,116,64,113,85,116,98,124,93,126,84,121,63,119,45,121,35,125,32,131,38,139"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__utils_8c.html#aef21370a9e78b1263e5bdc0a58a6d596" title="Suppress trailing blanks of a string." alt="" coords="196,29,292,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="75,138,115,102,168,64,184,59,179,62,171,68,118,106,79,142"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__error_8c.html#a32f7d78d407d64299ac7cfe49964913c" title="Set an error with descriptor context information." alt="" coords="181,103,307,128"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="121,138,168,130,163,133,123,143"/>
+<area shape="rect" id="Node000005" href="$bufr2tac__x01_8c.html#acae7cd9a200365333b3be28506a9ee39" title="Checks if a WIGOS local identifier string is valid." alt="" coords="170,176,318,202"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="122,162,164,171,159,173,122,167"/>
+<area shape="rect" id="Node000006" href="$bufr2tac__utils_8c.html#a849cca13e506ab4438317e3b6c97f7bd" title="Copies a string from a BUFR CCITT IA5 element as valid UTF&#45;8." alt="" coords="194,249,294,275"/>
+<area shape="poly" id="edge10_Node000001_Node000006" title=" " alt="" coords="88,164,211,240,206,243,86,169"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="213,29,207,21,211,11,224,5,244,3,266,5,278,14,273,15,264,10,244,8,225,10,215,15,213,20,218,29"/>
+<area shape="poly" id="edge6_Node000003_Node000003" title=" " alt="" coords="213,102,207,94,211,84,224,78,244,76,266,79,279,87,273,88,264,84,244,81,225,83,215,88,213,93,218,103"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__error_8c.html#a9ff8ce1ee14e61f46f19deb4d4a473ee" title="Push an error onto the error stack." alt="" coords="366,103,502,128"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="307,113,353,115,348,116,308,118"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="402,102,396,94,400,84,413,78,434,76,457,79,471,88,465,87,456,84,434,81,414,83,404,88,401,93,407,103"/>
+<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="213,175,207,167,211,158,224,152,244,149,266,152,279,161,273,161,264,157,244,155,225,157,215,161,213,167,218,176"/>
+<area shape="poly" id="edge11_Node000006_Node000006" title=" " alt="" coords="213,248,207,241,211,231,224,225,244,223,266,225,278,235,273,234,264,230,244,228,225,230,215,235,213,240,218,250"/>
+</map>

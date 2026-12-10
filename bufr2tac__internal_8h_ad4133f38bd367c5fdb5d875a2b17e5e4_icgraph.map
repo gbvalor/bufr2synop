@@ -1,0 +1,13 @@
+<map id="syn_parse_x05" name="syn_parse_x05">
+<area shape="rect" id="Node000001" title="Parse a expanded descriptor with X = 05 (Latitude and bearings)." alt="" coords="627,29,737,55"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="712,14,703,10,682,8,663,10,653,15,650,20,656,30,651,28,645,21,649,11,661,5,682,3,704,5,717,15"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__synop_8c.html#a3178eb404dc66ceccd7a08a3c719c2aa" title="parses a subset sequence as an Land fixed SYNOP FM&#45;12, SHIP FM&#45;13 or SYNOP&#45;mobil FM&#45;14 report" alt="" coords="417,29,579,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="609,42,580,45,580,40,614,42"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="528,14,519,10,498,8,479,10,469,15,466,20,472,30,467,28,461,21,465,11,477,5,498,3,520,5,533,15"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__sqparse_8c.html#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="207,29,369,55"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="399,42,370,45,370,40,404,42"/>
+<area shape="poly" id="edge6_Node000003_Node000003" title=" " alt="" coords="322,14,312,10,288,8,266,10,255,15,252,20,258,30,253,28,247,21,251,11,265,5,288,3,313,5,327,15"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,29,159,55"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="188,42,159,45,159,40,194,42"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="116,15,106,10,82,8,60,10,49,15,46,20,52,29,47,29,41,21,45,11,59,5,82,3,107,5,122,15"/>
+</map>

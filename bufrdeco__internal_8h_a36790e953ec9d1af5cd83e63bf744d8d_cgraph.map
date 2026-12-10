@@ -1,0 +1,4 @@
+<map id="bufrdeco_increase_compressed_ref_array" name="bufrdeco_increase_compressed_ref_array">
+<area shape="rect" id="Node000001" title="doubles the allocated space for a struct bufrdeco_compressed_data_references whenever is posible" alt="" coords="5,29,211,70"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="69,28,67,19,73,10,87,5,108,3,130,5,145,14,140,14,129,10,108,8,89,10,77,15,72,20,74,29"/>
+</map>

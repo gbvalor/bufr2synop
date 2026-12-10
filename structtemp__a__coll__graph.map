@@ -1,12 +1,22 @@
 <map id="temp_a" name="temp_a">
-<area shape="rect" id="node1" title="Contains part A of a TEMP REPORT." alt="" coords="364,181,429,207"/>
-<area shape="rect" id="node2" href="$structreport__date__ext.html" title="contains extensions, not in wmo. Date/time UTC information" alt="" coords="5,93,119,119"/>
-<area shape="rect" id="node3" href="$structtemp__acd__sec1.html" title="Stores section 1 for parts A, C and D of a TEMP report." alt="" coords="143,93,258,119"/>
-<area shape="rect" id="node4" href="$structtemp__a__sec2.html" title="Section 2 for a part A of a TEMP report." alt="" coords="283,93,383,119"/>
-<area shape="rect" id="node5" href="$structtemp__main__level__data.html" title="It stores a main level data in a TEMP report." alt="" coords="352,5,503,31"/>
-<area shape="rect" id="node7" href="$structtemp__ac__sec3.html" title="Section 3 for parts A and C of a TEMP report." alt="" coords="407,93,514,119"/>
-<area shape="rect" id="node6" href="$structtemp__std__level__data.html" title="It stores a standard level data in TEMP report." alt="" coords="186,5,327,31"/>
-<area shape="rect" id="node8" href="$structtemp__ac__sec4.html" title="Section 4 for parts A and C of a TEMP report." alt="" coords="538,93,645,119"/>
-<area shape="rect" id="node9" href="$structtemp__max__wind__data.html" title="Store the data of a maximum wind level in a TEMP report." alt="" coords="527,5,677,31"/>
-<area shape="rect" id="node10" href="$structtemp__sec7.html" title="Section 7 for a part of TEMP report." alt="" coords="669,93,756,119"/>
+<area shape="rect" id="Node000001" title="Contains part A of a TEMP REPORT." alt="" coords="360,199,424,224"/>
+<area shape="rect" id="Node000002" href="$structreport__date__ext.html" title="contains extensions, not in wmo. Date/time UTC information" alt="" coords="5,102,117,128"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,130,252,172,362,202,357,203,251,177,112,135"/>
+<area shape="rect" id="Node000003" href="$structtemp__acd__sec1.html" title="Stores section 1 for parts A, C and D of a TEMP report." alt="" coords="140,102,254,128"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="236,132,369,197,364,199,235,137"/>
+<area shape="rect" id="Node000004" href="$structtemp__a__sec2.html" title="Section 2 for a part A of a TEMP report." alt="" coords="278,102,377,128"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="346,138,386,199,381,197,343,143"/>
+<area shape="rect" id="Node000005" href="$structtemp__main__level__data.html" title="It stores a main level data in a TEMP report." alt="" coords="351,5,502,31"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="405,41,342,104,339,99,400,43"/>
+<area shape="rect" id="Node000007" href="$structtemp__ac__sec3.html" title="Section 3 for parts A and C of a TEMP report." alt="" coords="401,102,508,128"/>
+<area shape="poly" id="edge7_Node000007_Node000005" title=" " alt="" coords="436,43,453,102,448,100,433,48"/>
+<area shape="rect" id="Node000006" href="$structtemp__std__level__data.html" title="It stores a standard level data in TEMP report." alt="" coords="185,5,326,31"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="269,42,292,76,316,102,310,101,288,80,267,47"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="440,140,401,200,398,196,436,142"/>
+<area shape="rect" id="Node000008" href="$structtemp__ac__sec4.html" title="Section 4 for parts A and C of a TEMP report." alt="" coords="532,102,638,128"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="549,135,417,201,416,196,544,135"/>
+<area shape="rect" id="Node000009" href="$structtemp__max__wind__data.html" title="Store the data of a maximum wind level in a TEMP report." alt="" coords="526,5,674,31"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="597,44,589,103,585,100,594,48"/>
+<area shape="rect" id="Node000010" href="$structtemp__sec7.html" title="Section 7 for a part of TEMP report." alt="" coords="662,102,748,128"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="662,133,539,177,424,206,423,201,538,172,657,134"/>
 </map>

@@ -1,7 +1,20 @@
 <map id="temp_parse_x01" name="temp_parse_x01">
-<area shape="rect" id="node1" title="Parse a expanded descriptor with X = 01." alt="" coords="727,13,845,38"/>
-<area shape="rect" id="node2" href="$bufr2tac__temp_8c.html#a592db452b503cfcb75c74616ffe39548" title=" " alt="" coords="521,13,679,38"/>
-<area shape="rect" id="node3" href="$bufr2tac__sqparse_8c.html#a7b839bfd63c95d7fdbad26be3c1d86be" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="311,13,473,38"/>
-<area shape="rect" id="node4" href="$bufrtotac__io_8c.html#a156a5e3480972b5590b8ec744ba32252" title=" " alt="" coords="104,5,263,45"/>
-<area shape="rect" id="node5" href="$bufrtotac_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,13,56,38"/>
+<area shape="rect" id="Node000001" title="Parse a expanded descriptor with X = 01 (Station identification)." alt="" coords="822,67,939,92"/>
+<area shape="poly" id="edge12_Node000001_Node000001" title=" " alt="" coords="910,51,901,48,880,45,861,47,851,52,849,57,854,67,849,65,844,58,847,48,860,42,880,40,902,43,915,52"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__temp_8c.html#a85bb6eaa609dcae8a273438e7ef29039" title="First pass of a TEMP or a PILOT: parses every descriptor of the subset sequence in order." alt="" coords="621,67,774,92"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="803,80,774,82,774,77,809,79"/>
+<area shape="poly" id="edge11_Node000002_Node000002" title=" " alt="" coords="727,51,718,48,697,45,678,47,668,52,666,57,671,67,666,65,661,58,664,48,677,42,698,40,720,43,733,52"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__pilot_8c.html#ad34a860d034aa790d2c58fac62c8ae5f" title="parses a subset sequence as a FM 32 PILOT, FM 33 PILOT SHIP or FM 34 PILOT MOBIL report" alt="" coords="420,29,571,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="606,63,568,58,569,53,612,63"/>
+<area shape="rect" id="Node000006" href="$bufr2tac__temp_8c.html#a592db452b503cfcb75c74616ffe39548" title=" " alt="" coords="417,103,573,128"/>
+<area shape="poly" id="edge8_Node000002_Node000006" title=" " alt="" coords="609,95,571,105,571,99,604,96"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="529,14,518,10,495,8,474,10,462,15,460,20,466,30,461,28,455,21,459,11,473,5,495,3,520,5,534,15"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__sqparse_8c.html#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="207,67,369,92"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="408,58,363,69,362,63,402,59"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="322,52,312,48,288,45,266,47,255,52,252,57,258,67,253,65,247,58,251,48,265,42,288,40,313,43,327,52"/>
+<area shape="rect" id="Node000005" href="$bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,67,159,92"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="189,80,159,82,159,77,194,79"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="116,52,106,48,82,45,60,47,49,52,46,57,52,66,47,67,41,58,45,48,59,42,82,40,107,43,122,52"/>
+<area shape="poly" id="edge10_Node000006_Node000004" title=" " alt="" coords="400,99,366,96,366,90,405,100"/>
+<area shape="poly" id="edge9_Node000006_Node000006" title=" " alt="" coords="529,87,518,84,495,81,474,83,462,88,460,93,466,103,461,101,455,94,459,84,473,78,495,76,520,79,534,88"/>
 </map>

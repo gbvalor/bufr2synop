@@ -1,0 +1,23 @@
+<map id="src/bufrdeco/bufrdeco_internal.h" name="src/bufrdeco/bufrdeco_internal.h">
+<area shape="rect" id="Node000001" title="Declarations shared by the source files of libbufrdeco, not part of its API." alt="" coords="319,5,466,46"/>
+<area shape="rect" id="Node000002" href="$bufrdeco_8h.html" title="Include header file for bufrdeco library." alt="" coords="352,94,434,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="395,44,395,80,391,77,391,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,168,74,193"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="351,118,90,170,89,165,351,113"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="98,168,165,193"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="354,121,180,169,179,164,349,118"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="189,168,253,193"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="366,120,265,164,263,159,361,121"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="277,168,338,193"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="381,119,334,160,332,155,376,121"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="361,168,424,193"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="395,118,395,153,391,150,391,122"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="449,168,513,193"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="409,118,457,158,452,157,407,123"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="538,168,595,193"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="423,118,526,162,520,161,422,123"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="620,168,681,193"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="435,117,607,166,602,167,434,122"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="705,168,784,193"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="435,114,693,167,687,168,434,119"/>
+</map>

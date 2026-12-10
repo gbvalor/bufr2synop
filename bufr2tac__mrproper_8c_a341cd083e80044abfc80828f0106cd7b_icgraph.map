@@ -1,12 +1,30 @@
 <map id="clean_wigos_id" name="clean_wigos_id">
-<area shape="rect" id="node1" title="clean a synop_ext struct" alt="" coords="929,77,1040,102"/>
-<area shape="rect" id="node2" href="$bufr2tac__mrproper_8c.html#ad61df10b35d34ae45a44d870fa0ae3f2" title="cleans a buoy_chunks struct" alt="" coords="735,5,878,45"/>
-<area shape="rect" id="node7" href="$bufr2tac__mrproper_8c.html#ab50ce5893ccb248e2347b91792fc872c" title="cleans a climat_chunks struct" alt="" coords="732,69,881,109"/>
-<area shape="rect" id="node9" href="$bufr2tac__mrproper_8c.html#ad76507cd88fa87371c6687ae0195aca4" title=" " alt="" coords="732,133,881,173"/>
-<area shape="rect" id="node3" href="$bufr2tac__buoy_8c.html#ad8bb92861ee8db76f664f8fa8923a099" title=" " alt="" coords="525,21,681,46"/>
-<area shape="rect" id="node4" href="$bufr2tac__sqparse_8c.html#a7b839bfd63c95d7fdbad26be3c1d86be" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="311,77,473,102"/>
-<area shape="rect" id="node5" href="$bufrtotac__io_8c.html#a156a5e3480972b5590b8ec744ba32252" title=" " alt="" coords="104,69,263,109"/>
-<area shape="rect" id="node6" href="$bufrtotac_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,77,56,102"/>
-<area shape="rect" id="node8" href="$bufr2tac__climat_8c.html#a9a64417498c5d0c1c66d9006e2ff8a45" title=" " alt="" coords="521,77,684,102"/>
-<area shape="rect" id="node10" href="$bufr2tac__synop_8c.html#a3178eb404dc66ceccd7a08a3c719c2aa" title="parses a subset sequence as an Land fixed SYNOP FM&#45;12, SHIP FM&#45;13 or SYNOP&#45;mobil FM&#45;14 report" alt="" coords="521,133,684,158"/>
+<area shape="rect" id="Node000001" title="clean a wigos_id struct" alt="" coords="824,126,934,152"/>
+<area shape="poly" id="edge19_Node000001_Node000001" title=" " alt="" coords="908,110,899,107,879,105,860,107,850,111,848,117,854,127,849,125,843,118,847,108,859,102,879,100,900,102,913,111"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__mrproper_8c.html#ad61df10b35d34ae45a44d870fa0ae3f2" title="cleans a buoy_chunks struct" alt="" coords="631,29,772,70"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="839,118,774,85,749,73,750,68,777,81,844,118"/>
+<area shape="rect" id="Node000006" href="$bufr2tac__mrproper_8c.html#ab50ce5893ccb248e2347b91792fc872c" title="cleans a climat_chunks struct" alt="" coords="627,119,776,159"/>
+<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="805,139,776,142,776,136,811,139"/>
+<area shape="rect" id="Node000008" href="$bufr2tac__mrproper_8c.html#ad76507cd88fa87371c6687ae0195aca4" title="cleans a synop_chunks struct" alt="" coords="627,208,776,249"/>
+<area shape="poly" id="edge14_Node000001_Node000008" title=" " alt="" coords="841,159,745,210,743,205,835,160"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="729,14,719,10,701,8,685,10,675,14,671,20,672,30,668,27,666,19,671,10,683,5,702,3,721,5,734,14"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__buoy_8c.html#ad8bb92861ee8db76f664f8fa8923a099" title=" " alt="" coords="420,45,576,70"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="613,54,577,57,576,52,618,53"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="532,30,522,26,498,23,477,25,465,30,463,36,469,45,464,44,458,36,462,26,475,20,498,18,523,21,537,30"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__sqparse_8c.html#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="207,126,369,152"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="451,76,324,128,323,123,446,78"/>
+<area shape="poly" id="edge8_Node000004_Node000004" title=" " alt="" coords="322,111,312,107,288,105,266,107,255,112,252,117,258,126,253,125,247,118,251,108,265,102,288,100,313,102,327,111"/>
+<area shape="rect" id="Node000005" href="$bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,126,159,152"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="189,140,160,142,158,136,194,138"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="116,112,106,107,82,105,60,107,49,112,46,117,52,125,47,126,41,118,45,108,59,102,82,100,107,102,121,111"/>
+<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="729,103,719,100,701,97,685,99,675,104,671,110,672,119,668,117,666,109,671,100,683,94,702,92,721,94,734,103"/>
+<area shape="rect" id="Node000007" href="$bufr2tac__climat_8c.html#a9a64417498c5d0c1c66d9006e2ff8a45" title=" " alt="" coords="417,126,579,152"/>
+<area shape="poly" id="edge11_Node000006_Node000007" title=" " alt="" coords="610,139,580,142,580,136,615,139"/>
+<area shape="poly" id="edge13_Node000007_Node000004" title=" " alt="" coords="399,139,370,142,369,136,404,139"/>
+<area shape="poly" id="edge12_Node000007_Node000007" title=" " alt="" coords="532,111,522,107,498,105,477,107,465,112,463,117,469,127,464,125,458,118,462,108,475,102,498,100,523,102,537,112"/>
+<area shape="poly" id="edge15_Node000008_Node000008" title=" " alt="" coords="729,192,719,189,701,187,685,189,675,193,671,199,672,209,668,206,666,198,671,189,683,183,702,181,721,184,734,193"/>
+<area shape="rect" id="Node000009" href="$bufr2tac__synop_8c.html#a3178eb404dc66ceccd7a08a3c719c2aa" title="parses a subset sequence as an Land fixed SYNOP FM&#45;12, SHIP FM&#45;13 or SYNOP&#45;mobil FM&#45;14 report" alt="" coords="417,208,579,233"/>
+<area shape="poly" id="edge16_Node000008_Node000009" title=" " alt="" coords="610,225,580,226,580,221,615,225"/>
+<area shape="poly" id="edge18_Node000009_Node000004" title=" " alt="" coords="446,202,323,155,324,150,451,201"/>
+<area shape="poly" id="edge17_Node000009_Node000009" title=" " alt="" coords="532,192,522,189,498,186,477,188,465,193,463,198,469,208,464,206,458,199,462,189,475,183,498,181,523,184,537,193"/>
 </map>

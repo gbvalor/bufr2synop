@@ -1,0 +1,5 @@
+<map id="pilot_ac_sec2" name="pilot_ac_sec2">
+<area shape="rect" id="Node000001" title="Section 2 of parts A and C of a PILOT report." alt="" coords="23,102,124,128"/>
+<area shape="rect" id="Node000002" href="$structpilot__std__level__data.html" title="Wind at a standard isobaric surface, section 2 of parts A and C." alt="" coords="5,5,142,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="76,45,76,102,71,101,71,48"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="bufrdeco_free_cache_tables" name="bufrdeco_free_cache_tables">
+<area shape="rect" id="Node000001" title="deallocate and clean a bufr_tables_cache" alt="" coords="163,29,305,70"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="260,13,251,10,234,8,218,10,208,14,204,20,205,30,201,27,199,19,204,10,216,5,234,3,253,5,266,14"/>
+<area shape="rect" id="Node000002" href="$bufrdeco_8c.html#a8fe6bc0c46327ed8db54b7a471f31504" title="Free all allocated memory. Needed when no more task to do with bufrdeco library." alt="" coords="5,37,115,62"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,50,115,52,115,47,150,49"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="88,22,79,18,60,15,42,17,32,22,30,28,35,36,30,37,25,28,28,19,40,12,60,10,81,13,94,21"/>
+</map>

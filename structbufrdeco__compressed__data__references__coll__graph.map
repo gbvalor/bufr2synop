@@ -1,7 +1,13 @@
 <map id="bufrdeco_compressed_data_references" name="bufrdeco_compressed_data_references">
-<area shape="rect" id="node1" title="Manage an array of structs bufrdeco_compressed_ref." alt="" coords="16,332,167,372"/>
-<area shape="rect" id="node2" href="$structbufrdeco__compressed__ref.html" title="Struct to hold the needed reference bit offsets, descriptor tree and replications in a compressed BUF..." alt="" coords="5,244,177,269"/>
-<area shape="rect" id="node3" href="$structbufr__descriptor.html" title="BUFR descriptor." alt="" coords="16,13,124,38"/>
-<area shape="rect" id="node4" href="$structbufr__sequence.html" title="Stores an unexpanded sequence of descriptors." alt="" coords="127,154,234,179"/>
-<area shape="rect" id="node5" href="$structbufr__sequence__index__range.html" title="range of indexes in a struct bufr_sequence where a condition must me chequed or marked,..." alt="" coords="148,5,293,45"/>
+<area shape="rect" id="Node000001" title="Manage an array of structs bufrdeco_compressed_ref." alt="" coords="16,389,166,430"/>
+<area shape="rect" id="Node000002" href="$structbufrdeco__compressed__ref.html" title="Struct to hold the needed reference bit offsets, descriptor tree and replications in a compressed BUF..." alt="" coords="5,292,177,318"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,332,94,389,88,388,89,335"/>
+<area shape="rect" id="Node000003" href="$structbufr__descriptor.html" title="BUFR descriptor." alt="" coords="16,13,123,38"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="72,52,84,221,92,292,87,292,79,222,70,56"/>
+<area shape="rect" id="Node000004" href="$structbufr__sequence.html" title="Stores an unexpanded sequence of descriptors." alt="" coords="130,187,236,212"/>
+<area shape="poly" id="edge6_Node000004_Node000003" title=" " alt="" coords="87,49,178,186,173,187,85,54"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="161,226,103,294,99,290,164,222"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="252,189,263,200,255,209,238,213,236,208,252,205,258,200,252,194"/>
+<area shape="rect" id="Node000005" href="$structbufr__sequence__index__range.html" title="range of indexes in a struct bufr_sequence where a condition must me chequed or marked,..." alt="" coords="147,5,291,46"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="213,59,188,187,183,186,210,64"/>
 </map>

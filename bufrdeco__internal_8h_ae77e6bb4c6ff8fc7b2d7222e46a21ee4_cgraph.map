@@ -1,0 +1,16 @@
+<map id="bufrdeco_print_json_object_event_data" name="bufrdeco_print_json_object_event_data">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,136,140,177"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="33,136,31,127,38,118,52,112,73,110,95,112,110,120,105,122,94,117,72,115,53,117,41,122,36,128,38,136"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__utils_8c.html#ae2667eaa0605459867e88af6219e9592" title="Supress trailing blanks of a string." alt="" coords="218,29,342,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,134,134,98,186,64,205,58,201,61,189,69,137,102,96,138"/>
+<area shape="rect" id="Node000003" href="$bufrdeco__utils_8c.html#ad639d36de3ddabe0efd59755690d278c" title="Get bitmap info searching into bitmaps." alt="" coords="188,103,372,128"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="139,141,199,130,195,134,141,146"/>
+<area shape="rect" id="Node000004" href="$bufrdeco__json_8c.html#ad8a40f3ee8d021b114f35d12190f0526" title=" " alt="" coords="210,176,350,217"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="140,167,197,179,192,182,141,172"/>
+<area shape="rect" id="Node000005" href="$bufrdeco__utils_8c.html#a4659b01cee4a157aae8bf1b4e540b155" title="gets a string with formatted value depending of scale" alt="" coords="210,266,350,306"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="107,175,189,227,235,257,230,257,186,231,106,180"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="245,29,238,21,243,11,257,5,280,3,305,5,320,14,314,15,304,10,280,8,258,10,246,15,244,20,250,29"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="245,102,238,94,243,84,257,78,280,76,305,79,320,88,314,88,304,84,280,81,258,83,246,88,244,93,250,103"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="241,175,239,167,245,158,259,152,280,150,302,152,317,161,312,161,301,157,280,155,260,157,248,162,244,168,246,177"/>
+<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="241,264,239,256,245,247,259,241,280,239,302,242,317,250,312,250,301,247,280,244,260,246,248,251,244,257,245,267"/>
+</map>

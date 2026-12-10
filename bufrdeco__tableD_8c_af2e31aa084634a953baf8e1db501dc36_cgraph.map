@@ -1,5 +1,10 @@
 <map id="bufrdeco_tableD_get_descriptors_array" name="bufrdeco_tableD_get_descriptors_array">
-<area shape="rect" id="node1" title="get the descriptors array for a descriptor sequence defined in table D with F = 3" alt="" coords="5,23,148,63"/>
-<area shape="rect" id="node2" href="$bufrdeco__tableD_8c.html#a1b808ce81391491f01bcf2b37be2d6c4" title=" " alt="" coords="196,5,351,31"/>
-<area shape="rect" id="node3" href="$bufrdeco__utils_8c.html#a21db34de4334426d1c212ffdabee02cb" title="parse an integer with a descriptor fom bufr ECWMF libary" alt="" coords="198,55,349,80"/>
+<area shape="rect" id="Node000001" title="get the descriptors array for a descriptor sequence defined in table D with F = 3" alt="" coords="5,59,147,100"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="39,58,37,49,43,40,56,35,76,33,97,35,111,43,106,44,96,40,76,38,57,40,46,44,42,50,44,59"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__tableD_8c.html#a1b808ce81391491f01bcf2b37be2d6c4" title=" " alt="" coords="195,29,349,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,63,188,58,183,59,148,69"/>
+<area shape="rect" id="Node000003" href="$bufrdeco__utils_8c.html#a21db34de4334426d1c212ffdabee02cb" title="parse an integer with a descriptor fom bufr ECWMF libary" alt="" coords="197,103,346,128"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="147,90,186,99,181,100,147,95"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="239,28,233,21,236,11,250,5,272,3,296,5,310,15,304,14,294,10,272,8,251,10,240,15,238,20,244,30"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="239,101,233,94,236,84,250,78,272,76,296,79,310,88,304,87,294,84,272,81,251,83,240,88,238,93,244,103"/>
 </map>

@@ -1,0 +1,4 @@
+<map id="YYYYMMDDHHmm_to_met_datetime" name="YYYYMMDDHHmm_to_met_datetime">
+<area shape="rect" id="Node000001" title="Parse the string YYYYMMDDHHmm[ss] and set a struct met_datetime." alt="" coords="5,29,194,70"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="64,28,62,19,68,10,80,5,100,3,120,5,134,14,128,14,119,10,99,8,82,10,71,15,67,20,69,29"/>
+</map>

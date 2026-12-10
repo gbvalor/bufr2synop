@@ -1,5 +1,10 @@
 <map id="climat_parse_x08" name="climat_parse_x08">
-<area shape="rect" id="node1" title="Parse a expanded descriptor with X = 08." alt="" coords="5,5,129,31"/>
-<area shape="rect" id="node2" href="$bufr2tac__error_8c.html#a223ffc74b013e1d1abe6f5cc5fe1148b" title=" " alt="" coords="177,5,304,31"/>
-<area shape="rect" id="node3" href="$bufr2tac__error_8c.html#a6b6066c2f1fd1085397ee9c294ac2948" title=" " alt="" coords="352,5,489,31"/>
+<area shape="rect" id="Node000001" title="Parse a expanded descriptor with X = 08 (Significance qualifiers)." alt="" coords="5,29,129,55"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="37,29,32,21,35,11,47,5,67,3,88,5,100,14,95,14,86,10,67,8,49,10,39,15,37,20,43,29"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__error_8c.html#a32f7d78d407d64299ac7cfe49964913c" title="Set an error with descriptor context information." alt="" coords="177,29,303,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,40,164,42,158,42,129,45"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="210,28,205,21,208,11,220,5,240,3,261,5,273,15,268,14,259,10,240,8,222,10,212,15,210,20,215,30"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__error_8c.html#a9ff8ce1ee14e61f46f19deb4d4a473ee" title="Push an error onto the error stack." alt="" coords="351,29,487,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="303,40,338,42,333,42,303,45"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="389,28,383,21,387,11,399,5,419,3,441,5,454,15,448,14,439,10,419,8,400,10,390,15,388,20,393,30"/>
 </map>

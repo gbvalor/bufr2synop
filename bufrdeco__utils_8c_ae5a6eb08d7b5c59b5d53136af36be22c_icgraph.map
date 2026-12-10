@@ -1,8 +1,25 @@
 <map id="two_bytes_to_descriptor" name="two_bytes_to_descriptor">
-<area shape="rect" id="node1" title="set a struct bufr_descriptor from two consecutive bytes in bufr file" alt="" coords="568,31,732,56"/>
-<area shape="rect" id="node2" href="$bufrdeco__read_8c.html#a42b3789e2ddabf25f894e78f59897268" title=" " alt="" coords="376,31,520,56"/>
-<area shape="rect" id="node3" href="$bufrdeco__read_8c.html#ad44753d6491d1785ed3fe38af6557da6" title="Read file and try to find a bufr report inserted in. Once found do the same that bufrdeco_read_file()" alt="" coords="180,5,328,31"/>
-<area shape="rect" id="node6" href="$bufrdeco__read_8c.html#ae3cfc6802c196511223adc0a6324e4af" title="Read bufr file and does preliminary and first decode pass." alt="" coords="187,55,321,80"/>
-<area shape="rect" id="node4" href="$bufrdeco_8c.html#a429725844ceb27af702275748a444f2b" title="Read file and try to find a bufr report inserted in. Once found do the same that bufrdeco_read_bufr()" alt="" coords="5,5,132,31"/>
-<area shape="rect" id="node5" href="$apps_2bufrdeco__json_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="43,55,94,80"/>
+<area shape="rect" id="Node000001" title="set a struct bufr_descriptor from two consecutive bytes in bufr file" alt="" coords="565,126,729,152"/>
+<area shape="poly" id="edge15_Node000001_Node000001" title=" " alt="" coords="680,111,670,107,647,105,626,107,614,112,612,117,618,127,613,125,607,118,611,108,624,102,647,100,672,102,686,112"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__internal_8h.html#a95598c43e44148be2e1de4c9c6827697" title=" " alt="" coords="379,29,512,70"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="599,120,493,73,494,68,605,119"/>
+<area shape="rect" id="Node000003" href="$bufrdeco__read_8c.html#acb82131a9d5fba32c535795b08341a75" title="Read sec0, sec1, and sec3 of a bufr file without parsing anything further." alt="" coords="376,119,515,159"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="547,139,515,142,515,136,552,139"/>
+<area shape="rect" id="Node000005" href="$bufrdeco__read_8c.html#a42b3789e2ddabf25f894e78f59897268" title=" " alt="" coords="374,208,517,233"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="602,157,481,209,479,204,596,159"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="475,14,465,10,446,8,427,10,416,15,412,20,414,30,409,28,407,19,413,10,426,5,446,3,467,5,481,14"/>
+<area shape="poly" id="edge6_Node000003_Node000003" title=" " alt="" coords="475,103,465,100,446,97,427,99,416,104,412,110,414,119,409,117,407,109,413,100,426,94,446,92,467,94,481,103"/>
+<area shape="rect" id="Node000004" href="$bufrdeco__read_8c.html#ac8320d6144c808102995fff0e5293bdf" title="Read sec0, sec1, and sec3 of a bufr file without parsing anything further." alt="" coords="186,119,318,159"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="358,140,319,142,318,136,364,138"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="281,103,271,100,252,97,235,99,225,104,221,110,222,119,217,117,215,109,221,100,234,94,252,92,273,94,286,103"/>
+<area shape="poly" id="edge12_Node000005_Node000005" title=" " alt="" coords="478,192,468,189,446,186,425,188,415,193,412,198,418,208,413,206,407,199,411,189,424,183,446,181,469,184,483,193"/>
+<area shape="rect" id="Node000006" href="$bufrdeco__read_8c.html#a20110fc4f4b7843c48aaabc615184de8" title=" " alt="" coords="179,208,326,233"/>
+<area shape="poly" id="edge8_Node000005_Node000006" title=" " alt="" coords="355,221,327,223,326,218,361,220"/>
+<area shape="rect" id="Node000008" href="$bufrdeco__read_8c.html#ae3cfc6802c196511223adc0a6324e4af" title="Read bufr file and does preliminary and first decode pass." alt="" coords="186,281,318,306"/>
+<area shape="poly" id="edge13_Node000005_Node000008" title=" " alt="" coords="398,239,289,283,288,278,393,240"/>
+<area shape="poly" id="edge9_Node000006_Node000006" title=" " alt="" coords="282,192,273,188,252,186,233,188,223,193,221,198,226,208,221,206,215,199,219,189,232,183,252,181,275,183,288,192"/>
+<area shape="rect" id="Node000007" href="$bufrdeco_8c.html#a429725844ceb27af702275748a444f2b" title="Read file and try to find a bufr report inserted in. Once found do the same that bufrdeco_read_bufr()..." alt="" coords="5,208,131,233"/>
+<area shape="poly" id="edge10_Node000006_Node000007" title=" " alt="" coords="161,221,132,223,131,218,165,219"/>
+<area shape="poly" id="edge11_Node000007_Node000007" title=" " alt="" coords="98,193,89,188,68,186,49,188,38,193,36,198,42,207,37,208,31,199,35,189,47,183,68,181,90,183,103,192"/>
+<area shape="poly" id="edge14_Node000008_Node000008" title=" " alt="" coords="282,265,273,262,252,259,233,261,223,266,221,272,226,281,221,279,215,272,219,263,232,256,252,254,275,257,288,266"/>
 </map>

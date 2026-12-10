@@ -1,5 +1,7 @@
 <map id="sprint_sec3_info" name="sprint_sec3_info">
-<area shape="rect" id="node1" title="Prints info from sec3." alt="" coords="263,5,380,31"/>
-<area shape="rect" id="node2" href="$bufrdeco__print_8c.html#ab018d2e1494d0b0223ff6447a0109d4a" title="Prints info from sec3." alt="" coords="104,5,215,31"/>
-<area shape="rect" id="node3" href="$bufrtotac_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,5,56,31"/>
+<area shape="rect" id="Node000001" title="Prints info from sec3." alt="" coords="163,29,279,55"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="247,14,239,10,221,8,204,10,195,15,193,20,198,30,193,28,188,21,191,11,203,5,221,3,240,5,252,15"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__print_8c.html#ab018d2e1494d0b0223ff6447a0109d4a" title="Prints info from sec3." alt="" coords="5,29,115,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,42,115,45,115,40,150,42"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="86,14,78,10,60,8,43,10,35,15,33,20,37,29,32,29,27,21,30,11,42,5,60,3,80,5,91,14"/>
 </map>

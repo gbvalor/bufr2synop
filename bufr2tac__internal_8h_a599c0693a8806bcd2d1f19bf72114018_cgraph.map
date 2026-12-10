@@ -1,0 +1,10 @@
+<map id="temp_parse_x10" name="temp_parse_x10">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,29,123,55"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="35,29,30,21,33,11,45,5,64,3,85,5,97,14,91,14,83,10,64,8,46,10,37,15,35,20,40,29"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__error_8c.html#a32f7d78d407d64299ac7cfe49964913c" title="Set an error with descriptor context information." alt="" coords="171,29,297,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,40,157,42,152,42,123,45"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="205,28,199,21,203,11,215,5,234,3,254,5,267,15,261,14,253,10,234,8,216,10,207,15,205,20,210,30"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__error_8c.html#a9ff8ce1ee14e61f46f19deb4d4a473ee" title="Push an error onto the error stack." alt="" coords="345,29,481,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="297,40,332,42,327,42,298,45"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="383,28,377,21,381,11,393,5,413,3,435,5,448,15,442,14,433,10,413,8,394,10,384,15,382,20,388,30"/>
+</map>

@@ -1,7 +1,19 @@
 <map id="climat_parse_x13" name="climat_parse_x13">
-<area shape="rect" id="node1" title="Parse a expanded descriptor with X = 13." alt="" coords="5,55,129,80"/>
-<area shape="rect" id="node2" href="$bufr2tac__error_8c.html#a223ffc74b013e1d1abe6f5cc5fe1148b" title=" " alt="" coords="184,5,311,31"/>
-<area shape="rect" id="node4" href="$bufr2tac__x13_8c.html#a589f2bf457a156ab75e163e083b386b5" title="converts a precipitation in Kg/m2 into a RRRR string (code table 3596)" alt="" coords="191,55,303,80"/>
-<area shape="rect" id="node5" href="$bufr2tac__x13_8c.html#a55d59cfd2d439c1669802a54e6f1dfe9" title="converts a precipitation in Kg/m2 into a RxRxRxRx string" alt="" coords="177,104,317,129"/>
-<area shape="rect" id="node3" href="$bufr2tac__error_8c.html#a6b6066c2f1fd1085397ee9c294ac2948" title=" " alt="" coords="365,5,503,31"/>
+<area shape="rect" id="Node000001" title="Parse a expanded descriptor with X = 13 (precipitation and hydrology)." alt="" coords="5,140,129,166"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="34,140,28,131,32,122,45,115,67,113,91,116,105,124,100,126,90,121,67,119,46,121,35,125,33,131,39,139"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__error_8c.html#a32f7d78d407d64299ac7cfe49964913c" title="Set an error with descriptor context information." alt="" coords="200,29,326,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,138,120,101,175,64,191,59,186,62,178,68,123,105,83,141"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__x04_8c.html#ae22da8bea75d65fe7e5b5cddd7f1990a" title="Sets the day of occurrence of an extreme of section 4 of a CLIMAT (yx, yn, yax, yan,..." alt="" coords="177,103,350,128"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="128,139,179,130,175,133,130,144"/>
+<area shape="rect" id="Node000005" href="$bufr2tac__x13_8c.html#a96bb75874f46cb665b36205831395081" title="Converts a precipitation in Kg/m2 into a RRRR string (code table 3596)." alt="" coords="208,176,319,202"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="129,161,195,175,190,177,129,167"/>
+<area shape="rect" id="Node000006" href="$bufr2tac__x13_8c.html#a578d6e409e67e1fc2eb4941654f002c0" title="Converts a precipitation in Kg/m2 into a RxRxRxRx string." alt="" coords="194,249,333,275"/>
+<area shape="poly" id="edge10_Node000001_Node000006" title=" " alt="" coords="93,164,178,212,228,241,222,242,175,216,91,169"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="230,29,224,21,228,11,241,5,263,3,288,5,301,14,296,15,286,10,263,8,243,10,232,15,229,20,235,29"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__error_8c.html#a9ff8ce1ee14e61f46f19deb4d4a473ee" title="Push an error onto the error stack." alt="" coords="398,29,534,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="326,40,385,41,380,43,328,45"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="432,28,426,21,430,11,443,5,466,3,491,5,505,15,500,15,490,10,466,8,445,10,433,15,431,20,437,29"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="230,102,224,94,228,84,241,78,263,76,288,79,301,88,296,88,286,84,263,81,243,83,232,88,229,93,235,103"/>
+<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="230,175,224,167,228,158,241,151,263,149,288,152,301,161,296,161,286,157,263,155,243,157,232,161,229,167,235,176"/>
+<area shape="poly" id="edge11_Node000006_Node000006" title=" " alt="" coords="230,248,224,241,228,231,241,225,263,223,288,225,301,235,296,234,286,230,263,228,243,230,232,235,229,240,235,250"/>
 </map>

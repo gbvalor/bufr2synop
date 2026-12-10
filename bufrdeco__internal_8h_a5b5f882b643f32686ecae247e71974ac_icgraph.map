@@ -1,0 +1,13 @@
+<map id="bufrdeco_free_bitmap_array" name="bufrdeco_free_bitmap_array">
+<area shape="rect" id="Node000001" title="Free an allocated bitmap array." alt="" coords="187,103,333,144"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="289,88,279,84,260,82,242,84,231,88,227,94,229,104,224,101,222,93,228,84,241,79,260,77,280,79,294,88"/>
+<area shape="rect" id="Node000002" href="$bufrdeco_8c.html#a8fe6bc0c46327ed8db54b7a471f31504" title="Free all allocated memory. Needed when no more task to do with bufrdeco library." alt="" coords="17,29,127,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,97,138,70,110,58,109,53,140,65,205,95"/>
+<area shape="rect" id="Node000003" href="$bufrdeco__internal_8h.html#a95598c43e44148be2e1de4c9c6827697" title=" " alt="" coords="5,103,139,144"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="169,124,140,126,138,121,174,123"/>
+<area shape="rect" id="Node000004" href="$bufrdeco_8c.html#a3267bcf923b41d0dde9d4d8c8c5058d1" title="Reset an struct bufrdeco. This is needed when changing to another bufr." alt="" coords="18,192,126,218"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="199,152,105,194,103,189,194,150"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="103,15,93,10,72,8,52,10,42,15,40,20,45,28,40,30,34,21,38,11,51,5,72,3,95,5,108,13"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="101,88,91,84,72,82,54,84,44,88,40,94,41,103,36,102,34,93,40,84,53,79,72,77,93,79,106,87"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="103,177,93,173,72,171,52,173,42,177,40,183,45,192,40,192,34,183,38,174,51,168,72,165,95,168,108,177"/>
+</map>

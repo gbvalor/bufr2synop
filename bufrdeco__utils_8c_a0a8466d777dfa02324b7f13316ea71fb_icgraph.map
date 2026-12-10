@@ -1,8 +1,22 @@
 <map id="two_bytes_to_uint32" name="two_bytes_to_uint32">
-<area shape="rect" id="node1" title="returns the uint32_t value from an array of two bytes, most significant first" alt="" coords="568,31,711,56"/>
-<area shape="rect" id="node2" href="$bufrdeco__read_8c.html#a42b3789e2ddabf25f894e78f59897268" title=" " alt="" coords="376,31,520,56"/>
-<area shape="rect" id="node3" href="$bufrdeco__read_8c.html#ad44753d6491d1785ed3fe38af6557da6" title="Read file and try to find a bufr report inserted in. Once found do the same that bufrdeco_read_file()" alt="" coords="180,5,328,31"/>
-<area shape="rect" id="node6" href="$bufrdeco__read_8c.html#ae3cfc6802c196511223adc0a6324e4af" title="Read bufr file and does preliminary and first decode pass." alt="" coords="187,55,321,80"/>
-<area shape="rect" id="node4" href="$bufrdeco_8c.html#a429725844ceb27af702275748a444f2b" title="Read file and try to find a bufr report inserted in. Once found do the same that bufrdeco_read_bufr()" alt="" coords="5,5,132,31"/>
-<area shape="rect" id="node5" href="$apps_2bufrdeco__json_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="43,55,94,80"/>
+<area shape="rect" id="Node000001" title="returns the uint32_t value from an array of two bytes, most significant first" alt="" coords="565,78,707,104"/>
+<area shape="poly" id="edge13_Node000001_Node000001" title=" " alt="" coords="667,63,657,59,636,57,616,59,605,64,603,69,609,79,604,77,598,70,602,60,615,54,636,52,659,54,672,63"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__read_8c.html#acb82131a9d5fba32c535795b08341a75" title="Read sec0, sec1, and sec3 of a bufr file without parsing anything further." alt="" coords="376,29,515,70"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="556,74,515,67,515,62,562,74"/>
+<area shape="rect" id="Node000004" href="$bufrdeco__read_8c.html#a42b3789e2ddabf25f894e78f59897268" title=" " alt="" coords="374,118,517,144"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="560,107,511,120,510,115,554,108"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="475,14,465,10,446,8,428,10,417,15,413,20,414,30,410,28,408,19,414,10,426,5,446,3,466,5,480,14"/>
+<area shape="rect" id="Node000003" href="$bufrdeco__read_8c.html#ac8320d6144c808102995fff0e5293bdf" title="Read sec0, sec1, and sec3 of a bufr file without parsing anything further." alt="" coords="186,29,318,70"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="358,50,319,52,318,47,364,49"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="281,14,271,10,252,8,235,10,225,14,221,20,222,29,217,28,215,19,221,10,234,5,252,3,273,5,286,13"/>
+<area shape="poly" id="edge10_Node000004_Node000004" title=" " alt="" coords="477,103,467,99,446,97,426,99,415,104,413,109,418,119,413,117,407,110,411,100,424,94,446,92,469,94,482,103"/>
+<area shape="rect" id="Node000005" href="$bufrdeco__read_8c.html#a20110fc4f4b7843c48aaabc615184de8" title=" " alt="" coords="179,118,326,144"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="355,131,327,134,326,128,361,131"/>
+<area shape="rect" id="Node000007" href="$bufrdeco__read_8c.html#ae3cfc6802c196511223adc0a6324e4af" title="Read bufr file and does preliminary and first decode pass." alt="" coords="186,192,318,217"/>
+<area shape="poly" id="edge11_Node000004_Node000007" title=" " alt="" coords="398,150,289,194,288,188,393,150"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="282,103,273,99,252,97,233,99,223,103,221,109,226,118,221,117,215,110,219,100,232,94,252,92,275,94,288,103"/>
+<area shape="rect" id="Node000006" href="$bufrdeco_8c.html#a429725844ceb27af702275748a444f2b" title="Read file and try to find a bufr report inserted in. Once found do the same that bufrdeco_read_bufr()..." alt="" coords="5,118,131,144"/>
+<area shape="poly" id="edge8_Node000005_Node000006" title=" " alt="" coords="161,132,132,134,131,128,165,130"/>
+<area shape="poly" id="edge9_Node000006_Node000006" title=" " alt="" coords="98,104,89,99,68,97,49,99,38,103,36,109,42,117,37,118,31,110,35,100,47,94,68,92,90,94,103,102"/>
+<area shape="poly" id="edge12_Node000007_Node000007" title=" " alt="" coords="282,176,273,172,252,170,233,172,223,177,221,182,226,192,221,190,215,183,219,173,232,167,252,165,275,167,288,177"/>
 </map>

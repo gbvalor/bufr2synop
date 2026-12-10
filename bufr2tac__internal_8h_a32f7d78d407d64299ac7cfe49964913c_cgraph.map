@@ -1,0 +1,7 @@
+<map id="bufr2tac_set_error" name="bufr2tac_set_error">
+<area shape="rect" id="Node000001" title="Set an error with descriptor context information." alt="" coords="5,29,132,55"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="38,29,32,21,36,11,48,5,69,3,90,5,103,14,98,14,89,10,68,8,50,10,40,15,38,20,43,29"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__error_8c.html#a9ff8ce1ee14e61f46f19deb4d4a473ee" title="Push an error onto the error stack." alt="" coords="180,29,316,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="132,40,167,42,162,42,132,45"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="217,28,212,21,215,11,228,5,248,3,270,5,282,15,277,14,268,10,248,8,229,10,219,15,217,20,222,30"/>
+</map>

@@ -1,0 +1,10 @@
+<map id="bufr_write_subset_offset_bits_be" name="bufr_write_subset_offset_bits_be">
+<area shape="rect" id="Node000001" title="Write a struct bufrdeco_subset_bit_offsets to a file in portable big&#45;endian format." alt="" coords="5,29,170,70"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="47,28,45,19,52,10,66,5,88,3,111,5,126,13,120,14,109,10,87,8,67,10,55,15,51,20,52,29"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__offsets_8c.html#a83422232dc98db91ffe323a06221edef" title="Write a bufrdeco_subset_bit_offsets to a caller&#45;provided binary buffer in portable big&#45;endian format." alt="" coords="218,29,382,70"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="170,47,205,49,200,50,170,52"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="263,27,261,19,267,10,280,5,300,3,321,5,335,14,330,13,320,10,300,8,281,10,270,15,266,20,268,30"/>
+<area shape="rect" id="Node000003" href="$bufrdeco__offsets_8c.html#aa65b005e745c430e227837a61befc817" title="Return the number of bytes needed to store a bufrdeco_subset_bit_offsets in binary form." alt="" coords="430,29,559,70"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="383,47,417,50,412,50,383,52"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="458,27,456,19,462,10,475,5,495,3,516,5,530,14,525,13,514,10,495,8,476,10,465,15,461,20,462,30"/>
+</map>

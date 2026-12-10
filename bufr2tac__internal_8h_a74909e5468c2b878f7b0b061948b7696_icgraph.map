@@ -1,0 +1,38 @@
+<map id="latlon_to_MMM" name="latlon_to_MMM">
+<area shape="rect" id="Node000001" title="Convert latitude and longitude to a MMM Marsden square string." alt="" coords="997,140,1107,166"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="1078,124,1070,121,1052,119,1035,121,1027,125,1025,131,1029,141,1024,138,1019,131,1022,122,1034,116,1052,113,1072,116,1084,125"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__x05_8c.html#ad4133f38bd367c5fdb5d875a2b17e5e4" title="Parse a expanded descriptor with X = 05 (Latitude and bearings)." alt="" coords="836,29,945,55"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="1025,128,990,99,948,68,928,58,929,53,950,64,993,95,1030,130"/>
+<area shape="rect" id="Node000006" href="$bufr2tac__x06_8c.html#a45f7335decb72942fd1dc925d442d59e" title="Parse a expanded descriptor with X = 06 (Longitude)." alt="" coords="836,103,945,128"/>
+<area shape="poly" id="edge10_Node000001_Node000006" title=" " alt="" coords="979,137,945,131,945,125,984,137"/>
+<area shape="rect" id="Node000007" href="$bufr2tac__x05_8c.html#a1f998bc2fad48015c5ee9fa8c5904e9a" title="Parse a expanded descriptor with X = 05 (Latitude and bearings)." alt="" coords="832,176,949,202"/>
+<area shape="poly" id="edge13_Node000001_Node000007" title=" " alt="" coords="984,168,950,178,949,173,979,169"/>
+<area shape="rect" id="Node000011" href="$bufr2tac__x06_8c.html#ad1116ff5e573b8ee1aa5aa3536aa3cb0" title="Parse a expanded descriptor with X = 06 (Longitude)." alt="" coords="832,249,949,275"/>
+<area shape="poly" id="edge23_Node000001_Node000011" title=" " alt="" coords="1022,174,912,251,910,247,1016,175"/>
+<area shape="poly" id="edge9_Node000002_Node000002" title=" " alt="" coords="916,14,908,10,890,8,874,10,865,15,863,20,867,30,863,28,857,21,861,11,872,5,890,3,910,5,922,14"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__synop_8c.html#a3178eb404dc66ceccd7a08a3c719c2aa" title="parses a subset sequence as an Land fixed SYNOP FM&#45;12, SHIP FM&#45;13 or SYNOP&#45;mobil FM&#45;14 report" alt="" coords="621,84,784,110"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="832,59,750,86,749,81,826,61"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="733,69,724,65,702,63,683,65,672,69,670,75,676,84,671,83,665,75,668,66,681,60,703,57,725,60,738,69"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__sqparse_8c.html#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="207,159,369,184"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="603,99,514,109,418,125,364,141,318,161,316,156,362,136,416,120,514,103,609,98"/>
+<area shape="poly" id="edge8_Node000004_Node000004" title=" " alt="" coords="322,144,312,140,288,137,266,139,255,144,252,149,258,159,253,158,247,150,251,140,265,134,288,132,313,135,327,144"/>
+<area shape="rect" id="Node000005" href="$bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,159,159,184"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="189,172,160,174,158,169,194,171"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="116,145,106,140,82,137,60,139,49,144,46,149,52,158,47,159,41,150,45,140,59,134,82,132,107,135,121,143"/>
+<area shape="poly" id="edge11_Node000006_Node000003" title=" " alt="" coords="818,109,784,108,784,102,823,108"/>
+<area shape="poly" id="edge12_Node000006_Node000006" title=" " alt="" coords="916,87,908,84,890,81,874,83,865,88,863,93,867,103,863,101,857,94,861,84,872,78,890,76,910,79,922,88"/>
+<area shape="poly" id="edge22_Node000007_Node000007" title=" " alt="" coords="916,160,908,157,890,155,874,157,865,161,863,167,867,177,863,174,857,167,861,158,872,152,890,149,910,152,922,161"/>
+<area shape="rect" id="Node000008" href="$bufr2tac__temp_8c.html#a85bb6eaa609dcae8a273438e7ef29039" title="First pass of a TEMP or a PILOT: parses every descriptor of the subset sequence in order." alt="" coords="626,213,779,239"/>
+<area shape="poly" id="edge14_Node000007_Node000008" title=" " alt="" coords="819,203,771,215,770,210,814,204"/>
+<area shape="poly" id="edge21_Node000008_Node000008" title=" " alt="" coords="733,198,724,194,702,192,683,194,672,199,670,204,676,214,671,212,665,205,668,195,681,189,703,187,725,189,738,199"/>
+<area shape="rect" id="Node000009" href="$bufr2tac__pilot_8c.html#ad34a860d034aa790d2c58fac62c8ae5f" title="parses a subset sequence as a FM 32 PILOT, FM 33 PILOT SHIP or FM 34 PILOT MOBIL report" alt="" coords="420,159,571,184"/>
+<area shape="poly" id="edge15_Node000008_Node000009" title=" " alt="" coords="634,209,546,188,547,182,639,209"/>
+<area shape="rect" id="Node000010" href="$bufr2tac__temp_8c.html#a592db452b503cfcb75c74616ffe39548" title=" " alt="" coords="417,232,573,258"/>
+<area shape="poly" id="edge18_Node000008_Node000010" title=" " alt="" coords="614,234,574,240,574,235,608,235"/>
+<area shape="poly" id="edge17_Node000009_Node000004" title=" " alt="" coords="402,172,370,174,369,169,407,171"/>
+<area shape="poly" id="edge16_Node000009_Node000009" title=" " alt="" coords="530,144,519,140,495,137,473,139,462,144,459,149,465,159,460,157,454,150,458,140,472,134,495,132,521,135,535,144"/>
+<area shape="poly" id="edge20_Node000010_Node000004" title=" " alt="" coords="440,227,326,188,327,182,445,226"/>
+<area shape="poly" id="edge19_Node000010_Node000010" title=" " alt="" coords="530,217,519,213,495,211,473,213,462,217,459,223,465,233,460,231,454,223,458,214,472,207,495,205,521,208,535,218"/>
+<area shape="poly" id="edge24_Node000011_Node000008" title=" " alt="" coords="814,248,773,242,773,237,819,248"/>
+<area shape="poly" id="edge25_Node000011_Node000011" title=" " alt="" coords="916,233,908,230,890,228,874,230,865,235,863,240,867,250,863,248,857,241,861,231,872,225,890,223,910,225,922,235"/>
+</map>

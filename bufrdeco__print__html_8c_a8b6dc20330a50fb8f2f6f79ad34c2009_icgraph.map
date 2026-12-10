@@ -1,4 +1,7 @@
 <map id="bufrdeco_fprint_subset_sequence_data_html" name="bufrdeco_fprint_subset_sequence_data_html">
-<area shape="rect" id="node1" title=" " alt="" coords="204,5,359,45"/>
-<area shape="rect" id="node2" href="$bufrdeco__print__html_8c.html#aeea2717a74a8a62d1192816f878a707c" title=" " alt="" coords="5,5,156,45"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="203,29,356,70"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="310,13,300,10,279,8,260,10,249,15,245,20,246,30,242,27,240,19,246,10,259,5,279,3,301,5,315,14"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__print__html_8c.html#aeea2717a74a8a62d1192816f878a707c" title=" " alt="" coords="5,29,155,70"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="185,50,155,52,155,47,190,49"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="111,14,100,10,80,8,61,10,50,15,45,20,47,29,42,28,40,19,46,10,60,5,80,3,102,5,116,13"/>
 </map>

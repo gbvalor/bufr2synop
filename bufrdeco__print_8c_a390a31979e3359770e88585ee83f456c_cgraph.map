@@ -1,4 +1,7 @@
 <map id="sprint_sec4_info" name="sprint_sec4_info">
-<area shape="rect" id="node1" title="Prints info from sec4." alt="" coords="5,5,123,31"/>
-<area shape="rect" id="node2" href="$bufrdeco__print__html_8c.html#a9073149d0986e912169c544d61460155" title="Prints info from sec4." alt="" coords="171,5,320,31"/>
+<area shape="rect" id="Node000001" title="Prints info from sec4." alt="" coords="5,29,122,55"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="33,29,27,21,31,11,43,5,64,3,85,5,98,14,93,14,84,10,63,8,45,10,35,15,32,20,38,29"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__print__html_8c.html#aafde809aaf4eba2c6ffc21c35ff49718" title="Prints info from sec4." alt="" coords="170,29,318,55"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="122,40,157,42,151,42,122,45"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="213,28,207,21,211,11,224,5,244,3,266,5,278,15,273,14,264,10,244,8,225,10,215,15,213,20,218,30"/>
 </map>

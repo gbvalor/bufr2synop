@@ -1,6 +1,13 @@
 <map id="bufrdeco_print_atom_data_stdout" name="bufrdeco_print_atom_data_stdout">
-<area shape="rect" id="node1" title="print the data in a struct bufr_atom_data to stdout" alt="" coords="5,5,145,45"/>
-<area shape="rect" id="node2" href="$bufrdeco__print_8c.html#ae7ba8a6d28db0a0cea0ea6f546a91bb4" title="print the data in a struct bufr_atom_data to a file already open by caller" alt="" coords="193,5,333,45"/>
-<area shape="rect" id="node3" href="$bufrdeco__print_8c.html#ac2251257e270ec779622d782fed394af" title="print the data in a struct bufr_atom_data to a string" alt="" coords="381,13,553,38"/>
-<area shape="rect" id="node4" href="$bufrdeco__utils_8c.html#a88b737b3781a33d306d2a53bf07ee350" title="gets a string with formatted value depending of scale" alt="" coords="601,5,740,45"/>
+<area shape="rect" id="Node000001" title="print the data in a struct bufr_atom_data to stdout" alt="" coords="5,29,145,70"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="39,28,37,19,43,10,56,5,75,3,95,5,109,13,104,14,94,10,75,8,57,10,47,15,43,20,44,29"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__print_8c.html#ae7ba8a6d28db0a0cea0ea6f546a91bb4" title="print the data in a struct bufr_atom_data to a file already open by caller" alt="" coords="193,29,332,70"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,47,180,49,175,50,145,52"/>
+<area shape="poly" id="edge6_Node000002_Node000002" title=" " alt="" coords="227,27,225,19,231,10,243,5,262,3,283,5,296,14,291,13,281,10,262,8,245,10,234,15,230,20,231,30"/>
+<area shape="rect" id="Node000003" href="$bufrdeco__print_8c.html#ac2251257e270ec779622d782fed394af" title="print the data in a struct bufr_atom_data to a string" alt="" coords="380,37,551,62"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="332,47,367,50,362,50,332,52"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="431,35,425,28,429,18,443,12,466,10,491,13,505,23,500,22,489,18,466,15,444,17,433,22,430,28,436,38"/>
+<area shape="rect" id="Node000004" href="$bufrdeco__utils_8c.html#a88b737b3781a33d306d2a53bf07ee350" title="gets a string with formatted value depending of scale" alt="" coords="599,29,739,70"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="551,47,587,50,581,50,552,52"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="631,27,628,19,635,10,648,5,669,3,691,5,706,14,700,13,690,10,669,8,650,10,638,15,634,20,635,30"/>
 </map>

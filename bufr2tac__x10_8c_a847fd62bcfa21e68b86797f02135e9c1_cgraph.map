@@ -1,7 +1,16 @@
 <map id="syn_parse_x10" name="syn_parse_x10">
-<area shape="rect" id="node1" title="Parse a expanded descriptor with X = 10." alt="" coords="5,55,116,80"/>
-<area shape="rect" id="node2" href="$bufr2tac__error_8c.html#a223ffc74b013e1d1abe6f5cc5fe1148b" title=" " alt="" coords="164,5,291,31"/>
-<area shape="rect" id="node4" href="$bufr2tac__x10_8c.html#a142ffff8830caf67bb132ea2e6711484" title="Converts pascal values (variation) into a ppp string." alt="" coords="174,55,281,80"/>
-<area shape="rect" id="node5" href="$bufr2tac__x10_8c.html#a8417b4b45387d7d35fe61d82ff0029b8" title="Converts pascal values into a PPPP string." alt="" coords="167,104,288,129"/>
-<area shape="rect" id="node3" href="$bufr2tac__error_8c.html#a6b6066c2f1fd1085397ee9c294ac2948" title=" " alt="" coords="339,5,476,31"/>
+<area shape="rect" id="Node000001" title="Parse a expanded descriptor with X = 10 (air pressure)." alt="" coords="5,103,115,128"/>
+<area shape="poly" id="edge9_Node000001_Node000001" title=" " alt="" coords="31,103,26,94,30,84,41,78,60,76,80,79,92,87,87,88,78,84,60,81,43,83,34,88,32,93,37,102"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__error_8c.html#a32f7d78d407d64299ac7cfe49964913c" title="Set an error with descriptor context information." alt="" coords="163,29,289,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="86,100,162,64,176,60,172,63,164,69,89,104"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__x10_8c.html#a2c48de919b6fea05c6dcd7c458186346" title="Converts pascal values (variation) into a ppp string." alt="" coords="173,103,278,128"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="115,113,160,114,155,117,116,118"/>
+<area shape="rect" id="Node000005" href="$bufr2tac__x10_8c.html#ad27e8bea7df694dc8bff410df7399bf7" title="Converts pascal values into a PPPP string." alt="" coords="166,176,286,202"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="92,126,183,168,179,171,91,132"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="197,29,192,21,195,11,207,5,226,3,246,5,258,14,253,14,244,10,226,8,209,10,199,15,197,20,203,29"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__error_8c.html#a9ff8ce1ee14e61f46f19deb4d4a473ee" title="Push an error onto the error stack." alt="" coords="337,29,473,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="289,40,324,41,319,43,290,45"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="375,28,369,21,373,11,385,5,405,3,427,5,440,14,434,14,425,10,405,8,386,10,376,15,374,20,380,30"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="197,102,192,94,195,84,207,78,226,76,246,79,258,88,253,87,244,84,226,81,209,83,199,88,197,93,202,103"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="197,175,192,167,195,158,207,152,226,149,246,152,258,161,253,160,244,157,226,155,209,157,199,161,197,167,202,177"/>
 </map>

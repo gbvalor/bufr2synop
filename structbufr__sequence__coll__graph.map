@@ -1,5 +1,8 @@
 <map id="bufr_sequence" name="bufr_sequence">
-<area shape="rect" id="node1" title="Stores an unexpanded sequence of descriptors." alt="" coords="99,154,206,179"/>
-<area shape="rect" id="node2" href="$structbufr__sequence__index__range.html" title="range of indexes in a struct bufr_sequence where a condition must me chequed or marked,..." alt="" coords="5,5,151,45"/>
-<area shape="rect" id="node3" href="$structbufr__descriptor.html" title="BUFR descriptor." alt="" coords="175,13,283,38"/>
+<area shape="rect" id="Node000001" title="Stores an unexpanded sequence of descriptors." alt="" coords="99,187,205,212"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="193,181,220,184,229,190,232,200,227,211,214,217,197,219,178,216,179,210,197,213,212,212,223,207,227,200,224,193,218,189,194,186"/>
+<area shape="rect" id="Node000002" href="$structbufr__sequence__index__range.html" title="range of indexes in a struct bufr_sequence where a condition must me chequed or marked,..." alt="" coords="5,5,150,46"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="76,59,81,107,86,131,96,153,111,171,131,186,126,186,107,175,91,155,81,132,75,108,74,64"/>
+<area shape="rect" id="Node000003" href="$structbufr__descriptor.html" title="BUFR descriptor." alt="" coords="173,13,280,38"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="227,52,219,103,211,130,200,155,186,174,170,189,167,184,182,170,195,153,206,128,214,102,223,56"/>
 </map>

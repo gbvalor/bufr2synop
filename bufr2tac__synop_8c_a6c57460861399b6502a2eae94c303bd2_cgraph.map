@@ -1,0 +1,4 @@
+<map id="synop_omit_7wwW1W2" name="synop_omit_7wwW1W2">
+<area shape="rect" id="Node000001" title="Omits the group 7wwW1W2 or 7wawaWa1Wa2 of a SYNOP if the weather has no significance." alt="" coords="5,29,168,55"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="58,29,53,21,57,11,68,5,87,3,106,5,118,14,113,14,104,10,86,8,70,10,61,15,59,20,64,29"/>
+</map>

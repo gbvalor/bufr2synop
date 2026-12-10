@@ -1,18 +1,54 @@
 <map id="src/libraries/bufr2tac_tablec.c" name="src/libraries/bufr2tac_tablec.c">
-<area shape="rect" id="node1" title="file with the code to read table C data (code and flag tables)" alt="" coords="434,5,574,45"/>
-<area shape="rect" id="node2" href="$bufr2tac_8h.html" title="Include header file for binary bufr2tac." alt="" coords="464,93,544,119"/>
-<area shape="rect" id="node3" title=" " alt="" coords="5,240,67,265"/>
-<area shape="rect" id="node4" title=" " alt="" coords="91,240,155,265"/>
-<area shape="rect" id="node5" title=" " alt="" coords="179,240,245,265"/>
-<area shape="rect" id="node6" title=" " alt="" coords="269,240,339,265"/>
-<area shape="rect" id="node7" title=" " alt="" coords="453,240,512,265"/>
-<area shape="rect" id="node8" title=" " alt="" coords="537,240,599,265"/>
-<area shape="rect" id="node9" title=" " alt="" coords="624,240,704,265"/>
-<area shape="rect" id="node10" href="$bufrdeco_8h.html" title="Include header file for bufrdeco library." alt="" coords="355,167,437,192"/>
-<area shape="rect" id="node12" href="$metsynop_8h.html" title="Main header file for synop related tasks." alt="" coords="617,167,708,192"/>
-<area shape="rect" id="node14" href="$metbuoy_8h.html" title="Main header file for buoy related tasks." alt="" coords="841,167,924,192"/>
-<area shape="rect" id="node15" href="$mettemp_8h.html" title="Main header file for temp report related tasks." alt="" coords="733,167,817,192"/>
-<area shape="rect" id="node16" href="$metclimat_8h.html" title=" " alt="" coords="948,167,1039,192"/>
-<area shape="rect" id="node11" title=" " alt="" coords="363,240,429,265"/>
-<area shape="rect" id="node13" href="$metcommon_8h.html" title="Main header file for common report structures." alt="" coords="727,240,833,265"/>
+<area shape="rect" id="Node000001" title="file with the code to read table C data (code and flag tables)" alt="" coords="510,5,649,46"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__internal_8h.html" title="Declarations shared by the source files of libbufr2tac, not part of its API." alt="" coords="515,94,644,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="581,44,582,80,577,77,578,49"/>
+<area shape="rect" id="Node000003" href="$bufr2tac_8h.html" title="Include header file for binary bufr2tac." alt="" coords="540,168,619,193"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="581,118,582,153,577,151,578,122"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,315,74,341"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="537,186,396,204,306,221,218,244,139,276,74,309,71,305,137,271,216,239,305,216,395,199,542,184"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="98,315,160,341"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="537,186,420,206,348,222,278,244,213,275,159,308,156,304,210,270,276,239,347,217,419,201,542,185"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="184,315,244,341"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="537,187,440,206,382,222,326,244,278,274,238,306,235,302,275,269,324,239,380,217,439,201,542,185"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="268,315,331,341"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="537,185,499,192,451,202,402,219,357,243,331,271,312,303,308,299,326,268,354,239,400,214,450,197,498,186,542,183"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="547,315,612,341"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="576,192,563,242,564,272,571,302,566,299,559,272,558,241,573,196"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="636,315,715,341"/>
+<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="583,191,595,227,614,266,630,286,650,306,645,304,626,289,609,268,590,229,581,196"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="724,389,782,414"/>
+<area shape="poly" id="edge9_Node000003_Node000010" title=" " alt="" coords="589,191,619,226,657,265,677,278,695,286,712,296,730,313,745,343,752,374,747,371,740,345,725,317,709,300,693,291,674,283,654,269,615,230,588,196"/>
+<area shape="rect" id="Node000011" href="$bufrdeco_8h.html" title="Include header file for bufrdeco library." alt="" coords="368,241,450,267"/>
+<area shape="poly" id="edge10_Node000003_Node000011" title=" " alt="" coords="553,193,453,237,451,233,548,195"/>
+<area shape="rect" id="Node000014" href="$metbuoy_8h.html" title="Main header file for buoy related tasks." alt="" coords="667,241,748,267"/>
+<area shape="poly" id="edge20_Node000003_Node000014" title=" " alt="" coords="602,191,675,233,670,233,601,197"/>
+<area shape="rect" id="Node000017" href="$metclimat_8h.html" title=" " alt="" coords="1096,241,1186,267"/>
+<area shape="poly" id="edge25_Node000003_Node000017" title=" " alt="" coords="620,183,814,203,1083,240,1078,241,814,208,620,188"/>
+<area shape="rect" id="Node000018" href="$metpilot_8h.html" title="Main header file for FM 32 PILOT, FM 33 PILOT SHIP and FM 34 PILOT MOBIL reports." alt="" coords="772,241,851,267"/>
+<area shape="poly" id="edge26_Node000003_Node000018" title=" " alt="" coords="619,191,760,236,755,237,619,197"/>
+<area shape="rect" id="Node000019" href="$metsynop_8h.html" title="Main header file for synop related tasks." alt="" coords="983,241,1072,267"/>
+<area shape="poly" id="edge28_Node000003_Node000019" title=" " alt="" coords="619,185,769,206,970,241,965,241,768,211,620,190"/>
+<area shape="rect" id="Node000020" href="$mettemp_8h.html" title="Main header file for temp report related tasks." alt="" coords="875,241,958,267"/>
+<area shape="poly" id="edge31_Node000003_Node000020" title=" " alt="" coords="620,188,863,240,857,241,619,193"/>
+<area shape="poly" id="edge11_Node000011_Node000004" title=" " alt="" coords="365,264,247,286,89,317,88,312,246,281,370,261"/>
+<area shape="poly" id="edge18_Node000011_Node000005" title=" " alt="" coords="366,268,175,317,174,312,368,263"/>
+<area shape="poly" id="edge14_Node000011_Node000006" title=" " alt="" coords="373,269,260,313,258,308,378,267"/>
+<area shape="poly" id="edge15_Node000011_Node000007" title=" " alt="" coords="393,266,332,309,329,304,388,269"/>
+<area shape="poly" id="edge16_Node000011_Node000008" title=" " alt="" coords="438,265,539,308,534,309,437,270"/>
+<area shape="poly" id="edge19_Node000011_Node000009" title=" " alt="" coords="451,264,624,312,619,313,450,269"/>
+<area shape="poly" id="edge17_Node000011_Node000010" title=" " alt="" coords="412,265,423,303,432,323,447,339,466,350,493,360,564,376,712,397,706,397,563,381,492,365,463,355,443,343,428,326,418,305,409,270"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="457,315,523,341"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="423,265,468,305,463,304,422,270"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="486,389,550,414"/>
+<area shape="poly" id="edge13_Node000011_Node000013" title=" " alt="" coords="405,266,397,302,397,322,403,339,417,356,433,369,474,389,468,389,431,373,413,359,399,342,392,323,392,302,401,269"/>
+<area shape="rect" id="Node000015" href="$metcommon_8h.html" title="Main header file for common report structures." alt="" coords="790,315,894,341"/>
+<area shape="poly" id="edge21_Node000014_Node000015" title=" " alt="" coords="731,265,809,308,803,307,730,270"/>
+<area shape="poly" id="edge24_Node000015_Node000010" title=" " alt="" coords="830,340,781,381,779,376,824,342"/>
+<area shape="poly" id="edge22_Node000015_Node000013" title=" " alt="" coords="792,341,566,392,565,387,787,341"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="879,389,947,414"/>
+<area shape="poly" id="edge23_Node000015_Node000016" title=" " alt="" coords="855,338,893,378,888,377,853,343"/>
+<area shape="poly" id="edge27_Node000018_Node000015" title=" " alt="" coords="818,265,833,302,829,300,815,270"/>
+<area shape="poly" id="edge30_Node000019_Node000015" title=" " alt="" coords="999,267,889,312,887,306,993,268"/>
+<area shape="poly" id="edge29_Node000019_Node000016" title=" " alt="" coords="1021,266,933,379,930,374,1016,268"/>
+<area shape="poly" id="edge32_Node000020_Node000015" title=" " alt="" coords="907,266,867,307,864,302,902,269"/>
 </map>

@@ -1,6 +1,10 @@
 <map id="bufr_replicator" name="bufr_replicator">
-<area shape="rect" id="node1" title="store the information when parsing related to replicators" alt="" coords="101,244,205,269"/>
-<area shape="rect" id="node2" href="$structbufr__sequence.html" title="Stores an unexpanded sequence of descriptors." alt="" coords="99,154,206,179"/>
-<area shape="rect" id="node3" href="$structbufr__sequence__index__range.html" title="range of indexes in a struct bufr_sequence where a condition must me chequed or marked,..." alt="" coords="5,5,151,45"/>
-<area shape="rect" id="node4" href="$structbufr__descriptor.html" title="BUFR descriptor." alt="" coords="175,13,283,38"/>
+<area shape="rect" id="Node000001" title="store the information when parsing related to replicators" alt="" coords="100,292,204,318"/>
+<area shape="rect" id="Node000002" href="$structbufr__sequence.html" title="Stores an unexpanded sequence of descriptors." alt="" coords="99,187,205,212"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="154,226,155,293,150,291,150,229"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="221,189,232,200,224,209,207,213,205,208,221,205,227,200,221,194"/>
+<area shape="rect" id="Node000003" href="$structbufr__sequence__index__range.html" title="range of indexes in a struct bufr_sequence where a condition must me chequed or marked,..." alt="" coords="5,5,150,46"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="75,59,81,107,86,131,96,153,111,171,131,186,126,187,107,175,91,155,81,132,75,108,74,64"/>
+<area shape="rect" id="Node000004" href="$structbufr__descriptor.html" title="BUFR descriptor." alt="" coords="173,13,280,38"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="226,52,219,103,211,130,200,155,186,174,170,188,167,184,182,170,195,153,206,128,214,102,224,57"/>
 </map>

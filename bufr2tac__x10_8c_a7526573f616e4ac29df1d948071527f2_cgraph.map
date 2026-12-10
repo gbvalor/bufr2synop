@@ -1,6 +1,13 @@
 <map id="climat_parse_x10" name="climat_parse_x10">
-<area shape="rect" id="node1" title="Parse a expanded descriptor with X = 10." alt="" coords="5,31,129,56"/>
-<area shape="rect" id="node2" href="$bufr2tac__error_8c.html#a223ffc74b013e1d1abe6f5cc5fe1148b" title=" " alt="" coords="177,5,304,31"/>
-<area shape="rect" id="node4" href="$bufr2tac__x10_8c.html#a8417b4b45387d7d35fe61d82ff0029b8" title="Converts pascal values into a PPPP string." alt="" coords="180,55,301,80"/>
-<area shape="rect" id="node3" href="$bufr2tac__error_8c.html#a6b6066c2f1fd1085397ee9c294ac2948" title=" " alt="" coords="352,5,489,31"/>
+<area shape="rect" id="Node000001" title="Parse a expanded descriptor with X = 10 (air pressure)." alt="" coords="5,67,129,92"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="37,67,32,58,35,48,47,42,67,40,88,43,100,51,95,52,86,48,67,45,49,47,39,52,37,57,43,66"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__error_8c.html#a32f7d78d407d64299ac7cfe49964913c" title="Set an error with descriptor context information." alt="" coords="177,29,303,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="128,64,165,58,160,60,130,69"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__x10_8c.html#ad27e8bea7df694dc8bff410df7399bf7" title="Converts pascal values into a PPPP string." alt="" coords="180,103,300,128"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="129,90,167,100,162,100,129,95"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="210,28,205,21,208,11,220,5,240,3,261,5,273,14,268,14,259,10,240,8,222,10,212,15,210,20,215,30"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__error_8c.html#a9ff8ce1ee14e61f46f19deb4d4a473ee" title="Push an error onto the error stack." alt="" coords="351,29,487,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="303,40,338,42,333,43,304,45"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="389,28,383,21,387,11,399,5,419,3,441,5,454,14,448,14,439,10,419,8,400,10,390,15,388,20,394,30"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="210,101,205,94,208,84,220,78,240,76,261,79,273,88,268,87,259,84,240,81,222,83,212,88,210,93,215,103"/>
 </map>

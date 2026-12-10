@@ -1,0 +1,144 @@
+<map id="parse_subset_as_buoy" name="parse_subset_as_buoy">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,1167,161,1192"/>
+<area shape="poly" id="edge98_Node000001_Node000001" title=" " alt="" coords="46,1167,39,1158,43,1148,58,1142,83,1140,110,1143,125,1151,121,1153,109,1148,83,1145,59,1147,47,1152,44,1157,51,1165"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__mrproper_8c.html#ad61df10b35d34ae45a44d870fa0ae3f2" title="cleans a buoy_chunks struct" alt="" coords="235,278,376,318"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="81,1166,83,1057,87,970,96,869,111,758,134,642,165,527,206,417,236,368,273,327,271,332,240,371,211,419,170,529,139,644,117,759,102,869,93,970,88,1057,87,1166"/>
+<area shape="rect" id="Node000010" href="$bufr2tac__error_8c.html#ab52ce835237abc33899f7f78c8023f3f" title="Count the number of errors with a specific severity in the error stack." alt="" coords="229,454,383,494"/>
+<area shape="poly" id="edge17_Node000001_Node000010" title=" " alt="" coords="82,1166,91,1041,112,843,128,738,149,641,175,560,190,528,207,504,217,497,215,501,211,508,195,531,180,562,154,642,133,739,117,844,96,1042,88,1166"/>
+<area shape="rect" id="Node000011" href="$bufr2tac__utils_8c.html#a514b99ab1edf4d466f60f0e243b8eb27" title="Converts the value of a descriptor to int." alt="" coords="233,543,378,568"/>
+<area shape="poly" id="edge19_Node000001_Node000011" title=" " alt="" coords="83,1166,92,1054,114,876,131,783,152,697,177,626,191,598,207,578,220,569,218,573,211,581,196,601,182,628,157,698,136,784,120,877,97,1054,88,1167"/>
+<area shape="rect" id="Node000012" href="$bufr2tac__x01_8c.html#a5212280b7ff69cb2b4638650fc2ed238" title="Parse a expanded descriptor with X = 01 (Station identification)." alt="" coords="248,616,364,642"/>
+<area shape="poly" id="edge21_Node000001_Node000012" title=" " alt="" coords="83,1166,95,1065,119,910,136,829,156,754,180,693,193,669,207,651,234,635,231,640,210,655,197,672,184,695,161,756,141,830,124,911,100,1066,88,1166"/>
+<area shape="rect" id="Node000018" href="$bufr2tac__x02_8c.html#aa3e7d18b6f44a1b874510fbfb1c4c43f" title="Parse a expanded descriptor with X = 02 (Instrumentation and station type)." alt="" coords="248,689,364,715"/>
+<area shape="poly" id="edge33_Node000001_Node000018" title=" " alt="" coords="84,1166,97,1078,123,945,141,875,160,812,182,760,207,724,234,709,231,713,211,728,187,762,165,814,146,877,129,946,103,1079,89,1167"/>
+<area shape="rect" id="Node000020" href="$bufr2tac__x04_8c.html#ab71429be3c91886b9983d76af3054d50" title="Parse a expanded descriptor with X = 04 (Date and time)." alt="" coords="248,1203,364,1228"/>
+<area shape="poly" id="edge38_Node000001_Node000020" title=" " alt="" coords="159,1190,235,1202,231,1205,162,1194"/>
+<area shape="rect" id="Node000021" href="$bufr2tac__x05_8c.html#a2ca6e5b32c6d7b123a39469139382b35" title="Parse a expanded descriptor with X = 05 (Latitude and bearings)." alt="" coords="248,1276,364,1302"/>
+<area shape="poly" id="edge41_Node000001_Node000021" title=" " alt="" coords="111,1190,266,1267,262,1270,112,1195"/>
+<area shape="rect" id="Node000022" href="$bufr2tac__x06_8c.html#a8bc51328fe43e276b87edc62cb2a6091" title="Parse a expanded descriptor with X = 06 (Longitude)." alt="" coords="248,1349,364,1375"/>
+<area shape="poly" id="edge44_Node000001_Node000022" title=" " alt="" coords="93,1190,142,1248,174,1281,210,1312,259,1341,254,1344,207,1316,171,1285,138,1251,95,1195"/>
+<area shape="rect" id="Node000023" href="$bufr2tac__x07_8c.html#a123bdaa7a4ea2ab50b54847ae8065539" title="Parse a expanded descriptor with X = 07 (Vertical position/depths)." alt="" coords="248,1423,364,1448"/>
+<area shape="poly" id="edge47_Node000001_Node000023" title=" " alt="" coords="89,1190,107,1229,132,1280,167,1336,210,1386,231,1401,255,1415,250,1417,228,1406,207,1389,163,1339,128,1283,102,1231,90,1196"/>
+<area shape="rect" id="Node000024" href="$bufr2tac__x08_8c.html#a56107a0e63c3fe2a858f2fcac1faa603" title="Parse a expanded descriptor with X = 08 (Significance qualifiers)." alt="" coords="248,763,364,788"/>
+<area shape="poly" id="edge50_Node000001_Node000024" title=" " alt="" coords="82,1166,86,1101,102,1001,118,946,140,892,169,842,207,797,234,783,231,787,210,802,173,845,144,895,123,948,107,1003,91,1101,87,1167"/>
+<area shape="rect" id="Node000025" href="$bufr2tac__x10_8c.html#a7f84d42cff21769067b73129d547bfb7" title="Parse a expanded descriptor with X = 10 (air pressure)." alt="" coords="248,1496,364,1522"/>
+<area shape="poly" id="edge53_Node000001_Node000025" title=" " alt="" coords="87,1190,101,1240,124,1311,160,1389,183,1426,211,1459,229,1475,252,1488,247,1490,226,1479,207,1463,179,1429,155,1391,119,1313,96,1242,87,1195"/>
+<area shape="rect" id="Node000028" href="$bufr2tac__x11_8c.html#a5f491aa3de4795c7c9895598bccc9cac" title="Parse a expanded descriptor with X = 11 (wind)." alt="" coords="248,1569,364,1595"/>
+<area shape="poly" id="edge60_Node000001_Node000028" title=" " alt="" coords="85,1190,96,1252,116,1342,132,1392,153,1442,179,1489,211,1532,228,1548,250,1562,245,1563,225,1552,207,1536,174,1492,148,1444,127,1393,111,1343,91,1253,85,1196"/>
+<area shape="rect" id="Node000031" href="$bufr2tac__x12_8c.html#acaeb71cc40a4327dfb0718f153a1e54b" title="Parse a expanded descriptor with X = 12 (temperature)." alt="" coords="248,1643,364,1668"/>
+<area shape="poly" id="edge67_Node000001_Node000031" title=" " alt="" coords="85,1190,92,1263,108,1371,124,1432,145,1494,174,1553,211,1606,227,1621,249,1635,243,1636,224,1626,207,1609,169,1555,141,1496,119,1434,103,1372,86,1263,84,1195"/>
+<area shape="rect" id="Node000033" href="$bufr2tac__x13_8c.html#a59affd05179d1563c347cadfda3f37ee" title="Parse a expanded descriptor with X = 13 (precipitation and hydrology)." alt="" coords="248,836,364,862"/>
+<area shape="poly" id="edge72_Node000001_Node000033" title=" " alt="" coords="83,1166,91,1111,111,1031,127,988,148,945,174,905,207,871,234,856,231,861,210,875,179,909,153,948,132,990,116,1033,96,1112,88,1166"/>
+<area shape="rect" id="Node000034" href="$bufr2tac__x14_8c.html#aa59c49c046ca85cf217b5b7b596cd3de" title="Parse a expanded descriptor with X = 14 (radiation)." alt="" coords="248,909,364,935"/>
+<area shape="poly" id="edge75_Node000001_Node000034" title=" " alt="" coords="85,1166,97,1123,120,1063,157,999,180,969,207,944,235,931,232,935,210,948,184,973,161,1002,125,1065,102,1125,90,1167"/>
+<area shape="rect" id="Node000035" href="$bufr2tac__x20_8c.html#a3e511adf37e273971ee1cf52081d7c99" title="Parse a expanded descriptor with X = 20 (observed phenomena)." alt="" coords="248,983,364,1008"/>
+<area shape="poly" id="edge78_Node000001_Node000035" title=" " alt="" coords="88,1165,105,1134,131,1094,165,1053,207,1017,234,1006,231,1010,210,1022,169,1056,135,1097,110,1137,93,1167"/>
+<area shape="rect" id="Node000036" href="$bufr2tac__x22_8c.html#a79e0f34b928b7b2787dc4e1c04cf3b8a" title="Parse a expanded descriptor with X = 22 (Oceanographic data)." alt="" coords="248,1716,364,1742"/>
+<area shape="poly" id="edge81_Node000001_Node000036" title=" " alt="" coords="84,1190,88,1273,92,1333,101,1401,116,1473,138,1546,169,1616,211,1679,227,1695,248,1709,243,1710,224,1699,207,1683,165,1618,133,1548,111,1474,96,1402,87,1333,82,1273,84,1196"/>
+<area shape="rect" id="Node000038" href="$bufr2tac__x31_8c.html#af9e64e05c242fe7bad4fde88154c0414" title="Parse a expanded descriptor with X = 31 (Control/Replication factors)." alt="" coords="248,1056,364,1082"/>
+<area shape="poly" id="edge88_Node000001_Node000038" title=" " alt="" coords="97,1165,145,1128,208,1090,234,1082,231,1086,210,1095,148,1132,102,1168"/>
+<area shape="rect" id="Node000039" href="$bufr2tac__x33_8c.html#a0ad440149952a9d101b58b13194bc433" title="Parse a expanded descriptor with X = 33 (Quality data)." alt="" coords="248,1129,364,1155"/>
+<area shape="poly" id="edge91_Node000001_Node000039" title=" " alt="" coords="159,1165,234,1152,231,1156,162,1169"/>
+<area shape="rect" id="Node000040" href="$bufr2tac__buoy_8c.html#a1a369fad23de68a43b5cd34f9f1c6144" title="Sets YYGG from YYYYMMDDHHmm extended group." alt="" coords="209,1790,403,1830"/>
+<area shape="poly" id="edge94_Node000001_Node000040" title=" " alt="" coords="86,1190,101,1299,127,1466,144,1554,164,1636,186,1705,211,1753,224,1767,241,1781,236,1782,221,1771,206,1756,181,1707,159,1638,139,1555,122,1467,96,1300,86,1195"/>
+<area shape="rect" id="Node000041" href="$bufr2tac__utils_8c.html#a45b7c1686a2c7798777c72386f9a5257" title="Sets the latitude and longitude of a report from the subset state." alt="" coords="232,1879,380,1904"/>
+<area shape="poly" id="edge96_Node000001_Node000041" title=" " alt="" coords="85,1190,98,1313,121,1507,138,1610,158,1706,183,1785,196,1817,211,1841,227,1857,249,1872,243,1872,224,1861,207,1844,192,1819,178,1787,153,1707,133,1611,116,1508,93,1314,85,1195"/>
+<area shape="rect" id="Node000042" href="$bufr2tac__utils_8c.html#aaeb0b1348d967dccdf492c088172e36a" title="Parse the string YYYYMMDDHHmm[ss] and set a struct met_datetime." alt="" coords="212,1952,400,1993"/>
+<area shape="poly" id="edge99_Node000001_Node000042" title=" " alt="" coords="85,1190,97,1326,119,1541,136,1656,156,1763,181,1853,196,1888,211,1915,223,1930,240,1944,235,1943,220,1934,206,1918,191,1890,176,1854,151,1764,130,1657,114,1542,92,1326,85,1195"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="264,277,262,268,269,259,283,253,306,251,330,254,345,261,341,263,329,259,306,256,285,258,272,263,267,269,269,277"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__mrproper_8c.html#a370fc6647a9ea0b4faaab2bbf74b93ff" title="clean a buoy_sec0 struct" alt="" coords="467,396,589,422"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="348,316,489,387,484,390,349,321"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__mrproper_8c.html#a2309fb1e023468d625423c09a3f9a7b1" title="clean a buoy_sec1 struct" alt="" coords="467,469,589,495"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="326,316,383,371,453,432,493,460,488,462,449,436,379,375,327,321"/>
+<area shape="rect" id="Node000005" href="$bufr2tac__mrproper_8c.html#a13bffc98335e90f85666174d36f6e493" title="clean a buoy_sec2 struct" alt="" coords="467,29,589,55"/>
+<area shape="poly" id="edge7_Node000002_Node000005" title=" " alt="" coords="312,277,330,232,359,175,398,116,423,88,449,64,457,61,454,65,453,68,426,92,403,119,363,178,335,235,317,278"/>
+<area shape="rect" id="Node000006" href="$bufr2tac__mrproper_8c.html#af7481d25833c7205f6c81ff56a5abe15" title="clean a buoy_sec3 struct" alt="" coords="467,103,589,128"/>
+<area shape="poly" id="edge9_Node000002_Node000006" title=" " alt="" coords="318,276,370,208,407,170,450,137,460,133,457,137,452,142,411,174,374,212,323,279"/>
+<area shape="rect" id="Node000007" href="$bufr2tac__mrproper_8c.html#a60cc955d5cf95e452974b106e6700255" title="clean a buoy_sec4 struct" alt="" coords="467,176,589,202"/>
+<area shape="poly" id="edge11_Node000002_Node000007" title=" " alt="" coords="335,276,388,243,450,210,466,205,462,209,452,215,391,247,340,279"/>
+<area shape="rect" id="Node000008" href="$bufr2tac__mrproper_8c.html#af94da6985ce67c544c1ea37b9e389689" title="clean a report_date_ext struct" alt="" coords="454,249,603,275"/>
+<area shape="poly" id="edge13_Node000002_Node000008" title=" " alt="" coords="375,285,440,275,436,279,378,289"/>
+<area shape="rect" id="Node000009" href="$bufr2tac__mrproper_8c.html#a341cd083e80044abfc80828f0106cd7b" title="clean a wigos_id struct" alt="" coords="473,323,583,348"/>
+<area shape="poly" id="edge15_Node000002_Node000009" title=" " alt="" coords="375,308,459,322,455,325,378,312"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="495,396,489,387,493,378,506,371,528,369,552,372,565,380,560,382,550,377,528,375,508,377,497,381,495,387,501,395"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="495,469,489,461,493,451,506,445,528,443,552,445,565,454,560,456,550,450,528,448,508,450,497,455,495,460,501,469"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="495,29,489,21,493,11,506,5,528,3,552,5,565,14,560,16,550,10,528,8,508,10,497,15,495,20,501,28"/>
+<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="495,103,489,94,493,84,506,78,528,76,552,79,565,87,560,89,550,84,528,81,508,83,497,88,495,93,501,102"/>
+<area shape="poly" id="edge12_Node000007_Node000007" title=" " alt="" coords="495,176,489,167,493,158,506,151,528,149,552,152,565,160,560,162,550,157,528,155,508,157,497,161,495,167,501,175"/>
+<area shape="poly" id="edge14_Node000008_Node000008" title=" " alt="" coords="495,249,489,241,493,231,506,225,528,223,552,225,565,234,560,236,550,230,528,228,508,230,497,235,495,240,501,249"/>
+<area shape="poly" id="edge16_Node000009_Node000009" title=" " alt="" coords="495,323,489,314,493,304,506,298,528,296,552,299,565,307,560,309,550,304,528,301,508,303,497,308,495,313,501,322"/>
+<area shape="poly" id="edge18_Node000010_Node000010" title=" " alt="" coords="264,453,262,444,269,435,283,429,306,427,330,430,345,437,341,439,329,435,306,432,285,434,272,439,267,445,269,453"/>
+<area shape="poly" id="edge20_Node000011_Node000011" title=" " alt="" coords="268,543,262,534,266,524,281,518,306,516,333,519,348,527,343,529,332,524,306,521,282,523,270,528,267,533,274,542"/>
+<area shape="poly" id="edge28_Node000012_Node000012" title=" " alt="" coords="268,616,262,607,266,598,281,591,306,589,333,592,348,600,343,602,332,597,306,595,282,597,270,601,267,607,274,615"/>
+<area shape="rect" id="Node000013" href="$bufr2tac__utils_8c.html#aef21370a9e78b1263e5bdc0a58a6d596" title="Suppress trailing blanks of a string." alt="" coords="480,543,576,568"/>
+<area shape="poly" id="edge22_Node000012_Node000013" title=" " alt="" coords="344,613,450,577,471,572,468,575,452,582,347,617"/>
+<area shape="rect" id="Node000014" href="$bufr2tac__error_8c.html#a32f7d78d407d64299ac7cfe49964913c" title="Set an error with descriptor context information." alt="" coords="465,1167,591,1192"/>
+<area shape="poly" id="edge24_Node000012_Node000014" title=" " alt="" coords="363,630,387,638,405,651,415,674,429,723,463,869,524,1152,519,1152,458,870,423,724,410,676,401,654,384,643,366,635"/>
+<area shape="rect" id="Node000016" href="$bufr2tac__x01_8c.html#acae7cd9a200365333b3be28506a9ee39" title="Checks if a WIGOS local identifier string is valid." alt="" coords="454,616,602,642"/>
+<area shape="poly" id="edge29_Node000012_Node000016" title=" " alt="" coords="363,627,440,627,436,631,366,631"/>
+<area shape="rect" id="Node000017" href="$bufr2tac__utils_8c.html#a849cca13e506ab4438317e3b6c97f7bd" title="Copies a string from a BUFR CCITT IA5 element as valid UTF&#45;8." alt="" coords="478,689,578,715"/>
+<area shape="poly" id="edge31_Node000012_Node000017" title=" " alt="" coords="363,639,404,650,485,682,481,684,402,655,366,644"/>
+<area shape="poly" id="edge23_Node000013_Node000013" title=" " alt="" coords="495,543,489,534,493,524,506,518,528,516,552,519,565,527,560,529,550,524,528,521,508,523,497,528,495,533,501,542"/>
+<area shape="poly" id="edge27_Node000014_Node000014" title=" " alt="" coords="495,1166,489,1158,493,1148,506,1142,528,1140,552,1143,565,1151,560,1153,550,1148,528,1145,508,1147,497,1152,495,1157,501,1166"/>
+<area shape="rect" id="Node000015" href="$bufr2tac__error_8c.html#a9ff8ce1ee14e61f46f19deb4d4a473ee" title="Push an error onto the error stack." alt="" coords="653,1167,790,1192"/>
+<area shape="poly" id="edge25_Node000014_Node000015" title=" " alt="" coords="591,1177,640,1178,635,1181,593,1182"/>
+<area shape="poly" id="edge26_Node000015_Node000015" title=" " alt="" coords="689,1166,683,1158,687,1148,700,1142,722,1140,745,1143,759,1151,754,1152,744,1148,721,1145,701,1147,690,1152,688,1157,694,1166"/>
+<area shape="poly" id="edge30_Node000016_Node000016" title=" " alt="" coords="495,616,489,607,493,598,506,591,528,589,552,592,565,600,560,602,550,597,528,595,508,597,497,601,495,607,501,615"/>
+<area shape="poly" id="edge32_Node000017_Node000017" title=" " alt="" coords="495,689,489,681,493,671,506,665,528,663,552,665,565,674,560,675,550,670,528,668,508,670,497,675,495,680,501,689"/>
+<area shape="poly" id="edge34_Node000018_Node000014" title=" " alt="" coords="363,704,386,711,405,724,428,757,449,805,467,863,484,928,510,1055,526,1152,520,1151,505,1056,479,929,462,865,444,807,423,760,401,728,384,716,366,709"/>
+<area shape="poly" id="edge35_Node000018_Node000018" title=" " alt="" coords="268,690,262,681,266,671,281,665,306,663,333,665,348,673,343,676,332,670,306,668,282,670,270,675,267,680,274,688"/>
+<area shape="rect" id="Node000019" href="$bufr2tac__x02_8c.html#af1089d8216e665ceeacc9804335f6168" title="Sets iw (code table 1855) from the type of instrumentation for wind measurement (flag table 0 02 002)..." alt="" coords="451,763,605,788"/>
+<area shape="poly" id="edge36_Node000018_Node000019" title=" " alt="" coords="363,713,404,724,485,755,481,758,402,729,366,718"/>
+<area shape="poly" id="edge37_Node000019_Node000019" title=" " alt="" coords="495,763,489,754,493,744,506,738,528,736,552,739,565,747,560,749,550,744,528,741,508,743,497,748,495,753,501,762"/>
+<area shape="poly" id="edge39_Node000020_Node000014" title=" " alt="" coords="363,1204,452,1190,448,1194,366,1208"/>
+<area shape="poly" id="edge40_Node000020_Node000020" title=" " alt="" coords="268,1203,262,1194,266,1184,281,1178,306,1176,333,1179,348,1187,343,1189,332,1184,306,1181,282,1183,270,1188,267,1193,274,1202"/>
+<area shape="poly" id="edge42_Node000021_Node000014" title=" " alt="" coords="332,1273,488,1197,485,1202,336,1277"/>
+<area shape="poly" id="edge43_Node000021_Node000021" title=" " alt="" coords="268,1276,262,1267,266,1258,281,1251,306,1249,333,1252,348,1260,343,1262,332,1257,306,1255,282,1257,270,1261,267,1267,274,1275"/>
+<area shape="poly" id="edge45_Node000022_Node000014" title=" " alt="" coords="339,1347,371,1331,401,1312,432,1286,461,1257,510,1203,507,1207,465,1260,436,1290,405,1316,374,1336,343,1351"/>
+<area shape="poly" id="edge46_Node000022_Node000022" title=" " alt="" coords="268,1349,262,1341,266,1331,281,1325,306,1323,333,1325,348,1334,343,1335,332,1330,306,1328,282,1330,270,1335,267,1340,274,1349"/>
+<area shape="poly" id="edge48_Node000023_Node000014" title=" " alt="" coords="344,1420,374,1405,401,1386,440,1341,472,1292,497,1245,515,1209,518,1205,502,1247,477,1295,444,1345,405,1389,377,1410,347,1424"/>
+<area shape="poly" id="edge49_Node000023_Node000023" title=" " alt="" coords="268,1423,262,1414,266,1404,281,1398,306,1396,333,1399,348,1407,343,1409,332,1404,306,1401,282,1403,270,1408,267,1413,274,1422"/>
+<area shape="poly" id="edge51_Node000024_Node000014" title=" " alt="" coords="363,778,386,785,405,797,440,838,468,884,489,934,505,985,523,1080,529,1152,524,1151,518,1081,500,986,484,936,463,887,436,841,401,802,384,790,366,783"/>
+<area shape="poly" id="edge52_Node000024_Node000024" title=" " alt="" coords="268,763,262,754,266,744,281,738,306,736,333,739,348,747,343,749,332,744,306,741,282,743,270,748,267,753,274,762"/>
+<area shape="poly" id="edge54_Node000025_Node000014" title=" " alt="" coords="347,1493,376,1479,401,1459,431,1412,463,1342,516,1209,519,1205,468,1344,436,1415,405,1463,379,1483,350,1498"/>
+<area shape="poly" id="edge55_Node000025_Node000025" title=" " alt="" coords="268,1496,262,1487,266,1478,281,1471,306,1469,333,1472,348,1480,343,1482,332,1477,306,1475,282,1477,270,1481,267,1487,274,1495"/>
+<area shape="rect" id="Node000026" href="$bufr2tac__x10_8c.html#a2c48de919b6fea05c6dcd7c458186346" title="Converts pascal values (variation) into a ppp string." alt="" coords="476,1423,581,1448"/>
+<area shape="poly" id="edge56_Node000025_Node000026" title=" " alt="" coords="344,1493,450,1457,472,1452,467,1455,452,1462,347,1498"/>
+<area shape="rect" id="Node000027" href="$bufr2tac__x10_8c.html#ad27e8bea7df694dc8bff410df7399bf7" title="Converts pascal values into a PPPP string." alt="" coords="468,1496,588,1522"/>
+<area shape="poly" id="edge58_Node000025_Node000027" title=" " alt="" coords="363,1506,455,1507,450,1510,365,1511"/>
+<area shape="poly" id="edge57_Node000026_Node000026" title=" " alt="" coords="495,1422,489,1414,493,1404,506,1398,528,1396,552,1399,565,1407,560,1408,550,1404,528,1401,508,1403,497,1408,495,1413,501,1422"/>
+<area shape="poly" id="edge59_Node000027_Node000027" title=" " alt="" coords="495,1495,489,1487,493,1478,506,1471,528,1469,552,1472,565,1481,560,1482,550,1477,528,1475,508,1477,497,1481,495,1487,501,1496"/>
+<area shape="poly" id="edge61_Node000028_Node000014" title=" " alt="" coords="349,1567,377,1552,401,1532,424,1497,433,1464,438,1429,448,1385,515,1209,518,1205,454,1387,443,1430,438,1466,429,1499,405,1536,380,1557,353,1571"/>
+<area shape="poly" id="edge62_Node000028_Node000028" title=" " alt="" coords="268,1569,262,1561,266,1551,281,1545,306,1543,333,1545,348,1554,343,1555,332,1550,306,1548,282,1550,270,1555,267,1560,274,1569"/>
+<area shape="rect" id="Node000029" href="$bufr2tac__x11_8c.html#afac1b19711b4fa478877aa5f6a5f6e1f" title="Encode dd from ival according to WMO code table 0877." alt="" coords="466,1643,590,1668"/>
+<area shape="poly" id="edge63_Node000028_Node000029" title=" " alt="" coords="364,1593,404,1604,486,1636,480,1637,402,1609,365,1598"/>
+<area shape="rect" id="Node000030" href="$bufr2tac__x11_8c.html#a1c49983d69488a133ee5ec989aae2187" title="Check if the indicator iw (code table 1855) gives the wind speed in knots." alt="" coords="483,1569,573,1595"/>
+<area shape="poly" id="edge65_Node000028_Node000030" title=" " alt="" coords="363,1580,470,1581,465,1583,365,1585"/>
+<area shape="poly" id="edge64_Node000029_Node000029" title=" " alt="" coords="495,1642,489,1634,493,1624,506,1618,528,1616,552,1619,565,1628,560,1628,550,1624,528,1621,508,1623,497,1628,495,1633,501,1643"/>
+<area shape="poly" id="edge66_Node000030_Node000030" title=" " alt="" coords="495,1569,489,1561,493,1551,506,1545,528,1543,552,1545,565,1554,560,1555,550,1550,528,1548,508,1550,497,1555,495,1560,501,1569"/>
+<area shape="poly" id="edge68_Node000031_Node000014" title=" " alt="" coords="352,1640,379,1626,401,1606,419,1578,430,1552,435,1528,437,1503,438,1450,441,1420,448,1385,482,1286,514,1209,517,1205,487,1288,454,1387,446,1421,443,1451,442,1503,441,1528,435,1554,424,1580,405,1609,382,1630,355,1644"/>
+<area shape="poly" id="edge69_Node000031_Node000031" title=" " alt="" coords="268,1642,262,1634,266,1624,281,1618,306,1616,333,1619,348,1627,343,1628,332,1624,306,1621,282,1623,270,1628,267,1633,274,1642"/>
+<area shape="rect" id="Node000032" href="$bufr2tac__x12_8c.html#abe38b5d72d5ac2e6041b1fdcd56d78c0" title="Converts a kelvin temperature value into a snTTT string." alt="" coords="469,1716,587,1742"/>
+<area shape="poly" id="edge70_Node000031_Node000032" title=" " alt="" coords="364,1666,404,1677,486,1709,480,1710,402,1682,365,1671"/>
+<area shape="poly" id="edge71_Node000032_Node000032" title=" " alt="" coords="495,1715,489,1707,493,1698,506,1691,528,1689,552,1692,566,1701,560,1701,550,1697,528,1695,508,1697,497,1701,495,1707,501,1716"/>
+<area shape="poly" id="edge73_Node000033_Node000014" title=" " alt="" coords="363,852,386,859,405,871,435,902,459,938,479,976,495,1016,516,1092,526,1151,521,1150,511,1093,490,1018,474,979,455,941,430,905,401,875,384,864,366,857"/>
+<area shape="poly" id="edge74_Node000033_Node000033" title=" " alt="" coords="268,836,262,827,266,818,281,811,306,809,333,812,348,820,343,822,332,817,306,815,282,817,270,821,267,827,274,835"/>
+<area shape="poly" id="edge76_Node000034_Node000014" title=" " alt="" coords="363,926,386,933,405,944,429,967,451,993,485,1050,508,1106,523,1152,518,1152,503,1108,480,1052,446,996,425,970,401,948,384,938,366,931"/>
+<area shape="poly" id="edge77_Node000034_Node000034" title=" " alt="" coords="268,910,262,901,266,891,281,885,306,883,333,885,348,893,343,896,332,890,306,888,282,890,270,895,267,900,274,908"/>
+<area shape="poly" id="edge79_Node000035_Node000014" title=" " alt="" coords="364,1001,404,1017,441,1048,473,1084,516,1153,511,1153,468,1087,438,1051,402,1022,365,1006"/>
+<area shape="poly" id="edge80_Node000035_Node000035" title=" " alt="" coords="268,983,262,974,266,964,281,958,306,956,333,959,348,967,343,969,332,964,306,961,282,963,270,968,267,973,274,982"/>
+<area shape="poly" id="edge82_Node000036_Node000014" title=" " alt="" coords="353,1713,379,1699,401,1679,424,1642,436,1607,441,1574,441,1542,438,1471,440,1431,448,1386,481,1285,514,1209,516,1204,486,1287,454,1387,445,1432,443,1471,447,1541,447,1575,442,1608,429,1644,405,1683,382,1704,356,1718"/>
+<area shape="poly" id="edge84_Node000036_Node000029" title=" " alt="" coords="344,1713,450,1677,472,1672,467,1675,452,1682,347,1718"/>
+<area shape="poly" id="edge85_Node000036_Node000032" title=" " alt="" coords="364,1726,456,1728,451,1730,365,1731"/>
+<area shape="poly" id="edge83_Node000036_Node000036" title=" " alt="" coords="268,1716,262,1707,266,1698,281,1691,306,1689,333,1692,348,1701,343,1702,332,1697,306,1695,282,1697,270,1701,267,1707,274,1716"/>
+<area shape="rect" id="Node000037" href="$bufr2tac__x12_8c.html#a714af87d0e1952af26c63bd33f47ce51" title="Converts a kelvin temperature value into a TTTT string." alt="" coords="472,1789,584,1815"/>
+<area shape="poly" id="edge86_Node000036_Node000037" title=" " alt="" coords="362,1740,404,1752,484,1783,479,1784,402,1757,362,1745"/>
+<area shape="poly" id="edge87_Node000037_Node000037" title=" " alt="" coords="495,1788,489,1781,493,1771,506,1765,528,1763,552,1765,565,1775,560,1774,550,1770,528,1768,508,1770,497,1775,495,1780,500,1790"/>
+<area shape="poly" id="edge89_Node000038_Node000014" title=" " alt="" coords="364,1077,404,1090,458,1122,503,1156,498,1158,455,1126,402,1095,366,1082"/>
+<area shape="poly" id="edge90_Node000038_Node000038" title=" " alt="" coords="268,1056,262,1047,266,1038,281,1031,306,1029,333,1032,348,1040,343,1042,332,1037,306,1035,282,1037,270,1041,267,1047,274,1055"/>
+<area shape="poly" id="edge92_Node000039_Node000014" title=" " alt="" coords="363,1149,452,1165,447,1168,365,1154"/>
+<area shape="poly" id="edge93_Node000039_Node000039" title=" " alt="" coords="268,1129,262,1121,266,1111,281,1105,306,1103,333,1105,348,1114,343,1116,332,1110,306,1108,282,1110,270,1115,267,1120,274,1128"/>
+<area shape="poly" id="edge95_Node000040_Node000040" title=" " alt="" coords="264,1788,262,1780,269,1771,283,1765,306,1763,330,1766,346,1774,340,1775,329,1771,306,1768,285,1770,272,1775,267,1781,269,1790"/>
+<area shape="poly" id="edge97_Node000041_Node000041" title=" " alt="" coords="268,1878,262,1870,266,1860,281,1854,306,1852,333,1855,348,1864,343,1864,332,1860,306,1857,282,1859,270,1864,267,1869,274,1879"/>
+<area shape="poly" id="edge100_Node000042_Node000042" title=" " alt="" coords="264,1950,262,1943,269,1933,283,1928,306,1926,330,1928,346,1937,340,1937,329,1933,306,1931,285,1933,272,1938,267,1944,269,1953"/>
+</map>

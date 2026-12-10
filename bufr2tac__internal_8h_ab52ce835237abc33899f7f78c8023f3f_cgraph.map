@@ -1,0 +1,4 @@
+<map id="bufr2tac_error_severity_count" name="bufr2tac_error_severity_count">
+<area shape="rect" id="Node000001" title="Count the number of errors with a specific severity in the error stack." alt="" coords="5,29,160,70"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="53,28,51,19,56,11,67,5,83,3,100,5,111,14,106,14,98,10,82,8,68,10,60,14,56,20,58,29"/>
+</map>

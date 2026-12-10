@@ -1,13 +1,27 @@
 <map id="src/bufrdeco/bufrdeco.c" name="src/bufrdeco/bufrdeco.c">
-<area shape="rect" id="node1" title="This file has the code for library bufrdeco API functions." alt="" coords="217,5,375,31"/>
-<area shape="rect" id="node2" title=" " alt="" coords="213,79,281,104"/>
-<area shape="rect" id="node3" href="$bufrdeco_8h.html" title="Include header file for bufrdeco library." alt="" coords="305,79,388,104"/>
-<area shape="rect" id="node4" title=" " alt="" coords="5,152,67,177"/>
-<area shape="rect" id="node5" title=" " alt="" coords="91,152,155,177"/>
-<area shape="rect" id="node6" title=" " alt="" coords="179,152,245,177"/>
-<area shape="rect" id="node7" title=" " alt="" coords="269,152,334,177"/>
-<area shape="rect" id="node8" title=" " alt="" coords="359,152,428,177"/>
-<area shape="rect" id="node9" title=" " alt="" coords="452,152,511,177"/>
-<area shape="rect" id="node10" title=" " alt="" coords="535,152,598,177"/>
-<area shape="rect" id="node11" title=" " alt="" coords="623,152,703,177"/>
+<area shape="rect" id="Node000001" title="This file has the code for library bufrdeco API functions." alt="" coords="251,5,409,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="235,79,302,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="322,30,291,69,287,65,318,33"/>
+<area shape="rect" id="Node000003" href="$bufrdeco__internal_8h.html" title="Declarations shared by the source files of libbufrdeco, not part of its API." alt="" coords="327,79,458,105"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="341,29,375,67,369,67,340,34"/>
+<area shape="rect" id="Node000004" href="$bufrdeco_8h.html" title="Include header file for bufrdeco library." alt="" coords="352,153,434,178"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="395,103,395,138,391,135,391,107"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="5,226,74,252"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="351,177,90,228,89,223,351,172"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="98,226,165,252"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="354,180,180,227,179,222,349,177"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="189,226,253,252"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="366,178,265,223,263,217,361,179"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="277,226,338,252"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="381,178,334,219,332,214,376,180"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="361,226,424,252"/>
+<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="395,177,395,212,391,209,391,180"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="449,226,513,252"/>
+<area shape="poly" id="edge9_Node000004_Node000010" title=" " alt="" coords="409,176,457,217,452,216,407,181"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="538,226,595,252"/>
+<area shape="poly" id="edge10_Node000004_Node000011" title=" " alt="" coords="423,176,526,220,520,220,422,181"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="620,226,681,252"/>
+<area shape="poly" id="edge11_Node000004_Node000012" title=" " alt="" coords="435,176,607,225,602,225,434,181"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="705,226,784,252"/>
+<area shape="poly" id="edge12_Node000004_Node000013" title=" " alt="" coords="435,172,693,225,687,226,434,177"/>
 </map>

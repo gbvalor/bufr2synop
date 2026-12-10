@@ -1,5 +1,4 @@
 <map id="bufr2tac_clean_metreport" name="bufr2tac_clean_metreport">
-<area shape="rect" id="node1" title=" " alt="" coords="311,13,481,38"/>
-<area shape="rect" id="node2" href="$bufrtotac__io_8c.html#a156a5e3480972b5590b8ec744ba32252" title=" " alt="" coords="104,5,263,45"/>
-<area shape="rect" id="node3" href="$bufrtotac_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,13,56,38"/>
+<area shape="rect" id="Node000001" title="cleans a metreport struct" alt="" coords="5,29,174,55"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="117,14,108,10,89,8,72,10,63,15,61,20,66,29,61,29,55,21,59,11,70,5,90,3,110,5,122,14"/>
 </map>

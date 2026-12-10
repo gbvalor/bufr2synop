@@ -1,0 +1,4 @@
+<map id="bufrdeco_increase_data_array" name="bufrdeco_increase_data_array">
+<area shape="rect" id="Node000001" title="doubles the allocated space for a struct bufrdeco_subset_sequence_data whenever is posible" alt="" coords="5,29,165,70"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="54,28,53,19,58,11,69,5,85,3,103,5,114,14,109,14,101,10,85,8,70,10,61,14,58,20,59,29"/>
+</map>

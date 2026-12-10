@@ -1,5 +1,7 @@
 <map id="synop_sec5" name="synop_sec5">
-<area shape="rect" id="node1" title="contains some of substrings from section 5 when a report is parsed with success" alt="" coords="5,181,97,207"/>
-<area shape="rect" id="node2" href="$structdata9.html" title=" " alt="" coords="24,93,79,119"/>
-<area shape="rect" id="node3" href="$structmisc3.html" title="struct with mixed info for group SpSpspsp at section at section 3." alt="" coords="23,5,80,31"/>
+<area shape="rect" id="Node000001" title="contains some of substrings from section 5 when a report is parsed with success" alt="" coords="5,199,97,224"/>
+<area shape="rect" id="Node000002" href="$structdata9.html" title=" " alt="" coords="24,102,78,128"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="53,142,54,198,48,198,49,144"/>
+<area shape="rect" id="Node000003" href="$structmisc3.html" title="struct with mixed info for group SpSpspsp at section at section 3." alt="" coords="23,5,79,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="52,44,54,102,48,101,50,49"/>
 </map>

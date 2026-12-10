@@ -1,0 +1,16 @@
+<map id="bufrdeco_fast_read_sec_0_1_3" name="bufrdeco_fast_read_sec_0_1_3">
+<area shape="rect" id="Node000001" title="Read sec0, sec1, and sec3 of a bufr file without parsing anything further." alt="" coords="5,95,138,136"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="36,94,35,85,40,76,53,71,72,69,92,71,105,79,100,80,90,76,71,74,54,76,44,80,40,86,42,95"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__read_8c.html#acb82131a9d5fba32c535795b08341a75" title="Read sec0, sec1, and sec3 of a bufr file without parsing anything further." alt="" coords="186,95,324,136"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="138,113,173,115,168,116,139,118"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="220,93,218,85,224,76,236,71,255,69,275,71,288,80,283,80,273,76,255,74,238,76,227,80,223,86,225,96"/>
+<area shape="rect" id="Node000003" href="$bufrdeco__utils_8c.html#a1a8996af46cd7bc0bacb76c46a453c01" title="returns the uint32_t value from an array of three bytes, most significant first" alt="" coords="379,29,528,55"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="301,92,371,64,392,59,387,61,373,69,303,97"/>
+<area shape="rect" id="Node000004" href="$bufrdeco__utils_8c.html#ae5a6eb08d7b5c59b5d53136af36be22c" title="set a struct bufr_descriptor from two consecutive bytes in bufr file" alt="" coords="372,103,535,128"/>
+<area shape="poly" id="edge6_Node000002_Node000004" title=" " alt="" coords="324,113,359,115,354,116,325,118"/>
+<area shape="rect" id="Node000005" href="$bufrdeco__utils_8c.html#a0a8466d777dfa02324b7f13316ea71fb" title="returns the uint32_t value from an array of two bytes, most significant first" alt="" coords="383,176,524,202"/>
+<area shape="poly" id="edge8_Node000002_Node000005" title=" " alt="" coords="312,134,405,170,400,170,311,139"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="420,28,414,21,418,11,431,5,454,3,478,5,492,15,487,14,477,10,454,8,433,10,422,15,419,20,425,30"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="420,101,414,94,418,84,431,78,454,76,478,79,492,88,487,88,477,84,454,81,433,83,422,88,419,93,425,103"/>
+<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="420,175,414,167,418,158,431,151,454,149,478,152,492,162,487,161,477,157,454,155,433,157,422,161,419,167,425,177"/>
+</map>

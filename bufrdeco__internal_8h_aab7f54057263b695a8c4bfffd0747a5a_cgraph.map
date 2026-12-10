@@ -1,0 +1,7 @@
+<map id="get_bits_as_uint32_t" name="get_bits_as_uint32_t">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,29,147,55"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="43,29,37,21,41,11,54,5,76,3,100,5,113,14,108,15,98,10,76,8,56,10,45,15,43,20,48,29"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__utils_8c.html#a42e3c47b5cc428e9c72ca868a863c19a" title="Read bits from an array of uint8_t and set them as an uint32_t." alt="" coords="195,29,343,55"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="147,40,182,42,177,42,147,45"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="236,28,230,21,234,11,247,5,269,3,293,5,306,15,301,14,291,10,269,8,249,10,238,15,235,20,241,30"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="print_buoy_sec1" name="print_buoy_sec1">
+<area shape="rect" id="Node000001" title="Prints the buoy section 1 (meteorological data)." alt="" coords="5,29,122,55"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="35,29,30,21,34,11,45,5,64,3,83,5,95,14,90,14,82,10,63,8,47,10,38,15,36,20,41,29"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__utils_8c.html#a442b1f014f3e09c1be581e77ac8cfeb4" title="Appends a formatted string at buf + used, without going beyond lmax." alt="" coords="170,29,283,55"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="122,40,156,42,151,42,122,45"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="198,28,193,21,196,11,208,5,226,3,246,5,258,15,253,14,244,10,226,8,209,10,201,15,199,20,203,30"/>
+</map>

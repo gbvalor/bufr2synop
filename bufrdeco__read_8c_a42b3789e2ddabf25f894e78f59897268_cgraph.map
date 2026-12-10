@@ -1,20 +1,53 @@
 <map id="bufrdeco_read_buffer" name="bufrdeco_read_buffer">
-<area shape="rect" id="node1" title=" " alt="" coords="5,335,149,360"/>
-<area shape="rect" id="node2" href="$bufrdeco__wmo_8c.html#a690c1bdb0a65ccaa1391f64ea8df2fc6" title="Read the tables according with bufr file data from a bufr table directory." alt="" coords="223,161,342,187"/>
-<area shape="rect" id="node12" href="$bufrdeco_2bufrdeco__json_8c.html#a610dc833131f1bd789d265d5c6d08343" title=" " alt="" coords="197,211,368,236"/>
-<area shape="rect" id="node13" href="$bufrdeco_2bufrdeco__json_8c.html#a026c518e93d27df9fde9c1c9a68b5bc0" title="Print info form sec 1 in json format." alt="" coords="197,260,368,285"/>
-<area shape="rect" id="node14" href="$bufrdeco_2bufrdeco__json_8c.html#a04d3a2431bd8efc51ac93e8a40d41da0" title="Print info form optional sec 2 in json format." alt="" coords="197,309,368,335"/>
-<area shape="rect" id="node15" href="$bufrdeco_2bufrdeco__json_8c.html#a8b2717d06a435471a2ecd983cc5c615f" title="Print info form sec 3 in json format." alt="" coords="197,359,368,384"/>
-<area shape="rect" id="node16" href="$bufrdeco__utils_8c.html#a1a8996af46cd7bc0bacb76c46a453c01" title="returns the uint32_t value from an array of three bytes, most significant first" alt="" coords="207,408,358,433"/>
-<area shape="rect" id="node17" href="$bufrdeco__utils_8c.html#ae5a6eb08d7b5c59b5d53136af36be22c" title="set a struct bufr_descriptor from two consecutive bytes in bufr file" alt="" coords="201,457,365,483"/>
-<area shape="rect" id="node18" href="$bufrdeco__utils_8c.html#a0a8466d777dfa02324b7f13316ea71fb" title="returns the uint32_t value from an array of two bytes, most significant first" alt="" coords="211,507,354,532"/>
-<area shape="rect" id="node3" href="$bufrdeco__tableB_8c.html#ae1e363f8ede994991842fe230e327918" title=" " alt="" coords="434,5,554,31"/>
-<area shape="rect" id="node6" href="$bufrdeco__tableC_8c.html#a225eb080f58ab76ab10872400140dc03" title="Reads a file with table C content (Code table and bit flags) according with csv WMO format." alt="" coords="433,55,555,80"/>
-<area shape="rect" id="node7" href="$bufrdeco__tableD_8c.html#a48da10ad04b938f7d0385e83aabf75f8" title="Reads a file with table D content according with WMO csv format." alt="" coords="433,104,555,129"/>
-<area shape="rect" id="node8" href="$bufrdeco__wmo_8c.html#acbe10abf7cfd44a4d185e37915856e98" title="Search a struct bufr_tables in bufr_tables_cache." alt="" coords="416,154,572,194"/>
-<area shape="rect" id="node9" href="$bufrdeco__memory_8c.html#a0576a87972353fb9e7a569fa1f905e03" title="Init a struct bufr_tables allocating space." alt="" coords="626,244,765,269"/>
-<area shape="rect" id="node10" href="$bufrdeco__wmo_8c.html#a9a6f68130c76bab155e074c2e98273ce" title="Init an element of array c&#45;&gt;tab[] if still not allocated. If allocated clean it and set *t pointing t..." alt="" coords="419,219,569,244"/>
-<area shape="rect" id="node11" href="$bufrdeco__wmo_8c.html#a8581ce4806d095d950244b72411ad66d" title="Get the complete pathnames for WMO csv table files needed by a bufr message." alt="" coords="419,320,569,345"/>
-<area shape="rect" id="node4" href="$bufrdeco__csv_8c.html#a9685dcec12aa968d7146aa55965dda5e" title="Parse a csv line." alt="" coords="641,80,750,105"/>
-<area shape="rect" id="node5" href="$bufrdeco__utils_8c.html#a21db34de4334426d1c212ffdabee02cb" title="parse an integer with a descriptor fom bufr ECWMF libary" alt="" coords="620,31,771,56"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,515,149,540"/>
+<area shape="poly" id="edge28_Node000001_Node000001" title=" " alt="" coords="42,515,36,506,40,496,54,490,77,488,102,491,116,499,111,501,101,496,77,493,55,495,44,500,41,505,48,514"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__wmo_8c.html#a690c1bdb0a65ccaa1391f64ea8df2fc6" title="Read the tables according with bufr file data from a bufr table directory." alt="" coords="223,257,340,283"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,513,90,471,112,411,147,347,169,318,195,292,210,284,207,288,198,296,173,321,151,350,117,413,95,472,84,515"/>
+<area shape="rect" id="Node000011" href="$bufrdeco__json_8c.html#a5e26500af8071c67192922c93aba3448" title=" " alt="" coords="197,331,366,356"/>
+<area shape="poly" id="edge20_Node000001_Node000011" title=" " alt="" coords="82,513,98,482,123,443,155,401,195,365,205,361,201,365,198,370,159,405,127,446,103,485,87,515"/>
+<area shape="rect" id="Node000012" href="$bufrdeco__json_8c.html#ac283c6af45bb34fff51abd809ec0f28f" title="Print info form sec 1 in json format." alt="" coords="197,404,366,430"/>
+<area shape="poly" id="edge22_Node000001_Node000012" title=" " alt="" coords="91,512,136,476,195,438,211,433,207,437,198,443,139,480,95,516"/>
+<area shape="rect" id="Node000013" href="$bufrdeco__json_8c.html#a389d93175ae446f1fbf34e95d81fc9cd" title="Print info form optional sec 2 in json format." alt="" coords="197,477,366,503"/>
+<area shape="poly" id="edge24_Node000001_Node000013" title=" " alt="" coords="147,512,194,505,190,508,150,517"/>
+<area shape="rect" id="Node000014" href="$bufrdeco__json_8c.html#a0ab8ece4cd263946c8f081fe2c1603a7" title="Print info form sec 3 in json format." alt="" coords="197,551,366,576"/>
+<area shape="poly" id="edge26_Node000001_Node000014" title=" " alt="" coords="148,538,192,546,188,549,150,543"/>
+<area shape="rect" id="Node000015" href="$bufrdeco__utils_8c.html#a1a8996af46cd7bc0bacb76c46a453c01" title="returns the uint32_t value from an array of three bytes, most significant first" alt="" coords="207,624,356,650"/>
+<area shape="poly" id="edge29_Node000001_Node000015" title=" " alt="" coords="103,538,245,615,240,618,103,544"/>
+<area shape="rect" id="Node000016" href="$bufrdeco__utils_8c.html#ae5a6eb08d7b5c59b5d53136af36be22c" title="set a struct bufr_descriptor from two consecutive bytes in bufr file" alt="" coords="200,697,363,723"/>
+<area shape="poly" id="edge31_Node000001_Node000016" title=" " alt="" coords="88,538,134,595,164,629,198,660,241,689,236,690,195,664,161,633,130,598,87,543"/>
+<area shape="rect" id="Node000017" href="$bufrdeco__utils_8c.html#a0a8466d777dfa02324b7f13316ea71fb" title="returns the uint32_t value from an array of two bytes, most significant first" alt="" coords="211,771,352,796"/>
+<area shape="poly" id="edge33_Node000001_Node000017" title=" " alt="" coords="83,538,100,576,124,627,157,683,199,734,237,763,232,763,195,737,153,686,120,630,95,579,83,543"/>
+<area shape="poly" id="edge10_Node000002_Node000002" title=" " alt="" coords="247,257,240,249,245,239,258,233,281,231,306,233,321,242,315,243,305,238,281,236,260,238,248,243,246,248,252,257"/>
+<area shape="rect" id="Node000003" href="$bufrdeco__tableB_8c.html#ae1e363f8ede994991842fe230e327918" title=" " alt="" coords="432,29,551,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="285,256,301,218,327,167,365,112,387,86,412,64,421,61,417,65,416,68,391,90,369,115,332,169,306,220,290,258"/>
+<area shape="rect" id="Node000005" href="$bufrdeco__tableC_8c.html#a225eb080f58ab76ab10872400140dc03" title="Reads a file with table C content (Code table and bit flags) according with csv WMO format." alt="" coords="432,103,552,128"/>
+<area shape="poly" id="edge6_Node000002_Node000005" title=" " alt="" coords="290,255,339,199,373,166,413,137,424,133,420,137,415,142,377,170,342,202,295,259"/>
+<area shape="rect" id="Node000006" href="$bufrdeco__tableD_8c.html#a48da10ad04b938f7d0385e83aabf75f8" title="Reads a file with table D content according with WMO csv format." alt="" coords="432,176,552,202"/>
+<area shape="poly" id="edge8_Node000002_Node000006" title=" " alt="" coords="311,255,413,212,436,205,431,209,415,217,314,259"/>
+<area shape="rect" id="Node000007" href="$bufrdeco__wmo_8c.html#a85bbb84fd4edff5ed4276a4daf7ccfe0" title=" " alt="" coords="414,250,569,290"/>
+<area shape="poly" id="edge11_Node000002_Node000007" title=" " alt="" coords="339,268,401,269,396,272,342,273"/>
+<area shape="rect" id="Node000008" href="$bufrdeco__memory_8c.html#a0576a87972353fb9e7a569fa1f905e03" title="Init a struct bufr_tables allocating space." alt="" coords="623,352,761,378"/>
+<area shape="poly" id="edge13_Node000002_Node000008" title=" " alt="" coords="336,281,415,300,618,347,613,349,413,305,338,286"/>
+<area shape="rect" id="Node000009" href="$bufrdeco__wmo_8c.html#a9f24a750b0679437c3df0e53655d0c6a" title=" " alt="" coords="417,389,566,415"/>
+<area shape="poly" id="edge15_Node000002_Node000009" title=" " alt="" coords="340,280,367,292,383,304,393,317,416,344,460,380,455,381,412,348,389,320,380,308,365,296,341,285"/>
+<area shape="rect" id="Node000010" href="$bufrdeco__wmo_8c.html#a8581ce4806d095d950244b72411ad66d" title="Get the complete pathnames for WMO csv table files needed by a bufr message." alt="" coords="418,463,566,488"/>
+<area shape="poly" id="edge18_Node000002_Node000010" title=" " alt="" coords="340,276,368,292,382,309,390,325,395,358,399,391,405,408,416,426,431,440,449,454,444,455,427,444,412,429,400,411,394,393,390,359,385,327,377,312,364,296,341,282"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="458,29,452,21,456,11,469,5,492,3,516,5,530,14,525,15,515,10,492,8,471,10,459,15,457,20,463,29"/>
+<area shape="rect" id="Node000004" href="$bufrdeco__utils_8c.html#a21db34de4334426d1c212ffdabee02cb" title="parse an integer with a descriptor fom bufr ECWMF libary" alt="" coords="617,29,767,55"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="551,40,604,41,599,43,553,45"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="658,29,652,21,656,11,670,5,692,3,717,5,731,14,725,15,715,10,692,8,671,10,660,15,657,20,663,29"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="458,102,452,94,456,84,469,78,492,76,516,79,530,87,525,89,515,84,492,81,471,83,459,88,457,93,463,102"/>
+<area shape="poly" id="edge9_Node000006_Node000006" title=" " alt="" coords="458,176,452,167,456,158,469,151,492,149,516,152,530,161,525,162,515,157,492,155,471,157,459,161,457,167,463,176"/>
+<area shape="poly" id="edge12_Node000007_Node000007" title=" " alt="" coords="454,249,452,240,458,231,471,225,492,223,513,226,528,234,523,235,512,231,492,228,473,230,461,235,457,241,459,250"/>
+<area shape="poly" id="edge14_Node000008_Node000008" title=" " alt="" coords="658,351,652,343,656,334,670,327,692,325,717,328,731,337,725,337,715,333,692,331,671,333,660,337,657,343,663,352"/>
+<area shape="poly" id="edge16_Node000009_Node000008" title=" " alt="" coords="563,386,610,379,605,382,565,391"/>
+<area shape="poly" id="edge17_Node000009_Node000009" title=" " alt="" coords="458,389,452,381,456,371,469,365,492,363,516,365,530,374,525,375,515,370,492,368,471,370,459,375,457,380,463,389"/>
+<area shape="poly" id="edge19_Node000010_Node000010" title=" " alt="" coords="458,462,452,454,456,444,469,438,492,436,516,439,530,448,525,448,515,444,492,441,471,443,459,448,457,453,463,463"/>
+<area shape="poly" id="edge21_Node000011_Node000011" title=" " alt="" coords="247,331,240,322,245,312,258,306,281,304,306,307,321,315,315,317,305,312,281,309,260,311,248,316,246,321,252,330"/>
+<area shape="poly" id="edge23_Node000012_Node000012" title=" " alt="" coords="247,404,240,395,245,386,258,379,281,377,306,380,321,389,315,390,305,385,281,383,260,385,248,389,246,395,252,403"/>
+<area shape="poly" id="edge25_Node000013_Node000013" title=" " alt="" coords="247,477,240,469,245,459,258,453,281,451,306,453,321,462,315,463,305,458,281,456,260,458,248,463,246,468,252,477"/>
+<area shape="poly" id="edge27_Node000014_Node000014" title=" " alt="" coords="247,550,240,542,245,532,258,526,281,524,306,527,321,536,315,536,305,532,281,529,260,531,248,536,246,541,252,550"/>
+<area shape="poly" id="edge30_Node000015_Node000015" title=" " alt="" coords="247,623,240,615,245,606,258,599,281,597,306,600,321,609,315,609,305,605,281,603,260,605,248,609,246,615,252,624"/>
+<area shape="poly" id="edge32_Node000016_Node000016" title=" " alt="" coords="247,696,240,689,245,679,258,673,281,671,306,673,321,683,315,682,305,678,281,676,260,678,248,683,246,688,252,698"/>
+<area shape="poly" id="edge34_Node000017_Node000017" title=" " alt="" coords="247,769,240,762,245,752,258,746,281,744,306,747,321,756,315,755,305,752,281,749,260,751,248,756,246,761,252,771"/>
 </map>

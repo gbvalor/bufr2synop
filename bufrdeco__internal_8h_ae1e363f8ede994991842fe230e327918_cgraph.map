@@ -1,0 +1,7 @@
+<map id="bufr_read_tableB" name="bufr_read_tableB">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,29,125,55"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="34,29,28,21,32,11,44,5,65,3,87,5,100,14,95,14,85,10,65,8,46,10,36,15,34,20,39,29"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__utils_8c.html#a21db34de4334426d1c212ffdabee02cb" title="parse an integer with a descriptor fom bufr ECWMF libary" alt="" coords="173,29,322,55"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="125,40,160,42,155,42,125,45"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="216,28,211,21,214,11,227,5,247,3,269,5,282,15,277,14,268,10,247,8,228,10,218,15,216,20,221,30"/>
+</map>

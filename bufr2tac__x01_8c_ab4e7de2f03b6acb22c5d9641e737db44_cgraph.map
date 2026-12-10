@@ -1,7 +1,19 @@
 <map id="temp_parse_x01" name="temp_parse_x01">
-<area shape="rect" id="node1" title="Parse a expanded descriptor with X = 01." alt="" coords="5,55,124,80"/>
-<area shape="rect" id="node2" href="$bufr2tac__utils_8c.html#aef21370a9e78b1263e5bdc0a58a6d596" title="Supress trailing blanks of a string." alt="" coords="199,5,295,31"/>
-<area shape="rect" id="node3" href="$bufr2tac__error_8c.html#a223ffc74b013e1d1abe6f5cc5fe1148b" title=" " alt="" coords="183,55,310,80"/>
-<area shape="rect" id="node5" href="$bufr2tac__x01_8c.html#acae7cd9a200365333b3be28506a9ee39" title=" " alt="" coords="172,104,321,129"/>
-<area shape="rect" id="node4" href="$bufr2tac__error_8c.html#a6b6066c2f1fd1085397ee9c294ac2948" title=" " alt="" coords="369,55,507,80"/>
+<area shape="rect" id="Node000001" title="Parse a expanded descriptor with X = 01 (Station identification)." alt="" coords="5,140,123,166"/>
+<area shape="poly" id="edge11_Node000001_Node000001" title=" " alt="" coords="33,140,28,131,31,122,44,116,64,113,86,116,99,124,94,126,84,121,64,119,45,121,35,125,33,131,38,139"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__utils_8c.html#aef21370a9e78b1263e5bdc0a58a6d596" title="Suppress trailing blanks of a string." alt="" coords="197,29,292,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="76,138,116,102,169,64,185,59,180,62,172,68,119,106,80,142"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__error_8c.html#a32f7d78d407d64299ac7cfe49964913c" title="Set an error with descriptor context information." alt="" coords="182,103,308,128"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="122,138,168,130,164,133,124,143"/>
+<area shape="rect" id="Node000005" href="$bufr2tac__x01_8c.html#acae7cd9a200365333b3be28506a9ee39" title="Checks if a WIGOS local identifier string is valid." alt="" coords="171,176,319,202"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="123,162,165,171,160,173,124,167"/>
+<area shape="rect" id="Node000006" href="$bufr2tac__utils_8c.html#a849cca13e506ab4438317e3b6c97f7bd" title="Copies a string from a BUFR CCITT IA5 element as valid UTF&#45;8." alt="" coords="195,249,295,275"/>
+<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="88,164,211,240,207,243,86,169"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="214,29,208,21,212,11,224,5,245,3,267,5,280,14,274,15,265,10,245,8,226,10,216,15,214,20,219,29"/>
+<area shape="poly" id="edge6_Node000003_Node000003" title=" " alt="" coords="214,102,208,94,212,84,224,78,245,76,267,79,280,87,274,88,265,84,245,81,226,83,216,88,214,93,219,103"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__error_8c.html#a9ff8ce1ee14e61f46f19deb4d4a473ee" title="Push an error onto the error stack." alt="" coords="367,103,503,128"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="308,113,354,115,349,116,309,118"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="403,102,397,94,401,84,414,78,435,76,458,79,472,88,466,87,457,84,435,81,415,83,405,88,402,93,408,103"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="214,175,208,167,212,158,224,152,245,149,267,152,280,161,274,161,265,157,245,155,226,157,216,161,214,167,219,176"/>
+<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="214,248,208,241,212,231,224,225,245,223,267,225,280,235,274,234,265,230,245,228,226,230,216,235,214,240,219,250"/>
 </map>

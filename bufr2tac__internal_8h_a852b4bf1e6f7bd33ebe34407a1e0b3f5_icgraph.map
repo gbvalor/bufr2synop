@@ -1,0 +1,40 @@
+<map id="print_geo" name="print_geo">
+<area shape="rect" id="Node000001" title=" " alt="" coords="738,221,812,247"/>
+<area shape="poly" id="edge10_Node000001_Node000001" title=" " alt="" coords="796,206,789,202,775,200,761,202,754,206,753,212,756,222,751,220,747,213,750,203,759,197,775,195,791,197,801,207"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__print__buoy_8c.html#a51573ce51e49d8b9734d1f9240e346da" title="Prints a complete buoy report into the alphanum string." alt="" coords="420,29,542,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="756,207,727,168,688,128,651,105,612,85,537,58,537,53,614,80,654,100,691,124,732,165,761,208"/>
+<area shape="rect" id="Node000005" href="$bufr2tac__print__climat_8c.html#a6d89af85d1d8674c02c706b824a147a0" title="Prints a complete climat report into a string." alt="" coords="417,103,545,128"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="750,210,723,186,688,163,653,148,616,137,546,124,546,118,618,132,655,143,691,158,726,182,755,211"/>
+<area shape="rect" id="Node000006" href="$bufr2tac__print__synop_8c.html#aa42bc2bdc0d9f7d9639e861800b9ac50" title="Prints a complete synop report into a string." alt="" coords="417,176,545,202"/>
+<area shape="poly" id="edge11_Node000001_Node000006" title=" " alt="" coords="742,212,718,199,689,187,653,180,616,178,546,181,545,176,616,172,654,175,690,182,720,194,748,212"/>
+<area shape="rect" id="Node000007" href="$bufr2tac__print__temp_8c.html#a904b870e3a5e63029c0a27a2d3ccba15" title="Prints the part A of a TEMP report into a string." alt="" coords="593,221,690,247"/>
+<area shape="poly" id="edge14_Node000001_Node000007" title=" " alt="" coords="719,235,691,237,690,232,724,234"/>
+<area shape="rect" id="Node000009" href="$bufr2tac__print__temp_8c.html#ae1d2a43e4953a4ddd000bb373abaf5b8" title="Prints the part B of a TEMP report into a string." alt="" coords="593,295,690,320"/>
+<area shape="poly" id="edge19_Node000001_Node000009" title=" " alt="" coords="739,254,668,297,666,292,734,256"/>
+<area shape="rect" id="Node000010" href="$bufr2tac__print__temp_8c.html#a9bd576c54aa5403bf4c05933849a8a62" title="Prints the part C of a TEMP report into a string." alt="" coords="593,368,690,394"/>
+<area shape="poly" id="edge22_Node000001_Node000010" title=" " alt="" coords="756,257,692,335,658,370,655,365,688,331,751,260"/>
+<area shape="rect" id="Node000011" href="$bufr2tac__print__temp_8c.html#a2f80133326b1dc2b6746f1e3252ad883" title="Prints the part D of a TEMP report into a string." alt="" coords="593,441,690,467"/>
+<area shape="poly" id="edge25_Node000001_Node000011" title=" " alt="" coords="765,260,736,331,692,408,659,443,657,439,688,405,731,328,761,263"/>
+<area shape="poly" id="edge6_Node000002_Node000002" title=" " alt="" coords="507,14,499,10,481,8,465,10,456,15,454,20,459,29,453,29,449,21,452,11,463,5,481,3,501,5,512,14"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__sqparse_8c.html#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="207,140,369,166"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="424,63,418,69,356,106,308,141,304,137,353,102,416,64,428,60"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="320,126,310,121,288,119,268,121,257,125,254,131,260,140,255,140,249,131,253,122,266,115,288,113,312,116,325,125"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,140,159,166"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="189,154,160,155,158,150,193,151"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="116,126,106,121,82,119,60,121,49,125,46,131,52,139,47,140,41,131,45,122,59,115,82,113,107,116,121,124"/>
+<area shape="poly" id="edge8_Node000005_Node000003" title=" " alt="" coords="399,132,359,142,357,137,404,130"/>
+<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="507,88,499,84,481,81,465,83,456,88,454,93,459,103,453,102,449,94,452,84,463,78,481,76,501,79,512,87"/>
+<area shape="poly" id="edge12_Node000006_Node000003" title=" " alt="" coords="399,175,361,169,360,164,404,173"/>
+<area shape="poly" id="edge13_Node000006_Node000006" title=" " alt="" coords="507,161,499,157,481,155,465,157,456,161,454,167,459,176,453,175,449,167,452,158,463,152,481,149,501,152,512,161"/>
+<area shape="poly" id="edge15_Node000007_Node000007" title=" " alt="" coords="663,206,656,202,641,200,628,202,621,206,619,212,623,222,618,220,614,213,617,203,626,197,642,195,658,197,668,206"/>
+<area shape="rect" id="Node000008" href="$bufr2tac__print__temp_8c.html#adcc2a167374960ed28e4c4d17dfca75a" title="Print the four parts of a decoded TEMP report from a BUFR file into strings." alt="" coords="420,295,542,320"/>
+<area shape="poly" id="edge16_Node000007_Node000008" title=" " alt="" coords="600,253,512,297,510,292,595,255"/>
+<area shape="poly" id="edge17_Node000008_Node000003" title=" " alt="" coords="449,285,305,169,306,163,454,284"/>
+<area shape="poly" id="edge18_Node000008_Node000008" title=" " alt="" coords="507,279,499,276,481,273,465,275,456,280,454,285,459,295,454,293,449,286,452,276,463,270,481,268,501,271,512,280"/>
+<area shape="poly" id="edge21_Node000009_Node000008" title=" " alt="" coords="575,308,543,310,542,305,580,307"/>
+<area shape="poly" id="edge20_Node000009_Node000009" title=" " alt="" coords="663,279,656,276,641,273,628,275,621,280,619,286,623,295,618,293,614,286,617,277,626,270,642,268,658,271,668,280"/>
+<area shape="poly" id="edge24_Node000010_Node000008" title=" " alt="" coords="595,361,511,323,512,318,600,361"/>
+<area shape="poly" id="edge23_Node000010_Node000010" title=" " alt="" coords="663,352,656,349,641,347,628,349,621,353,619,359,623,369,618,366,614,359,617,350,626,344,642,341,658,344,668,353"/>
+<area shape="poly" id="edge27_Node000011_Node000008" title=" " alt="" coords="612,431,496,323,498,318,618,431"/>
+<area shape="poly" id="edge26_Node000011_Node000011" title=" " alt="" coords="663,425,656,422,641,420,628,422,621,426,619,432,623,442,618,440,614,433,617,423,626,417,642,415,658,417,668,427"/>
+</map>

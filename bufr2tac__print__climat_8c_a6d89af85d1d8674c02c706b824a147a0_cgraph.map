@@ -1,10 +1,33 @@
 <map id="print_climat_report" name="print_climat_report">
-<area shape="rect" id="node1" title="prints a climat into a string" alt="" coords="5,153,136,179"/>
-<area shape="rect" id="node2" href="$bufr2tac__print__climat_8c.html#aa0fce1a2cc8e0ca2d1748ea112718980" title="Prints the climat section 0 (header)" alt="" coords="184,5,308,31"/>
-<area shape="rect" id="node3" href="$bufr2tac__print__climat_8c.html#a350ebe9ee1404144d53b5dd478e6dc15" title="Prints the climat section 1." alt="" coords="184,55,308,80"/>
-<area shape="rect" id="node4" href="$bufr2tac__print__climat_8c.html#a628f1aaefd29671a49f9e4e3b63f38c5" title="Prints the climat section 2." alt="" coords="184,104,308,129"/>
-<area shape="rect" id="node5" href="$bufr2tac__print__climat_8c.html#a039b2669a8373b82d9fc44c3e691cd79" title="Prints the climat section 3." alt="" coords="184,153,308,179"/>
-<area shape="rect" id="node6" href="$bufr2tac__print__climat_8c.html#a58adca573de6e5e25fc848ea333a5e27" title="Prints the climat section 4." alt="" coords="184,203,308,228"/>
-<area shape="rect" id="node7" href="$bufr2tac__print_8c.html#aa9d2eecaf8f3e65344faa88562706464" title=" " alt="" coords="209,252,283,277"/>
-<area shape="rect" id="node8" href="$bufr2tac__print_8c.html#a22c69602b5f0f196b6a2c9f8131183d6" title=" " alt="" coords="193,301,299,327"/>
+<area shape="rect" id="Node000001" title="Prints a complete climat report into a string." alt="" coords="5,265,134,291"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="40,266,34,257,38,247,50,241,70,239,91,241,103,249,98,251,89,246,69,244,51,246,42,251,40,256,45,264"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__print__climat_8c.html#a4d35ec37cbaa3d91fb73d81409697245" title="Prints the climat section 0 (header)." alt="" coords="182,29,305,55"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="72,264,86,228,108,177,139,122,180,72,197,61,194,65,184,76,144,125,113,180,91,230,77,266"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__utils_8c.html#a442b1f014f3e09c1be581e77ac8cfeb4" title="Appends a formatted string at buf + used, without going beyond lmax." alt="" coords="353,192,466,218"/>
+<area shape="poly" id="edge22_Node000001_Node000003" title=" " alt="" coords="73,264,86,232,108,190,139,148,158,130,180,116,214,102,242,99,271,104,306,116,331,128,354,144,391,180,386,181,351,148,328,132,304,121,270,109,242,104,215,107,183,121,162,134,143,152,112,193,90,234,78,266"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__print__climat_8c.html#a350ebe9ee1404144d53b5dd478e6dc15" title="Prints the climat section 1." alt="" coords="182,155,305,180"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="83,263,125,227,180,189,191,185,188,189,183,194,128,232,87,267"/>
+<area shape="rect" id="Node000005" href="$bufr2tac__print__climat_8c.html#a628f1aaefd29671a49f9e4e3b63f38c5" title="Prints the climat section 2." alt="" coords="182,228,305,254"/>
+<area shape="poly" id="edge9_Node000001_Node000005" title=" " alt="" coords="131,262,169,255,165,259,134,267"/>
+<area shape="rect" id="Node000006" href="$bufr2tac__print__climat_8c.html#a039b2669a8373b82d9fc44c3e691cd79" title="Prints the climat section 3." alt="" coords="182,301,305,327"/>
+<area shape="poly" id="edge12_Node000001_Node000006" title=" " alt="" coords="133,289,169,297,164,300,135,294"/>
+<area shape="rect" id="Node000007" href="$bufr2tac__print__climat_8c.html#a58adca573de6e5e25fc848ea333a5e27" title="Prints the climat section 4." alt="" coords="182,375,305,400"/>
+<area shape="poly" id="edge15_Node000001_Node000007" title=" " alt="" coords="92,289,211,365,206,368,91,294"/>
+<area shape="rect" id="Node000008" href="$bufr2tac__print_8c.html#a852b4bf1e6f7bd33ebe34407a1e0b3f5" title=" " alt="" coords="206,448,280,474"/>
+<area shape="poly" id="edge18_Node000001_Node000008" title=" " alt="" coords="81,289,124,345,184,411,214,438,209,439,180,415,120,348,80,294"/>
+<area shape="rect" id="Node000009" href="$bufr2tac__print_8c.html#afabb3b6bb435f1e7ef28b5fe66814129" title=" " alt="" coords="191,521,296,547"/>
+<area shape="poly" id="edge20_Node000001_Node000009" title=" " alt="" coords="77,289,116,376,146,432,184,484,212,512,207,512,180,488,142,435,111,379,75,294"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="215,29,210,21,213,11,224,5,243,3,264,5,275,13,270,15,262,10,243,8,226,10,217,15,215,20,220,29"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="275,53,307,72,333,98,358,126,395,179,390,179,353,129,330,101,303,76,276,58"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="381,191,376,183,379,174,391,168,410,165,430,168,442,177,437,177,428,173,410,171,392,173,383,177,381,183,386,192"/>
+<area shape="poly" id="edge8_Node000004_Node000003" title=" " alt="" coords="303,178,340,188,335,190,304,184"/>
+<area shape="poly" id="edge7_Node000004_Node000004" title=" " alt="" coords="215,154,210,146,213,136,224,130,243,128,264,131,275,139,270,140,262,136,243,133,226,135,217,140,215,145,220,154"/>
+<area shape="poly" id="edge11_Node000005_Node000003" title=" " alt="" coords="304,225,340,219,336,222,307,230"/>
+<area shape="poly" id="edge10_Node000005_Node000005" title=" " alt="" coords="215,228,210,219,213,210,224,204,243,201,264,204,275,212,270,213,262,209,243,207,226,209,217,213,215,219,220,228"/>
+<area shape="poly" id="edge14_Node000006_Node000003" title=" " alt="" coords="263,299,378,225,374,228,266,303"/>
+<area shape="poly" id="edge13_Node000006_Node000006" title=" " alt="" coords="215,301,210,293,213,283,224,277,243,275,264,277,275,286,270,287,262,282,243,280,226,282,217,287,215,292,220,301"/>
+<area shape="poly" id="edge17_Node000007_Node000003" title=" " alt="" coords="262,372,303,338,351,281,389,233,393,229,356,285,307,341,265,376"/>
+<area shape="poly" id="edge16_Node000007_Node000007" title=" " alt="" coords="215,374,210,366,213,356,224,350,243,348,264,351,276,359,270,360,262,356,243,353,226,355,217,360,215,365,220,375"/>
+<area shape="poly" id="edge19_Node000008_Node000008" title=" " alt="" coords="215,447,210,439,213,430,224,424,243,421,264,424,276,433,270,433,262,429,243,427,226,429,217,433,215,439,220,448"/>
+<area shape="poly" id="edge21_Node000009_Node000009" title=" " alt="" coords="215,520,210,513,213,503,224,497,243,495,264,497,275,507,270,506,262,502,243,500,226,502,217,507,215,512,220,522"/>
 </map>

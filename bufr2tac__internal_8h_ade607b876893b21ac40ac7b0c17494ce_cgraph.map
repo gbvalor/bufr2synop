@@ -1,0 +1,4 @@
+<map id="sea_temperature_method_to_ss" name="sea_temperature_method_to_ss">
+<area shape="rect" id="Node000001" title="Returns ss (code table 3850) from the sign and the method of sea temperature measurement (0 02 038)." alt="" coords="5,29,174,70"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="57,28,55,19,61,11,72,5,90,3,108,5,120,14,115,14,106,10,89,8,74,10,64,14,61,20,62,29"/>
+</map>

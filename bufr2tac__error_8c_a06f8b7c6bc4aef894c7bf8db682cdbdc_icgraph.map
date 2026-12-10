@@ -1,0 +1,10 @@
+<map id="bufr2tac_print_error" name="bufr2tac_print_error">
+<area shape="rect" id="Node000001" title="Print errors from the error stack according to the debug level." alt="" coords="417,29,550,55"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="516,14,506,10,484,8,463,10,452,15,450,20,455,30,451,28,444,21,448,11,462,5,484,3,508,5,521,15"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__sqparse_8c.html#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="207,29,369,55"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="399,42,370,45,369,40,404,42"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="320,14,310,10,288,8,267,10,256,15,254,20,260,30,255,28,249,21,252,11,266,5,288,3,312,5,326,15"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,29,159,55"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="188,42,159,45,159,40,194,42"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="116,15,106,10,82,8,60,10,49,15,46,20,52,29,47,29,41,21,45,11,59,5,82,3,107,5,122,15"/>
+</map>

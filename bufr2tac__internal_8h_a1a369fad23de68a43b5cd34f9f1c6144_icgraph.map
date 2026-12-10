@@ -1,0 +1,13 @@
+<map id="buoy_YYYYMMDDHHmm_to_JMMYYGGgg" name="buoy_YYYYMMDDHHmm_to_JMMYYGGgg">
+<area shape="rect" id="Node000001" title="Sets YYGG from YYYYMMDDHHmm extended group." alt="" coords="620,29,815,70"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="752,13,740,10,717,8,696,10,683,15,679,21,680,30,676,27,673,19,680,10,695,5,718,3,742,5,758,14"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__buoy_8c.html#ad8bb92861ee8db76f664f8fa8923a099" title=" " alt="" coords="417,37,572,62"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="602,50,573,52,573,47,608,50"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="529,22,518,18,495,15,473,17,461,22,459,28,465,38,460,35,453,28,457,18,472,12,495,10,520,13,534,23"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__sqparse_8c.html#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="207,37,369,62"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="399,50,370,52,370,47,404,50"/>
+<area shape="poly" id="edge7_Node000003_Node000003" title=" " alt="" coords="322,22,312,18,288,15,266,17,255,22,252,28,258,37,253,35,247,28,251,18,265,12,288,10,313,13,327,22"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,37,159,62"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="188,50,159,52,159,47,194,49"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="116,22,106,18,82,15,60,17,49,22,46,28,52,36,47,37,41,28,45,18,59,12,82,10,107,13,122,22"/>
+</map>
