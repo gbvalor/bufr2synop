@@ -231,7 +231,6 @@ extern "C" {
 */
 #define SUBSET_MASK_HAVE_SHIP_SPEED (32 * 131072)
 
-
 /*! \def BUFR2TAC_ERROR_STACK_DIM
  *  \brief set de dimension of a struct \ref bufr2tac_error_stack
  */
@@ -425,172 +424,44 @@ struct metreport {
 
 /* Functions definitions */
 
-/*!
-  \fn char *bufr2tac_get_version(char *version, size_t dversion, char *build, size_t dbuild, char *builder, size_t dbuilder, int *version_major, int *version_minor, int *version_patch)
-  \brief Get version information of bufr2tac library
-  \param [out] version String where to write version string
-  \param [in] dversion Size of version buffer
-  \param [out] build String where to write build date
-  \param [in] dbuild Size of build buffer
-  \param [out] builder String where to write builder information
-  \param [in] dbuilder Size of builder buffer
-  \param [out] version_major Pointer to integer for major version number
-  \param [out] version_minor Pointer to integer for minor version number
-  \param [out] version_patch Pointer to integer for patch version number
-  \return Pointer to version string on success, NULL on error
-*/
 BUFR2TAC_API char* bufr2tac_get_version(char* version, size_t dversion, char* build, size_t dbuild, char* builder, size_t dbuilder,
     int* version_major, int* version_minor, int* version_patch);
 
 /* Error/debug functions */
 
-/*!
-  \fn int bufr2tac_print_error(const struct bufr2tac_error_stack *e, int debug_level)
-  \brief Print errors from the error stack according to the debug level
-  \param [in] e Pointer to error stack to print
-  \param [in] debug_level Debug level (0=no output, 1=errors only, 2=all entries)
-  \return 0 on success
-*/
 BUFR2TAC_API int bufr2tac_print_error(const struct bufr2tac_error_stack* e, int debug_level);
 
-/*!
-  \fn int bufr2tac_set_debug_level(int level)
-  \brief Set debug level for library
-  \param [in] level Debug level (0=no debug, higher=more verbose)
-  \return Previous debug level
-*/
 BUFR2TAC_API int bufr2tac_set_debug_level(int level);
 
-/*!
-  \fn int bufr2tac_set_strict_mode(int mode)
-  \brief Set the strict mode for bufr2tac library
-  \param [in] mode Strict mode to set (0=permissive, 1=strict)
-  \return 0 on success
-*/
 BUFR2TAC_API int bufr2tac_set_strict_mode(int mode);
 
-
-/*!
-  \fn void bufr2tac_clean_metreport(struct metreport *m)
-  \brief Clean/reset all data in a metreport structure
-  \param [in,out] m Pointer to metreport structure to clean
-*/
 BUFR2TAC_API void bufr2tac_clean_metreport(struct metreport* m);
 
-/*!
-  \fn int descriptor_to_integer(int *id, const struct bufr_descriptor *d)
-  \brief Convert a BUFR descriptor structure to an integer
-  \param [out] id Pointer to integer where to write result
-  \param [in] d Pointer to descriptor structure
-  \return 0 on success, 1 on error
-*/
 BUFR2TAC_API int descriptor_to_integer(int* id, const struct bufr_descriptor* d);
 
-/*!
-  \fn void met_geo_set_position(struct met_geo *g, const struct bufr2tac_subset_state *s)
-  \brief Sets the position of a report from the subset state, or marks it as unknown
-*/
-
-/*!
-  \fn int parse_subset_sequence(struct metreport *m, struct bufr_subset_sequence_data *sq, struct bufr2tac_subset_state *st, const int *kdtlst, size_t nlst, const int *ksec1, char *err)
-  \brief Parse a BUFR subset sequence
-  \param [out] m Pointer to metreport structure to fill
-  \param [in] sq Pointer to subset sequence data
-  \param [in,out] st Pointer to subset state
-  \param [in] kdtlst Array of descriptor list
-  \param [in] nlst Number of descriptors in list
-  \param [in] ksec1 BUFR section 1 data array
-  \param [out] err Buffer for error messages
-  \return 0 on success, 1 on error
-*/
 BUFR2TAC_API int parse_subset_sequence(struct metreport* m, struct bufr_subset_sequence_data* sq, struct bufr2tac_subset_state* st,
     const int* kdtlst, size_t nlst, const int* ksec1, char* err);
 
-/*!
-  \fn int bufr2tac_parse_subset(struct metreport *m, struct bufr2tac_subset_state *st, struct bufrdeco *b, char *err)
-  \brief Gets the TAC of the subset just decoded by bufrdeco. See its definition in bufr2tac_sqparse.c
-*/
 BUFR2TAC_API int bufr2tac_parse_subset(struct metreport* m, struct bufr2tac_subset_state* st, struct bufrdeco* b, char* err);
 
-/*!
-  \fn int guess_gts_header(struct gts_header *h, const char *f)
-  \brief Guess GTS header from filename
-  \param [out] h Pointer to gts_header structure to fill
-  \param [in] f Filename string
-  \return 0 on success, 1 on error
-*/
 BUFR2TAC_API int guess_gts_header(struct gts_header* h, const char* f);
 
 // Output format functions
 
-/*!
-  \fn int print_csv(FILE *f, const struct metreport *m)
-  \brief Print metreport in CSV format
-  \param [in] f File pointer where to write output
-  \param [in] m Pointer to metreport structure
-  \return 0 on success, 1 on error
-*/
 BUFR2TAC_API int print_csv(FILE* f, const struct metreport* m);
 
-/*!
-  \fn int print_csv_header(FILE *f)
-  \brief Prints the header line of the csv output, with the columns written by \ref print_csv
-  \param [in] f File pointer to output stream
-  \return 0 on success
-*/
 BUFR2TAC_API int print_csv_header(FILE* f);
 
-/*!
-  \fn int print_json(FILE *f, const struct metreport *m)
-  \brief Print metreport in JSON format
-  \param [in] f File pointer where to write output
-  \param [in] m Pointer to metreport structure
-  \return 0 on success, 1 on error
-*/
 BUFR2TAC_API int print_json(FILE* f, const struct metreport* m);
 
-/*!
-  \fn int print_xml(FILE *f, const struct metreport *m)
-  \brief Print metreport in XML format
-  \param [in] f File pointer where to write output
-  \param [in] m Pointer to metreport structure
-  \return 0 on success, 1 on error
-*/
 BUFR2TAC_API int print_xml(FILE* f, const struct metreport* m);
 
-/*!
-  \fn int print_xml_header(FILE *f)
-  \brief Print the xml declaration and the opening tag of the root element <metreports>, once before the
-  first \ref print_xml
-  \param [in] f File pointer to output stream
-  \return 0 on success
-*/
 BUFR2TAC_API int print_xml_header(FILE* f);
 
-/*!
-  \fn int print_xml_footer(FILE *f)
-  \brief Print the closing tag of the root element <metreports>, once after the last \ref print_xml
-  \param [in] f File pointer to output stream
-  \return 0 on success
-*/
 BUFR2TAC_API int print_xml_footer(FILE* f);
 
-/*!
-  \fn int print_plain(FILE *f, const struct metreport *m)
-  \brief Print metreport in plain text format
-  \param [in] f File pointer where to write output
-  \param [in] m Pointer to metreport structure
-  \return 0 on success, 1 on error
-*/
 BUFR2TAC_API int print_plain(FILE* f, const struct metreport* m);
 
-/*!
-  \fn int print_html(FILE *f, const struct metreport *m)
-  \brief Print metreport in HTML format
-  \param [in] f File pointer where to write output
-  \param [in] m Pointer to metreport structure
-  \return 0 on success, 1 on error
-*/
 BUFR2TAC_API int print_html(FILE* f, const struct metreport* m);
 
 #ifndef PATH_MAX
