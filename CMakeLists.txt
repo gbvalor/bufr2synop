@@ -203,4 +203,8 @@ add_subdirectory(src)
 add_subdirectory(share)
 add_subdirectory(examples)
 
+# manual pages of the programs
+install(FILES docs/man/bufrtotac.1 docs/man/bufrdeco_json.1 docs/man/bufrnoaa.1
+        DESTINATION ${CMAKE_INSTALL_MANDIR}/man1)
+
 

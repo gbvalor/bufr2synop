@@ -1,0 +1,107 @@
+.\" Manual page of bufrdeco_json, part of bufr2synop (GPL-2.0-or-later)
+.TH BUFRDECO_JSON 1 "2026-12-10" "bufr2synop" "User Commands"
+.SH NAME
+bufrdeco_json \- print the sections and the decoded data of a BUFR file in JSON
+.SH SYNOPSIS
+.B bufrdeco_json
+.B \-i
+.I file
+{\fB\-J\fR | \fB\-T\fR | \fB\-0\fR | \fB\-1\fR | \fB\-2\fR | \fB\-3\fR | \fB\-4\fR}...
+[\fB\-S\fR \fIfirst\fR..\fIlast\fR] [\fB\-X\fR]
+.SH DESCRIPTION
+.B bufrdeco_json
+decodes a BUFR file with the library libbufrdeco and prints what is asked for as a sequence of JSON
+objects, which
+.BR jq (1)
+reads one after another: the sections of the BUFR, the expanded tree of descriptors, and the decoded data of each
+subset. It does not code any TAC; see
+.BR bufrtotac (1)
+for that.
+.PP
+At least one of
+.BR \-J ,
+.BR \-T ,
+.BR \-0 ,
+.BR \-1 ,
+.BR \-2 ,
+.B \-3
+or
+.B \-4
+is needed: without them nothing is printed.
+.SH OPTIONS
+.TP
+.BI \-i " file"
+BUFR file to decode.
+.TP
+.B \-0
+Section 0: total length and edition.
+.TP
+.B \-1
+Section 1: originating centre, data category, master table version, date and time...
+.TP
+.B \-2
+Section 2, the optional section for local use.
+.TP
+.B \-3
+Section 3: number of subsets, compression, and the descriptors.
+.TP
+.B \-4
+The decoded data of every subset: each descriptor with its name, unit and value.
+.TP
+.B \-T
+The expanded tree of descriptors.
+.TP
+.B \-J
+All of them: the same as
+.BR "\-01234T" .
+.TP
+.BI \-S " first" .. last
+Print the data of the subsets from
+.I first
+to
+.I last
+only, counted from 0. By default all the subsets.
+.TP
+.B \-X
+Search the input file for a BUFR embedded in other data: from the first
+.B BUFR
+to the next
+.BR 7777 .
+.TP
+.B \-h
+Print a short help and exit.
+.SH EXIT STATUS
+0 when the BUFR has been decoded. 1 when an option is wrong, there is no input file, or the BUFR
+cannot be read or decoded.
+.SH FILES
+.TP
+.I /usr/local/share/bufr2synop/
+.TQ
+.I /usr/share/bufr2synop/
+The WMO BUFR tables, searched in this order.
+.SH EXAMPLES
+Sections 1 and 3, formatted with
+.BR jq (1):
+.PP
+.RS
+.EX
+bufrdeco_json \-i 20150705121512_ISCD01_LIIB_050000.bufr \-13 | jq
+.EE
+.RE
+.PP
+The data of the first subset:
+.PP
+.RS
+.EX
+bufrdeco_json \-i 20141018211119_ISIN03_EGRR_182100.bufr \-4 \-S 0
+.EE
+.RE
+.SH SEE ALSO
+.BR bufrtotac (1),
+.BR bufrnoaa (1)
+.PP
+https://github.com/gbvalor/bufr2synop
+.SH AUTHOR
+Guillermo Ballester Valor.
+.SH BUGS
+Please report them at https://github.com/gbvalor/bufr2synop/issues

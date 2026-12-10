@@ -1,0 +1,221 @@
+.\" Manual page of bufrtotac, part of bufr2synop (GPL-2.0-or-later)
+.TH BUFRTOTAC 1 "2026-12-10" "bufr2synop" "User Commands"
+.SH NAME
+bufrtotac \- decode BUFR reports to Traditional Alphanumeric Codes (SYNOP, TEMP, CLIMAT...)
+.SH SYNOPSIS
+.B bufrtotac
+{\fB\-i\fR \fIfile\fR | \fB\-I\fR \fIlist_of_files\fR}
+[\fIoptions\fR]
+.SH DESCRIPTION
+.B bufrtotac
+decodes BUFR files of observations and writes each report in its Traditional Alphanumeric Code
+(TAC), as described in the WMO Manual on Codes (WMO-No. 306):
+.IP \(bu 2
+FM 12 SYNOP, FM 13 SHIP and FM 14 SYNOP MOBIL;
+.IP \(bu 2
+FM 18 BUOY;
+.IP \(bu 2
+FM 32 PILOT, FM 33 PILOT SHIP and FM 34 PILOT MOBIL (parts PPAA, PPBB, PPCC and PPDD);
+.IP \(bu 2
+FM 35 TEMP, FM 36 TEMP SHIP and FM 38 TEMP MOBIL (parts TTAA, TTBB, TTCC and TTDD);
+.IP \(bu 2
+FM 71 CLIMAT.
+.PP
+The type of report comes from the data category of section 1 and the descriptors of section 3.
+Each subset of the BUFR gives one report, or one line per part for TEMP and PILOT. A subset that
+cannot be coded gives no output; with
+.B \-D 1
+the reason is written on standard error. A report without data is coded as NIL.
+.PP
+By default the output is one line per report:
+.PP
+.RS
+.EX
+201410182100 AAXX 18214 03301 46463 /1922 10153 20133 39984 40055 53006=
+.EE
+.RE
+.PP
+where the first field is the nominal date and time of the report (YYYYMMDDHHmm).
+.SH OPTIONS
+.SS Input
+.TP
+.BI \-i " file"
+BUFR file to decode.
+.TP
+.BI \-I " list_of_files"
+File with the names of the BUFR files to decode, one per line.
+.TP
+.BI \-t " dir"
+Directory of the BUFR tables. By default
+.I /usr/local/share/bufr2synop/
+and then
+.IR /usr/share/bufr2synop/ .
+.TP
+.B \-N
+Do not use local tables, even when the BUFR asks for them.
+.TP
+.B \-T
+Keep the tables in a cache, which is faster when many files are decoded in one call.
+.TP
+.B \-X
+Search the input file for a BUFR embedded in other data: from the first
+.B BUFR
+to the next
+.BR 7777 .
+.TP
+.BI \-B " file"
+With
+.BR \-X ,
+write the BUFR found to
+.IR file .
+.TP
+.BI \-S " first" .. last
+Decode only the subsets from
+.I first
+to
+.IR last ,
+counted from 0. A single number decodes one subset, and
+.I first..
+decodes from
+.I first
+to the end.
+.TP
+.B \-R
+Read the bit offsets of the subsets from the file
+.IR input_file .offs ,
+if it exists, to decode one subset without reading the ones before.
+.TP
+.B \-W
+Write the bit offsets of the subsets to
+.IR input_file .offs .
+.SS Output formats
+.TP
+.B (none)
+One line per report, as above.
+.TP
+.B \-j
+JSON: an object per subset, with the type, the file, the GTS header guessed from the file name,
+the date, the station (index, name, country, latitude, longitude and altitude) and the report.
+A subset with several parts gives an array of them.
+.TP
+.B \-c
+CSV: a header line, then one line per report with the columns TYPE, FILE, GTS_HEADER, DATETIME,
+INDEX, NAME, COUNTRY, LATITUDE, LONGITUDE, ALTITUDE and REPORT.
+.TP
+.B \-x
+XML: one document for the whole run, with a
+.B <metreport>
+element per report inside the root
+.BR <metreports> .
+.TP
+.B \-H
+HTML.
+.TP
+.BI \-o " file"
+Write the output to
+.I file
+instead of standard output.
+.TP
+.B \-g
+Print the WIGOS identifier of the station before each report.
+.TP
+.B \-G
+Print the latitude, longitude and altitude of the station before each report.
+.TP
+.B \-P
+Print the groups of SYNOP section 1 that are not mandatory (2snTdTdTd, 3PoPoPoPo and 4PPPP) also
+when there are no data, as 2////, 3//// and 4////.
+.SS Decoding
+.TP
+.BI \-p " mode"
+1 (default) is permissive: a report is coded with the groups that can be coded. 0 is strict: a
+subset with errors gives no report.
+.TP
+.BI \-D " level"
+Debug level: 0 (default) none, 1 the reason why a subset gives no report, 2 more details.
+.TP
+.B \-n
+Only decode the BUFR, without coding any TAC. Useful with the options below.
+.SS The BUFR itself
+.TP
+.B \-V
+Verbose: print the sections and the decoded data of every subset.
+.TP
+.B \-s
+Print the expanded sequence of descriptors, explained.
+.TP
+.B \-E
+Print the expanded tree of descriptors in JSON.
+.TP
+.B \-J
+Print the decoded data of every subset in JSON.
+.TP
+.BR \-0 ", " \-1 ", " \-2 ", " \-3
+Print section 0, 1, 2 or 3 of the BUFR in JSON.
+.SS Other
+.TP
+.B \-v
+Print the version of the program and of the libraries, and exit.
+.TP
+.B \-h
+Print a short help and exit.
+.SH FILES
+.TP
+.I /usr/local/share/bufr2synop/
+.TQ
+.I /usr/share/bufr2synop/
+The WMO BUFR tables, as csv files (BUFR_NN_0_0_TableB_en.csv...), and the local tables in
+.IR local/ .
+.SH EXIT STATUS
+0 when the files have been read, also when some of them or some subsets could not be decoded.
+1 when an option is wrong, there is no input file
+.RB ( \-i " or " \-I )
+or the decoder cannot be initialised.
+.SH EXAMPLES
+Decode a BUFR to TAC:
+.PP
+.RS
+.EX
+bufrtotac \-i 20141018211119_ISIN03_EGRR_182100.bufr
+.EE
+.RE
+.PP
+The first three subsets in JSON, with the position of the stations:
+.PP
+.RS
+.EX
+bufrtotac \-i 20141018211119_ISIN03_EGRR_182100.bufr \-j \-S 0..2
+.EE
+.RE
+.PP
+All the BUFR of a list, as one CSV file, with the tables in a local directory:
+.PP
+.RS
+.EX
+bufrtotac \-I list.txt \-t ./share/bufr2synop \-c \-o reports.csv
+.EE
+.RE
+.PP
+Why the subsets of a BUFR give no report:
+.PP
+.RS
+.EX
+bufrtotac \-i file.bufr \-D 1
+.EE
+.RE
+.SH NOTES
+The GTS header (TTAAii CCCC YYGGgg BBB) is guessed from the name of the file when it has the
+form YYYYMMDDHHmmss_TTAAii_CCCC_YYGGgg[_BBB].bufr (or .bufr4), as the files written by
+.BR bufrnoaa (1).
+With any other name the outputs have no GTS header.
+.SH SEE ALSO
+.BR bufrdeco_json (1),
+.BR bufrnoaa (1)
+.PP
+WMO Manual on Codes (WMO-No. 306), Volume I.1 (TAC) and Volume I.2 (BUFR).
+.PP
+https://github.com/gbvalor/bufr2synop
+.SH AUTHOR
+Guillermo Ballester Valor.
+.SH BUGS
+Please report them at https://github.com/gbvalor/bufr2synop/issues

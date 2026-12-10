@@ -8,3 +8,6 @@ SUBDIRS = src examples share
 AM_CFLAGS = -Wall
 
 EXTRA_DIST = CMakeLists.txt
+
+# manual pages of the programs
+dist_man_MANS = docs/man/bufrtotac.1 docs/man/bufrdeco_json.1 docs/man/bufrnoaa.1

@@ -1,0 +1,155 @@
+.\" Manual page of bufrnoaa, part of bufr2synop (GPL-2.0-or-later)
+.TH BUFRNOAA 1 "2026-12-10" "bufr2synop" "User Commands"
+.SH NAME
+bufrnoaa \- list and extract the BUFR bulletins of a NOAA archive
+.SH SYNOPSIS
+.B bufrnoaa
+.B \-i
+.I archive
+[\fB\-l\fR] [\fB\-f\fR] [\fB\-F\fR \fIprefix\fR] [\fB\-T\fR \fIT2_selection\fR]
+[\fB\-S\fR|\fB\-O\fR|\fB\-U\fR|\fB\-P\fR|\fB\-t\fR|\fB\-X\fR|\fB\-Z\fR \fIA1_selection\fR]
+[\fB\-2\fR] [\fB\-q\fR]
+.SH DESCRIPTION
+NOAA publishes the bulletins of the Global Telecommunication System (GTS) in binary archives
+.RI ( sn.NNNN.bin ),
+each with many bulletins one after another, every one with its GTS header
+(TTAAii CCCC YYGGgg [BBB]).
+.B bufrnoaa
+reads such an archive and lists the BUFR bulletins in it, writes each selected one to a file of
+its own, or writes the selected ones to a new archive.
+.PP
+A bulletin is selected by the letters of its name T1T2A1A2ii: T2 must be one of the letters given
+with
+.BR \-T ,
+and A1 one of the letters given for that T2 with
+.BR \-S ,
+.BR \-O ,
+.BR \-U ,
+.BR \-P ,
+.BR \-t ,
+.B \-X
+or
+.BR \-Z ,
+if any.
+.PP
+At the end a summary line gives the bulletins found, selected and wrong, and the time taken.
+A bulletin without BUFR (NIL) is skipped. A BUFR cut short is counted as wrong, and the next
+bulletin is still read.
+.SH OPTIONS
+.TP
+.BI \-i " archive"
+NOAA archive to read.
+.TP
+.B \-2
+The archive has the other format of the NOAA site: headers with '#' instead of '*' and nothing
+after
+.BR 7777 .
+.TP
+.B \-l
+List the names of all the BUFR bulletins of the archive, as TTAAii_CCCC_YYGGgg[_BBB].
+.TP
+.B \-f
+Write each selected bulletin to a file named
+.IR YYYYMMDDHHmmss_TTAAii_CCCC_YYGGgg[_BBB] .bufr,
+where the first field is the time of the archive file. This is the name that
+.BR bufrtotac (1)
+uses to guess the GTS header. Each file gets the time of the archive.
+.TP
+.BI \-F " prefix"
+Write the selected bulletins to a new archive with the format of the NOAA one. Its name is
+.I prefix
+followed by the name of the input archive, as given with
+.BR \-i :
+.B \-F sel_
+with
+.B \-i sn.0000.bin
+writes
+.IR sel_sn.0000.bin .
+The file is created, empty, even when nothing is selected.
+.TP
+.BI \-T " T2_selection"
+Letters of T2 to select:
+.B S
+surface,
+.B O
+oceanographic,
+.B U
+upper air, and also
+.BR P ,
+.B T
+(satellite),
+.B X
+and
+.BR Z .
+Without
+.B \-T
+nothing is selected.
+.TP
+.BI \-S " A1_selection"
+Letters of A1 to select when T2 is S, as
+.B \-S MI
+for ISM and ISI (main and intermediate synoptic hours). By default every A1.
+.TP
+.BI \-O " A1_selection"
+The same, when T2 is O.
+.TP
+.BI \-U " A1_selection"
+The same, when T2 is U.
+.TP
+.BI \-P " A1_selection"
+The same, when T2 is P.
+.TP
+.BI \-t " A1_selection"
+The same, when T2 is T.
+.TP
+.BI \-X " A1_selection"
+The same, when T2 is X.
+.TP
+.BI \-Z " A1_selection"
+The same, when T2 is Z.
+.TP
+.B \-q
+Quiet: do not print the summary line.
+.TP
+.B \-v
+Print the version and exit.
+.TP
+.B \-h
+Print a short help and exit.
+.SH EXIT STATUS
+0 when the archive has been read, also when some bulletins are wrong. 1 when an option is
+wrong, the archive cannot be read or an output file cannot be written.
+.SH EXAMPLES
+List the BUFR bulletins of an archive:
+.PP
+.RS
+.EX
+bufrnoaa \-i sn.0000.bin \-l
+.EE
+.RE
+.PP
+Write every upper-air bulletin (IU...) to its own file, and decode them:
+.PP
+.RS
+.EX
+bufrnoaa \-i sn.0000.bin \-T U \-f \-q
+for f in *_IU*.bufr; do bufrtotac \-i "$f"; done
+.EE
+.RE
+.PP
+A new archive with the SYNOP of the main and intermediate hours only:
+.PP
+.RS
+.EX
+bufrnoaa \-i sn.0000.bin \-T S \-S MI \-F synop_
+.EE
+.RE
+.SH SEE ALSO
+.BR bufrtotac (1),
+.BR bufrdeco_json (1)
+.PP
+https://github.com/gbvalor/bufr2synop
+.SH AUTHOR
+Guillermo Ballester Valor.
+.SH BUGS
+Please report them at https://github.com/gbvalor/bufr2synop/issues
