@@ -129,7 +129,7 @@ int parse_subset_as_buoy ( struct metreport *m, struct bufr2tac_subset_state *s,
         }
 
       s->i = is;
-      s->ival = ( int ) sq->sequence[is].val;
+      s->ival = bufr2tac_value_to_int ( sq->sequence[is].val );
       s->val = sq->sequence[is].val;
       s->a = &sq->sequence[is];
       if ( is > 0 )

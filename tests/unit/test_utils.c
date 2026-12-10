@@ -101,8 +101,24 @@ static void test_met_geo_set_position(void)
   CHECK((g.mask & MET_GEO_HAVE_POSITION) == 0, "latitude out of range");
 }
 
+/* Values of 0 08 042, years, counts... and the missing value of libbufrdeco (1.7e38) */
+static void test_value_to_int(void)
+{
+  CHECK(bufr2tac_value_to_int(0.0) == 0, "zero");
+  CHECK(bufr2tac_value_to_int(2026.0) == 2026, "a year");
+  CHECK(bufr2tac_value_to_int(-12.7) == -12, "truncated towards zero, as (int)");
+  CHECK(bufr2tac_value_to_int(131072.0) == 131072, "flag table value");
+  CHECK(bufr2tac_value_to_int(2147483647.0) == 2147483647, "largest int");
+  CHECK(bufr2tac_value_to_int(-2147483648.0) == (-2147483647 - 1), "smallest int");
+  CHECK(bufr2tac_value_to_int(MISSING_REAL) == MISSING_INTEGER, "missing value");
+  CHECK(bufr2tac_value_to_int(1.0e10) == MISSING_INTEGER, "too large for int");
+  CHECK(bufr2tac_value_to_int(-1.0e10) == MISSING_INTEGER, "too small for int");
+  CHECK(bufr2tac_value_to_int(NAN) == MISSING_INTEGER, "not a number");
+}
+
 int main(void)
 {
+  test_value_to_int();
   test_string_to_utf8();
   test_met_geo_set_position();
   test_snprintf_append();

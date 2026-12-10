@@ -303,6 +303,14 @@ int parse_subset_as_climat(struct metreport* m, struct bufr2tac_subset_state* s,
     char* err);
 
 /*!
+  \fn int bufr2tac_value_to_int(double v)
+  \brief Convert the value of a descriptor to int without undefined behaviour
+  \param [in] v The value
+  \return (int) v, or MISSING_INTEGER if v is missing or out of the range of int
+*/
+int bufr2tac_value_to_int(double v);
+
+/*!
   \fn int YYYYMMDDHHmm_to_met_datetime(struct met_datetime *t, const char *source)
   \brief Convert a YYYYMMDDHHmm string to met_datetime structure
   \param [out] t Pointer to met_datetime structure to fill
