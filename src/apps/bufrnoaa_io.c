@@ -254,9 +254,13 @@ int read_args ( int _argc, char * _argv[] )
           exit ( EXIT_SUCCESS );
         break;  
       case 'h':
-      default:
         print_usage();
         exit ( EXIT_SUCCESS );
+
+      default:
+        // getopt has already said which option is wrong
+        print_usage();
+        exit ( EXIT_FAILURE );
       }
 
   if ( ENTRADA[0] == '\0' )

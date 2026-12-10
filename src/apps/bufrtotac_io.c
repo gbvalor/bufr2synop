@@ -360,9 +360,13 @@ int bufrtotac_read_args ( int _argc, char * _argv[] )
         break;  
 
       case 'h':
-      default:
         bufrtotac_print_usage();
         exit ( EXIT_SUCCESS );
+
+      default:
+        // getopt has already said which option is wrong
+        bufrtotac_print_usage();
+        exit ( EXIT_FAILURE );
       }
 
   if ( INPUTFILE[0] == 0 && LISTOFFILES[0] == 0 )
