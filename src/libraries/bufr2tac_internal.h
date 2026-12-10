@@ -67,14 +67,6 @@ char* adjust_string(char* s);
 char* string_to_utf8(char* target, size_t dim, const char* source);
 void met_geo_set_position(struct met_geo* g, const struct bufr2tac_subset_state* s);
 
-char* get_explained_table_val(char* expl, size_t dim, const char tablec[MAXLINES_TABLEC][92], size_t nlines_tablec,
-    const struct bufr_descriptor* d, int ival);
-
-char* get_explained_flag_val(char* expl, size_t dim, const char tablec[MAXLINES_TABLEC][92], size_t nlines_tablec,
-    const struct bufr_descriptor* d, unsigned long ival);
-
-char* get_ecmwf_tablename(char* target, char type, const char* bufrtables_dir, const int ksec1[40]);
-
 int parse_subset_as_buoy(struct metreport* m, struct bufr2tac_subset_state* s, struct bufr_subset_sequence_data* sq,
     char* err);
 
@@ -118,15 +110,9 @@ char* guess_WMO_region_synop(struct synop_chunks* syn);
 
 char* guess_WMO_region_temp(struct temp_chunks* temp);
 
-int read_table_c(char tablec[MAXLINES_TABLEC][92], size_t* nlines_tablec, const char* bufrtables_dir, int ksec1[40]);
-
 int find_descriptor(const int* haystack, size_t nlst, int needle);
 
 int find_descriptor_interval(const int* haystack, size_t nlst, int needlemin, int needlemax);
-
-int bufr_set_environment(char* default_bufrtables, char* bufrtables_dir);
-
-int read_bufr(unsigned char* bufr, const char* filename, int* length);
 
 int time_period_duration(const struct bufr2tac_subset_state* s);
 
@@ -462,10 +448,6 @@ int temp_parse_x31(const struct temp_chunks* t, struct bufr2tac_subset_state* s)
 
 int temp_parse_x33(struct temp_chunks* t, struct bufr2tac_subset_state* s);
 
-// ECMWF BUFR library function prototypes
-// These are wrapper functions for the ECMWF BUFR library (written in FORTRAN)
-// The trailing underscore follows FORTRAN naming conventions for C interoperability
-
 /*! \brief Set the print bitmask for a metreport based on bufr2tac settings
   \param [in] m Pointer to the metreport structure
   \return 0 on success
@@ -477,9 +459,6 @@ int bufr2tac_set_print_bitmask_from_metreport(const struct metreport *m);
 extern int BUFR2TAC_DEBUG_LEVEL;
 extern int BUFR2TAC_STRICT_MODE;
 extern int BUFR2TAC_PRINT_BITMASK;
-
-/*! Path to BUFR tables directory - Can be set via environment variable */
-extern char BUFR_TABLES_DIRENV[PATH_MAX];
 
 // from metsynop.h
 void clean_report_date_ext ( struct report_date_ext *s );
