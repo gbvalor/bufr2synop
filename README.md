@@ -293,7 +293,7 @@ customized bufr tables if you are using them.
            -R. Read bit_offsets file if exists. The path of these files is to add '.offs' to the name of input BUFR file
            -s prints a long output with explained sequence of descriptors
            -S first..last . Print only results for subsets in range first..last (First subset available is 0). Default is all subsets
-           -t bufrtable_dir. Pathname of bufr tables directory. Ended with '/'
+           -t bufrtable_dir. Pathname of bufr tables directory
            -T. Use cache of tables to optimize execution time
            -W. Write bit_offsets file. The path of these files is to add '.offs' to the name of input BUFR file
            -V. Verbose output

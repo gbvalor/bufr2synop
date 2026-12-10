@@ -78,7 +78,17 @@ int get_wmo_tablenames ( struct bufrdeco *b )
     }
   else
     {
-      strcpy ( aux, b->bufrtables_dir );
+      size_t n;
+
+      strncpy_safe ( aux, b->bufrtables_dir, sizeof ( aux ) - 1 );
+      // the names of the tables are appended to aux, so a directory given without its final '/'
+      // (bufrtotac -t share) would give paths like shareBUFR_46_0_0_TableB_en.csv
+      n = strlen ( aux );
+      if ( n && aux[n - 1] != '/' )
+        {
+          aux[n] = '/';
+          aux[n + 1] = '\0';
+        }
     }
 
   switch ( b->sec1.master_version )

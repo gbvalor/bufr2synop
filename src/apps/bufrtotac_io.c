@@ -55,7 +55,7 @@ void bufrtotac_print_usage ( void )
   printf ( "       -R. Read bit_offsets file if exists. The path of these files is to add '.offs' to the name of input BUFR file\n");
   printf ( "       -s prints a long output with explained sequence of descriptors\n" );
   printf ( "       -S first..last . Print only results for subsets in range first..last (First subset available is 0). Default is all subsets\n" );
-  printf ( "       -t bufrtable_dir. Pathname of bufr tables directory. Ended with '/'\n" );
+  printf ( "       -t bufrtable_dir. Pathname of bufr tables directory\n" );
   printf ( "       -T. Use cache of tables to optimize execution time\n");
   printf ( "       -W. Write bit_offsets file. The path of these files is to add '.offs' to the name of input BUFR file\n");
   printf ( "       -V. Verbose output\n" );
