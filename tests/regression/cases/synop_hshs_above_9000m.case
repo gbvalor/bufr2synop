@@ -1,5 +1,0 @@
-# SYNOP with a cloud layer above 9000 m: hshs 84 (15000 m), code table 1677
-# (steps of 1500 m from 80 = 9000 m).
-INPUT=20261204121348_ISMK01_NVVV_041200.bufr
-ARGS=""
-GOLDEN=synop_hshs_above_9000m.tac

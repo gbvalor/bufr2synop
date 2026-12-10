@@ -666,40 +666,37 @@ size_t print_synop_sec3 ( char **sec3, size_t lmax, struct synop_chunks *syn )
           used += snprintf_append ( c, used, lmax, " 7%s", syn->s3.RRRR24 );
         }
 
-      // additional cloud layers
+      // additional cloud layers, groups 8NsChshs
+      char prev8[8] = "";
       for ( size_t i = 0; i < 4 ; i++ )
         {
-          if ( syn->s3.nub[i].hshs[0] )
+          char g8[8];
+
+          if ( syn->s3.nub[i].hshs[0] == 0 )
             {
-              if ( syn->s3.nub[i].Ns[0] == 0 && syn->s3.nub[i].C[0] == 0 )
-                {
-                  used += snprintf_append ( c, used, lmax, " 8//%s", syn->s3.nub[i].hshs ); // Detected cloud but no anymore info
-                }
-              else
-                {
-                  used += snprintf_append ( c, used, lmax, " 8" );
-                  if ( syn->s3.nub[i].Ns[0] )
-                    {
-                      used += snprintf_append ( c, used, lmax, "%s", syn->s3.nub[i].Ns );
-                    }
-                  else
-                    {
-                      used += snprintf_append ( c, used, lmax, "/" );
-                    }
-
-                  if ( syn->s3.nub[i].C[0] )
-                    {
-                      used += snprintf_append ( c, used, lmax, "%s", syn->s3.nub[i].C );
-                    }
-                  else
-                    {
-                      used += snprintf_append ( c, used, lmax, "/" );
-                    }
-
-                  used += snprintf_append ( c, used, lmax, "%s", syn->s3.nub[i].hshs );
-
-                }
+              continue;
             }
+
+          // a layer of 0 oktas is not a layer to report (WMO-No. 306 regulation 12.4.10.1)
+          if ( strcmp ( syn->s3.nub[i].Ns, "0" ) == 0 )
+            {
+              continue;
+            }
+
+          // a missing Ns or C is coded '/'
+          snprintf ( g8, sizeof ( g8 ), "8%s%s%s",
+                     syn->s3.nub[i].Ns[0] ? syn->s3.nub[i].Ns : "/",
+                     syn->s3.nub[i].C[0] ? syn->s3.nub[i].C : "/",
+                     syn->s3.nub[i].hshs );
+
+          // some BUFR give the same layer twice: code it once (regulation 12.4.10.6)
+          if ( strcmp ( g8, prev8 ) == 0 )
+            {
+              continue;
+            }
+
+          used += snprintf_append ( c, used, lmax, " %s", g8 );
+          strcpy ( prev8, g8 );
         }
 
       // additional info

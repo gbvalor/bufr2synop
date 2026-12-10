@@ -1,0 +1,5 @@
+# SYNOP with a cloud layer of 0 oktas (91554, 16390 m): no 8NsChshs group for it, WMO-No. 306
+# regulation 12.4.10.1 (a) reports layers of Ns 1 or more.
+INPUT=20261204121348_ISMK01_NVVV_041200.bufr
+ARGS=""
+GOLDEN=synop_cloud_layer_zero_oktas.tac

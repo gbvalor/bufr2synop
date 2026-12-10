@@ -1,0 +1,5 @@
+# SYNOP 26314 with an 8-okta layer and two 0-okta layers at 4410 and 4390 m: the 0-okta layers
+# are not coded. They gave "80/64 80/64", rejected by decoders as a duplicated group.
+INPUT=20261210001219_ISMD11_UMRR_100000_BBB_8624.bufr
+ARGS=""
+GOLDEN=synop_cloud_layers_zero_oktas_same_code.tac

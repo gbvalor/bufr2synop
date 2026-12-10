@@ -1,0 +1,5 @@
+# SYNOP 02426 whose BUFR gives the same cloud layer twice (8 oktas at 2640 m): one 8NsChshs group,
+# not "88/58 88/58" (WMO-No. 306 regulation 12.4.10.6).
+INPUT=20261204032213_ISID43_ESWI_040300.bufr
+ARGS=""
+GOLDEN=synop_cloud_layer_twice.tac
