@@ -182,6 +182,17 @@ for case_file in "${case_files[@]}"; do
         case_status=1
     fi
     check_stream "$golden" "$tmp_out" "stdout" "$case_name" || case_status=1
+    # the xml output must also be a well-formed document, checked with xmllint when it is installed
+    # (libxml2-utils in Debian/Ubuntu, part of macOS)
+    case "$GOLDEN" in
+        *.xml)
+            if command -v xmllint > /dev/null 2>&1 && ! xmllint --noout "$tmp_out" 2> "$tmp_diff"; then
+                echo "FAIL $case_name: stdout is not well-formed xml"
+                head -n 5 "$tmp_diff" | sed 's/^/    /'
+                case_status=1
+            fi
+            ;;
+    esac
     if [ -n "$GOLDEN_ERR" ]; then
         check_stream "$GOLDEN_DIR/$GOLDEN_ERR" "$tmp_err" "stderr" "$case_name" || case_status=1
     fi
