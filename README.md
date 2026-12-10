@@ -241,11 +241,12 @@ customized bufr tables if you are using them.
            -i Input file. Complete input path file for NOAA *.bin bufr archive file
            -2 Input file is formatted in alternative form: Headers has '#' instead of '*' marks and no sep after '7777'
            -l list the names of reports in input file
+           -q Quiet: do not print the summary line at the end
            -f Extract selected reports and write them in files, one per bufr message, as
               example '20110601213442_ISIE06_SBBR_012100_RRB.bufr'. First field in name is input file timestamp
               Other fields are from header
            -F prefix. Builds an archive file with the same format as NOAA one but just with selected messages
-              witgh option  -T. Resulting name is 'prefix_input_filename'
+              with option -T. Its name is prefix followed by the input name, as -F sel_ gives 'sel_sn.0000.bin'
               If no -F option no archive bin file is created.
               If no message is selected, the a void file is created.
               File timestamp is the same than input file
@@ -274,13 +275,14 @@ customized bufr tables if you are using them.
         Linked to bufrdeco library version '0.45.1' built using clang C compiler 21.0.0 (clang-2100.4.1.1) at Dec  9 2026 19:44:16 and cmake.
 
         Usage:
-        bufrtotac -i input_file [-i input] [-I list_of_files] [-t bufrtable_dir] [-o output] [-s] [-v][-j][-x][-X][-c][-h][more optional args....]
+        bufrtotac {-i input_file | -I list_of_files} [-t bufrtable_dir] [-o output] [-s] [-v][-j][-x][-X][-c][-h][more optional args....]
            -c. The output is in csv format
            -D debug level. 0 = No debug, 1 = Debug, 2 = Verbose debug (default = 0)
            -E. Print expanded tree in json format
            -G. Print latitude, logitude and altitude
            -g. Print WIGOS ID
            -h Print this help
+           -H. The output is in html format
            -i Input file. Complete input path file for bufr file
            -I list_of_files. Pathname of a file with the list of files to parse, one filename per line
            -j. The output is in json format

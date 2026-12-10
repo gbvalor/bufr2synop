@@ -36,13 +36,14 @@ void bufrtotac_print_usage ( void )
 {
   bufrtotac_print_version ();
   printf ( "\nUsage: \n" );
-  printf ( "%s -i input_file [-i input] [-I list_of_files] [-t bufrtable_dir] [-o output] [-s] [-v][-j][-x][-X][-c][-h][more optional args....]\n", SELF );
+  printf ( "%s {-i input_file | -I list_of_files} [-t bufrtable_dir] [-o output] [-s] [-v][-j][-x][-X][-c][-h][more optional args....]\n", SELF );
   printf ( "       -c. The output is in csv format\n" );
   printf ( "       -D debug level. 0 = No debug, 1 = Debug, 2 = Verbose debug (default = 0)\n" );
   printf ( "       -E. Print expanded tree in json format\n" );
   printf ( "       -G. Print latitude, logitude and altitude \n" );
   printf ( "       -g. Print WIGOS ID\n" );
   printf ( "       -h Print this help\n" );
+  printf ( "       -H. The output is in html format\n" );
   printf ( "       -i Input file. Complete input path file for bufr file\n" );
   printf ( "       -I list_of_files. Pathname of a file with the list of files to parse, one filename per line\n" );
   printf ( "       -j. The output is in json format\n" );

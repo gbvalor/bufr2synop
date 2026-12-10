@@ -42,11 +42,12 @@ void print_usage ( void )
   printf ( "   -i Input file. Complete input path file for NOAA *.bin bufr archive file\n" );
   printf ( "   -2 Input file is formatted in alternative form: Headers has '#' instead of '*' marks and no sep after '7777'\n");
   printf ( "   -l list the names of reports in input file\n" );
+  printf ( "   -q Quiet: do not print the summary line at the end\n" );
   printf ( "   -f Extract selected reports and write them in files, one per bufr message, as \n" );
   printf ( "      example '20110601213442_ISIE06_SBBR_012100_RRB.bufr'. First field in name is input file timestamp \n" );
   printf ( "      Other fields are from header\n" );
   printf ( "   -F prefix. Builds an archive file with the same format as NOAA one but just with selected messages\n" );
-  printf ( "      witgh option  -T. Resulting name is 'prefix_input_filename'\n" );
+  printf ( "      with option -T. Its name is prefix followed by the input name, as -F sel_ gives 'sel_sn.0000.bin'\n" );
   printf ( "      If no -F option no archive bin file is created.\n" );
   printf ( "      If no message is selected, the a void file is created.\n" );
   printf ( "      File timestamp is the same than input file\n" );
