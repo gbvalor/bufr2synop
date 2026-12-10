@@ -5,8 +5,8 @@ What changed in each version, newest first. The full record is the git history (
 version is a tag of the repository. "TAC" is the Traditional Alphanumeric Code of the reports
 (SYNOP, TEMP...), as described in the WMO Manual on Codes (WMO-No. 306).
 
-Not released yet
-----------------
+1.0.2 (2026-12-10)
+------------------
 
 - SYNOP and SHIP: section 3 has no 8NsChshs group for a cloud layer of 0 oktas (regulation
   12.4.10.1), and a layer that the BUFR gives twice is coded once. The repeated group, as in
