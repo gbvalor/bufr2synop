@@ -139,35 +139,19 @@ int timeval_substract ( struct timeval *result, const struct timeval *x,
 */
 int bufr_is_selected ( const char *name )
 {
-  if ( strlen ( SEL ) == 0 )
+  // the A1 selection of each T2, given with -S, -O, -U, -P, -t, -X and -Z
+  static const char t2[] = "SOUPTXZ";
+  const char *a1[] = { SELS, SELO, SELU, SELP, SELT, SELX, SELZ };
+  const char *c;
+
+  if ( SEL[0] == '\0' || name[1] == '\0' || strchr ( SEL, name[1] ) == NULL )
     return 0;
-  if ( strchr ( SEL, name[1] ) == NULL )
-    return 0;
-  if ( name[1] == 'S' )
-    {
-      if ( strlen ( SELS ) == 0 )
-        return 1;
-      else if ( strchr ( SELS, name[2] ) == NULL )
-        return 0;
-    }
 
-  if ( name[1] == 'O' )
-    {
-      if ( strlen ( SELO ) == 0 )
-        return 1;
-      else if ( strchr ( SELO, name[2] ) == NULL )
-        return 0;
-    }
+  // a T2 without its own A1 selection selects every A1
+  if ( ( c = strchr ( t2, name[1] ) ) == NULL || a1[c - t2][0] == '\0' )
+    return 1;
 
-  if ( name[1] == 'U' )
-    {
-      if ( strlen ( SELU ) == 0 )
-        return 1;
-      else if ( strchr ( SELU, name[2] ) == NULL )
-        return 0;
-    }
-
-  return 1;
+  return name[2] != '\0' && strchr ( a1[c - t2], name[2] ) != NULL;
 }
 
 /*!

@@ -155,6 +155,10 @@ int read_args ( int _argc, char * _argv[] )
   SELS[0] = '\0';
   SELO[0] = '\0';
   SELU[0] = '\0';
+  SELP[0] = '\0';
+  SELT[0] = '\0';
+  SELX[0] = '\0';
+  SELZ[0] = '\0';
   
   PREFIX[0] =  '\0';
   SELECT = 0;

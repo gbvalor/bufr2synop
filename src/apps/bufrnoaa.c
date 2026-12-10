@@ -198,10 +198,10 @@ char SEL[64]; /*!< Selection string for argument -T according with T1 */
 char SELS[64]; /*!< Selection string for A1 when T2='S' (argument -S) */
 char SELU[64]; /*!< Selection string for A1 when T2='U' (argument -U) */
 char SELO[64]; /*!< Selection string for A1 when T2='O' (argument -O) */
-char SELP[64]; /*!< Selection string for A1 when T2='P' (argument -O) */
-char SELT[64]; /*!< Selection string for A1 when T2='T' (argument -O) */
-char SELX[64]; /*!< Selection string for A1 when T2='X' (argument -O) */
-char SELZ[64]; /*!< Selection string for A1 when T2='Z' (argument -O) */
+char SELP[64]; /*!< Selection string for A1 when T2='P' (argument -P) */
+char SELT[64]; /*!< Selection string for A1 when T2='T' (argument -t) */
+char SELX[64]; /*!< Selection string for A1 when T2='X' (argument -X) */
+char SELZ[64]; /*!< Selection string for A1 when T2='Z' (argument -Z) */
 char PREFIX[64];
 char HEADER_MARK; /*!< Header mark character who is repeated four times at the begining */
 
