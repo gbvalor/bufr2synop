@@ -5,13 +5,22 @@ What changed in each version, newest first. The full record is the git history (
 version is a tag of the repository. "TAC" is the Traditional Alphanumeric Code of the reports
 (SYNOP, TEMP...), as described in the WMO Manual on Codes (WMO-No. 306).
 
-Not released yet
-----------------
+1.0.0 (2026-12-10)
+------------------
 
+The first stable version. The API and the ABI of the libraries are those of 0.47.0: the soname is
+still .so.2, and programs built with 0.47 or 0.48 need not be rebuilt.
+
+- Manual pages for bufrtotac, bufrdeco_json and bufrnoaa, installed by CMake and by autotools.
+- The README is rewritten, with an example program that uses the libraries. The reference of the
+  libraries is built with doxygen in the root of the sources, now without warnings.
+- bufrtotac -t accepts the tables directory without its final '/'.
+- bufrnoaa: the options -P, -t, -X and -Z select A1 for their T2, as -S, -O and -U do. They were
+  accepted but had no effect.
+- bufrtotac, bufrnoaa and bufrdeco_json exit with 1 on an unknown option (it was 0).
 - bufrdeco: the name of the file read is kept, so the data output of bufrdeco_json (-4) gives it
   in "BUFR File", which was empty.
 - bufrdeco_json: the help gave a wrong program name and a non-existent option -E.
-- CI: actions/checkout v7.
 
 0.48.0 (2026-12-10)
 -------------------
