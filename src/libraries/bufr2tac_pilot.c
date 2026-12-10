@@ -237,9 +237,12 @@ int parse_subset_as_pilot(struct metreport* m, struct bufr2tac_subset_state* s, 
     }
 
     // Finally parse raw data to fill all the levels of the four parts. A NIL report has no levels, or
-    // levels without any wind
+    // levels without any wind: it is printed as PPAA ... NIL= and PPBB ... NIL=, as the stations send it
+    // in TAC. Parts C and D are left out, because nothing tells whether the sounding would have reached
+    // 100 hPa. The date and time are the ones of the BUFR, already checked above
     if (r->n == 0 || (parse_pilot_raw_data(p, r, &s->e) == 0 && p->mask == 0)) {
-        snprintf(err, ERR_SIZE, "bufr2tac: parse_subset_as_pilot(): No wind data in the sounding");
+        p->mask = PILOT_NIL | PILOT_PART_A | PILOT_PART_B;
+        res = 0;
         goto end;
     }
     if (p->mask == 0) {

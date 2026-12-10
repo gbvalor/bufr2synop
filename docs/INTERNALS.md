@@ -213,7 +213,11 @@ most significant one: surface is 131072, see `TEMP_POINT_MASK_*` in mettemp.h).
   u1 = / and shares the group with the next two levels; some centres flag it only as significant,
   so the first level of Part B at the elevation of the station (±30 m) is taken as it.
 - The parts with wind data are printed in `m->alphanum` … `m->alphanum4` (bufr2tac_print_pilot.c),
-  so the output formats need nothing specific. The winds are in m/s and 50 is never added to YY.
+  so the output formats need nothing specific. A subset with station, date and time but without any
+  wind is a NIL report (`PILOT_NIL`): parts A and B are printed as `PPAA YYGGa4 IIiii NIL=` and
+  `PPBB ... NIL=`, as the stations send them in TAC, and C and D are left out. The date is the one of
+  the BUFR even when it is plainly wrong (Pakistan sends the 1st of the month), and a subset without
+  date gives no TAC at all. The winds are in m/s and 50 is never added to YY.
   GG is the launch time rounded to the hour, as the Manual defines it, not the nominal hour some
   centres send.
 

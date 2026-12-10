@@ -230,6 +230,13 @@ static int print_pilot_part(struct metreport* m, char* target, size_t lmax, char
         used += print_geo(&c, lmax, m);
     }
 
+    // a NIL report has only section 1, see parse_subset_as_pilot()
+    if (p->mask & PILOT_NIL) {
+        used += print_pilot_sec1(&c, lmax - used, p, part == 'A' ? &p->a.s1 : &p->b.s1);
+        snprintf(c, lmax - used, " NIL=");
+        return 0;
+    }
+
     switch (part) {
     case 'A':
         used += print_pilot_sec1(&c, lmax - used, p, &p->a.s1);
@@ -256,7 +263,7 @@ static int print_pilot_part(struct metreport* m, char* target, size_t lmax, char
 
 /*!
   \fn int print_pilot_report(struct metreport *m)
-  \brief Prints the parts of a PILOT report with wind data
+  \brief Prints the parts of a PILOT report with wind data, or parts A and B as NIL
   \param [in,out] m Pointer to struct \ref metreport with the parsed PILOT. The parts are printed in
   m->alphanum (A), m->alphanum2 (B), m->alphanum3 (C) and m->alphanum4 (D)
   \return 0 if successful, 1 otherwise

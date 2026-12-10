@@ -66,6 +66,13 @@
 #define PILOT_PART_D 8
 
 /*!
+  \def PILOT_NIL
+  \brief mask bit meaning a NIL report: the subset has station, date and time but no wind, and parts A
+  and B are printed as "NIL"
+*/
+#define PILOT_NIL 16
+
+/*!
   \def PILOT_SEC_1
   \brief mask bit meaning sec 1 of a part of PILOT report parsed with success
 */
@@ -259,7 +266,7 @@ struct pilot_d {
   \brief The whole PILOT report
 */
 struct pilot_chunks {
-    int mask; /*!< Bits PILOT_PART_* of the parsed parts */
+    int mask; /*!< Bits PILOT_PART_* of the parsed parts, and PILOT_NIL for a NIL report */
     int by_height; /*!< 1 if the BUFR gives height as the vertical coordinate (3 09 051), 0 if pressure (3 09 050) */
     struct met_datetime t; /*!< Nominal report date and time (launch time rounded to the hour) */
     struct wigos_id wid; /*!< WIGOS identifier, if any */
