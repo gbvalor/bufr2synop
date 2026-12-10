@@ -5,6 +5,16 @@ What changed in each version, newest first. The full record is the git history (
 version is a tag of the repository. "TAC" is the Traditional Alphanumeric Code of the reports
 (SYNOP, TEMP...), as described in the WMO Manual on Codes (WMO-No. 306).
 
+1.0.1 (2026-12-10)
+------------------
+
+- libbufrdeco: asking for the data of a subset before bufrdeco_parse_tree() gave "Try to parse
+  compressed data without parsed tree", also for a BUFR without compression. The error now says
+  that bufrdeco_parse_tree() must be called after reading the BUFR.
+- libbufr2tac: the code left from the ECMWF bufrdc library is removed: the reading of its tables
+  and of BUFR files, and the BUFR_TABLES environment variable, which nothing used. None of it was
+  exported, so the API and the ABI do not change.
+
 1.0.0 (2026-12-10)
 ------------------
 
