@@ -112,15 +112,6 @@ void bufr2tac_clean_pilot_chunks(struct pilot_chunks* p);
 void bufr2tac_clean_climat_chunks(struct climat_chunks* c);
 
 /*!
-  \fn int set_environment(char *default_bufrtables, char *bufrtables_dir)
-  \brief Set up the environment for BUFR tables directory
-  \param [in] default_bufrtables Default BUFR tables path
-  \param [out] bufrtables_dir String where to write the configured directory
-  \return 0 on success, 1 on error
-*/
-int set_environment(char* default_bufrtables, char* bufrtables_dir);
-
-/*!
   \fn int integer_to_descriptor(struct bufr_descriptor *d, int id)
   \brief Convert an integer to a BUFR descriptor structure
   \param [out] d Pointer to descriptor structure to fill
@@ -923,16 +914,6 @@ size_t print_synop_sec2(char** sec2, size_t lmax, const struct synop_chunks* syn
 */
 size_t print_synop_sec3(char** sec3, size_t lmax, struct synop_chunks* syn);
 
-/*!
-  \fn size_t print_synop_wigos_id(char **wid, size_t lmax, struct synop_chunks *syn)
-  \brief Print WIGOS identifier for SYNOP report
-  \param [out] wid Pointer to string pointer where to write WIGOS ID
-  \param [in] lmax Maximum size available
-  \param [in,out] syn Pointer to synop_chunks structure
-  \return Number of bytes written
-*/
-size_t print_synop_wigos_id(char** wid, size_t lmax, struct synop_chunks* syn);
-
 // BUOY print functions
 /*!
   \fn int print_buoy_report(struct metreport *m)
@@ -1060,16 +1041,6 @@ size_t print_climat_sec3(char** sec3, size_t lmax, struct climat_chunks* cl);
   \return Number of bytes written
 */
 size_t print_climat_sec4(char** sec4, size_t lmax, struct climat_chunks* cl);
-
-/*!
-  \fn size_t print_climat_wigos_id(char **wid, size_t lmax, struct climat_chunks *cl)
-  \brief Print WIGOS identifier for CLIMAT report
-  \param [out] wid Pointer to string pointer where to write WIGOS ID
-  \param [in] lmax Maximum size available
-  \param [in,out] cl Pointer to climat_chunks structure
-  \return Number of bytes written
-*/
-size_t print_climat_wigos_id(char** wid, size_t lmax, struct climat_chunks* cl);
 
 // PILOT print functions
 /*!
@@ -1320,26 +1291,6 @@ size_t print_temp_d_sec6(char** sec6, size_t lmax, const struct temp_chunks* t);
   \return Number of bytes written
 */
 size_t print_temp_d_sec7(char** sec7, size_t lmax, const struct temp_chunks* t);
-
-/*!
-  \fn size_t print_temp_d_sec8(char **sec8, size_t lmax, const struct temp_chunks *t)
-  \brief Print TEMP part D section 8
-  \param [out] sec8 Pointer to string pointer where to write section 8
-  \param [in] lmax Maximum size available
-  \param [in] t Pointer to temp_chunks structure
-  \return Number of bytes written
-*/
-size_t print_temp_d_sec8(char** sec8, size_t lmax, const struct temp_chunks* t);
-
-/*!
-  \fn size_t print_temp_wigos_id(char **wid, size_t lmax, struct temp_chunks *t)
-  \brief Print WIGOS identifier for TEMP report
-  \param [out] wid Pointer to string pointer where to write WIGOS ID
-  \param [in] lmax Maximum size available
-  \param [in,out] t Pointer to temp_chunks structure
-  \return Number of bytes written
-*/
-size_t print_temp_wigos_id(char** wid, size_t lmax, struct temp_chunks* t);
 
 // TEMP raw data parsing functions
 /*!
@@ -1807,42 +1758,6 @@ int climat_parse_x13(struct climat_chunks* c, struct bufr2tac_subset_state* s);
 */
 int climat_parse_x14(struct climat_chunks* c, struct bufr2tac_subset_state* s);
 
-/*!
-  \fn int climat_parse_x20(struct climat_chunks *c, struct bufr2tac_subset_state *s)
-  \brief Parse BUFR class 20 descriptors (visibility, clouds, and weather phenomena) for CLIMAT
-  \param [in,out] c Pointer to climat_chunks structure to fill
-  \param [in,out] s Pointer to subset state
-  \return 0 on success, 1 on error
-*/
-int climat_parse_x20(struct climat_chunks* c, struct bufr2tac_subset_state* s);
-
-/*!
-  \fn int climat_parse_x22(struct climat_chunks *c, struct bufr2tac_subset_state *s)
-  \brief Parse BUFR class 22 descriptors (oceanographic and hydrographic data) for CLIMAT
-  \param [in,out] c Pointer to climat_chunks structure to fill
-  \param [in,out] s Pointer to subset state
-  \return 0 on success, 1 on error
-*/
-int climat_parse_x22(struct climat_chunks* c, struct bufr2tac_subset_state* s);
-
-/*!
-  \fn int climat_parse_x31(struct climat_chunks *c, struct bufr2tac_subset_state *s)
-  \brief Parse BUFR class 31 descriptors (data description and delayed replication factors) for CLIMAT
-  \param [in,out] c Pointer to climat_chunks structure to fill
-  \param [in,out] s Pointer to subset state
-  \return 0 on success, 1 on error
-*/
-int climat_parse_x31(struct climat_chunks* c, struct bufr2tac_subset_state* s);
-
-/*!
-  \fn int climat_parse_x33(struct climat_chunks *c, struct bufr2tac_subset_state *s)
-  \brief Parse BUFR class 33 descriptors (data quality information) for CLIMAT
-  \param [in,out] c Pointer to climat_chunks structure to fill
-  \param [in,out] s Pointer to subset state
-  \return 0 on success, 1 on error
-*/
-int climat_parse_x33(struct climat_chunks* c, struct bufr2tac_subset_state* s);
-
 // TEMP descriptor parsing functions (class X)
 // These functions parse BUFR descriptors from class X (0-3) for TEMP/PILOT reports
 // Each function handles specific descriptor categories for upper-air soundings
@@ -1995,68 +1910,6 @@ int temp_parse_x33(struct temp_chunks* t, struct bufr2tac_subset_state* s);
 // ECMWF BUFR library function prototypes
 // These are wrapper functions for the ECMWF BUFR library (written in FORTRAN)
 // The trailing underscore follows FORTRAN naming conventions for C interoperability
-/*!
-  \fn int bus012_(int *, unsigned int *, int *, int *, int *, int *, int *)
-  \brief ECMWF BUFR library function - Set up BUFR tables
-  \return Status code
-*/
-int bus012_(int*, unsigned int*, int*, int*, int*, int*, int*);
-
-/*!
-  \fn int buprs0_(int *)
-  \brief ECMWF BUFR library function - Print section 0 of BUFR message
-  \return Status code
-*/
-int buprs0_(int*);
-
-/*!
-  \fn int buprs1_(int *)
-  \brief ECMWF BUFR library function - Print section 1 of BUFR message
-  \return Status code
-*/
-int buprs1_(int*);
-
-/*!
-  \fn int buprs3_(int *, int *, int *, int *, int *, int *, char **)
-  \brief ECMWF BUFR library function - Print section 3 of BUFR message
-  \return Status code
-*/
-int buprs3_(int*, int*, int*, int*, int*, int*, char**);
-
-/*!
-  \fn int bufrex_(int *, int *, int *, int *, int *, int *, int *, int *, int *, char **, char **, int *, double *, char **, int *)
-  \brief ECMWF BUFR library function - Expand BUFR message
-  \return Status code
-*/
-int bufrex_(int*, int*, int*, int*, int*, int*, int*, int*, int*, char**, char**, int*, double*, char**, int*);
-
-/*!
-  \fn int busel_(int *, int *, int *, int *, int *)
-  \brief ECMWF BUFR library function - Select BUFR subset
-  \return Status code
-*/
-int busel_(int*, int*, int*, int*, int*);
-
-/*!
-  \fn int busel2_(int *, int *, int *, char **, int *, char **, char **, char **, int *)
-  \brief ECMWF BUFR library function - Enhanced BUFR subset selection
-  \return Status code
-*/
-int busel2_(int*, int*, int*, char**, int*, char**, char**, char**, int*);
-
-/*!
-  \fn int buukey_(int *, int *, int *, int *, int *)
-  \brief ECMWF BUFR library function - Get key information
-  \return Status code
-*/
-int buukey_(int*, int*, int*, int*, int*);
-
-/*!
-  \fn int buprt_(int *, int *, int *, int *, char **, char **, char **, int *, double *, int *, int *, int *)
-  \brief ECMWF BUFR library function - Print expanded BUFR data
-  \return Status code
-*/
-int buprt_(int*, int*, int*, int*, char**, char**, char**, int*, double*, int*, int*, int*);
 
 /*! \brief Set the print bitmask for a metreport based on bufr2tac settings
   \param [in] m Pointer to the metreport structure
@@ -2080,13 +1933,6 @@ extern char BUFR_TABLES_DIRENV[PATH_MAX];
   \param [out] s Pointer to report_date_ext structure to clean
 */
 void clean_report_date_ext ( struct report_date_ext *s );
-
-/*!
-  \fn void clean_synop_chunks(struct synop_chunks *syn)
-  \brief Initialize/reset all synop_chunks structure members
-  \param [out] syn Pointer to synop_chunks structure to clean
-*/
-void clean_synop_chunks ( struct synop_chunks *syn );
 
 /*!
   \fn void clean_syn_sec0(struct synop_sec0 *s)
