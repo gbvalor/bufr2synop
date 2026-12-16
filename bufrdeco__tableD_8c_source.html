@@ -19,7 +19,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">bufr2synop<span id="projectnumber">&#160;1.0.2</span>
+   <div id="projectname">bufr2synop<span id="projectnumber">&#160;1.0.3</span>
    </div>
   </td>
  </tr>
@@ -494,16 +494,23 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span> </div>
 <div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>  s-&gt;<a class="code hl_variable" href="structbufr__sequence.html#a1d20203812c826746eefa5e96934148d">ndesc</a> = 0;</div>
 <div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span> </div>
-<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>  <span class="comment">// read all descriptors</span></div>
-<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span>  <span class="keywordflow">for</span> ( j = 0; j &lt; nv &amp;&amp; ( i + j ) &lt; td-&gt;<a class="code hl_variable" href="structbufr__tableD.html#a2bca7c47f63c7e045b5aba3d9aa2572f">nlines</a> ; j++ )</div>
-<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span>    {</div>
-<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span>      v = strtoul ( &amp; ( td-&gt;<a class="code hl_variable" href="structbufr__tableD.html#a0de543d4dc6748bb67a30e9a4fc1ae7f">l</a>[i+j][11] ), &amp;c, 10 );</div>
-<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span>      <a class="code hl_function" href="bufrdeco_8h.html#a1875190267dcaa1cf4f3f133a58495f9">uint32_t_to_descriptor</a> ( &amp; ( s-&gt;<a class="code hl_variable" href="structbufr__sequence.html#a0f011c23bb89a78c6edb656e8840bf50">lseq</a>[j] ), v );</div>
-<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span>      ( s-&gt;<a class="code hl_variable" href="structbufr__sequence.html#a1d20203812c826746eefa5e96934148d">ndesc</a> ) ++;</div>
-<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span>    }</div>
-<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span>  <span class="comment">// s-&gt;sons are not set here</span></div>
-<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span>  <span class="keywordflow">return</span> 0;</div>
-<div class="line"><a id="l00435" name="l00435"></a><span class="lineno">  435</span>}</div>
+<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>  <span class="keywordflow">if</span> ( nv &gt; <a class="code hl_define" href="bufrdeco_8h.html#ad67edf9b80e4414f02566863237df065">NMAXSEQ_DESCRIPTORS</a> )</div>
+<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span>    {</div>
+<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span>      snprintf ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a>, sizeof ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a> ), <span class="stringliteral">&quot;%s(): sequence &#39;%s&#39; has %u descriptors, the limit is %u\n&quot;</span>, __func__, key,</div>
+<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span>                 nv, ( <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> ) <a class="code hl_define" href="bufrdeco_8h.html#ad67edf9b80e4414f02566863237df065">NMAXSEQ_DESCRIPTORS</a> );</div>
+<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span>      <span class="keywordflow">return</span> 1;</div>
+<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span>    }</div>
+<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span> </div>
+<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span>  <span class="comment">// read all descriptors</span></div>
+<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span>  <span class="keywordflow">for</span> ( j = 0; j &lt; nv &amp;&amp; ( i + j ) &lt; td-&gt;<a class="code hl_variable" href="structbufr__tableD.html#a2bca7c47f63c7e045b5aba3d9aa2572f">nlines</a> ; j++ )</div>
+<div class="line"><a id="l00435" name="l00435"></a><span class="lineno">  435</span>    {</div>
+<div class="line"><a id="l00436" name="l00436"></a><span class="lineno">  436</span>      v = strtoul ( &amp; ( td-&gt;<a class="code hl_variable" href="structbufr__tableD.html#a0de543d4dc6748bb67a30e9a4fc1ae7f">l</a>[i+j][11] ), &amp;c, 10 );</div>
+<div class="line"><a id="l00437" name="l00437"></a><span class="lineno">  437</span>      <a class="code hl_function" href="bufrdeco_8h.html#a1875190267dcaa1cf4f3f133a58495f9">uint32_t_to_descriptor</a> ( &amp; ( s-&gt;<a class="code hl_variable" href="structbufr__sequence.html#a0f011c23bb89a78c6edb656e8840bf50">lseq</a>[j] ), v );</div>
+<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span>      ( s-&gt;<a class="code hl_variable" href="structbufr__sequence.html#a1d20203812c826746eefa5e96934148d">ndesc</a> ) ++;</div>
+<div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span>    }</div>
+<div class="line"><a id="l00440" name="l00440"></a><span class="lineno">  440</span>  <span class="comment">// s-&gt;sons are not set here</span></div>
+<div class="line"><a id="l00441" name="l00441"></a><span class="lineno">  441</span>  <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00442" name="l00442"></a><span class="lineno">  442</span>}</div>
 </div>
 <div class="ttc" id="abufrdeco_8h_html_a142902ec0ad75f8ae60946f7e3065f42"><div class="ttname"><a href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a></div><div class="ttdeci">#define bufrdeco_assert(__my_expr__)</div><div class="ttdoc">Check a expression and exit if it fails.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00417">bufrdeco.h:417</a></div></div>
 <div class="ttc" id="abufrdeco_8h_html_a1875190267dcaa1cf4f3f133a58495f9"><div class="ttname"><a href="bufrdeco_8h.html#a1875190267dcaa1cf4f3f133a58495f9">uint32_t_to_descriptor</a></div><div class="ttdeci">BUFRDECO_API int uint32_t_to_descriptor(struct bufr_descriptor *d, uint32_t id)</div><div class="ttdoc">parse an integer with a descriptor fom bufr ECWMF libary</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__utils_8c_source.html#l00275">bufrdeco_utils.c:275</a></div></div>
@@ -513,6 +520,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="ttc" id="abufrdeco_8h_html_a860061aa0e628a8efeff705274ad6f2a"><div class="ttname"><a href="bufrdeco_8h.html#a860061aa0e628a8efeff705274ad6f2a">parse_csv_line</a></div><div class="ttdeci">BUFRDECO_API int parse_csv_line(int *nt, char *tk[], char *lin)</div><div class="ttdoc">Parse a csv line.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__csv_8c_source.html#l00258">bufrdeco_csv.c:258</a></div></div>
 <div class="ttc" id="abufrdeco_8h_html_a8d0527d51ed9aa220996a6761fd1311c"><div class="ttname"><a href="bufrdeco_8h.html#a8d0527d51ed9aa220996a6761fd1311c">BUFRDECO_PATH_LENGTH</a></div><div class="ttdeci">#define BUFRDECO_PATH_LENGTH</div><div class="ttdoc">Length for files/directory path strings.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00364">bufrdeco.h:364</a></div></div>
 <div class="ttc" id="abufrdeco_8h_html_ab394cacc4c0026d27c34c37b115f8222"><div class="ttname"><a href="bufrdeco_8h.html#ab394cacc4c0026d27c34c37b115f8222">BUFR_MAXLINES_TABLED</a></div><div class="ttdeci">#define BUFR_MAXLINES_TABLED</div><div class="ttdoc">The maximum expected lines in a Table D file.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00124">bufrdeco.h:124</a></div></div>
+<div class="ttc" id="abufrdeco_8h_html_ad67edf9b80e4414f02566863237df065"><div class="ttname"><a href="bufrdeco_8h.html#ad67edf9b80e4414f02566863237df065">NMAXSEQ_DESCRIPTORS</a></div><div class="ttdeci">#define NMAXSEQ_DESCRIPTORS</div><div class="ttdoc">Maximum nuber of unexpanded descriptors in a struct bufr_sequence.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00154">bufrdeco.h:154</a></div></div>
 <div class="ttc" id="abufrdeco_8h_html_af6877a6452e15016fe0769da9ecc0aff"><div class="ttname"><a href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a></div><div class="ttdeci">uint32_t buf_t</div><div class="ttdoc">Type to set offsets and dimension of arrays or counters used in bufrdeco.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00380">bufrdeco.h:380</a></div></div>
 <div class="ttc" id="abufrdeco__internal_8h_html"><div class="ttname"><a href="bufrdeco__internal_8h.html">bufrdeco_internal.h</a></div><div class="ttdoc">Declarations shared by the source files of libbufrdeco, not part of its API.</div></div>
 <div class="ttc" id="abufrdeco__internal_8h_html_a48da10ad04b938f7d0385e83aabf75f8"><div class="ttname"><a href="bufrdeco__internal_8h.html#a48da10ad04b938f7d0385e83aabf75f8">bufr_read_tableD</a></div><div class="ttdeci">int bufr_read_tableD(struct bufrdeco *b)</div><div class="ttdoc">Reads a file with table D content according with WMO csv format.</div><div class="ttdef"><b>Definition</b> <a href="#l00166">bufrdeco_tableD.c:166</a></div></div>

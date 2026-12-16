@@ -19,7 +19,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">bufr2synop<span id="projectnumber">&#160;1.0.2</span>
+   <div id="projectname">bufr2synop<span id="projectnumber">&#160;1.0.3</span>
    </div>
   </td>
  </tr>
@@ -183,33 +183,33 @@ Variables</h2></td></tr>
 <p>This function must be called at the end when no more calls to bufrdeco library is needed</p>
 <p>b-&gt;out and b-&gt;err must be closed by caller if are not the default stdout or stderr </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8c_source.html#l00268">268</a> of file <a class="el" href="bufrdeco_8c_source.html">bufrdeco.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  269</span>{</div>
-<div class="line"><span class="lineno">  270</span>    <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a>(b != NULL);</div>
-<div class="line"><span class="lineno">  271</span> </div>
-<div class="line"><span class="lineno">  272</span>    <span class="comment">// first deallocate all memory</span></div>
-<div class="line"><span class="lineno">  273</span>    <a class="code hl_function" href="bufrdeco__internal_8h.html#a14e60e0905769f56485daf274c486d81">bufrdeco_free_subset_sequence_data</a>(&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a1fc826906a1abe2cab6272f16e60feb6">seq</a>));</div>
-<div class="line"><span class="lineno">  274</span>    <a class="code hl_function" href="bufrdeco__internal_8h.html#ada70fb2f449cb542b987acee73b8d494">bufrdeco_free_compressed_data_references</a>(&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a8321adc42a6d83888d2e0833c871c687">refs</a>));</div>
-<div class="line"><span class="lineno">  275</span>    <a class="code hl_function" href="bufrdeco__internal_8h.html#aae49b482b2986da2bc5971ee16e33048">bufrdeco_free_expanded_tree</a>(&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ad7fa6f29977ceceff224c214a23aa839">tree</a>));</div>
-<div class="line"><span class="lineno">  276</span>    <a class="code hl_function" href="bufrdeco__internal_8h.html#aafbd7ebab84d4f0415c5da309557d9b5">bufrdeco_free_decode_subset_bitacora</a>(&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>));</div>
-<div class="line"><span class="lineno">  277</span>    <span class="keywordflow">if</span> (b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a22b38bbd630adc6a582ad2861c1f7787">mask</a> &amp; <a class="code hl_define" href="bufrdeco_8h.html#a95f0a41e4b897318b31febc5090ab997">BUFRDECO_USE_TABLES_CACHE</a>) {</div>
-<div class="line"><span class="lineno">  278</span>        <a class="code hl_function" href="bufrdeco__internal_8h.html#a554ec62c68ff48925248a2fa4a919b3f">bufrdeco_free_cache_tables</a>(&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a7b905518741b6fb16e8387c66e42a60e">cache</a>));</div>
-<div class="line"><span class="lineno">  279</span>        b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ab14126b70642ce84fde7d0fbe37662da">tables</a> = 0;</div>
-<div class="line"><span class="lineno">  280</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  281</span>        <a class="code hl_function" href="bufrdeco__internal_8h.html#a2a95716a5863b3b9fa6ecfcf26f19d1e">bufrdeco_free_tables</a>(&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ab14126b70642ce84fde7d0fbe37662da">tables</a>));</div>
-<div class="line"><span class="lineno">  282</span>    }</div>
-<div class="line"><span class="lineno">  283</span>    <a class="code hl_function" href="bufrdeco__internal_8h.html#a5b5f882b643f32686ecae247e71974ac">bufrdeco_free_bitmap_array</a>(&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a16e9ef0d0725017a0fec29bc70f7081f">bitmap</a>));</div>
-<div class="line"><span class="lineno">  284</span> </div>
-<div class="line"><span class="lineno">  285</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  286</span>}</div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8c_source.html#l00272">272</a> of file <a class="el" href="bufrdeco_8c_source.html">bufrdeco.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  273</span>{</div>
+<div class="line"><span class="lineno">  274</span>    <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a>(b != NULL);</div>
+<div class="line"><span class="lineno">  275</span> </div>
+<div class="line"><span class="lineno">  276</span>    <span class="comment">// first deallocate all memory</span></div>
+<div class="line"><span class="lineno">  277</span>    <a class="code hl_function" href="bufrdeco__internal_8h.html#a14e60e0905769f56485daf274c486d81">bufrdeco_free_subset_sequence_data</a>(&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a1fc826906a1abe2cab6272f16e60feb6">seq</a>));</div>
+<div class="line"><span class="lineno">  278</span>    <a class="code hl_function" href="bufrdeco__internal_8h.html#ada70fb2f449cb542b987acee73b8d494">bufrdeco_free_compressed_data_references</a>(&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a8321adc42a6d83888d2e0833c871c687">refs</a>));</div>
+<div class="line"><span class="lineno">  279</span>    <a class="code hl_function" href="bufrdeco__internal_8h.html#aae49b482b2986da2bc5971ee16e33048">bufrdeco_free_expanded_tree</a>(&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ad7fa6f29977ceceff224c214a23aa839">tree</a>));</div>
+<div class="line"><span class="lineno">  280</span>    <a class="code hl_function" href="bufrdeco__internal_8h.html#aafbd7ebab84d4f0415c5da309557d9b5">bufrdeco_free_decode_subset_bitacora</a>(&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>));</div>
+<div class="line"><span class="lineno">  281</span>    <span class="keywordflow">if</span> (b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a22b38bbd630adc6a582ad2861c1f7787">mask</a> &amp; <a class="code hl_define" href="bufrdeco_8h.html#a95f0a41e4b897318b31febc5090ab997">BUFRDECO_USE_TABLES_CACHE</a>) {</div>
+<div class="line"><span class="lineno">  282</span>        <a class="code hl_function" href="bufrdeco__internal_8h.html#a554ec62c68ff48925248a2fa4a919b3f">bufrdeco_free_cache_tables</a>(&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a7b905518741b6fb16e8387c66e42a60e">cache</a>));</div>
+<div class="line"><span class="lineno">  283</span>        b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ab14126b70642ce84fde7d0fbe37662da">tables</a> = 0;</div>
+<div class="line"><span class="lineno">  284</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  285</span>        <a class="code hl_function" href="bufrdeco__internal_8h.html#a2a95716a5863b3b9fa6ecfcf26f19d1e">bufrdeco_free_tables</a>(&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ab14126b70642ce84fde7d0fbe37662da">tables</a>));</div>
+<div class="line"><span class="lineno">  286</span>    }</div>
+<div class="line"><span class="lineno">  287</span>    <a class="code hl_function" href="bufrdeco__internal_8h.html#a5b5f882b643f32686ecae247e71974ac">bufrdeco_free_bitmap_array</a>(&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a16e9ef0d0725017a0fec29bc70f7081f">bitmap</a>));</div>
+<div class="line"><span class="lineno">  288</span> </div>
+<div class="line"><span class="lineno">  289</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  290</span>}</div>
 <div class="ttc" id="abufrdeco_8h_html_a142902ec0ad75f8ae60946f7e3065f42"><div class="ttname"><a href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a></div><div class="ttdeci">#define bufrdeco_assert(__my_expr__)</div><div class="ttdoc">Check a expression and exit if it fails.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00417">bufrdeco.h:417</a></div></div>
 <div class="ttc" id="abufrdeco_8h_html_a95f0a41e4b897318b31febc5090ab997"><div class="ttname"><a href="bufrdeco_8h.html#a95f0a41e4b897318b31febc5090ab997">BUFRDECO_USE_TABLES_CACHE</a></div><div class="ttdeci">#define BUFRDECO_USE_TABLES_CACHE</div><div class="ttdoc">Bit mask to the member mask of struct bufrdeco to mark the use of bufr_tables cache.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00292">bufrdeco.h:292</a></div></div>
 <div class="ttc" id="abufrdeco__internal_8h_html_a14e60e0905769f56485daf274c486d81"><div class="ttname"><a href="bufrdeco__internal_8h.html#a14e60e0905769f56485daf274c486d81">bufrdeco_free_subset_sequence_data</a></div><div class="ttdeci">int bufrdeco_free_subset_sequence_data(struct bufrdeco_subset_sequence_data *ba)</div><div class="ttdoc">Free the memory for sequence array in a struct bufrdeco_subset_sequence_data.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__memory_8c_source.html#l00183">bufrdeco_memory.c:183</a></div></div>
 <div class="ttc" id="abufrdeco__internal_8h_html_a2a95716a5863b3b9fa6ecfcf26f19d1e"><div class="ttname"><a href="bufrdeco__internal_8h.html#a2a95716a5863b3b9fa6ecfcf26f19d1e">bufrdeco_free_tables</a></div><div class="ttdeci">int bufrdeco_free_tables(struct bufr_tables **t)</div><div class="ttdoc">Frees the allocated space for a struct bufr_tables.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__memory_8c_source.html#l00051">bufrdeco_memory.c:51</a></div></div>
 <div class="ttc" id="abufrdeco__internal_8h_html_a554ec62c68ff48925248a2fa4a919b3f"><div class="ttname"><a href="bufrdeco__internal_8h.html#a554ec62c68ff48925248a2fa4a919b3f">bufrdeco_free_cache_tables</a></div><div class="ttdeci">int bufrdeco_free_cache_tables(struct bufr_tables_cache *c)</div><div class="ttdoc">deallocate and clean a bufr_tables_cache</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__wmo_8c_source.html#l00414">bufrdeco_wmo.c:414</a></div></div>
-<div class="ttc" id="abufrdeco__internal_8h_html_a5b5f882b643f32686ecae247e71974ac"><div class="ttname"><a href="bufrdeco__internal_8h.html#a5b5f882b643f32686ecae247e71974ac">bufrdeco_free_bitmap_array</a></div><div class="ttdeci">int bufrdeco_free_bitmap_array(struct bufrdeco_bitmap_array *a)</div><div class="ttdoc">Free an allocated bitmap array.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__memory_8c_source.html#l00450">bufrdeco_memory.c:450</a></div></div>
+<div class="ttc" id="abufrdeco__internal_8h_html_a5b5f882b643f32686ecae247e71974ac"><div class="ttname"><a href="bufrdeco__internal_8h.html#a5b5f882b643f32686ecae247e71974ac">bufrdeco_free_bitmap_array</a></div><div class="ttdeci">int bufrdeco_free_bitmap_array(struct bufrdeco_bitmap_array *a)</div><div class="ttdoc">Free an allocated bitmap array.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__memory_8c_source.html#l00446">bufrdeco_memory.c:446</a></div></div>
 <div class="ttc" id="abufrdeco__internal_8h_html_aae49b482b2986da2bc5971ee16e33048"><div class="ttname"><a href="bufrdeco__internal_8h.html#aae49b482b2986da2bc5971ee16e33048">bufrdeco_free_expanded_tree</a></div><div class="ttdeci">int bufrdeco_free_expanded_tree(struct bufrdeco_expanded_tree **t)</div><div class="ttdoc">Frees the allocated space for a struct bufrdeco_expanded_tree.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__memory_8c_source.html#l00089">bufrdeco_memory.c:89</a></div></div>
-<div class="ttc" id="abufrdeco__internal_8h_html_aafbd7ebab84d4f0415c5da309557d9b5"><div class="ttname"><a href="bufrdeco__internal_8h.html#aafbd7ebab84d4f0415c5da309557d9b5">bufrdeco_free_decode_subset_bitacora</a></div><div class="ttdeci">int bufrdeco_free_decode_subset_bitacora(struct bufrdeco_decode_subset_bitacora *dsb)</div><div class="ttdoc">Free the memory allocated for a struct bufrdeco_decode_subset_bitacora.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__memory_8c_source.html#l00569">bufrdeco_memory.c:569</a></div></div>
+<div class="ttc" id="abufrdeco__internal_8h_html_aafbd7ebab84d4f0415c5da309557d9b5"><div class="ttname"><a href="bufrdeco__internal_8h.html#aafbd7ebab84d4f0415c5da309557d9b5">bufrdeco_free_decode_subset_bitacora</a></div><div class="ttdeci">int bufrdeco_free_decode_subset_bitacora(struct bufrdeco_decode_subset_bitacora *dsb)</div><div class="ttdoc">Free the memory allocated for a struct bufrdeco_decode_subset_bitacora.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__memory_8c_source.html#l00566">bufrdeco_memory.c:566</a></div></div>
 <div class="ttc" id="abufrdeco__internal_8h_html_ada70fb2f449cb542b987acee73b8d494"><div class="ttname"><a href="bufrdeco__internal_8h.html#ada70fb2f449cb542b987acee73b8d494">bufrdeco_free_compressed_data_references</a></div><div class="ttdeci">int bufrdeco_free_compressed_data_references(struct bufrdeco_compressed_data_references *rf)</div><div class="ttdoc">Free the memory allocated for array of references in a struct bufrdeco_compressed_data_references.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__memory_8c_source.html#l00310">bufrdeco_memory.c:310</a></div></div>
 <div class="ttc" id="astructbufrdeco_html_a16e9ef0d0725017a0fec29bc70f7081f"><div class="ttname"><a href="structbufrdeco.html#a16e9ef0d0725017a0fec29bc70f7081f">bufrdeco::bitmap</a></div><div class="ttdeci">struct bufrdeco_bitmap_array bitmap</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l01114">bufrdeco.h:1114</a></div></div>
 <div class="ttc" id="astructbufrdeco_html_a1fc826906a1abe2cab6272f16e60feb6"><div class="ttname"><a href="structbufrdeco.html#a1fc826906a1abe2cab6272f16e60feb6">bufrdeco::seq</a></div><div class="ttdeci">struct bufrdeco_subset_sequence_data seq</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l01113">bufrdeco.h:1113</a></div></div>
@@ -220,9 +220,9 @@ Variables</h2></td></tr>
 <div class="ttc" id="astructbufrdeco_html_aca978b1776eb372b7ff97db6ae92a08a"><div class="ttname"><a href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bufrdeco::bitacora</a></div><div class="ttdeci">struct bufrdeco_decode_subset_bitacora bitacora</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l01112">bufrdeco.h:1112</a></div></div>
 <div class="ttc" id="astructbufrdeco_html_ad7fa6f29977ceceff224c214a23aa839"><div class="ttname"><a href="structbufrdeco.html#ad7fa6f29977ceceff224c214a23aa839">bufrdeco::tree</a></div><div class="ttdeci">struct bufrdeco_expanded_tree * tree</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l01108">bufrdeco.h:1108</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l01112">bufrdeco::bitacora</a>, <a class="el" href="bufrdeco_8h_source.html#l01114">bufrdeco::bitmap</a>, <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco_8c_source.html#l00268">bufrdeco_close()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00450">bufrdeco_free_bitmap_array()</a>, <a class="el" href="bufrdeco__wmo_8c_source.html#l00414">bufrdeco_free_cache_tables()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00310">bufrdeco_free_compressed_data_references()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00569">bufrdeco_free_decode_subset_bitacora()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00089">bufrdeco_free_expanded_tree()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00183">bufrdeco_free_subset_sequence_data()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00051">bufrdeco_free_tables()</a>, <a class="el" href="bufrdeco_8h_source.html#l00292">BUFRDECO_USE_TABLES_CACHE</a>, <a class="el" href="bufrdeco_8h_source.html#l01107">bufrdeco::cache</a>, <a class="el" href="bufrdeco_8h_source.html#l01099">bufrdeco::mask</a>, <a class="el" href="bufrdeco_8h_source.html#l01111">bufrdeco::refs</a>, <a class="el" href="bufrdeco_8h_source.html#l01113">bufrdeco::seq</a>, <a class="el" href="bufrdeco_8h_source.html#l01106">bufrdeco::tables</a>, and <a class="el" href="bufrdeco_8h_source.html#l01108">bufrdeco::tree</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l01112">bufrdeco::bitacora</a>, <a class="el" href="bufrdeco_8h_source.html#l01114">bufrdeco::bitmap</a>, <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco_8c_source.html#l00272">bufrdeco_close()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00446">bufrdeco_free_bitmap_array()</a>, <a class="el" href="bufrdeco__wmo_8c_source.html#l00414">bufrdeco_free_cache_tables()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00310">bufrdeco_free_compressed_data_references()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00566">bufrdeco_free_decode_subset_bitacora()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00089">bufrdeco_free_expanded_tree()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00183">bufrdeco_free_subset_sequence_data()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00051">bufrdeco_free_tables()</a>, <a class="el" href="bufrdeco_8h_source.html#l00292">BUFRDECO_USE_TABLES_CACHE</a>, <a class="el" href="bufrdeco_8h_source.html#l01107">bufrdeco::cache</a>, <a class="el" href="bufrdeco_8h_source.html#l01099">bufrdeco::mask</a>, <a class="el" href="bufrdeco_8h_source.html#l01111">bufrdeco::refs</a>, <a class="el" href="bufrdeco_8h_source.html#l01113">bufrdeco::seq</a>, <a class="el" href="bufrdeco_8h_source.html#l01106">bufrdeco::tables</a>, and <a class="el" href="bufrdeco_8h_source.html#l01108">bufrdeco::tree</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00268">bufrdeco_close()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00272">bufrdeco_close()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -301,19 +301,19 @@ Here is the caller graph for this function:</div>
 <li>Reads the needed Table files and store them in memory. </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8c_source.html#l00323">323</a> of file <a class="el" href="bufrdeco_8c_source.html">bufrdeco.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  324</span>{</div>
-<div class="line"><span class="lineno">  325</span>    <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a>(b != NULL || filename == NULL, 1);</div>
-<div class="line"><span class="lineno">  326</span> </div>
-<div class="line"><span class="lineno">  327</span>    <span class="comment">// Third argument is NULL because we do not want to write the extracted BUFR to a file</span></div>
-<div class="line"><span class="lineno">  328</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="bufrdeco_8h.html#a6dcabe0fe76ae9ee167b6622e78eda85">bufrdeco_extract_bufr</a>(b, filename, NULL);</div>
-<div class="line"><span class="lineno">  329</span>}</div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8c_source.html#l00327">327</a> of file <a class="el" href="bufrdeco_8c_source.html">bufrdeco.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  328</span>{</div>
+<div class="line"><span class="lineno">  329</span>    <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a>(b != NULL || filename == NULL, 1);</div>
+<div class="line"><span class="lineno">  330</span> </div>
+<div class="line"><span class="lineno">  331</span>    <span class="comment">// Third argument is NULL because we do not want to write the extracted BUFR to a file</span></div>
+<div class="line"><span class="lineno">  332</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="bufrdeco_8h.html#a6dcabe0fe76ae9ee167b6622e78eda85">bufrdeco_extract_bufr</a>(b, filename, NULL);</div>
+<div class="line"><span class="lineno">  333</span>}</div>
 <div class="ttc" id="abufrdeco_8h_html_a6dcabe0fe76ae9ee167b6622e78eda85"><div class="ttname"><a href="bufrdeco_8h.html#a6dcabe0fe76ae9ee167b6622e78eda85">bufrdeco_extract_bufr</a></div><div class="ttdeci">BUFRDECO_API int bufrdeco_extract_bufr(struct bufrdeco *b, char *filename, const char *bufr_xout)</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__read_8c_source.html#l00115">bufrdeco_read.c:115</a></div></div>
 <div class="ttc" id="abufrdeco_8h_html_a7867baabc50a595b9d3e4853b76011ad"><div class="ttname"><a href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a></div><div class="ttdeci">#define bufrdeco_assert_with_return_val(__my_expr__, __returnval__)</div><div class="ttdoc">Check a expression and returns a given value if it fails.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00430">bufrdeco.h:430</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00430">bufrdeco_assert_with_return_val</a>, <a class="el" href="bufrdeco__read_8c_source.html#l00115">bufrdeco_extract_bufr()</a>, and <a class="el" href="bufrdeco_8c_source.html#l00323">bufrdeco_get_bufr()</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00430">bufrdeco_assert_with_return_val</a>, <a class="el" href="bufrdeco__read_8c_source.html#l00115">bufrdeco_extract_bufr()</a>, and <a class="el" href="bufrdeco_8c_source.html#l00327">bufrdeco_get_bufr()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00323">bufrdeco_get_bufr()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00327">bufrdeco_get_bufr()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -419,60 +419,60 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>If succeeded returns a pointer to the struct <a class="el" href="structbufrdeco__subset__sequence__data.html" title="bufrdeco_subset_sequence_data">bufrdeco_subset_sequence_data</a> with the results for the desired subset, otherwise returns NULL </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8c_source.html#l00340">340</a> of file <a class="el" href="bufrdeco_8c_source.html">bufrdeco.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  341</span>{</div>
-<div class="line"><span class="lineno">  342</span>    <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> n;</div>
-<div class="line"><span class="lineno">  343</span>    <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a>(b != NULL);</div>
-<div class="line"><span class="lineno">  344</span>    uint32_t mask0 = b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a22b38bbd630adc6a582ad2861c1f7787">mask</a>;</div>
-<div class="line"><span class="lineno">  345</span> </div>
-<div class="line"><span class="lineno">  346</span>    <span class="keywordflow">if</span> (b-&gt;<a class="code hl_variable" href="structbufrdeco.html#abb756c92c56bb507a2283cdf9af3e081">sec3</a>.<a class="code hl_variable" href="structbufr__sec3.html#aa0bf30849cdb359a413e765c410804f0">subsets</a> &lt;= nset) {</div>
-<div class="line"><span class="lineno">  347</span>        snprintf(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a>, <span class="keyword">sizeof</span>(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a>), <span class="stringliteral">&quot;%s(): The index of target subset is over the bufr subsets (%u)\n&quot;</span>, __func__, b-&gt;<a class="code hl_variable" href="structbufrdeco.html#abb756c92c56bb507a2283cdf9af3e081">sec3</a>.<a class="code hl_variable" href="structbufr__sec3.html#aa0bf30849cdb359a413e765c410804f0">subsets</a>);</div>
-<div class="line"><span class="lineno">  348</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  349</span>    }</div>
-<div class="line"><span class="lineno">  350</span> </div>
-<div class="line"><span class="lineno">  351</span>    <span class="keywordflow">if</span> (b-&gt;<a class="code hl_variable" href="structbufrdeco.html#abb756c92c56bb507a2283cdf9af3e081">sec3</a>.<a class="code hl_variable" href="structbufr__sec3.html#a16609db832e61489e8f6875217c1cb16">compressed</a>) {</div>
-<div class="line"><span class="lineno">  352</span><span class="preprocessor">#ifdef __DEBUG</span></div>
-<div class="line"><span class="lineno">  353</span>        printf(<span class="stringliteral">&quot;# Compressed\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  354</span><span class="preprocessor">#endif</span></div>
-<div class="line"><span class="lineno">  355</span>        <span class="comment">// case of compressed, we just need the compressed references</span></div>
-<div class="line"><span class="lineno">  356</span>        <span class="keywordflow">if</span> (b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a8321adc42a6d83888d2e0833c871c687">refs</a>.<a class="code hl_variable" href="structbufrdeco__compressed__data__references.html#a7b0324e5fd646dacb42a2ab85e5cc86b">nd</a> == 0) {</div>
-<div class="line"><span class="lineno">  357</span>            <span class="comment">// case of compressed data and still not parsed the refs</span></div>
-<div class="line"><span class="lineno">  358</span>            <span class="keywordflow">if</span> (<a class="code hl_function" href="bufrdeco__compressed_8c.html#ab5056984d71413ec42f7bb6971de2ce8">bufrdeco_parse_compressed</a>(&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a8321adc42a6d83888d2e0833c871c687">refs</a>), b)) {</div>
-<div class="line"><span class="lineno">  359</span>                <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  360</span>            }</div>
-<div class="line"><span class="lineno">  361</span>        }</div>
-<div class="line"><span class="lineno">  362</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (nset &gt; 0) {</div>
-<div class="line"><span class="lineno">  363</span>        <span class="comment">// In case of not compressed bufr, to parse a subset we need to know the bit offset of the subset data in sec4</span></div>
-<div class="line"><span class="lineno">  364</span>        <span class="comment">// There are only two ways to know that offset:</span></div>
-<div class="line"><span class="lineno">  365</span>        <span class="comment">//    1) Parse the data of all prior subsets from n = 0 to (nset - 1).</span></div>
-<div class="line"><span class="lineno">  366</span>        <span class="comment">//    2) Get the subset bit offset from the struct bufrdeco_subset_bit_offset already stored.</span></div>
-<div class="line"><span class="lineno">  367</span>        <span class="comment">//       This is only possible if we already parsed this subset in this session (among two bufrdeco_reset() calls)</span></div>
-<div class="line"><span class="lineno">  368</span>        <span class="comment">//       or if readed the struct from a file</span></div>
-<div class="line"><span class="lineno">  369</span>        <span class="comment">// In any case the subset bit offset array must be poluted for all n &lt; (nset - 1)</span></div>
-<div class="line"><span class="lineno">  370</span> </div>
-<div class="line"><span class="lineno">  371</span>        <span class="comment">// clear bit BUFRDECO_OUTPUT_JSON_SUBSET_DATA if actived</span></div>
-<div class="line"><span class="lineno">  372</span>        b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a22b38bbd630adc6a582ad2861c1f7787">mask</a> &amp;= ~((uint32_t)<a class="code hl_define" href="bufrdeco_8h.html#a5d0f2220ca0503c3f21f76591c630748">BUFRDECO_OUTPUT_JSON_SUBSET_DATA</a>);</div>
-<div class="line"><span class="lineno">  373</span> </div>
-<div class="line"><span class="lineno">  374</span>        <span class="keywordflow">if</span> (b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a9b3eff19e02659f516800b6abe0e718c">offsets</a>.<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a> == 0 || b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a9b3eff19e02659f516800b6abe0e718c">offsets</a>.<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#adbb90d2df5124e1fd9eb4fd5ae261fe1">ofs</a>[nset] == 0) {</div>
-<div class="line"><span class="lineno">  375</span>            <span class="keywordflow">for</span> (n = b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aaff22391e2e9a99ad0051d1a23fdb484">state</a>.<a class="code hl_variable" href="structbufrdeco__decoding__data__state.html#af51d9374229737ca7fc366c91e8b1276">subset</a>; n &lt; nset; n++) {</div>
-<div class="line"><span class="lineno">  376</span>                <span class="comment">// In every call to bufrdeco_decode_data_subset(), b-&gt;state.subset is incremented and b-&gt;offsets is updated if needed</span></div>
-<div class="line"><span class="lineno">  377</span><span class="preprocessor">#ifdef __DEBUG</span></div>
-<div class="line"><span class="lineno">  378</span>                printf(<span class="stringliteral">&quot;# Go to parse for subset %u waiting %u\n&quot;</span>, b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aaff22391e2e9a99ad0051d1a23fdb484">state</a>.<a class="code hl_variable" href="structbufrdeco__decoding__data__state.html#af51d9374229737ca7fc366c91e8b1276">subset</a>, nset);</div>
-<div class="line"><span class="lineno">  379</span><span class="preprocessor">#endif</span></div>
-<div class="line"><span class="lineno">  380</span>                <a class="code hl_function" href="bufrdeco__data_8c.html#ae2d3eb10e84c09bd0d282f510bf720ee">bufrdeco_decode_data_subset</a>(b);</div>
-<div class="line"><span class="lineno">  381</span>            }</div>
-<div class="line"><span class="lineno">  382</span>        }</div>
-<div class="line"><span class="lineno">  383</span>    }</div>
-<div class="line"><span class="lineno">  384</span>    <span class="comment">// Once the previous task is made, we just adjust the subset</span></div>
-<div class="line"><span class="lineno">  385</span>    b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aaff22391e2e9a99ad0051d1a23fdb484">state</a>.<a class="code hl_variable" href="structbufrdeco__decoding__data__state.html#af51d9374229737ca7fc366c91e8b1276">subset</a> = nset;</div>
-<div class="line"><span class="lineno">  386</span>    b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a22b38bbd630adc6a582ad2861c1f7787">mask</a> = mask0;</div>
-<div class="line"><span class="lineno">  387</span> </div>
-<div class="line"><span class="lineno">  388</span>    <span class="comment">// and now parse and get the desired subset data</span></div>
-<div class="line"><span class="lineno">  389</span><span class="preprocessor">#ifdef __DEBUG</span></div>
-<div class="line"><span class="lineno">  390</span>    printf(<span class="stringliteral">&quot;# Finally going to target parse for subset %u\n&quot;</span>, b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aaff22391e2e9a99ad0051d1a23fdb484">state</a>.<a class="code hl_variable" href="structbufrdeco__decoding__data__state.html#af51d9374229737ca7fc366c91e8b1276">subset</a>);</div>
-<div class="line"><span class="lineno">  391</span><span class="preprocessor">#endif</span></div>
-<div class="line"><span class="lineno">  392</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="bufrdeco_8h.html#a436ff93efcb47863e53564605a97683d">bufrdeco_get_subset_sequence_data</a>(b);</div>
-<div class="line"><span class="lineno">  393</span>}</div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8c_source.html#l00344">344</a> of file <a class="el" href="bufrdeco_8c_source.html">bufrdeco.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  345</span>{</div>
+<div class="line"><span class="lineno">  346</span>    <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> n;</div>
+<div class="line"><span class="lineno">  347</span>    <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a>(b != NULL);</div>
+<div class="line"><span class="lineno">  348</span>    uint32_t mask0 = b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a22b38bbd630adc6a582ad2861c1f7787">mask</a>;</div>
+<div class="line"><span class="lineno">  349</span> </div>
+<div class="line"><span class="lineno">  350</span>    <span class="keywordflow">if</span> (b-&gt;<a class="code hl_variable" href="structbufrdeco.html#abb756c92c56bb507a2283cdf9af3e081">sec3</a>.<a class="code hl_variable" href="structbufr__sec3.html#aa0bf30849cdb359a413e765c410804f0">subsets</a> &lt;= nset) {</div>
+<div class="line"><span class="lineno">  351</span>        snprintf(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a>, <span class="keyword">sizeof</span>(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a>), <span class="stringliteral">&quot;%s(): The index of target subset is over the bufr subsets (%u)\n&quot;</span>, __func__, b-&gt;<a class="code hl_variable" href="structbufrdeco.html#abb756c92c56bb507a2283cdf9af3e081">sec3</a>.<a class="code hl_variable" href="structbufr__sec3.html#aa0bf30849cdb359a413e765c410804f0">subsets</a>);</div>
+<div class="line"><span class="lineno">  352</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  353</span>    }</div>
+<div class="line"><span class="lineno">  354</span> </div>
+<div class="line"><span class="lineno">  355</span>    <span class="keywordflow">if</span> (b-&gt;<a class="code hl_variable" href="structbufrdeco.html#abb756c92c56bb507a2283cdf9af3e081">sec3</a>.<a class="code hl_variable" href="structbufr__sec3.html#a16609db832e61489e8f6875217c1cb16">compressed</a>) {</div>
+<div class="line"><span class="lineno">  356</span><span class="preprocessor">#ifdef __DEBUG</span></div>
+<div class="line"><span class="lineno">  357</span>        printf(<span class="stringliteral">&quot;# Compressed\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  358</span><span class="preprocessor">#endif</span></div>
+<div class="line"><span class="lineno">  359</span>        <span class="comment">// case of compressed, we just need the compressed references</span></div>
+<div class="line"><span class="lineno">  360</span>        <span class="keywordflow">if</span> (b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a8321adc42a6d83888d2e0833c871c687">refs</a>.<a class="code hl_variable" href="structbufrdeco__compressed__data__references.html#a7b0324e5fd646dacb42a2ab85e5cc86b">nd</a> == 0) {</div>
+<div class="line"><span class="lineno">  361</span>            <span class="comment">// case of compressed data and still not parsed the refs</span></div>
+<div class="line"><span class="lineno">  362</span>            <span class="keywordflow">if</span> (<a class="code hl_function" href="bufrdeco__compressed_8c.html#ab5056984d71413ec42f7bb6971de2ce8">bufrdeco_parse_compressed</a>(&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a8321adc42a6d83888d2e0833c871c687">refs</a>), b)) {</div>
+<div class="line"><span class="lineno">  363</span>                <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  364</span>            }</div>
+<div class="line"><span class="lineno">  365</span>        }</div>
+<div class="line"><span class="lineno">  366</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (nset &gt; 0) {</div>
+<div class="line"><span class="lineno">  367</span>        <span class="comment">// In case of not compressed bufr, to parse a subset we need to know the bit offset of the subset data in sec4</span></div>
+<div class="line"><span class="lineno">  368</span>        <span class="comment">// There are only two ways to know that offset:</span></div>
+<div class="line"><span class="lineno">  369</span>        <span class="comment">//    1) Parse the data of all prior subsets from n = 0 to (nset - 1).</span></div>
+<div class="line"><span class="lineno">  370</span>        <span class="comment">//    2) Get the subset bit offset from the struct bufrdeco_subset_bit_offset already stored.</span></div>
+<div class="line"><span class="lineno">  371</span>        <span class="comment">//       This is only possible if we already parsed this subset in this session (among two bufrdeco_reset() calls)</span></div>
+<div class="line"><span class="lineno">  372</span>        <span class="comment">//       or if readed the struct from a file</span></div>
+<div class="line"><span class="lineno">  373</span>        <span class="comment">// In any case the subset bit offset array must be poluted for all n &lt; (nset - 1)</span></div>
+<div class="line"><span class="lineno">  374</span> </div>
+<div class="line"><span class="lineno">  375</span>        <span class="comment">// clear bit BUFRDECO_OUTPUT_JSON_SUBSET_DATA if actived</span></div>
+<div class="line"><span class="lineno">  376</span>        b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a22b38bbd630adc6a582ad2861c1f7787">mask</a> &amp;= ~((uint32_t)<a class="code hl_define" href="bufrdeco_8h.html#a5d0f2220ca0503c3f21f76591c630748">BUFRDECO_OUTPUT_JSON_SUBSET_DATA</a>);</div>
+<div class="line"><span class="lineno">  377</span> </div>
+<div class="line"><span class="lineno">  378</span>        <span class="keywordflow">if</span> (b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a9b3eff19e02659f516800b6abe0e718c">offsets</a>.<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a> == 0 || b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a9b3eff19e02659f516800b6abe0e718c">offsets</a>.<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#adbb90d2df5124e1fd9eb4fd5ae261fe1">ofs</a>[nset] == 0) {</div>
+<div class="line"><span class="lineno">  379</span>            <span class="keywordflow">for</span> (n = b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aaff22391e2e9a99ad0051d1a23fdb484">state</a>.<a class="code hl_variable" href="structbufrdeco__decoding__data__state.html#af51d9374229737ca7fc366c91e8b1276">subset</a>; n &lt; nset; n++) {</div>
+<div class="line"><span class="lineno">  380</span>                <span class="comment">// In every call to bufrdeco_decode_data_subset(), b-&gt;state.subset is incremented and b-&gt;offsets is updated if needed</span></div>
+<div class="line"><span class="lineno">  381</span><span class="preprocessor">#ifdef __DEBUG</span></div>
+<div class="line"><span class="lineno">  382</span>                printf(<span class="stringliteral">&quot;# Go to parse for subset %u waiting %u\n&quot;</span>, b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aaff22391e2e9a99ad0051d1a23fdb484">state</a>.<a class="code hl_variable" href="structbufrdeco__decoding__data__state.html#af51d9374229737ca7fc366c91e8b1276">subset</a>, nset);</div>
+<div class="line"><span class="lineno">  383</span><span class="preprocessor">#endif</span></div>
+<div class="line"><span class="lineno">  384</span>                <a class="code hl_function" href="bufrdeco__data_8c.html#ae2d3eb10e84c09bd0d282f510bf720ee">bufrdeco_decode_data_subset</a>(b);</div>
+<div class="line"><span class="lineno">  385</span>            }</div>
+<div class="line"><span class="lineno">  386</span>        }</div>
+<div class="line"><span class="lineno">  387</span>    }</div>
+<div class="line"><span class="lineno">  388</span>    <span class="comment">// Once the previous task is made, we just adjust the subset</span></div>
+<div class="line"><span class="lineno">  389</span>    b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aaff22391e2e9a99ad0051d1a23fdb484">state</a>.<a class="code hl_variable" href="structbufrdeco__decoding__data__state.html#af51d9374229737ca7fc366c91e8b1276">subset</a> = nset;</div>
+<div class="line"><span class="lineno">  390</span>    b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a22b38bbd630adc6a582ad2861c1f7787">mask</a> = mask0;</div>
+<div class="line"><span class="lineno">  391</span> </div>
+<div class="line"><span class="lineno">  392</span>    <span class="comment">// and now parse and get the desired subset data</span></div>
+<div class="line"><span class="lineno">  393</span><span class="preprocessor">#ifdef __DEBUG</span></div>
+<div class="line"><span class="lineno">  394</span>    printf(<span class="stringliteral">&quot;# Finally going to target parse for subset %u\n&quot;</span>, b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aaff22391e2e9a99ad0051d1a23fdb484">state</a>.<a class="code hl_variable" href="structbufrdeco__decoding__data__state.html#af51d9374229737ca7fc366c91e8b1276">subset</a>);</div>
+<div class="line"><span class="lineno">  395</span><span class="preprocessor">#endif</span></div>
+<div class="line"><span class="lineno">  396</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="bufrdeco_8h.html#a436ff93efcb47863e53564605a97683d">bufrdeco_get_subset_sequence_data</a>(b);</div>
+<div class="line"><span class="lineno">  397</span>}</div>
 <div class="ttc" id="abufrdeco_8h_html_a436ff93efcb47863e53564605a97683d"><div class="ttname"><a href="bufrdeco_8h.html#a436ff93efcb47863e53564605a97683d">bufrdeco_get_subset_sequence_data</a></div><div class="ttdeci">BUFRDECO_API struct bufrdeco_subset_sequence_data * bufrdeco_get_subset_sequence_data(struct bufrdeco *b)</div><div class="ttdoc">Parse and get a struct bufrdeco_subset_sequence_data.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__data_8c_source.html#l00039">bufrdeco_data.c:39</a></div></div>
 <div class="ttc" id="abufrdeco_8h_html_a5d0f2220ca0503c3f21f76591c630748"><div class="ttname"><a href="bufrdeco_8h.html#a5d0f2220ca0503c3f21f76591c630748">BUFRDECO_OUTPUT_JSON_SUBSET_DATA</a></div><div class="ttdeci">#define BUFRDECO_OUTPUT_JSON_SUBSET_DATA</div><div class="ttdoc">Bit mask to the member mask of struct bufrdeco to print bufr subset data in json format.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00322">bufrdeco.h:322</a></div></div>
 <div class="ttc" id="abufrdeco_8h_html_af6877a6452e15016fe0769da9ecc0aff"><div class="ttname"><a href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a></div><div class="ttdeci">uint32_t buf_t</div><div class="ttdoc">Type to set offsets and dimension of arrays or counters used in bufrdeco.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00380">bufrdeco.h:380</a></div></div>
@@ -489,227 +489,221 @@ Here is the caller graph for this function:</div>
 <div class="ttc" id="astructbufrdeco_html_abb756c92c56bb507a2283cdf9af3e081"><div class="ttname"><a href="structbufrdeco.html#abb756c92c56bb507a2283cdf9af3e081">bufrdeco::sec3</a></div><div class="ttdeci">struct bufr_sec3 sec3</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l01104">bufrdeco.h:1104</a></div></div>
 <div class="ttc" id="astructbufrdeco_html_ae34e327b324693e4e50477945c1e22aa"><div class="ttname"><a href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">bufrdeco::error</a></div><div class="ttdeci">char error[1024]</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l01118">bufrdeco.h:1118</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco__data_8c_source.html#l00062">bufrdeco_decode_data_subset()</a>, <a class="el" href="bufrdeco__data_8c_source.html#l00039">bufrdeco_get_subset_sequence_data()</a>, <a class="el" href="bufrdeco_8c_source.html#l00340">bufrdeco_get_target_subset_sequence_data()</a>, <a class="el" href="bufrdeco_8h_source.html#l00322">BUFRDECO_OUTPUT_JSON_SUBSET_DATA</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l00040">bufrdeco_parse_compressed()</a>, <a class="el" href="bufrdeco_8h_source.html#l00949">bufr_sec3::compressed</a>, <a class="el" href="bufrdeco_8h_source.html#l01118">bufrdeco::error</a>, <a class="el" href="bufrdeco_8h_source.html#l01099">bufrdeco::mask</a>, <a class="el" href="bufrdeco_8h_source.html#l00814">bufrdeco_compressed_data_references::nd</a>, <a class="el" href="bufrdeco_8h_source.html#l00829">bufrdeco_subset_bit_offsets::nr</a>, <a class="el" href="bufrdeco_8h_source.html#l01110">bufrdeco::offsets</a>, <a class="el" href="bufrdeco_8h_source.html#l00830">bufrdeco_subset_bit_offsets::ofs</a>, <a class="el" href="bufrdeco_8h_source.html#l01111">bufrdeco::refs</a>, <a class="el" href="bufrdeco_8h_source.html#l01104">bufrdeco::sec3</a>, <a class="el" href="bufrdeco_8h_source.html#l01109">bufrdeco::state</a>, <a class="el" href="bufrdeco_8h_source.html#l00587">bufrdeco_decoding_data_state::subset</a>, and <a class="el" href="bufrdeco_8h_source.html#l00947">bufr_sec3::subsets</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco__data_8c_source.html#l00062">bufrdeco_decode_data_subset()</a>, <a class="el" href="bufrdeco__data_8c_source.html#l00039">bufrdeco_get_subset_sequence_data()</a>, <a class="el" href="bufrdeco_8c_source.html#l00344">bufrdeco_get_target_subset_sequence_data()</a>, <a class="el" href="bufrdeco_8h_source.html#l00322">BUFRDECO_OUTPUT_JSON_SUBSET_DATA</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l00040">bufrdeco_parse_compressed()</a>, <a class="el" href="bufrdeco_8h_source.html#l00949">bufr_sec3::compressed</a>, <a class="el" href="bufrdeco_8h_source.html#l01118">bufrdeco::error</a>, <a class="el" href="bufrdeco_8h_source.html#l01099">bufrdeco::mask</a>, <a class="el" href="bufrdeco_8h_source.html#l00814">bufrdeco_compressed_data_references::nd</a>, <a class="el" href="bufrdeco_8h_source.html#l00829">bufrdeco_subset_bit_offsets::nr</a>, <a class="el" href="bufrdeco_8h_source.html#l01110">bufrdeco::offsets</a>, <a class="el" href="bufrdeco_8h_source.html#l00830">bufrdeco_subset_bit_offsets::ofs</a>, <a class="el" href="bufrdeco_8h_source.html#l01111">bufrdeco::refs</a>, <a class="el" href="bufrdeco_8h_source.html#l01104">bufrdeco::sec3</a>, <a class="el" href="bufrdeco_8h_source.html#l01109">bufrdeco::state</a>, <a class="el" href="bufrdeco_8h_source.html#l00587">bufrdeco_decoding_data_state::subset</a>, and <a class="el" href="bufrdeco_8h_source.html#l00947">bufr_sec3::subsets</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00340">bufrdeco_get_target_subset_sequence_data()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00344">bufrdeco_get_target_subset_sequence_data()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="bufrdeco_8c_aead4ed5a0bc1b6ce477095653107e548_cgraph.png" border="0" usemap="#abufrdeco_8c_aead4ed5a0bc1b6ce477095653107e548_cgraph" loading="lazy" alt=""/></div>
 <map name="abufrdeco_8c_aead4ed5a0bc1b6ce477095653107e548_cgraph" id="abufrdeco_8c_aead4ed5a0bc1b6ce477095653107e548_cgraph">
-<area shape="rect" title="Prepare the struct bufrdeco to get data from the solicited subset." alt="" coords="5,1231,168,1271"/>
-<area shape="poly" title=" " alt="" coords="48,1230,47,1221,53,1212,66,1206,87,1204,108,1206,122,1214,118,1216,107,1212,86,1209,68,1211,56,1216,52,1222,54,1230"/>
-<area shape="rect" href="bufrdeco__data_8c.html#ae2d3eb10e84c09bd0d282f510bf720ee" title="User interface to decode a BUFR subset." alt="" coords="406,1173,558,1214"/>
-<area shape="poly" title=" " alt="" coords="166,1245,259,1236,358,1223,396,1216,392,1220,358,1228,260,1242,170,1249"/>
-<area shape="rect" href="bufrdeco__compressed_8c.html#ab5056984d71413ec42f7bb6971de2ce8" title="Preliminary parse of a compressed data bufr." alt="" coords="606,1385,795,1410"/>
-<area shape="poly" title=" " alt="" coords="167,1268,630,1379,627,1383,168,1273"/>
-<area shape="rect" href="bufrdeco__data_8c.html#a0e0289d12b117e4df8f37f14486d3d71" title="Parse and get a struct bufrdeco_subset_sequence_data." alt="" coords="216,1173,358,1214"/>
-<area shape="poly" title=" " alt="" coords="158,1228,202,1216,199,1220,162,1232"/>
-<area shape="poly" title=" " alt="" coords="445,1172,443,1163,449,1154,462,1149,482,1147,503,1149,517,1157,512,1159,502,1154,482,1152,464,1154,453,1159,448,1164,450,1173"/>
-<area shape="rect" href="bufrdeco__compressed_8c.html#ad2f986d73d85c08ffa6560d80c244b33" title="Get data for a given subset in a compressed data bufr." alt="" coords="1102,993,1240,1034"/>
-<area shape="poly" title=" " alt="" coords="557,1171,606,1158,1088,1033,1085,1037,607,1163,560,1175"/>
-<area shape="rect" href="bufrdeco__memory_8c.html#a10e2f4d22e6412620ff7a5c673521f24" title="Clean all allocated bitmaps, but still is in memory." alt="" coords="619,1218,782,1244"/>
-<area shape="poly" title=" " alt="" coords="558,1204,609,1214,604,1216,560,1209"/>
-<area shape="rect" href="bufrdeco__memory_8c.html#ac39a1653e65fddaa1c96134f8e5cc995" title="Cleans a struct bufrdeco_subset_sequence_data." alt="" coords="623,1292,778,1333"/>
-<area shape="poly" title=" " alt="" coords="521,1212,651,1283,646,1285,522,1217"/>
-<area shape="rect" href="bufrdeco__data_8c.html#ad6b9dc48304e90c83c458100dc5cc58c" title="decode the data from a subset in a recursive way" alt="" coords="854,1203,1020,1243"/>
-<area shape="poly" title=" " alt="" coords="557,1181,670,1173,733,1173,795,1179,866,1197,861,1198,794,1184,733,1179,670,1178,560,1186"/>
-<area shape="rect" href="bufrdeco__memory_8c.html#a42a27bd5a2c991671d4b1e403486d6e3" title="Init struct bufrdeco_decode_subset_bitacora." alt="" coords="630,855,771,895"/>
-<area shape="poly" title=" " alt="" coords="485,1172,497,1121,519,1051,554,978,577,943,604,912,620,902,617,906,608,916,582,946,559,980,524,1053,502,1122,490,1174"/>
-<area shape="poly" title=" " alt="" coords="497,1212,544,1274,574,1310,608,1342,659,1377,654,1378,605,1346,570,1313,540,1278,497,1217"/>
+<area shape="rect" title="Prepare the struct bufrdeco to get data from the solicited subset." alt="" coords="5,1599,168,1639"/>
+<area shape="poly" title=" " alt="" coords="48,1598,47,1589,53,1580,66,1574,87,1572,108,1574,122,1582,118,1584,107,1580,86,1577,68,1579,56,1584,52,1590,54,1598"/>
+<area shape="rect" href="bufrdeco__data_8c.html#ae2d3eb10e84c09bd0d282f510bf720ee" title="User interface to decode a BUFR subset." alt="" coords="406,1541,558,1582"/>
+<area shape="poly" title=" " alt="" coords="167,1613,259,1604,358,1591,396,1585,391,1588,358,1596,260,1610,169,1617"/>
+<area shape="rect" href="bufrdeco__compressed_8c.html#ab5056984d71413ec42f7bb6971de2ce8" title="Preliminary parse of a compressed data bufr." alt="" coords="606,1768,795,1793"/>
+<area shape="poly" title=" " alt="" coords="167,1637,635,1761,632,1765,167,1643"/>
+<area shape="rect" href="bufrdeco__data_8c.html#a0e0289d12b117e4df8f37f14486d3d71" title="Parse and get a struct bufrdeco_subset_sequence_data." alt="" coords="216,1541,358,1582"/>
+<area shape="poly" title=" " alt="" coords="158,1596,203,1584,199,1588,161,1600"/>
+<area shape="poly" title=" " alt="" coords="445,1540,443,1531,449,1522,462,1517,482,1515,503,1517,518,1525,512,1526,502,1522,482,1520,464,1522,453,1527,448,1532,450,1541"/>
+<area shape="rect" href="bufrdeco__compressed_8c.html#ad2f986d73d85c08ffa6560d80c244b33" title="Get data for a given subset in a compressed data bufr." alt="" coords="1102,1168,1240,1209"/>
+<area shape="poly" title=" " alt="" coords="520,1539,1119,1214,1117,1219,523,1543"/>
+<area shape="rect" href="bufrdeco__memory_8c.html#a10e2f4d22e6412620ff7a5c673521f24" title="Clean all allocated bitmaps, but still is in memory." alt="" coords="619,1586,782,1612"/>
+<area shape="poly" title=" " alt="" coords="558,1572,609,1582,604,1584,560,1577"/>
+<area shape="rect" href="bufrdeco__memory_8c.html#ac39a1653e65fddaa1c96134f8e5cc995" title="Cleans a struct bufrdeco_subset_sequence_data." alt="" coords="623,1660,778,1701"/>
+<area shape="poly" title=" " alt="" coords="522,1580,651,1652,645,1653,521,1585"/>
+<area shape="rect" href="bufrdeco__data_8c.html#ad6b9dc48304e90c83c458100dc5cc58c" title="decode the data from a subset in a recursive way" alt="" coords="854,1540,1020,1581"/>
+<area shape="poly" title=" " alt="" coords="558,1551,606,1547,700,1544,795,1547,841,1551,836,1553,795,1552,700,1550,606,1552,560,1556"/>
+<area shape="rect" href="bufrdeco__memory_8c.html#a42a27bd5a2c991671d4b1e403486d6e3" title="Init struct bufrdeco_decode_subset_bitacora." alt="" coords="630,1029,771,1070"/>
+<area shape="poly" title=" " alt="" coords="480,1540,482,1459,487,1402,496,1339,511,1273,534,1206,564,1143,604,1087,618,1076,615,1081,608,1090,569,1146,539,1208,517,1274,502,1340,492,1403,487,1459,485,1542"/>
+<area shape="poly" title=" " alt="" coords="498,1580,546,1641,608,1710,668,1759,663,1759,605,1714,542,1645,497,1585"/>
 <area shape="rect" href="bufrdeco__json_8c.html#a889033d8249ee8fb2c45f8b9ab18b589" title=" " alt="" coords="1346,400,1481,441"/>
-<area shape="poly" title=" " alt="" coords="506,1171,1376,448,1376,453,510,1175"/>
-<area shape="poly" title=" " alt="" coords="1127,992,1124,983,1132,974,1147,969,1171,967,1196,969,1212,977,1207,978,1195,974,1171,972,1148,974,1135,979,1130,985,1132,993"/>
+<area shape="poly" title=" " alt="" coords="498,1539,1384,451,1388,454,502,1543"/>
+<area shape="poly" title=" " alt="" coords="1127,1167,1124,1158,1132,1149,1147,1143,1171,1141,1196,1144,1213,1152,1207,1153,1195,1149,1171,1147,1148,1149,1135,1153,1130,1159,1132,1168"/>
 <area shape="rect" href="bufrdeco__compressed_8c.html#a5589ee116b873030ba3134506dc87041" title="Get atom data from a descriptor for a given subset." alt="" coords="1320,1148,1507,1189"/>
-<area shape="poly" title=" " alt="" coords="1204,1032,1370,1139,1365,1140,1204,1037"/>
-<area shape="rect" href="bufrdeco__memory_8c.html#a62790f7e23547e63cfb6946e8b8971e0" title="doubles the allocated space for a struct bufrdeco_subset_sequence_data whenever is posible" alt="" coords="1588,757,1747,798"/>
-<area shape="poly" title=" " alt="" coords="1209,991,1363,910,1564,814,1597,803,1592,805,1566,819,1365,915,1212,995"/>
+<area shape="poly" title=" " alt="" coords="1239,1180,1307,1176,1302,1178,1241,1185"/>
+<area shape="rect" href="bufrdeco__memory_8c.html#a62790f7e23547e63cfb6946e8b8971e0" title="doubles the allocated space for a struct bufrdeco_subset_sequence_data whenever is posible" alt="" coords="1588,969,1747,1010"/>
+<area shape="poly" title=" " alt="" coords="1205,1165,1254,1137,1309,1110,1379,1081,1435,1061,1564,1020,1589,1014,1585,1017,1565,1026,1437,1066,1381,1086,1311,1115,1256,1142,1208,1170"/>
 <area shape="poly" title=" " alt="" coords="1368,1146,1366,1138,1373,1129,1389,1123,1414,1121,1440,1124,1457,1132,1452,1133,1438,1129,1413,1127,1390,1129,1376,1133,1371,1139,1373,1148"/>
-<area shape="rect" href="bufrdeco__utils_8c.html#ae2667eaa0605459867e88af6219e9592" title="Supress trailing blanks of a string." alt="" coords="1858,822,1983,848"/>
-<area shape="poly" title=" " alt="" coords="1440,1145,1479,1108,1498,1085,1514,1060,1526,1032,1530,1004,1528,953,1528,929,1531,905,1542,881,1563,858,1583,847,1612,838,1684,828,1766,826,1845,829,1840,831,1766,831,1685,834,1613,843,1586,851,1566,862,1546,884,1536,906,1533,929,1534,953,1536,1005,1531,1033,1519,1063,1502,1089,1483,1112,1443,1150"/>
-<area shape="rect" href="bufrdeco__tableC_8c.html#a35770df21142e1306e3f3a77833c7f0f" title=" " alt="" coords="1601,985,1734,1026"/>
-<area shape="poly" title=" " alt="" coords="1456,1145,1486,1126,1515,1104,1529,1086,1537,1069,1546,1052,1563,1036,1589,1024,1584,1027,1566,1040,1550,1056,1542,1072,1534,1089,1519,1108,1489,1131,1459,1150"/>
-<area shape="rect" href="bufrdeco__tableC_8c.html#a0b85d857c75c224108336dac07ece0fb" title=" " alt="" coords="1601,896,1734,937"/>
-<area shape="poly" title=" " alt="" coords="1462,1145,1491,1127,1515,1104,1527,1084,1533,1064,1536,1025,1539,987,1548,968,1563,948,1588,932,1584,936,1567,952,1552,970,1545,988,1541,1026,1538,1065,1532,1086,1519,1107,1494,1132,1465,1150"/>
-<area shape="rect" href="bufrdeco__utils_8c.html#a01acf8b7be269860c9a3228fa96bc4f8" title=" " alt="" coords="1589,1310,1746,1336"/>
-<area shape="poly" title=" " alt="" coords="1498,1186,1518,1198,1535,1217,1544,1236,1551,1254,1566,1273,1588,1289,1614,1304,1608,1304,1585,1293,1563,1277,1547,1257,1539,1238,1531,1220,1515,1202,1498,1192"/>
-<area shape="rect" href="bufrdeco__utils_8c.html#aab7f54057263b695a8c4bfffd0747a5a" title=" " alt="" coords="1597,1237,1738,1262"/>
-<area shape="poly" title=" " alt="" coords="1481,1187,1517,1198,1614,1231,1609,1232,1516,1203,1482,1192"/>
-<area shape="rect" href="bufrdeco__utils_8c.html#a2425a2c0327f29ce9ecf7462e0051a0b" title=" " alt="" coords="1596,1074,1739,1100"/>
-<area shape="poly" title=" " alt="" coords="1465,1145,1564,1110,1595,1103,1590,1105,1565,1115,1468,1150"/>
-<area shape="poly" title=" " alt="" coords="1883,821,1876,814,1880,804,1896,798,1921,796,1948,798,1964,807,1958,808,1947,803,1921,801,1897,803,1884,808,1881,813,1888,822"/>
-<area shape="poly" title=" " alt="" coords="1620,984,1618,975,1625,966,1642,961,1667,959,1695,961,1712,969,1707,970,1693,966,1667,964,1643,966,1628,971,1623,977,1625,986"/>
-<area shape="poly" title=" " alt="" coords="1620,895,1618,886,1625,877,1642,871,1667,869,1695,872,1712,880,1707,881,1693,877,1667,875,1643,877,1628,881,1623,887,1625,896"/>
-<area shape="rect" href="bufrdeco__tableC_8c.html#ab438fb71e02d28c02c165af401f1a1f2" title="found a descriptor index in a struct bufr_tableC" alt="" coords="1848,896,1993,937"/>
-<area shape="poly" title=" " alt="" coords="1734,914,1836,915,1831,917,1735,919"/>
-<area shape="poly" title=" " alt="" coords="1878,894,1876,886,1883,877,1898,871,1921,869,1945,872,1961,880,1956,881,1944,877,1921,875,1899,877,1886,881,1881,887,1883,896"/>
-<area shape="rect" href="bufrdeco__utils_8c.html#a21db34de4334426d1c212ffdabee02cb" title="parse an integer with a descriptor fom bufr ECWMF libary" alt="" coords="2071,904,2221,929"/>
-<area shape="poly" title=" " alt="" coords="1992,914,2058,916,2053,917,1994,919"/>
-<area shape="poly" title=" " alt="" coords="2108,903,2101,895,2106,885,2121,879,2146,877,2174,880,2189,889,2184,889,2172,885,2146,882,2122,884,2109,889,2107,894,2113,904"/>
-<area shape="poly" title=" " alt="" coords="1625,1309,1617,1302,1622,1292,1639,1286,1667,1284,1699,1286,1716,1296,1711,1296,1697,1291,1667,1289,1640,1291,1626,1296,1623,1301,1630,1310"/>
-<area shape="poly" title=" " alt="" coords="1625,1236,1617,1228,1622,1218,1639,1212,1667,1210,1699,1213,1716,1222,1711,1223,1697,1218,1667,1215,1640,1218,1626,1222,1623,1228,1630,1237"/>
-<area shape="rect" href="bufrdeco__utils_8c.html#a42e3c47b5cc428e9c72ca868a863c19a" title="Read bits from an array of uint8_t and set them as an uint32_t." alt="" coords="1846,1237,1995,1262"/>
-<area shape="poly" title=" " alt="" coords="1738,1247,1833,1249,1828,1250,1739,1252"/>
-<area shape="poly" title=" " alt="" coords="1883,1236,1876,1228,1880,1218,1896,1212,1921,1210,1948,1213,1964,1222,1958,1222,1947,1218,1921,1215,1897,1218,1884,1222,1881,1228,1888,1237"/>
-<area shape="poly" title=" " alt="" coords="1625,1073,1617,1066,1622,1056,1639,1050,1667,1048,1699,1050,1716,1060,1711,1060,1697,1055,1667,1053,1640,1055,1626,1060,1623,1065,1630,1074"/>
-<area shape="poly" title=" " alt="" coords="1620,756,1618,747,1625,738,1642,733,1667,731,1695,733,1712,741,1707,742,1693,738,1667,736,1643,738,1628,743,1623,749,1625,757"/>
-<area shape="poly" title=" " alt="" coords="664,1218,657,1210,661,1200,676,1194,701,1192,727,1194,742,1203,737,1204,726,1199,700,1197,677,1199,665,1204,662,1209,669,1218"/>
-<area shape="poly" title=" " alt="" coords="659,1291,657,1282,664,1273,679,1267,701,1265,724,1268,740,1276,735,1277,723,1273,700,1271,680,1273,667,1277,662,1283,664,1292"/>
-<area shape="rect" href="bufrdeco__memory_8c.html#a119c6d89e7edbbe328149d2e0f91b0c3" title="Init a struct bufrdeco_subset_sequence_data." alt="" coords="866,1292,1008,1333"/>
-<area shape="poly" title=" " alt="" coords="777,1310,853,1311,848,1313,779,1315"/>
-<area shape="poly" title=" " alt="" coords="893,1291,891,1282,898,1273,913,1267,937,1265,962,1268,979,1276,973,1277,961,1273,937,1271,915,1273,901,1277,896,1283,898,1292"/>
-<area shape="poly" title=" " alt="" coords="893,1201,891,1193,898,1184,913,1178,937,1176,962,1178,979,1186,973,1188,961,1184,937,1181,915,1183,901,1188,896,1194,898,1203"/>
-<area shape="rect" href="bufrdeco__memory_8c.html#a17020294307035821f5faac50f64741a" title=" " alt="" coords="1598,2067,1736,2107"/>
-<area shape="poly" title=" " alt="" coords="1013,1241,1033,1254,1058,1291,1092,1357,1173,1540,1254,1722,1287,1787,1312,1822,1339,1840,1364,1849,1415,1852,1441,1852,1466,1856,1492,1867,1519,1886,1533,1904,1541,1922,1545,1957,1549,1992,1555,2010,1567,2028,1583,2044,1602,2059,1597,2058,1579,2048,1563,2031,1550,2012,1543,1993,1540,1957,1536,1923,1528,1907,1515,1890,1490,1871,1465,1861,1440,1858,1415,1857,1363,1854,1336,1845,1308,1826,1283,1790,1249,1724,1168,1542,1087,1360,1054,1294,1029,1258,1013,1247"/>
-<area shape="rect" href="bufrdeco__data_8c.html#adb361f81dc8e8fb9d52a9d0c02c38119" title="Decodes a replicated sequence." alt="" coords="1079,1233,1262,1274"/>
-<area shape="poly" title=" " alt="" coords="1020,1240,1066,1248,1061,1249,1021,1245"/>
-<area shape="rect" href="bufrdeco__memory_8c.html#addc50e4aee2af64d4cb91c799624f153" title="Increment the count of a struct bufrdeco_subset_sequence_data." alt="" coords="1327,1009,1500,1050"/>
-<area shape="poly" title=" " alt="" coords="985,1200,1309,1066,1344,1055,1340,1057,1311,1071,988,1205"/>
-<area shape="rect" href="bufrdeco__f2_8c.html#ad7171d66ecbadbd64360ee2aa51d7193" title="parse a descriptor with f = 2" alt="" coords="1317,1310,1510,1336"/>
-<area shape="poly" title=" " alt="" coords="1001,1241,1032,1254,1056,1270,1080,1283,1135,1299,1193,1310,1304,1322,1299,1323,1192,1315,1134,1304,1078,1288,1053,1274,1030,1259,1002,1247"/>
-<area shape="rect" href="bufrdeco__tableB_8c.html#ae106ad892cbfdadf39436ec3c9214298" title=" " alt="" coords="1344,1237,1483,1262"/>
-<area shape="poly" title=" " alt="" coords="1020,1203,1135,1190,1200,1189,1263,1195,1319,1209,1372,1230,1367,1231,1318,1214,1262,1200,1199,1194,1136,1195,1022,1208"/>
-<area shape="poly" title=" " alt="" coords="1620,2064,1618,2057,1625,2048,1642,2042,1667,2040,1695,2042,1712,2051,1707,2051,1693,2048,1667,2045,1643,2047,1628,2052,1623,2058,1625,2068"/>
-<area shape="rect" href="bufrdeco__memory_8c.html#a435f8aa5d1c1fac5acff81e197e88b06" title="doubles the allocated space for a struct bufrdeco_decode_subset_bitacora whenever is posible" alt="" coords="1832,2067,2009,2107"/>
-<area shape="poly" title=" " alt="" coords="1737,2084,1820,2087,1814,2087,1737,2090"/>
-<area shape="rect" href="bufrdeco__print_8c.html#a9b08c1103995c2c210dacec0a3ac69fb" title=" " alt="" coords="1850,1993,1992,2018"/>
-<area shape="poly" title=" " alt="" coords="1719,2063,1817,2028,1843,2023,1849,2022,1819,2034,1721,2069"/>
-<area shape="poly" title=" " alt="" coords="1879,2064,1876,2057,1883,2048,1898,2042,1921,2040,1945,2042,1961,2051,1956,2051,1944,2048,1921,2045,1899,2047,1886,2052,1881,2058,1883,2068"/>
-<area shape="poly" title=" " alt="" coords="1883,1991,1876,1984,1880,1974,1896,1968,1921,1966,1948,1969,1964,1979,1958,1978,1947,1974,1921,1971,1897,1974,1884,1978,1881,1984,1888,1993"/>
-<area shape="poly" title=" " alt="" coords="1076,1234,1036,1230,1035,1224,1081,1232"/>
-<area shape="poly" title=" " alt="" coords="1176,1272,1194,1378,1223,1526,1242,1601,1263,1671,1287,1727,1312,1765,1337,1784,1362,1792,1388,1794,1414,1793,1440,1791,1467,1793,1493,1803,1519,1822,1537,1848,1546,1874,1548,1899,1547,1924,1545,1975,1552,2001,1567,2028,1581,2044,1600,2059,1595,2058,1578,2048,1563,2031,1547,2003,1540,1976,1541,1924,1543,1899,1541,1875,1533,1851,1515,1826,1490,1807,1466,1799,1440,1796,1414,1798,1388,1799,1361,1797,1335,1788,1308,1769,1282,1730,1258,1673,1236,1603,1218,1527,1188,1378,1174,1277"/>
-<area shape="poly" title=" " alt="" coords="1127,1232,1124,1223,1132,1214,1147,1209,1171,1207,1196,1209,1213,1217,1207,1218,1195,1214,1171,1212,1148,1214,1135,1219,1130,1225,1132,1233"/>
-<area shape="rect" href="bufrdeco__utils_8c.html#a2ea0ec1223259f004c824006340b4f10" title="Push a bitmap element in a bufrdeco_bitmap." alt="" coords="1332,1436,1495,1461"/>
-<area shape="poly" title=" " alt="" coords="1198,1272,1387,1426,1382,1426,1197,1277"/>
-<area shape="poly" title=" " alt="" coords="1189,1231,1242,1175,1309,1110,1371,1062,1375,1058,1312,1114,1246,1179,1193,1235"/>
-<area shape="poly" title=" " alt="" coords="1244,1272,1353,1305,1348,1306,1245,1277"/>
-<area shape="poly" title=" " alt="" coords="1262,1250,1331,1250,1326,1252,1264,1255"/>
-<area shape="poly" title=" " alt="" coords="1373,1435,1365,1427,1370,1417,1387,1411,1414,1409,1444,1412,1460,1421,1455,1421,1442,1417,1413,1414,1388,1416,1374,1421,1371,1426,1378,1436"/>
-<area shape="poly" title=" " alt="" coords="1427,1007,1563,814,1584,804,1579,807,1567,818,1431,1011"/>
-<area shape="poly" title=" " alt="" coords="1368,1008,1366,999,1373,990,1389,985,1414,983,1440,985,1457,993,1452,994,1438,990,1413,988,1390,990,1376,995,1371,1001,1373,1009"/>
-<area shape="poly" title=" " alt="" coords="1509,1320,1576,1322,1571,1324,1511,1326"/>
-<area shape="poly" title=" " alt="" coords="1467,1307,1493,1294,1515,1273,1532,1246,1544,1220,1555,1169,1553,1121,1545,1073,1536,1024,1532,973,1539,918,1548,889,1562,859,1585,829,1618,805,1613,809,1589,833,1567,862,1553,891,1544,919,1537,973,1542,1023,1550,1072,1559,1120,1560,1170,1549,1221,1536,1249,1519,1277,1496,1298,1469,1312"/>
-<area shape="poly" title=" " alt="" coords="1373,1309,1365,1302,1370,1292,1387,1286,1414,1284,1444,1286,1460,1296,1455,1296,1442,1291,1413,1289,1388,1291,1374,1296,1371,1301,1378,1310"/>
-<area shape="rect" href="bufrdeco__tableB_8c.html#ac34eeef64123eee230e1b1c3512ab1e6" title="Restores the original table B reference values, changed by operator 2 03 YYY." alt="" coords="1598,1473,1736,1514"/>
-<area shape="poly" title=" " alt="" coords="1433,1334,1518,1397,1566,1434,1616,1466,1611,1466,1563,1439,1515,1401,1433,1339"/>
-<area shape="rect" href="bufrdeco__memory_8c.html#a38f7dd296da40c3cc2ac80071f936f37" title="allocate bitmap" alt="" coords="1583,1725,1752,1750"/>
-<area shape="poly" title=" " alt="" coords="1443,1334,1484,1360,1503,1377,1519,1398,1538,1438,1544,1476,1544,1512,1540,1547,1536,1580,1536,1614,1545,1649,1567,1687,1583,1703,1605,1718,1600,1718,1580,1707,1563,1690,1541,1651,1531,1615,1530,1580,1534,1546,1538,1512,1539,1477,1532,1440,1514,1400,1499,1381,1481,1364,1443,1339"/>
-<area shape="rect" href="bufrdeco__memory_8c.html#a263226dd6fae8764f4824a78da79485c" title="pop a struct bufrdeco_associated_field into a struct bufrdeco_associated_field_stack" alt="" coords="1583,1799,1752,1839"/>
-<area shape="poly" title=" " alt="" coords="1444,1334,1484,1360,1503,1377,1519,1398,1541,1449,1549,1496,1547,1541,1540,1584,1533,1626,1533,1669,1542,1714,1567,1762,1580,1776,1596,1791,1591,1790,1576,1780,1562,1764,1537,1715,1527,1669,1528,1625,1535,1583,1541,1540,1543,1496,1536,1450,1514,1400,1500,1381,1481,1364,1444,1339"/>
-<area shape="rect" href="bufrdeco__json_8c.html#ae3b57b443597732e541c854931d96f8e" title=" " alt="" coords="1600,1148,1734,1189"/>
-<area shape="poly" title=" " alt="" coords="1455,1307,1486,1293,1515,1273,1530,1254,1538,1236,1546,1217,1563,1198,1588,1186,1583,1189,1566,1202,1550,1220,1542,1238,1535,1257,1518,1277,1489,1297,1457,1312"/>
-<area shape="rect" href="bufrdeco__json_8c.html#a158aa5bd5d71d3370fe6b9148bef7981" title="Print the comma &#39;,&#39; separator in an output." alt="" coords="1600,668,1734,709"/>
-<area shape="poly" title=" " alt="" coords="1467,1307,1494,1294,1515,1273,1526,1252,1533,1226,1540,1159,1540,1081,1536,997,1532,913,1532,835,1541,768,1550,742,1563,720,1588,702,1584,706,1567,723,1555,744,1546,770,1537,835,1537,913,1541,997,1545,1081,1546,1160,1538,1227,1530,1254,1519,1277,1497,1298,1470,1312"/>
-<area shape="rect" href="bufrdeco__memory_8c.html#a54ff0dacc11a6e0baf564b6d091aec2a" title=" " alt="" coords="1579,1888,1756,1929"/>
-<area shape="poly" title=" " alt="" coords="1444,1334,1485,1359,1504,1377,1519,1398,1535,1430,1545,1461,1553,1520,1549,1575,1539,1628,1530,1680,1527,1734,1530,1761,1537,1789,1549,1819,1567,1849,1580,1865,1598,1881,1592,1879,1576,1869,1562,1853,1545,1821,1532,1791,1525,1762,1522,1734,1524,1680,1534,1627,1544,1574,1548,1520,1540,1463,1530,1432,1514,1400,1500,1381,1481,1364,1444,1339"/>
-<area shape="poly" title=" " alt="" coords="1620,1472,1618,1463,1625,1454,1642,1449,1667,1447,1695,1449,1712,1458,1707,1458,1693,1454,1667,1452,1643,1454,1628,1459,1623,1465,1625,1474"/>
-<area shape="poly" title=" " alt="" coords="1625,1724,1617,1716,1622,1706,1639,1700,1667,1698,1699,1701,1716,1711,1711,1710,1697,1706,1667,1703,1640,1706,1626,1710,1623,1716,1630,1725"/>
-<area shape="poly" title=" " alt="" coords="1620,1797,1618,1789,1625,1780,1642,1774,1667,1772,1695,1774,1712,1783,1707,1783,1693,1780,1667,1777,1643,1779,1628,1784,1623,1790,1625,1799"/>
-<area shape="poly" title=" " alt="" coords="1725,1145,1748,1130,1768,1111,1786,1077,1792,1045,1791,1014,1787,983,1783,952,1784,921,1794,890,1816,858,1846,842,1842,845,1820,862,1799,892,1790,922,1789,952,1792,982,1797,1014,1797,1046,1791,1079,1772,1114,1752,1134,1728,1150"/>
+<area shape="rect" href="bufrdeco__utils_8c.html#ae2667eaa0605459867e88af6219e9592" title="Supress trailing blanks of a string." alt="" coords="1858,673,1983,698"/>
+<area shape="poly" title=" " alt="" coords="1415,1146,1429,1030,1457,860,1478,773,1502,695,1530,631,1546,608,1563,590,1589,573,1614,562,1639,556,1663,556,1713,568,1771,590,1787,600,1797,611,1806,623,1820,635,1873,666,1868,666,1816,640,1802,627,1793,615,1784,604,1769,595,1712,573,1662,561,1639,562,1616,567,1592,577,1566,594,1550,611,1535,634,1507,697,1483,775,1463,862,1434,1031,1419,1149"/>
+<area shape="rect" href="bufrdeco__tableC_8c.html#a35770df21142e1306e3f3a77833c7f0f" title=" " alt="" coords="1601,717,1734,758"/>
+<area shape="poly" title=" " alt="" coords="1414,1146,1423,1076,1447,974,1467,919,1492,864,1524,813,1563,768,1589,753,1584,756,1566,772,1528,816,1496,866,1472,921,1453,975,1429,1077,1419,1149"/>
+<area shape="rect" href="bufrdeco__tableC_8c.html#a0b85d857c75c224108336dac07ece0fb" title=" " alt="" coords="1601,1148,1734,1189"/>
+<area shape="poly" title=" " alt="" coords="1507,1166,1588,1168,1582,1169,1508,1171"/>
+<area shape="rect" href="bufrdeco__utils_8c.html#a01acf8b7be269860c9a3228fa96bc4f8" title=" " alt="" coords="1589,1237,1746,1262"/>
+<area shape="poly" title=" " alt="" coords="1479,1187,1613,1231,1608,1232,1480,1192"/>
+<area shape="rect" href="bufrdeco__utils_8c.html#aab7f54057263b695a8c4bfffd0747a5a" title=" " alt="" coords="1597,1310,1738,1336"/>
+<area shape="poly" title=" " alt="" coords="1484,1187,1518,1206,1535,1223,1543,1240,1552,1256,1566,1273,1589,1289,1615,1304,1610,1304,1586,1293,1563,1277,1547,1259,1539,1243,1530,1226,1515,1210,1484,1192"/>
+<area shape="rect" href="bufrdeco__utils_8c.html#a2425a2c0327f29ce9ecf7462e0051a0b" title=" " alt="" coords="1596,806,1739,832"/>
+<area shape="poly" title=" " alt="" coords="1416,1146,1429,1087,1455,1004,1475,960,1499,917,1528,877,1563,842,1583,832,1579,835,1566,846,1532,880,1503,920,1480,962,1460,1006,1434,1088,1420,1149"/>
+<area shape="poly" title=" " alt="" coords="1883,672,1876,664,1880,654,1896,648,1921,646,1948,649,1964,658,1958,658,1947,654,1921,651,1897,654,1884,658,1881,664,1888,673"/>
+<area shape="poly" title=" " alt="" coords="1620,716,1618,707,1625,698,1642,693,1667,691,1695,693,1712,701,1707,702,1693,698,1667,696,1643,698,1628,703,1623,709,1625,717"/>
 <area shape="poly" title=" " alt="" coords="1620,1146,1618,1138,1625,1129,1642,1123,1667,1121,1695,1124,1712,1132,1707,1133,1693,1129,1667,1127,1643,1129,1628,1133,1623,1139,1625,1148"/>
-<area shape="rect" href="bufrdeco__json_8c.html#ad8a40f3ee8d021b114f35d12190f0526" title=" " alt="" coords="1850,1004,1991,1045"/>
-<area shape="poly" title=" " alt="" coords="1705,1145,1769,1110,1874,1052,1869,1054,1771,1115,1708,1150"/>
-<area shape="rect" href="bufrdeco__utils_8c.html#a4659b01cee4a157aae8bf1b4e540b155" title="gets a string with formatted value depending of scale" alt="" coords="1851,1129,1990,1170"/>
-<area shape="poly" title=" " alt="" coords="1734,1161,1838,1155,1833,1157,1735,1166"/>
-<area shape="poly" title=" " alt="" coords="1878,1002,1876,994,1883,985,1898,979,1921,977,1945,980,1961,988,1956,989,1944,985,1921,983,1899,985,1886,989,1881,995,1883,1004"/>
-<area shape="poly" title=" " alt="" coords="1878,1128,1876,1119,1883,1110,1898,1105,1921,1103,1945,1105,1961,1114,1956,1114,1944,1110,1921,1108,1899,1110,1886,1115,1881,1121,1883,1130"/>
-<area shape="poly" title=" " alt="" coords="1620,667,1618,658,1625,649,1642,643,1667,641,1695,644,1712,652,1707,653,1693,649,1667,647,1643,649,1628,653,1623,659,1625,668"/>
-<area shape="poly" title=" " alt="" coords="1620,1886,1618,1878,1625,1869,1642,1863,1667,1861,1695,1864,1712,1873,1707,1872,1693,1869,1667,1867,1643,1869,1628,1873,1623,1879,1625,1889"/>
-<area shape="poly" title=" " alt="" coords="1460,1234,1490,1220,1515,1199,1528,1178,1535,1158,1536,1117,1539,1077,1547,1056,1563,1036,1588,1021,1584,1024,1567,1040,1552,1059,1544,1078,1542,1118,1540,1159,1533,1180,1519,1202,1493,1224,1463,1239"/>
-<area shape="poly" title=" " alt="" coords="1463,1234,1491,1220,1515,1199,1533,1166,1540,1135,1540,1104,1536,1074,1532,1043,1533,1012,1542,980,1563,948,1589,931,1585,934,1567,951,1546,982,1538,1013,1537,1043,1541,1073,1545,1104,1545,1135,1538,1168,1519,1202,1494,1224,1465,1239"/>
-<area shape="poly" title=" " alt="" coords="1476,1261,1517,1271,1617,1304,1611,1305,1516,1276,1476,1266"/>
-<area shape="poly" title=" " alt="" coords="1483,1247,1583,1249,1578,1250,1484,1252"/>
-<area shape="poly" title=" " alt="" coords="1455,1234,1486,1219,1515,1198,1530,1176,1537,1154,1545,1132,1563,1110,1584,1101,1579,1104,1566,1114,1549,1135,1542,1156,1535,1179,1519,1202,1489,1224,1458,1239"/>
-<area shape="poly" title=" " alt="" coords="1373,1236,1365,1228,1370,1218,1387,1212,1414,1210,1444,1213,1460,1222,1455,1223,1442,1218,1413,1215,1388,1218,1374,1222,1371,1228,1378,1237"/>
-<area shape="rect" href="bufrdeco__utils_8c.html#a1d2fc8f6683d9697a36ca71eb513ef34" title="Get an int32_t from bits according with bufr criteria to change the reference of a descritor...." alt="" coords="1593,1384,1742,1425"/>
-<area shape="poly" title=" " alt="" coords="1484,1256,1518,1271,1536,1290,1544,1308,1552,1327,1567,1346,1606,1376,1601,1376,1563,1350,1547,1330,1539,1310,1532,1293,1515,1276,1484,1261"/>
-<area shape="poly" title=" " alt="" coords="1620,1382,1618,1374,1625,1365,1642,1359,1667,1357,1695,1360,1712,1368,1707,1369,1693,1365,1667,1363,1643,1365,1628,1369,1623,1375,1625,1384"/>
-<area shape="poly" title=" " alt="" coords="659,854,657,845,664,836,679,830,701,828,724,830,740,838,735,840,723,836,700,833,680,835,667,840,662,846,664,854"/>
-<area shape="poly" title=" " alt="" coords="664,1384,657,1376,661,1366,676,1360,701,1358,727,1361,742,1370,737,1371,726,1366,700,1363,677,1366,665,1370,662,1376,669,1384"/>
-<area shape="rect" href="bufrdeco__memory_8c.html#a683946b7b763416ffa9ab8849a608aaa" title="Init a struct bufrdeco_compressed_data_references." alt="" coords="850,1381,1024,1422"/>
-<area shape="poly" title=" " alt="" coords="794,1397,837,1399,832,1401,796,1402"/>
-<area shape="rect" href="bufrdeco__compressed_8c.html#ac2034de9ae4ad0228a56c207689553b1" title="Parse recursively the compressed data in a bufr report to get references where to get data for every ..." alt="" coords="843,1781,1031,1822"/>
-<area shape="poly" title=" " alt="" coords="711,1409,918,1767,913,1768,708,1413"/>
-<area shape="poly" title=" " alt="" coords="893,1380,891,1371,898,1362,913,1357,937,1355,962,1357,979,1365,973,1366,961,1362,937,1360,915,1362,901,1367,896,1373,898,1381"/>
-<area shape="poly" title=" " alt="" coords="942,1779,979,1636,1028,1433,1034,1396,1035,1364,1033,1305,1035,1278,1041,1251,1054,1224,1077,1196,1099,1178,1121,1168,1143,1165,1165,1165,1210,1166,1235,1161,1261,1151,1275,1142,1284,1131,1294,1120,1309,1110,1340,1098,1368,1092,1418,1091,1442,1090,1465,1087,1489,1077,1515,1060,1527,1047,1533,1034,1539,1006,1544,977,1551,962,1563,948,1589,933,1585,936,1566,952,1555,965,1549,978,1544,1007,1539,1035,1531,1050,1518,1064,1492,1082,1467,1092,1442,1096,1418,1096,1368,1097,1341,1103,1312,1115,1298,1124,1288,1135,1279,1146,1264,1156,1236,1167,1211,1171,1164,1170,1143,1170,1122,1173,1102,1182,1081,1200,1059,1227,1046,1253,1040,1279,1039,1305,1041,1364,1039,1397,1034,1434,984,1637,946,1783"/>
-<area shape="poly" title=" " alt="" coords="990,1820,1311,1949,1599,2061,1594,2061,1309,1953,989,1825"/>
-<area shape="poly" title=" " alt="" coords="893,1780,891,1771,898,1762,913,1757,937,1755,962,1757,979,1766,973,1766,961,1762,937,1760,915,1762,901,1767,896,1773,898,1782"/>
-<area shape="rect" href="bufrdeco__compressed_8c.html#a12eb30c4bdf4d68d2839d15dacbcf647" title="decodes a replicated subsequence" alt="" coords="1079,1781,1262,1822"/>
-<area shape="poly" title=" " alt="" coords="1031,1808,1066,1810,1061,1811,1032,1813"/>
-<area shape="rect" href="bufrdeco__memory_8c.html#ac8828eb4ae2ec405691fe7b178526bfb" title="Increment the count of a struct bufrdeco_compressed_data_references." alt="" coords="1565,2156,1770,2197"/>
-<area shape="poly" title=" " alt="" coords="957,1820,1013,1876,1096,1951,1198,2029,1254,2064,1311,2093,1371,2115,1432,2133,1552,2161,1547,2161,1431,2139,1369,2120,1309,2097,1251,2068,1195,2033,1092,1956,1010,1880,956,1825"/>
-<area shape="rect" href="bufrdeco__f2_8c.html#a995fbc664903f38e5ddb916067aec107" title="parse a descriptor with f = 2 in case of compressed bufr" alt="" coords="1310,1729,1517,1754"/>
-<area shape="poly" title=" " alt="" coords="1006,1820,1062,1832,1127,1841,1195,1842,1262,1831,1296,1818,1330,1800,1383,1766,1388,1763,1332,1805,1299,1823,1263,1836,1195,1847,1126,1846,1061,1838,1006,1825"/>
-<area shape="rect" href="bufrdeco__tableB_8c.html#a9f11c5ec977e9bfcb5d1820756f88fd7" title="get data from table B when parsing compressed data references" alt="" coords="1317,1536,1510,1561"/>
-<area shape="poly" title=" " alt="" coords="976,1778,1371,1570,1376,1568,979,1783"/>
-<area shape="poly" title=" " alt="" coords="1220,1820,1311,1859,1371,1881,1420,1894,1467,1913,1518,1949,1535,1969,1544,1989,1551,2008,1567,2028,1607,2059,1602,2058,1563,2032,1547,2010,1539,1991,1531,1972,1515,1953,1464,1917,1419,1899,1370,1886,1309,1864,1220,1825"/>
-<area shape="poly" title=" " alt="" coords="1174,1779,1188,1726,1215,1651,1254,1570,1279,1532,1308,1497,1330,1479,1354,1469,1358,1467,1333,1484,1312,1501,1284,1535,1259,1573,1219,1653,1193,1727,1178,1783"/>
-<area shape="poly" title=" " alt="" coords="1076,1793,1047,1795,1046,1790,1081,1792"/>
-<area shape="poly" title=" " alt="" coords="1127,1779,1124,1771,1132,1762,1147,1757,1171,1755,1196,1757,1213,1766,1207,1766,1195,1762,1171,1760,1148,1762,1135,1767,1130,1773,1132,1782"/>
-<area shape="poly" title=" " alt="" coords="1188,1820,1241,1883,1312,1954,1379,2007,1434,2042,1566,2117,1618,2149,1612,2148,1563,2121,1431,2047,1375,2011,1309,1958,1237,1887,1187,1825"/>
-<area shape="poly" title=" " alt="" coords="1255,1778,1346,1758,1341,1760,1257,1783"/>
-<area shape="poly" title=" " alt="" coords="1190,1779,1387,1573,1392,1571,1193,1783"/>
-<area shape="poly" title=" " alt="" coords="1620,2154,1618,2146,1625,2137,1642,2131,1667,2129,1695,2132,1712,2141,1707,2140,1693,2137,1667,2135,1643,2137,1628,2141,1623,2147,1625,2157"/>
-<area shape="rect" href="bufrdeco__memory_8c.html#a36790e953ec9d1af5cd83e63bf744d8d" title="doubles the allocated space for a struct bufrdeco_compressed_data_references whenever is posible" alt="" coords="1818,2156,2023,2197"/>
-<area shape="poly" title=" " alt="" coords="1771,2174,1805,2176,1799,2176,1771,2179"/>
-<area shape="poly" title=" " alt="" coords="1879,2154,1876,2146,1883,2137,1898,2131,1921,2129,1945,2132,1961,2141,1956,2140,1944,2137,1921,2135,1899,2137,1886,2141,1881,2147,1883,2157"/>
-<area shape="poly" title=" " alt="" coords="1423,1726,1467,1663,1492,1619,1514,1573,1524,1539,1527,1509,1525,1453,1526,1427,1530,1400,1541,1374,1563,1346,1573,1341,1578,1338,1567,1350,1546,1377,1535,1402,1531,1427,1531,1453,1533,1509,1529,1540,1519,1575,1497,1621,1471,1666,1427,1731"/>
-<area shape="poly" title=" " alt="" coords="1424,1726,1468,1663,1493,1619,1514,1573,1526,1528,1528,1487,1521,1413,1519,1379,1522,1344,1536,1308,1563,1272,1580,1262,1585,1259,1567,1276,1540,1311,1528,1345,1524,1379,1526,1413,1534,1487,1531,1529,1519,1575,1498,1622,1473,1666,1427,1730"/>
-<area shape="poly" title=" " alt="" coords="1491,1752,1519,1772,1540,1805,1550,1837,1551,1868,1547,1899,1543,1930,1542,1962,1549,1994,1567,2028,1581,2043,1599,2059,1594,2058,1577,2047,1562,2031,1544,1996,1537,1962,1537,1930,1542,1898,1545,1868,1544,1837,1536,1807,1515,1776,1490,1758"/>
-<area shape="poly" title=" " alt="" coords="1421,1726,1486,1621,1527,1562,1563,1524,1581,1516,1586,1513,1566,1528,1531,1565,1490,1624,1424,1730"/>
-<area shape="poly" title=" " alt="" coords="1517,1737,1570,1739,1565,1740,1517,1743"/>
-<area shape="poly" title=" " alt="" coords="1459,1752,1586,1794,1581,1794,1458,1758"/>
-<area shape="poly" title=" " alt="" coords="1482,1752,1518,1772,1536,1791,1544,1810,1552,1829,1567,1849,1607,1881,1602,1880,1563,1853,1547,1832,1539,1812,1531,1794,1515,1776,1481,1758"/>
-<area shape="poly" title=" " alt="" coords="1420,1753,1482,1936,1525,2044,1547,2087,1567,2117,1603,2149,1598,2147,1563,2121,1542,2090,1520,2047,1477,1938,1417,1757"/>
-<area shape="poly" title=" " alt="" coords="1373,1728,1365,1720,1370,1710,1387,1704,1414,1702,1444,1705,1460,1715,1455,1714,1442,1710,1413,1707,1388,1710,1374,1714,1371,1720,1378,1729"/>
-<area shape="rect" href="bufrdeco__memory_8c.html#a0f8f58bf1dc41cc6b75b07ae1756374c" title=" " alt="" coords="1583,1977,1752,2018"/>
-<area shape="poly" title=" " alt="" coords="1489,1752,1518,1772,1535,1793,1543,1814,1546,1855,1547,1896,1554,1917,1567,1939,1582,1954,1601,1970,1596,1969,1579,1958,1563,1942,1549,1919,1542,1897,1540,1855,1538,1815,1530,1795,1515,1776,1488,1758"/>
-<area shape="poly" title=" " alt="" coords="1620,1975,1618,1967,1625,1958,1642,1953,1667,1951,1695,1953,1712,1962,1707,1961,1693,1958,1667,1956,1643,1958,1628,1963,1623,1969,1625,1978"/>
-<area shape="poly" title=" " alt="" coords="1439,1533,1478,1507,1515,1472,1525,1455,1531,1439,1535,1408,1541,1377,1549,1362,1563,1346,1573,1342,1578,1339,1566,1350,1553,1365,1546,1379,1540,1408,1536,1440,1530,1457,1519,1475,1481,1512,1442,1537"/>
-<area shape="poly" title=" " alt="" coords="1442,1533,1480,1508,1499,1491,1514,1472,1528,1445,1534,1419,1533,1369,1532,1345,1534,1321,1544,1296,1563,1272,1580,1263,1585,1260,1567,1276,1548,1299,1540,1322,1537,1345,1538,1369,1539,1420,1533,1447,1519,1475,1503,1495,1483,1512,1444,1537"/>
-<area shape="poly" title=" " alt="" coords="1443,1533,1481,1508,1500,1492,1514,1472,1527,1447,1535,1422,1541,1375,1537,1330,1529,1287,1521,1243,1521,1200,1533,1156,1545,1133,1563,1110,1579,1101,1584,1098,1567,1114,1549,1136,1537,1158,1526,1201,1526,1243,1534,1286,1542,1330,1547,1375,1541,1424,1532,1449,1519,1475,1504,1495,1485,1512,1445,1537"/>
-<area shape="poly" title=" " alt="" coords="1432,1533,1515,1472,1538,1452,1563,1435,1581,1430,1576,1432,1566,1440,1541,1456,1518,1476,1435,1537"/>
-<area shape="poly" title=" " alt="" coords="1373,1535,1365,1527,1370,1517,1387,1511,1414,1509,1444,1512,1460,1521,1455,1521,1442,1517,1413,1514,1388,1516,1374,1521,1371,1526,1378,1536"/>
-<area shape="rect" href="bufrdeco__utils_8c.html#aecb1a0593a6ae418726559289d3dd8c8" title=" " alt="" coords="1587,1562,1748,1588"/>
-<area shape="poly" title=" " alt="" coords="1510,1556,1574,1565,1569,1565,1511,1561"/>
-<area shape="rect" href="bufrdeco__utils_8c.html#a3e66f351c8b0dad3c8f2243d8cf5f114" title=" " alt="" coords="1601,1636,1734,1677"/>
-<area shape="poly" title=" " alt="" coords="1446,1559,1607,1629,1601,1630,1446,1564"/>
-<area shape="poly" title=" " alt="" coords="1625,1561,1617,1554,1622,1544,1639,1538,1667,1536,1699,1538,1716,1548,1711,1548,1697,1543,1667,1541,1640,1543,1626,1548,1623,1553,1630,1562"/>
-<area shape="poly" title=" " alt="" coords="1620,1634,1618,1626,1625,1617,1642,1611,1667,1609,1695,1612,1712,1620,1707,1620,1693,1617,1667,1615,1643,1617,1628,1621,1623,1627,1625,1637"/>
-<area shape="poly" title=" " alt="" coords="1426,439,1481,528,1521,581,1566,629,1609,660,1604,661,1563,633,1517,584,1477,531,1425,444"/>
+<area shape="rect" href="bufrdeco__tableC_8c.html#ab438fb71e02d28c02c165af401f1a1f2" title="found a descriptor index in a struct bufr_tableC" alt="" coords="1848,1148,1993,1189"/>
+<area shape="poly" title=" " alt="" coords="1734,1166,1836,1168,1831,1169,1735,1171"/>
+<area shape="poly" title=" " alt="" coords="1878,1146,1876,1138,1883,1129,1898,1123,1921,1121,1945,1124,1961,1132,1956,1132,1944,1129,1921,1127,1899,1129,1886,1133,1881,1139,1883,1148"/>
+<area shape="rect" href="bufrdeco__utils_8c.html#a21db34de4334426d1c212ffdabee02cb" title="parse an integer with a descriptor fom bufr ECWMF libary" alt="" coords="2071,1156,2221,1181"/>
+<area shape="poly" title=" " alt="" coords="1993,1166,2058,1168,2053,1169,1994,1171"/>
+<area shape="poly" title=" " alt="" coords="2108,1154,2101,1147,2106,1137,2121,1131,2146,1129,2174,1132,2189,1141,2184,1141,2172,1137,2146,1134,2122,1136,2109,1141,2107,1146,2113,1156"/>
+<area shape="poly" title=" " alt="" coords="1625,1236,1617,1228,1622,1218,1639,1212,1667,1210,1699,1213,1716,1222,1711,1223,1697,1218,1667,1215,1640,1218,1626,1222,1623,1228,1630,1237"/>
+<area shape="poly" title=" " alt="" coords="1625,1309,1617,1302,1622,1292,1639,1286,1667,1284,1699,1286,1716,1296,1711,1296,1697,1291,1667,1289,1640,1291,1626,1296,1623,1301,1630,1310"/>
+<area shape="rect" href="bufrdeco__utils_8c.html#a42e3c47b5cc428e9c72ca868a863c19a" title="Read bits from an array of uint8_t and set them as an uint32_t." alt="" coords="1846,1310,1995,1336"/>
+<area shape="poly" title=" " alt="" coords="1738,1320,1834,1322,1828,1324,1739,1326"/>
+<area shape="poly" title=" " alt="" coords="1883,1309,1876,1302,1880,1292,1896,1286,1921,1284,1948,1286,1964,1296,1958,1295,1947,1291,1921,1289,1897,1291,1884,1296,1881,1301,1888,1310"/>
+<area shape="poly" title=" " alt="" coords="1625,806,1617,798,1622,788,1639,782,1667,780,1699,782,1716,792,1711,792,1697,787,1667,785,1640,787,1626,792,1623,797,1630,806"/>
+<area shape="poly" title=" " alt="" coords="1620,968,1618,959,1625,950,1642,945,1667,943,1695,945,1712,953,1707,954,1693,950,1667,948,1643,950,1628,955,1623,961,1625,970"/>
+<area shape="poly" title=" " alt="" coords="664,1585,657,1578,661,1568,676,1562,701,1560,727,1562,742,1571,737,1572,726,1567,700,1565,677,1567,665,1572,662,1577,669,1586"/>
+<area shape="poly" title=" " alt="" coords="659,1658,657,1650,664,1641,679,1635,701,1633,724,1636,740,1644,734,1645,723,1641,700,1639,680,1641,667,1645,662,1651,664,1660"/>
+<area shape="rect" href="bufrdeco__memory_8c.html#a119c6d89e7edbbe328149d2e0f91b0c3" title="Init a struct bufrdeco_subset_sequence_data." alt="" coords="866,1660,1008,1701"/>
+<area shape="poly" title=" " alt="" coords="778,1678,853,1680,848,1681,779,1683"/>
+<area shape="poly" title=" " alt="" coords="893,1658,891,1650,898,1641,913,1635,937,1633,962,1636,979,1644,973,1644,961,1641,937,1639,915,1641,901,1645,896,1651,898,1661"/>
+<area shape="poly" title=" " alt="" coords="893,1538,891,1530,898,1521,913,1515,937,1513,962,1516,979,1524,973,1525,961,1521,937,1519,915,1521,901,1525,896,1531,898,1540"/>
+<area shape="rect" href="bufrdeco__memory_8c.html#a17020294307035821f5faac50f64741a" title=" " alt="" coords="1598,1904,1736,1945"/>
+<area shape="poly" title=" " alt="" coords="972,1579,1033,1622,1056,1647,1081,1670,1141,1707,1191,1731,1311,1771,1369,1786,1416,1791,1462,1800,1518,1822,1533,1832,1543,1843,1566,1865,1614,1897,1609,1896,1563,1869,1540,1846,1530,1836,1515,1827,1461,1805,1415,1797,1368,1791,1310,1776,1189,1736,1138,1712,1077,1674,1052,1651,1029,1626,971,1584"/>
+<area shape="rect" href="bufrdeco__utils_8c.html#a6a8d6b7a085d9d59119b7315e54f60db" title="Check that the current bitmap has the element that a descriptor needs." alt="" coords="1334,1662,1493,1688"/>
+<area shape="poly" title=" " alt="" coords="971,1579,1022,1606,1080,1630,1141,1645,1203,1657,1321,1671,1316,1672,1202,1662,1139,1651,1078,1635,1020,1611,971,1584"/>
+<area shape="rect" href="bufrdeco__data_8c.html#adb361f81dc8e8fb9d52a9d0c02c38119" title="Decodes a replicated sequence." alt="" coords="1079,1580,1262,1621"/>
+<area shape="poly" title=" " alt="" coords="1010,1579,1066,1591,1061,1591,1011,1584"/>
+<area shape="rect" href="bufrdeco__memory_8c.html#addc50e4aee2af64d4cb91c799624f153" title="Increment the count of a struct bufrdeco_subset_sequence_data." alt="" coords="1327,1244,1500,1285"/>
+<area shape="poly" title=" " alt="" coords="951,1538,1003,1475,1038,1440,1077,1407,1140,1369,1205,1336,1331,1289,1326,1291,1208,1341,1142,1374,1081,1412,1042,1443,1007,1479,955,1542"/>
+<area shape="rect" href="bufrdeco__f2_8c.html#ad7171d66ecbadbd64360ee2aa51d7193" title="parse a descriptor with f = 2" alt="" coords="1317,1390,1510,1416"/>
+<area shape="poly" title=" " alt="" coords="956,1537,1007,1491,1041,1467,1078,1447,1133,1428,1191,1415,1304,1403,1299,1405,1192,1420,1135,1433,1080,1452,1044,1471,1011,1495,959,1542"/>
+<area shape="rect" href="bufrdeco__tableB_8c.html#ae106ad892cbfdadf39436ec3c9214298" title=" " alt="" coords="1344,1537,1483,1562"/>
+<area shape="poly" title=" " alt="" coords="1020,1547,1079,1542,1210,1539,1331,1544,1325,1545,1210,1544,1079,1547,1021,1552"/>
+<area shape="poly" title=" " alt="" coords="1620,1902,1618,1894,1625,1885,1642,1879,1667,1877,1695,1880,1712,1889,1707,1888,1693,1885,1667,1883,1643,1885,1628,1889,1623,1895,1625,1905"/>
+<area shape="rect" href="bufrdeco__memory_8c.html#a435f8aa5d1c1fac5acff81e197e88b06" title="doubles the allocated space for a struct bufrdeco_decode_subset_bitacora whenever is posible" alt="" coords="1832,1909,2009,1950"/>
+<area shape="poly" title=" " alt="" coords="1737,1923,1820,1927,1814,1928,1737,1928"/>
+<area shape="rect" href="bufrdeco__print_8c.html#a9b08c1103995c2c210dacec0a3ac69fb" title=" " alt="" coords="1850,1836,1992,1861"/>
+<area shape="poly" title=" " alt="" coords="1726,1901,1817,1871,1845,1866,1850,1865,1819,1876,1727,1906"/>
+<area shape="poly" title=" " alt="" coords="1879,1907,1876,1899,1883,1890,1898,1885,1921,1883,1945,1885,1961,1894,1956,1893,1944,1890,1921,1888,1899,1890,1886,1895,1881,1901,1883,1910"/>
+<area shape="poly" title=" " alt="" coords="1883,1834,1876,1827,1880,1817,1896,1811,1921,1809,1948,1812,1964,1821,1958,1820,1947,1817,1921,1814,1897,1816,1884,1821,1881,1826,1888,1836"/>
+<area shape="poly" title=" " alt="" coords="1373,1661,1365,1654,1370,1644,1387,1638,1414,1636,1444,1638,1460,1648,1455,1648,1442,1643,1413,1641,1388,1643,1374,1648,1371,1653,1378,1663"/>
+<area shape="poly" title=" " alt="" coords="1094,1580,1035,1571,1035,1566,1099,1579"/>
+<area shape="poly" title=" " alt="" coords="1263,1592,1335,1591,1410,1594,1475,1604,1500,1613,1518,1624,1542,1652,1552,1681,1554,1711,1550,1741,1546,1771,1544,1802,1550,1833,1567,1865,1581,1881,1600,1897,1594,1895,1578,1885,1562,1869,1545,1835,1539,1802,1540,1771,1545,1740,1548,1710,1547,1682,1537,1655,1515,1628,1498,1617,1474,1609,1409,1600,1335,1597,1263,1598"/>
+<area shape="poly" title=" " alt="" coords="1240,1619,1357,1657,1352,1657,1239,1624"/>
+<area shape="poly" title=" " alt="" coords="1127,1578,1124,1570,1132,1561,1147,1555,1171,1553,1196,1556,1213,1564,1207,1564,1195,1561,1171,1559,1148,1561,1135,1565,1130,1571,1132,1581"/>
+<area shape="rect" href="bufrdeco__utils_8c.html#a2ea0ec1223259f004c824006340b4f10" title="Push a bitmap element in a bufrdeco_bitmap." alt="" coords="1332,1736,1495,1761"/>
+<area shape="poly" title=" " alt="" coords="1198,1618,1250,1657,1312,1698,1369,1729,1363,1729,1309,1703,1247,1662,1197,1624"/>
+<area shape="poly" title=" " alt="" coords="1179,1578,1228,1477,1265,1413,1308,1352,1338,1320,1369,1296,1374,1293,1342,1324,1312,1355,1269,1416,1232,1479,1183,1581"/>
+<area shape="poly" title=" " alt="" coords="1181,1578,1200,1544,1229,1502,1265,1460,1309,1425,1316,1424,1321,1421,1312,1429,1269,1464,1233,1506,1204,1547,1184,1581"/>
+<area shape="poly" title=" " alt="" coords="1262,1579,1337,1565,1331,1567,1264,1584"/>
+<area shape="poly" title=" " alt="" coords="1373,1734,1365,1727,1370,1717,1387,1711,1414,1709,1444,1712,1460,1721,1455,1721,1442,1717,1413,1714,1388,1716,1374,1721,1371,1726,1378,1736"/>
+<area shape="poly" title=" " alt="" coords="1462,1241,1491,1223,1515,1199,1528,1175,1534,1153,1535,1109,1538,1066,1546,1044,1563,1021,1572,1016,1576,1013,1567,1025,1551,1046,1543,1067,1540,1109,1539,1154,1533,1177,1519,1202,1494,1227,1465,1246"/>
+<area shape="poly" title=" " alt="" coords="1368,1242,1366,1234,1373,1225,1389,1219,1414,1217,1440,1220,1457,1228,1452,1229,1438,1225,1413,1223,1390,1225,1376,1229,1371,1235,1373,1244"/>
+<area shape="poly" title=" " alt="" coords="1447,1387,1482,1369,1515,1345,1529,1326,1537,1308,1546,1289,1563,1272,1572,1269,1577,1266,1566,1276,1550,1292,1542,1310,1534,1329,1519,1349,1484,1374,1449,1392"/>
+<area shape="poly" title=" " alt="" coords="1431,1388,1474,1349,1496,1324,1514,1295,1529,1256,1534,1220,1529,1154,1526,1121,1528,1089,1539,1056,1563,1021,1572,1016,1576,1012,1567,1025,1544,1058,1534,1090,1531,1121,1534,1153,1539,1220,1534,1257,1519,1298,1500,1327,1478,1353,1434,1392"/>
+<area shape="poly" title=" " alt="" coords="1373,1389,1365,1382,1370,1372,1387,1366,1414,1364,1444,1366,1460,1376,1455,1376,1442,1371,1413,1369,1388,1371,1374,1376,1371,1381,1378,1390"/>
+<area shape="rect" href="bufrdeco__tableB_8c.html#ac34eeef64123eee230e1b1c3512ab1e6" title="Restores the original table B reference values, changed by operator 2 03 YYY." alt="" coords="1598,1384,1736,1425"/>
+<area shape="poly" title=" " alt="" coords="1510,1401,1585,1403,1580,1404,1511,1406"/>
+<area shape="rect" href="bufrdeco__memory_8c.html#a38f7dd296da40c3cc2ac80071f936f37" title="allocate bitmap" alt="" coords="1583,1473,1752,1498"/>
+<area shape="poly" title=" " alt="" coords="1478,1414,1517,1424,1624,1466,1619,1466,1516,1430,1478,1419"/>
+<area shape="rect" href="bufrdeco__tableB_8c.html#a3b9efa4dd362085b4f0d4ae4d0540b53" title="Check that the bits already read are inside Section 4." alt="" coords="1597,1815,1738,1855"/>
+<area shape="poly" title=" " alt="" coords="1504,1414,1519,1425,1536,1447,1548,1469,1559,1512,1558,1555,1550,1598,1541,1641,1537,1684,1544,1729,1553,1752,1567,1776,1580,1792,1598,1807,1593,1806,1577,1795,1562,1779,1548,1755,1539,1731,1532,1684,1536,1640,1545,1597,1552,1554,1554,1513,1543,1471,1531,1450,1515,1429,1503,1419"/>
+<area shape="rect" href="bufrdeco__memory_8c.html#a263226dd6fae8764f4824a78da79485c" title="pop a struct bufrdeco_associated_field into a struct bufrdeco_associated_field_stack" alt="" coords="1583,1547,1752,1587"/>
+<area shape="poly" title=" " alt="" coords="1498,1414,1518,1425,1537,1445,1545,1466,1551,1488,1567,1509,1605,1539,1600,1539,1563,1513,1547,1490,1540,1468,1532,1448,1515,1429,1498,1419"/>
+<area shape="rect" href="bufrdeco__json_8c.html#ae3b57b443597732e541c854931d96f8e" title=" " alt="" coords="1600,1059,1734,1099"/>
+<area shape="poly" title=" " alt="" coords="1431,1388,1473,1349,1495,1323,1514,1295,1526,1269,1531,1245,1532,1200,1536,1156,1545,1134,1563,1110,1584,1098,1588,1095,1567,1114,1550,1136,1541,1157,1537,1200,1536,1245,1531,1271,1519,1298,1500,1327,1477,1353,1434,1392"/>
+<area shape="rect" href="bufrdeco__json_8c.html#a158aa5bd5d71d3370fe6b9148bef7981" title="Print the comma &#39;,&#39; separator in an output." alt="" coords="1600,880,1734,921"/>
+<area shape="poly" title=" " alt="" coords="1432,1387,1475,1349,1497,1324,1514,1295,1532,1243,1537,1195,1533,1150,1525,1107,1520,1065,1521,1022,1533,978,1563,932,1584,918,1589,915,1567,935,1538,980,1526,1023,1525,1065,1531,1107,1538,1150,1542,1195,1537,1244,1519,1297,1501,1327,1479,1353,1435,1392"/>
+<area shape="rect" href="bufrdeco__memory_8c.html#a54ff0dacc11a6e0baf564b6d091aec2a" title=" " alt="" coords="1579,1636,1756,1677"/>
+<area shape="poly" title=" " alt="" coords="1503,1414,1519,1425,1535,1446,1544,1468,1546,1510,1547,1553,1553,1575,1567,1597,1582,1613,1601,1629,1596,1628,1578,1617,1563,1601,1548,1577,1542,1554,1541,1510,1539,1469,1531,1449,1515,1429,1502,1419"/>
+<area shape="poly" title=" " alt="" coords="1620,1382,1618,1374,1625,1365,1642,1359,1667,1357,1695,1360,1712,1368,1707,1368,1693,1365,1667,1363,1643,1365,1628,1369,1623,1375,1625,1385"/>
+<area shape="poly" title=" " alt="" coords="1625,1472,1617,1464,1622,1454,1639,1448,1667,1446,1699,1449,1716,1459,1711,1458,1697,1454,1667,1451,1640,1454,1626,1458,1623,1464,1630,1473"/>
+<area shape="poly" title=" " alt="" coords="1620,1813,1618,1805,1625,1796,1642,1790,1667,1788,1695,1790,1712,1799,1707,1799,1693,1796,1667,1793,1643,1795,1628,1800,1623,1806,1625,1815"/>
+<area shape="poly" title=" " alt="" coords="1620,1545,1618,1537,1625,1528,1642,1522,1667,1520,1695,1522,1712,1531,1707,1531,1693,1528,1667,1525,1643,1527,1628,1532,1623,1538,1625,1547"/>
+<area shape="poly" title=" " alt="" coords="1723,1056,1748,1040,1768,1020,1785,992,1793,966,1797,916,1798,864,1803,835,1816,803,1832,775,1852,749,1891,711,1895,708,1856,753,1836,778,1820,806,1808,837,1803,865,1802,916,1799,967,1790,994,1772,1023,1751,1044,1726,1060"/>
+<area shape="poly" title=" " alt="" coords="1620,1057,1618,1049,1625,1040,1642,1034,1667,1032,1695,1034,1712,1043,1707,1043,1693,1040,1667,1037,1643,1039,1628,1044,1623,1050,1625,1059"/>
+<area shape="rect" href="bufrdeco__json_8c.html#ad8a40f3ee8d021b114f35d12190f0526" title=" " alt="" coords="1850,1012,1991,1053"/>
+<area shape="poly" title=" " alt="" coords="1734,1064,1838,1047,1833,1049,1735,1069"/>
+<area shape="rect" href="bufrdeco__utils_8c.html#a4659b01cee4a157aae8bf1b4e540b155" title="gets a string with formatted value depending of scale" alt="" coords="1851,840,1990,881"/>
+<area shape="poly" title=" " alt="" coords="1711,1056,1768,1020,1825,963,1890,894,1894,891,1829,966,1772,1024,1714,1060"/>
+<area shape="poly" title=" " alt="" coords="1878,1010,1876,1002,1883,993,1898,987,1921,985,1945,988,1961,996,1956,997,1944,993,1921,991,1899,993,1886,997,1881,1003,1883,1012"/>
+<area shape="poly" title=" " alt="" coords="1878,838,1876,830,1883,821,1898,815,1921,813,1945,816,1961,824,1956,825,1944,821,1921,819,1899,821,1886,825,1881,831,1883,840"/>
+<area shape="poly" title=" " alt="" coords="1620,878,1618,870,1625,861,1642,855,1667,853,1695,856,1712,864,1707,865,1693,861,1667,859,1643,861,1628,865,1623,871,1625,880"/>
+<area shape="poly" title=" " alt="" coords="1620,1634,1618,1626,1625,1617,1642,1611,1667,1609,1695,1612,1712,1621,1707,1620,1693,1617,1667,1615,1643,1617,1628,1621,1623,1627,1625,1637"/>
+<area shape="poly" title=" " alt="" coords="1484,1558,1503,1567,1519,1580,1536,1605,1545,1629,1547,1654,1546,1677,1546,1726,1552,1750,1567,1776,1582,1792,1600,1807,1595,1806,1578,1796,1563,1779,1547,1752,1540,1726,1541,1677,1542,1654,1540,1630,1532,1607,1515,1584,1500,1572,1483,1563"/>
+<area shape="poly" title=" " alt="" coords="1373,1536,1365,1528,1370,1518,1387,1512,1414,1510,1444,1513,1460,1523,1455,1522,1442,1518,1413,1515,1388,1518,1374,1522,1371,1528,1378,1537"/>
+<area shape="poly" title=" " alt="" coords="659,1028,657,1019,664,1010,679,1005,701,1003,724,1005,740,1013,735,1014,723,1010,700,1008,680,1010,667,1015,662,1021,664,1029"/>
+<area shape="poly" title=" " alt="" coords="664,1766,657,1759,661,1749,676,1743,701,1741,727,1744,742,1753,737,1753,726,1749,700,1746,677,1748,665,1753,662,1758,669,1768"/>
+<area shape="rect" href="bufrdeco__memory_8c.html#a683946b7b763416ffa9ab8849a608aaa" title="Init a struct bufrdeco_compressed_data_references." alt="" coords="850,1880,1024,1921"/>
+<area shape="poly" title=" " alt="" coords="728,1791,884,1872,879,1873,727,1796"/>
+<area shape="rect" href="bufrdeco__compressed_8c.html#ac2034de9ae4ad0228a56c207689553b1" title="Parse recursively the compressed data in a bufr report to get references where to get data for every ..." alt="" coords="843,1791,1031,1831"/>
+<area shape="poly" title=" " alt="" coords="795,1790,830,1797,825,1797,795,1795"/>
+<area shape="poly" title=" " alt="" coords="893,1878,891,1870,898,1861,913,1855,937,1853,962,1856,979,1865,973,1864,961,1861,937,1859,915,1861,901,1865,896,1871,898,1881"/>
+<area shape="poly" title=" " alt="" coords="963,1788,997,1754,1029,1711,1042,1680,1047,1651,1048,1599,1051,1547,1060,1519,1077,1489,1103,1457,1127,1433,1152,1415,1179,1401,1309,1351,1341,1340,1369,1335,1418,1331,1465,1323,1489,1312,1515,1294,1526,1283,1532,1272,1538,1248,1545,1223,1552,1211,1563,1198,1584,1188,1589,1185,1566,1202,1556,1214,1550,1225,1543,1249,1537,1274,1530,1286,1518,1298,1492,1317,1467,1328,1419,1336,1370,1340,1342,1346,1311,1356,1181,1406,1155,1420,1131,1437,1106,1461,1081,1493,1064,1521,1056,1548,1053,1599,1053,1652,1047,1681,1033,1714,1001,1758,966,1793"/>
+<area shape="poly" title=" " alt="" coords="1008,1829,1033,1842,1048,1856,1057,1869,1065,1882,1080,1893,1143,1920,1210,1938,1279,1949,1347,1954,1414,1954,1476,1951,1580,1941,1586,1941,1477,1956,1414,1960,1347,1959,1278,1954,1209,1943,1141,1925,1078,1897,1062,1885,1052,1872,1044,1859,1029,1847,1007,1835"/>
+<area shape="poly" title=" " alt="" coords="1002,1788,1143,1744,1310,1696,1340,1691,1335,1693,1311,1702,1144,1749,1004,1793"/>
+<area shape="poly" title=" " alt="" coords="893,1789,891,1781,898,1772,913,1766,937,1764,962,1766,979,1775,973,1775,961,1772,937,1769,915,1771,901,1776,896,1782,898,1791"/>
+<area shape="rect" href="bufrdeco__compressed_8c.html#a12eb30c4bdf4d68d2839d15dacbcf647" title="decodes a replicated subsequence" alt="" coords="1079,1820,1262,1861"/>
+<area shape="poly" title=" " alt="" coords="1031,1829,1066,1836,1061,1836,1032,1834"/>
+<area shape="rect" href="bufrdeco__memory_8c.html#ac8828eb4ae2ec405691fe7b178526bfb" title="Increment the count of a struct bufrdeco_compressed_data_references." alt="" coords="1565,2005,1770,2046"/>
+<area shape="poly" title=" " alt="" coords="1014,1829,1033,1842,1045,1857,1052,1871,1057,1900,1062,1927,1069,1939,1081,1952,1133,1987,1191,2013,1253,2031,1316,2042,1379,2048,1440,2049,1547,2045,1552,2045,1440,2054,1379,2053,1315,2047,1252,2036,1190,2018,1131,1991,1077,1956,1065,1942,1057,1929,1051,1901,1047,1873,1040,1859,1029,1846,1013,1835"/>
+<area shape="rect" href="bufrdeco__f2_8c.html#a995fbc664903f38e5ddb916067aec107" title="parse a descriptor with f = 2 in case of compressed bufr" alt="" coords="1310,1464,1517,1489"/>
+<area shape="poly" title=" " alt="" coords="962,1788,997,1754,1029,1711,1039,1687,1044,1665,1045,1623,1050,1583,1060,1562,1077,1542,1100,1524,1126,1509,1181,1487,1239,1474,1297,1471,1292,1472,1239,1479,1182,1492,1128,1513,1103,1528,1081,1546,1064,1565,1055,1584,1051,1623,1049,1665,1044,1689,1033,1714,1001,1758,965,1792"/>
+<area shape="rect" href="bufrdeco__tableB_8c.html#a9f11c5ec977e9bfcb5d1820756f88fd7" title="get data from table B when parsing compressed data references" alt="" coords="1317,1861,1510,1886"/>
+<area shape="poly" title=" " alt="" coords="1002,1829,1032,1842,1056,1858,1080,1870,1135,1881,1193,1886,1304,1887,1299,1888,1192,1892,1135,1886,1078,1875,1053,1862,1030,1847,1001,1835"/>
+<area shape="poly" title=" " alt="" coords="1212,1859,1259,1879,1311,1896,1382,1910,1454,1918,1585,1926,1580,1926,1453,1923,1381,1915,1310,1902,1257,1884,1211,1864"/>
+<area shape="poly" title=" " alt="" coords="1185,1817,1234,1757,1270,1724,1309,1697,1318,1695,1323,1693,1312,1701,1273,1728,1238,1761,1188,1822"/>
+<area shape="poly" title=" " alt="" coords="1226,1817,1361,1768,1366,1766,1227,1822"/>
+<area shape="poly" title=" " alt="" coords="1076,1820,1047,1818,1046,1813,1081,1820"/>
+<area shape="poly" title=" " alt="" coords="1127,1818,1124,1810,1132,1801,1147,1795,1171,1793,1196,1796,1213,1805,1207,1804,1195,1801,1171,1799,1148,1801,1135,1805,1130,1811,1131,1821"/>
+<area shape="poly" title=" " alt="" coords="1199,1859,1250,1894,1311,1927,1371,1951,1433,1971,1552,2004,1547,2004,1431,1976,1369,1956,1309,1932,1248,1898,1198,1864"/>
+<area shape="poly" title=" " alt="" coords="1179,1818,1260,1631,1270,1593,1275,1560,1284,1529,1308,1498,1311,1499,1316,1496,1312,1502,1289,1532,1280,1561,1276,1594,1265,1633,1183,1822"/>
+<area shape="poly" title=" " alt="" coords="1263,1850,1304,1858,1299,1858,1263,1856"/>
+<area shape="poly" title=" " alt="" coords="1620,2003,1618,1995,1625,1986,1642,1981,1667,1979,1695,1981,1712,1990,1707,1989,1693,1986,1667,1984,1643,1986,1628,1991,1623,1997,1625,2006"/>
+<area shape="rect" href="bufrdeco__memory_8c.html#a36790e953ec9d1af5cd83e63bf744d8d" title="doubles the allocated space for a struct bufrdeco_compressed_data_references whenever is posible" alt="" coords="1818,2005,2023,2046"/>
+<area shape="poly" title=" " alt="" coords="1771,2023,1805,2026,1799,2026,1771,2028"/>
+<area shape="poly" title=" " alt="" coords="1879,2003,1876,1995,1883,1986,1898,1981,1921,1979,1945,1981,1961,1990,1956,1989,1944,1986,1921,1984,1899,1986,1886,1991,1881,1997,1883,2006"/>
+<area shape="poly" title=" " alt="" coords="1462,1460,1490,1447,1515,1427,1528,1407,1534,1388,1536,1349,1539,1310,1547,1291,1563,1272,1573,1267,1577,1264,1567,1276,1552,1294,1544,1312,1541,1349,1539,1389,1533,1409,1519,1430,1493,1451,1464,1465"/>
+<area shape="poly" title=" " alt="" coords="1456,1461,1486,1446,1515,1426,1530,1406,1537,1386,1545,1366,1563,1346,1580,1339,1585,1337,1566,1350,1550,1369,1542,1388,1535,1409,1519,1430,1489,1451,1458,1465"/>
+<area shape="poly" title=" " alt="" coords="1504,1487,1519,1498,1537,1522,1549,1544,1557,1567,1560,1590,1559,1634,1550,1679,1541,1724,1537,1769,1543,1816,1553,1841,1567,1865,1580,1881,1598,1896,1593,1895,1577,1885,1562,1869,1548,1843,1538,1818,1531,1769,1536,1723,1545,1678,1553,1634,1555,1590,1552,1568,1544,1547,1532,1525,1515,1502,1503,1492"/>
+<area shape="poly" title=" " alt="" coords="1461,1460,1586,1427,1581,1429,1462,1465"/>
+<area shape="poly" title=" " alt="" coords="1517,1477,1570,1482,1565,1482,1517,1483"/>
+<area shape="poly" title=" " alt="" coords="1504,1487,1519,1499,1543,1533,1553,1567,1553,1601,1548,1635,1543,1669,1541,1704,1548,1739,1567,1776,1581,1792,1599,1807,1593,1806,1577,1795,1562,1779,1543,1741,1536,1704,1538,1669,1543,1634,1548,1601,1548,1568,1538,1535,1515,1502,1503,1492"/>
+<area shape="poly" title=" " alt="" coords="1480,1487,1518,1498,1614,1540,1609,1540,1516,1503,1480,1492"/>
+<area shape="poly" title=" " alt="" coords="1500,1487,1518,1498,1538,1522,1545,1547,1551,1572,1567,1597,1605,1628,1599,1627,1563,1601,1546,1574,1540,1548,1533,1525,1515,1502,1499,1492"/>
+<area shape="poly" title=" " alt="" coords="1504,1487,1519,1499,1530,1516,1538,1538,1548,1591,1550,1655,1549,1724,1547,1859,1553,1914,1567,1955,1585,1977,1609,1998,1604,1996,1581,1981,1562,1958,1548,1915,1542,1859,1544,1724,1545,1655,1543,1592,1533,1539,1525,1518,1515,1502,1503,1492"/>
+<area shape="poly" title=" " alt="" coords="1373,1463,1365,1455,1370,1445,1387,1439,1414,1437,1444,1440,1460,1449,1455,1449,1442,1445,1413,1442,1388,1444,1374,1449,1371,1454,1378,1464"/>
+<area shape="rect" href="bufrdeco__memory_8c.html#a0f8f58bf1dc41cc6b75b07ae1756374c" title=" " alt="" coords="1583,1725,1752,1766"/>
+<area shape="poly" title=" " alt="" coords="1503,1487,1519,1498,1537,1522,1545,1545,1548,1568,1547,1591,1546,1638,1553,1662,1567,1687,1582,1702,1601,1718,1595,1717,1578,1706,1563,1690,1548,1664,1541,1639,1541,1591,1542,1568,1540,1546,1532,1524,1515,1502,1502,1492"/>
+<area shape="poly" title=" " alt="" coords="1620,1723,1618,1715,1625,1706,1642,1701,1667,1699,1695,1701,1712,1710,1707,1710,1693,1706,1667,1704,1643,1706,1628,1711,1623,1717,1625,1726"/>
+<area shape="poly" title=" " alt="" coords="1502,1858,1579,1848,1584,1848,1503,1863"/>
+<area shape="poly" title=" " alt="" coords="1373,1860,1365,1852,1370,1842,1387,1836,1414,1834,1444,1837,1460,1847,1455,1846,1442,1842,1413,1839,1388,1842,1374,1846,1371,1852,1378,1861"/>
+<area shape="poly" title=" " alt="" coords="1418,438,1431,514,1456,619,1475,677,1500,736,1530,792,1567,843,1601,872,1596,872,1563,846,1525,795,1495,738,1470,679,1451,621,1426,515,1416,444"/>
 <area shape="poly" title=" " alt="" coords="1368,399,1366,390,1373,381,1389,375,1414,373,1440,376,1457,384,1452,385,1438,381,1413,379,1390,381,1376,385,1371,391,1373,400"/>
-<area shape="rect" href="bufrdeco__json_8c.html#ae77e6bb4c6ff8fc7b2d7222e46a21ee4" title=" " alt="" coords="1600,579,1734,619"/>
-<area shape="poly" title=" " alt="" coords="1438,438,1496,487,1566,539,1615,570,1610,571,1563,544,1493,491,1438,444"/>
-<area shape="rect" href="bufrdeco__json_8c.html#a26bed381ada27678f9d468ba5563452d" title=" " alt="" coords="1577,489,1758,530"/>
-<area shape="poly" title=" " alt="" coords="1473,439,1595,483,1590,484,1474,444"/>
-<area shape="rect" href="bufrdeco__json_8c.html#aedc38ff9bd45cf8cd83181da7dcc495e" title=" " alt="" coords="1574,29,1761,70"/>
-<area shape="poly" title=" " alt="" coords="1416,398,1429,337,1455,252,1475,206,1499,161,1528,118,1563,81,1572,77,1568,81,1566,85,1532,122,1504,163,1480,208,1460,254,1434,339,1421,401"/>
-<area shape="rect" href="bufrdeco__json_8c.html#a4af4f83d73860998dfbfca384b54e04f" title=" " alt="" coords="1578,119,1757,159"/>
-<area shape="poly" title=" " alt="" coords="1419,398,1437,351,1467,290,1509,225,1534,195,1563,169,1571,166,1567,169,1566,173,1538,199,1513,228,1472,292,1442,354,1424,401"/>
-<area shape="rect" href="bufrdeco__json_8c.html#ad4a4bb3ce60a2737b04aa9fba71d0109" title=" " alt="" coords="1593,207,1742,263"/>
-<area shape="poly" title=" " alt="" coords="1430,398,1485,337,1523,303,1563,273,1581,265,1577,268,1566,277,1526,307,1489,341,1434,401"/>
-<area shape="rect" href="bufrdeco__json_8c.html#aad2df858b5c8ee7f077ca9fce737cbca" title="Prints the epilogue of object with a subset data in json format." alt="" coords="1590,311,1744,351"/>
-<area shape="poly" title=" " alt="" coords="1468,397,1564,362,1589,355,1584,358,1566,367,1471,402"/>
-<area shape="rect" href="bufrdeco__json_8c.html#a97bbbd154e8b5a62653edf37c3fbaeae" title="Prints the prologue of object with a subset data in json format." alt="" coords="1590,400,1745,441"/>
-<area shape="poly" title=" " alt="" coords="1480,418,1577,419,1572,422,1482,423"/>
-<area shape="poly" title=" " alt="" coords="1734,612,1772,630,1818,672,1857,721,1888,768,1909,809,1904,808,1883,771,1853,724,1814,676,1768,635,1735,617"/>
-<area shape="poly" title=" " alt="" coords="1735,607,1756,616,1772,631,1798,671,1809,710,1809,748,1804,786,1798,824,1795,863,1801,903,1820,947,1841,972,1868,995,1863,995,1837,976,1816,950,1796,905,1790,863,1792,823,1798,785,1804,748,1803,711,1793,673,1768,634,1753,621,1735,612"/>
-<area shape="poly" title=" " alt="" coords="1734,606,1756,616,1772,631,1792,658,1805,685,1814,711,1819,737,1818,787,1809,837,1799,887,1794,939,1799,995,1807,1024,1820,1055,1845,1090,1877,1120,1872,1120,1841,1093,1816,1058,1802,1026,1794,996,1788,939,1794,886,1804,836,1812,786,1813,737,1809,712,1800,687,1787,661,1768,634,1753,621,1735,612"/>
-<area shape="poly" title=" " alt="" coords="1620,577,1618,569,1625,560,1642,554,1667,552,1695,554,1712,563,1707,564,1693,560,1667,557,1643,559,1628,564,1623,570,1625,579"/>
-<area shape="rect" href="bufrdeco__utils_8c.html#ad639d36de3ddabe0efd59755690d278c" title="Get bitmap info searching into bitmaps." alt="" coords="1828,586,2013,612"/>
-<area shape="poly" title=" " alt="" coords="1734,596,1815,598,1810,600,1735,602"/>
-<area shape="poly" title=" " alt="" coords="1883,586,1876,578,1880,568,1896,562,1921,560,1948,562,1964,571,1958,572,1947,567,1921,565,1897,567,1884,572,1881,577,1888,586"/>
-<area shape="poly" title=" " alt="" coords="1620,488,1618,479,1625,470,1642,465,1667,463,1695,465,1712,473,1707,474,1693,470,1667,468,1643,470,1628,475,1623,481,1625,489"/>
-<area shape="rect" href="bufrdeco__f2_8c.html#add3b1aea87c4940f5725e052b6fa5af5" title=" " alt="" coords="1832,489,2010,530"/>
-<area shape="poly" title=" " alt="" coords="1757,507,1818,509,1813,511,1759,512"/>
-<area shape="poly" title=" " alt="" coords="1878,488,1876,479,1883,470,1898,465,1921,463,1945,465,1961,473,1956,474,1944,470,1921,468,1899,470,1886,475,1881,481,1883,489"/>
+<area shape="rect" href="bufrdeco__json_8c.html#ae77e6bb4c6ff8fc7b2d7222e46a21ee4" title=" " alt="" coords="1600,628,1734,669"/>
+<area shape="poly" title=" " alt="" coords="1438,438,1635,617,1630,618,1437,444"/>
+<area shape="rect" href="bufrdeco__json_8c.html#a26bed381ada27678f9d468ba5563452d" title=" " alt="" coords="1577,29,1758,70"/>
+<area shape="poly" title=" " alt="" coords="1416,398,1429,337,1455,252,1475,206,1499,161,1528,118,1563,81,1572,77,1568,81,1566,85,1532,122,1504,163,1480,208,1460,254,1434,339,1420,401"/>
+<area shape="rect" href="bufrdeco__json_8c.html#aedc38ff9bd45cf8cd83181da7dcc495e" title=" " alt="" coords="1574,119,1761,159"/>
+<area shape="poly" title=" " alt="" coords="1419,398,1437,352,1467,291,1509,226,1535,196,1563,170,1574,165,1570,169,1566,174,1538,200,1513,229,1472,293,1442,354,1424,401"/>
+<area shape="rect" href="bufrdeco__json_8c.html#a4af4f83d73860998dfbfca384b54e04f" title=" " alt="" coords="1578,208,1757,249"/>
+<area shape="poly" title=" " alt="" coords="1427,398,1481,329,1520,291,1563,258,1575,254,1570,257,1566,263,1523,295,1485,333,1431,401"/>
+<area shape="rect" href="bufrdeco__json_8c.html#ad4a4bb3ce60a2737b04aa9fba71d0109" title=" " alt="" coords="1593,296,1742,352"/>
+<area shape="poly" title=" " alt="" coords="1468,397,1581,356,1576,359,1471,402"/>
+<area shape="rect" href="bufrdeco__json_8c.html#aad2df858b5c8ee7f077ca9fce737cbca" title="Prints the epilogue of object with a subset data in json format." alt="" coords="1590,400,1744,441"/>
+<area shape="poly" title=" " alt="" coords="1480,418,1577,419,1572,421,1482,423"/>
+<area shape="rect" href="bufrdeco__json_8c.html#a97bbbd154e8b5a62653edf37c3fbaeae" title="Prints the prologue of object with a subset data in json format." alt="" coords="1590,489,1745,530"/>
+<area shape="poly" title=" " alt="" coords="1473,439,1596,483,1590,484,1474,444"/>
+<area shape="poly" title=" " alt="" coords="1734,656,1846,674,1841,675,1735,661"/>
+<area shape="poly" title=" " alt="" coords="1735,657,1755,666,1772,680,1791,706,1802,732,1806,756,1806,781,1806,832,1810,860,1820,891,1855,950,1893,1001,1888,1000,1850,953,1816,893,1805,862,1800,833,1801,781,1800,757,1797,733,1787,709,1768,684,1752,671,1735,662"/>
+<area shape="poly" title=" " alt="" coords="1735,662,1771,679,1812,713,1849,752,1902,827,1897,826,1844,755,1809,717,1769,684,1735,667"/>
+<area shape="poly" title=" " alt="" coords="1620,627,1618,618,1625,609,1642,603,1667,601,1695,604,1712,612,1707,613,1693,609,1667,607,1643,609,1628,613,1623,619,1625,628"/>
+<area shape="rect" href="bufrdeco__utils_8c.html#ad639d36de3ddabe0efd59755690d278c" title="Get bitmap info searching into bitmaps." alt="" coords="1828,600,2013,625"/>
+<area shape="poly" title=" " alt="" coords="1733,636,1815,627,1811,629,1736,641"/>
+<area shape="poly" title=" " alt="" coords="1883,599,1876,591,1880,581,1896,575,1921,573,1948,576,1964,584,1958,585,1947,581,1921,578,1897,580,1884,585,1881,590,1888,599"/>
 <area shape="poly" title=" " alt="" coords="1620,28,1618,19,1625,10,1642,5,1667,3,1695,5,1712,13,1707,14,1693,10,1667,8,1643,10,1628,15,1623,21,1625,29"/>
+<area shape="rect" href="bufrdeco__f2_8c.html#add3b1aea87c4940f5725e052b6fa5af5" title=" " alt="" coords="1832,29,2010,70"/>
+<area shape="poly" title=" " alt="" coords="1757,47,1818,49,1813,51,1760,52"/>
+<area shape="poly" title=" " alt="" coords="1878,28,1876,19,1883,10,1898,5,1921,3,1945,5,1961,13,1956,14,1944,10,1921,8,1899,10,1886,15,1881,21,1883,29"/>
 <area shape="poly" title=" " alt="" coords="1620,117,1618,109,1625,100,1642,94,1667,92,1695,94,1712,102,1707,104,1693,100,1667,97,1643,99,1628,104,1623,110,1625,119"/>
-<area shape="poly" title=" " alt="" coords="1618,206,1619,197,1628,188,1644,182,1667,181,1694,183,1712,192,1706,193,1693,188,1667,186,1645,188,1630,193,1623,199,1623,208"/>
-<area shape="poly" title=" " alt="" coords="1620,309,1618,301,1625,292,1642,286,1667,284,1695,286,1712,294,1707,296,1693,292,1667,289,1643,291,1628,296,1623,302,1625,311"/>
+<area shape="poly" title=" " alt="" coords="1620,207,1618,198,1625,189,1642,183,1667,181,1695,184,1712,192,1707,193,1693,189,1667,187,1643,189,1628,193,1623,199,1625,208"/>
+<area shape="poly" title=" " alt="" coords="1618,295,1619,286,1628,277,1644,272,1667,270,1694,272,1712,281,1706,282,1693,278,1667,275,1645,277,1630,282,1623,288,1623,297"/>
 <area shape="poly" title=" " alt="" coords="1620,399,1618,390,1625,381,1642,375,1667,373,1695,376,1712,384,1707,385,1693,381,1667,379,1643,381,1628,385,1623,391,1625,400"/>
-<area shape="poly" title=" " alt="" coords="357,1191,393,1192,389,1195,360,1196"/>
-<area shape="poly" title=" " alt="" coords="250,1173,248,1163,254,1154,267,1149,287,1147,308,1149,322,1157,317,1159,307,1154,287,1152,268,1154,257,1159,253,1164,255,1173"/>
+<area shape="poly" title=" " alt="" coords="1620,488,1618,479,1625,470,1642,465,1667,463,1695,465,1712,473,1707,474,1693,470,1667,468,1643,470,1628,475,1623,481,1625,489"/>
+<area shape="poly" title=" " alt="" coords="357,1559,393,1560,388,1563,359,1564"/>
+<area shape="poly" title=" " alt="" coords="250,1540,248,1531,254,1522,267,1517,287,1515,308,1517,322,1525,317,1527,307,1522,287,1520,268,1522,257,1527,253,1532,255,1541"/>
 </map>
 </div>
 <div class="dynheader">
@@ -872,48 +866,48 @@ Here is the caller graph for this function:</div>
 <p>This function only must be called once. When finished the function <a class="el" href="#a8fe6bc0c46327ed8db54b7a471f31504" title="bufrdeco_close">bufrdeco_close</a> must be called to free all needed memory</p>
 <dl class="section return"><dt>Returns</dt><dd>If succeeded return 0, otherwise 1 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8c_source.html#l00139">139</a> of file <a class="el" href="bufrdeco_8c_source.html">bufrdeco.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  140</span>{</div>
-<div class="line"><span class="lineno">  141</span>    <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a>(b != NULL);</div>
-<div class="line"><span class="lineno">  142</span> </div>
-<div class="line"><span class="lineno">  143</span>    <span class="comment">// First clear all</span></div>
-<div class="line"><span class="lineno">  144</span>    memset(b, 0, <span class="keyword">sizeof</span>(<span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco.html">bufrdeco</a>));</div>
-<div class="line"><span class="lineno">  145</span> </div>
-<div class="line"><span class="lineno">  146</span>    <span class="comment">// Then allocate all needed memory when starting. Further we will need to allocate some more depending on</span></div>
-<div class="line"><span class="lineno">  147</span>    <span class="comment">// data</span></div>
-<div class="line"><span class="lineno">  148</span> </div>
-<div class="line"><span class="lineno">  149</span>    <span class="comment">// allocate memory for Tables</span></div>
-<div class="line"><span class="lineno">  150</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="bufrdeco__internal_8h.html#a0576a87972353fb9e7a569fa1f905e03">bufrdeco_init_tables</a>(&amp;b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ab14126b70642ce84fde7d0fbe37662da">tables</a>)) {</div>
-<div class="line"><span class="lineno">  151</span>        snprintf(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a>, <span class="keyword">sizeof</span>(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a>), <span class="stringliteral">&quot;%s(): Cannot allocate space for tables\n&quot;</span>, __func__);</div>
-<div class="line"><span class="lineno">  152</span>        <span class="keywordflow">return</span> 1;</div>
-<div class="line"><span class="lineno">  153</span>    }</div>
-<div class="line"><span class="lineno">  154</span> </div>
-<div class="line"><span class="lineno">  155</span>    <span class="comment">// Output default streams</span></div>
-<div class="line"><span class="lineno">  156</span>    b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ac93aabeeb10c0f35e62a23b75590235f">out</a> = stdout;</div>
-<div class="line"><span class="lineno">  157</span>    b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a38dd4a6191aa1eeb5ce4dbf1b1c96ed6">err</a> = stderr;</div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8c_source.html#l00143">143</a> of file <a class="el" href="bufrdeco_8c_source.html">bufrdeco.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  144</span>{</div>
+<div class="line"><span class="lineno">  145</span>    <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a>(b != NULL);</div>
+<div class="line"><span class="lineno">  146</span> </div>
+<div class="line"><span class="lineno">  147</span>    <span class="comment">// First clear all</span></div>
+<div class="line"><span class="lineno">  148</span>    memset(b, 0, <span class="keyword">sizeof</span>(<span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco.html">bufrdeco</a>));</div>
+<div class="line"><span class="lineno">  149</span> </div>
+<div class="line"><span class="lineno">  150</span>    <span class="comment">// Then allocate all needed memory when starting. Further we will need to allocate some more depending on</span></div>
+<div class="line"><span class="lineno">  151</span>    <span class="comment">// data</span></div>
+<div class="line"><span class="lineno">  152</span> </div>
+<div class="line"><span class="lineno">  153</span>    <span class="comment">// allocate memory for Tables</span></div>
+<div class="line"><span class="lineno">  154</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="bufrdeco__internal_8h.html#a0576a87972353fb9e7a569fa1f905e03">bufrdeco_init_tables</a>(&amp;b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ab14126b70642ce84fde7d0fbe37662da">tables</a>)) {</div>
+<div class="line"><span class="lineno">  155</span>        snprintf(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a>, <span class="keyword">sizeof</span>(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a>), <span class="stringliteral">&quot;%s(): Cannot allocate space for tables\n&quot;</span>, __func__);</div>
+<div class="line"><span class="lineno">  156</span>        <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  157</span>    }</div>
 <div class="line"><span class="lineno">  158</span> </div>
-<div class="line"><span class="lineno">  159</span>    <span class="comment">// allocate memory for expanded tree of descriptors</span></div>
-<div class="line"><span class="lineno">  160</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="bufrdeco__internal_8h.html#a1d746042472e89d5c6092582919d1b98">bufrdeco_init_expanded_tree</a>(&amp;b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ad7fa6f29977ceceff224c214a23aa839">tree</a>)) {</div>
-<div class="line"><span class="lineno">  161</span>        snprintf(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a>, <span class="keyword">sizeof</span>(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a>), <span class="stringliteral">&quot;%s(): Cannot allocate space for expanded tree of descriptors\n&quot;</span>, __func__);</div>
-<div class="line"><span class="lineno">  162</span>        <span class="keywordflow">return</span> 1;</div>
-<div class="line"><span class="lineno">  163</span>    }</div>
-<div class="line"><span class="lineno">  164</span> </div>
-<div class="line"><span class="lineno">  165</span>    <span class="comment">// allocate memory for bitacora</span></div>
-<div class="line"><span class="lineno">  166</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="bufrdeco__internal_8h.html#a42a27bd5a2c991671d4b1e403486d6e3">bufrdeco_init_subset_bitacora</a>(b))</div>
-<div class="line"><span class="lineno">  167</span>        <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  159</span>    <span class="comment">// Output default streams</span></div>
+<div class="line"><span class="lineno">  160</span>    b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ac93aabeeb10c0f35e62a23b75590235f">out</a> = stdout;</div>
+<div class="line"><span class="lineno">  161</span>    b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a38dd4a6191aa1eeb5ce4dbf1b1c96ed6">err</a> = stderr;</div>
+<div class="line"><span class="lineno">  162</span> </div>
+<div class="line"><span class="lineno">  163</span>    <span class="comment">// allocate memory for expanded tree of descriptors</span></div>
+<div class="line"><span class="lineno">  164</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="bufrdeco__internal_8h.html#a1d746042472e89d5c6092582919d1b98">bufrdeco_init_expanded_tree</a>(&amp;b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ad7fa6f29977ceceff224c214a23aa839">tree</a>)) {</div>
+<div class="line"><span class="lineno">  165</span>        snprintf(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a>, <span class="keyword">sizeof</span>(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a>), <span class="stringliteral">&quot;%s(): Cannot allocate space for expanded tree of descriptors\n&quot;</span>, __func__);</div>
+<div class="line"><span class="lineno">  166</span>        <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  167</span>    }</div>
 <div class="line"><span class="lineno">  168</span> </div>
-<div class="line"><span class="lineno">  169</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  170</span>}</div>
+<div class="line"><span class="lineno">  169</span>    <span class="comment">// allocate memory for bitacora</span></div>
+<div class="line"><span class="lineno">  170</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="bufrdeco__internal_8h.html#a42a27bd5a2c991671d4b1e403486d6e3">bufrdeco_init_subset_bitacora</a>(b))</div>
+<div class="line"><span class="lineno">  171</span>        <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  172</span> </div>
+<div class="line"><span class="lineno">  173</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  174</span>}</div>
 <div class="ttc" id="abufrdeco__internal_8h_html_a0576a87972353fb9e7a569fa1f905e03"><div class="ttname"><a href="bufrdeco__internal_8h.html#a0576a87972353fb9e7a569fa1f905e03">bufrdeco_init_tables</a></div><div class="ttdeci">int bufrdeco_init_tables(struct bufr_tables **t)</div><div class="ttdoc">Init a struct bufr_tables allocating space.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__memory_8c_source.html#l00032">bufrdeco_memory.c:32</a></div></div>
 <div class="ttc" id="abufrdeco__internal_8h_html_a1d746042472e89d5c6092582919d1b98"><div class="ttname"><a href="bufrdeco__internal_8h.html#a1d746042472e89d5c6092582919d1b98">bufrdeco_init_expanded_tree</a></div><div class="ttdeci">int bufrdeco_init_expanded_tree(struct bufrdeco_expanded_tree **t)</div><div class="ttdoc">Init a struct bufrdeco_expanded_tree allocating space.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__memory_8c_source.html#l00070">bufrdeco_memory.c:70</a></div></div>
-<div class="ttc" id="abufrdeco__internal_8h_html_a42a27bd5a2c991671d4b1e403486d6e3"><div class="ttname"><a href="bufrdeco__internal_8h.html#a42a27bd5a2c991671d4b1e403486d6e3">bufrdeco_init_subset_bitacora</a></div><div class="ttdeci">int bufrdeco_init_subset_bitacora(struct bufrdeco *b)</div><div class="ttdoc">Init struct bufrdeco_decode_subset_bitacora.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__memory_8c_source.html#l00508">bufrdeco_memory.c:508</a></div></div>
+<div class="ttc" id="abufrdeco__internal_8h_html_a42a27bd5a2c991671d4b1e403486d6e3"><div class="ttname"><a href="bufrdeco__internal_8h.html#a42a27bd5a2c991671d4b1e403486d6e3">bufrdeco_init_subset_bitacora</a></div><div class="ttdeci">int bufrdeco_init_subset_bitacora(struct bufrdeco *b)</div><div class="ttdoc">Init struct bufrdeco_decode_subset_bitacora.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__memory_8c_source.html#l00505">bufrdeco_memory.c:505</a></div></div>
 <div class="ttc" id="astructbufrdeco_html"><div class="ttname"><a href="structbufrdeco.html">bufrdeco</a></div><div class="ttdoc">This struct contains all needed data to parse and decode a BUFR file.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l01098">bufrdeco.h:1098</a></div></div>
 <div class="ttc" id="astructbufrdeco_html_a38dd4a6191aa1eeb5ce4dbf1b1c96ed6"><div class="ttname"><a href="structbufrdeco.html#a38dd4a6191aa1eeb5ce4dbf1b1c96ed6">bufrdeco::err</a></div><div class="ttdeci">FILE * err</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l01120">bufrdeco.h:1120</a></div></div>
 <div class="ttc" id="astructbufrdeco_html_ac93aabeeb10c0f35e62a23b75590235f"><div class="ttname"><a href="structbufrdeco.html#ac93aabeeb10c0f35e62a23b75590235f">bufrdeco::out</a></div><div class="ttdeci">FILE * out</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l01119">bufrdeco.h:1119</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco_8c_source.html#l00139">bufrdeco_init()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00070">bufrdeco_init_expanded_tree()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00508">bufrdeco_init_subset_bitacora()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00032">bufrdeco_init_tables()</a>, <a class="el" href="bufrdeco_8h_source.html#l01120">bufrdeco::err</a>, <a class="el" href="bufrdeco_8h_source.html#l01118">bufrdeco::error</a>, <a class="el" href="bufrdeco_8h_source.html#l01119">bufrdeco::out</a>, <a class="el" href="bufrdeco_8h_source.html#l01106">bufrdeco::tables</a>, and <a class="el" href="bufrdeco_8h_source.html#l01108">bufrdeco::tree</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco_8c_source.html#l00143">bufrdeco_init()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00070">bufrdeco_init_expanded_tree()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00505">bufrdeco_init_subset_bitacora()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00032">bufrdeco_init_tables()</a>, <a class="el" href="bufrdeco_8h_source.html#l01120">bufrdeco::err</a>, <a class="el" href="bufrdeco_8h_source.html#l01118">bufrdeco::error</a>, <a class="el" href="bufrdeco_8h_source.html#l01119">bufrdeco::out</a>, <a class="el" href="bufrdeco_8h_source.html#l01106">bufrdeco::tables</a>, and <a class="el" href="bufrdeco_8h_source.html#l01108">bufrdeco::tree</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00139">bufrdeco_init()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00143">bufrdeco_init()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -979,11 +973,16 @@ Here is the caller graph for this function:</div>
 <div class="line"><span class="lineno">  123</span>    <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a>(b != NULL);</div>
 <div class="line"><span class="lineno">  124</span> </div>
 <div class="line"><span class="lineno">  125</span>    <span class="comment">// here we start the parse</span></div>
-<div class="line"><span class="lineno">  126</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="bufrdeco__internal_8h.html#a83133afb16c01bc2c5c8649df1892b79">bufrdeco_parse_tree_recursive</a>(b, NULL, 0, NULL);</div>
-<div class="line"><span class="lineno">  127</span>}</div>
-<div class="ttc" id="abufrdeco__internal_8h_html_a83133afb16c01bc2c5c8649df1892b79"><div class="ttname"><a href="bufrdeco__internal_8h.html#a83133afb16c01bc2c5c8649df1892b79">bufrdeco_parse_tree_recursive</a></div><div class="ttdeci">int bufrdeco_parse_tree_recursive(struct bufrdeco *b, struct bufr_sequence *father, buf_t father_idesc, const char *key)</div><div class="ttdoc">Parse the descriptor tree in a recursive way.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__tree_8c_source.html#l00060">bufrdeco_tree.c:60</a></div></div>
+<div class="line"><span class="lineno">  126</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="bufrdeco__internal_8h.html#a83133afb16c01bc2c5c8649df1892b79">bufrdeco_parse_tree_recursive</a>(b, NULL, 0, NULL)) {</div>
+<div class="line"><span class="lineno">  127</span>        b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ad7fa6f29977ceceff224c214a23aa839">tree</a>-&gt;<a class="code hl_variable" href="structbufrdeco__expanded__tree.html#a3089b13b06e3c10e88f31f65b4119507">nseq</a> = 0; <span class="comment">// a tree parsed in part must not be used to decode the data</span></div>
+<div class="line"><span class="lineno">  128</span>        <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  129</span>    }</div>
+<div class="line"><span class="lineno">  130</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  131</span>}</div>
+<div class="ttc" id="abufrdeco__internal_8h_html_a83133afb16c01bc2c5c8649df1892b79"><div class="ttname"><a href="bufrdeco__internal_8h.html#a83133afb16c01bc2c5c8649df1892b79">bufrdeco_parse_tree_recursive</a></div><div class="ttdeci">int bufrdeco_parse_tree_recursive(struct bufrdeco *b, struct bufr_sequence *father, buf_t father_idesc, const char *key)</div><div class="ttdoc">Parse the descriptor tree in a recursive way.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__tree_8c_source.html#l00068">bufrdeco_tree.c:68</a></div></div>
+<div class="ttc" id="astructbufrdeco__expanded__tree_html_a3089b13b06e3c10e88f31f65b4119507"><div class="ttname"><a href="structbufrdeco__expanded__tree.html#a3089b13b06e3c10e88f31f65b4119507">bufrdeco_expanded_tree::nseq</a></div><div class="ttdeci">buf_t nseq</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00657">bufrdeco.h:657</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco_8c_source.html#l00121">bufrdeco_parse_tree()</a>, and <a class="el" href="bufrdeco__tree_8c_source.html#l00060">bufrdeco_parse_tree_recursive()</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco_8c_source.html#l00121">bufrdeco_parse_tree()</a>, <a class="el" href="bufrdeco__tree_8c_source.html#l00068">bufrdeco_parse_tree_recursive()</a>, <a class="el" href="bufrdeco_8h_source.html#l00657">bufrdeco_expanded_tree::nseq</a>, and <a class="el" href="bufrdeco_8h_source.html#l01108">bufrdeco::tree</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00121">bufrdeco_parse_tree()</a>.</p>
 <div class="dynheader">
@@ -1051,58 +1050,58 @@ Here is the caller graph for this function:</div>
 <p>This function must be called when parsing another BUFR report without calling <a class="el" href="#a8fe6bc0c46327ed8db54b7a471f31504" title="bufrdeco_close">bufrdeco_close</a> and <a class="el" href="#af9cff1700125f2b6df2e7da8d628c8d5" title="bufrdeco_init">bufrdeco_init</a>. It</p>
 <dl class="section return"><dt>Returns</dt><dd>If succeeded return 0, otherwise 1 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8c_source.html#l00182">182</a> of file <a class="el" href="bufrdeco_8c_source.html">bufrdeco.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  183</span>{</div>
-<div class="line"><span class="lineno">  184</span>    <span class="keyword">struct </span><a class="code hl_struct" href="structbufr__tables.html">bufr_tables</a>* tb;</div>
-<div class="line"><span class="lineno">  185</span>    <span class="keyword">struct </span><a class="code hl_struct" href="structbufr__tables__cache.html">bufr_tables_cache</a> ch;</div>
-<div class="line"><span class="lineno">  186</span>    FILE *out, *err;</div>
-<div class="line"><span class="lineno">  187</span>    uint32_t mask;</div>
-<div class="line"><span class="lineno">  188</span>    <span class="keywordtype">char</span> tables_dir[<a class="code hl_define" href="bufrdeco_8h.html#a8d0527d51ed9aa220996a6761fd1311c">BUFRDECO_PATH_LENGTH</a>];</div>
-<div class="line"><span class="lineno">  189</span>    <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a>(b != NULL);</div>
-<div class="line"><span class="lineno">  190</span> </div>
-<div class="line"><span class="lineno">  191</span>    <span class="comment">// save the data we do not reset</span></div>
-<div class="line"><span class="lineno">  192</span>    memcpy(&amp;ch, &amp;b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a7b905518741b6fb16e8387c66e42a60e">cache</a>, <span class="keyword">sizeof</span>(<span class="keyword">struct</span> <a class="code hl_struct" href="structbufr__tables__cache.html">bufr_tables_cache</a>));</div>
-<div class="line"><span class="lineno">  193</span>    <a class="code hl_define" href="bufrdeco_8h.html#a1dfa79363b49b1e663dc37920ecb89b3">strncpy_safe</a>(tables_dir, b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ab2c6f6f7063e6c1d6ef416ad3af75c02">bufrtables_dir</a>, <a class="code hl_define" href="bufrdeco_8h.html#a8d0527d51ed9aa220996a6761fd1311c">BUFRDECO_PATH_LENGTH</a>);</div>
-<div class="line"><span class="lineno">  194</span>    tb = b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ab14126b70642ce84fde7d0fbe37662da">tables</a>;</div>
-<div class="line"><span class="lineno">  195</span>    mask = b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a22b38bbd630adc6a582ad2861c1f7787">mask</a>;</div>
-<div class="line"><span class="lineno">  196</span>    out = b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ac93aabeeb10c0f35e62a23b75590235f">out</a>;</div>
-<div class="line"><span class="lineno">  197</span>    err = b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a38dd4a6191aa1eeb5ce4dbf1b1c96ed6">err</a>;</div>
-<div class="line"><span class="lineno">  198</span>    <a class="code hl_function" href="bufrdeco__internal_8h.html#a14e60e0905769f56485daf274c486d81">bufrdeco_free_subset_sequence_data</a>(&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a1fc826906a1abe2cab6272f16e60feb6">seq</a>));</div>
-<div class="line"><span class="lineno">  199</span>    <a class="code hl_function" href="bufrdeco__internal_8h.html#ada70fb2f449cb542b987acee73b8d494">bufrdeco_free_compressed_data_references</a>(&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a8321adc42a6d83888d2e0833c871c687">refs</a>));</div>
-<div class="line"><span class="lineno">  200</span>    <a class="code hl_function" href="bufrdeco__internal_8h.html#aae49b482b2986da2bc5971ee16e33048">bufrdeco_free_expanded_tree</a>(&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ad7fa6f29977ceceff224c214a23aa839">tree</a>));</div>
-<div class="line"><span class="lineno">  201</span>    <a class="code hl_function" href="bufrdeco__internal_8h.html#a5b5f882b643f32686ecae247e71974ac">bufrdeco_free_bitmap_array</a>(&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a16e9ef0d0725017a0fec29bc70f7081f">bitmap</a>));</div>
-<div class="line"><span class="lineno">  202</span>    <a class="code hl_function" href="bufrdeco__internal_8h.html#aafbd7ebab84d4f0415c5da309557d9b5">bufrdeco_free_decode_subset_bitacora</a>(&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>));</div>
-<div class="line"><span class="lineno">  203</span>    memset(b, 0, <span class="keyword">sizeof</span>(<span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco.html">bufrdeco</a>));</div>
-<div class="line"><span class="lineno">  204</span> </div>
-<div class="line"><span class="lineno">  205</span>    <span class="comment">// Restore data</span></div>
-<div class="line"><span class="lineno">  206</span>    b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ac93aabeeb10c0f35e62a23b75590235f">out</a> = out;</div>
-<div class="line"><span class="lineno">  207</span>    b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a38dd4a6191aa1eeb5ce4dbf1b1c96ed6">err</a> = err;</div>
-<div class="line"><span class="lineno">  208</span>    b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a22b38bbd630adc6a582ad2861c1f7787">mask</a> = mask;</div>
-<div class="line"><span class="lineno">  209</span>    b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ab14126b70642ce84fde7d0fbe37662da">tables</a> = tb;</div>
-<div class="line"><span class="lineno">  210</span>    memcpy(&amp;b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a7b905518741b6fb16e8387c66e42a60e">cache</a>, &amp;ch, <span class="keyword">sizeof</span>(<span class="keyword">struct</span> <a class="code hl_struct" href="structbufr__tables__cache.html">bufr_tables_cache</a>));</div>
-<div class="line"><span class="lineno">  211</span>    <span class="comment">// the tables dir set by the caller (bufrdeco_set_tables_dir(), -t) is kept for the next BUFR,</span></div>
-<div class="line"><span class="lineno">  212</span>    <span class="comment">// otherwise from the second BUFR on the default dirs (installed tables, if any) would be used</span></div>
-<div class="line"><span class="lineno">  213</span>    <a class="code hl_define" href="bufrdeco_8h.html#a1dfa79363b49b1e663dc37920ecb89b3">strncpy_safe</a>(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ab2c6f6f7063e6c1d6ef416ad3af75c02">bufrtables_dir</a>, tables_dir, <a class="code hl_define" href="bufrdeco_8h.html#a8d0527d51ed9aa220996a6761fd1311c">BUFRDECO_PATH_LENGTH</a>);</div>
-<div class="line"><span class="lineno">  214</span> </div>
-<div class="line"><span class="lineno">  215</span>    <span class="comment">// allocate memory for expanded tree of descriptors</span></div>
-<div class="line"><span class="lineno">  216</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="bufrdeco__internal_8h.html#a1d746042472e89d5c6092582919d1b98">bufrdeco_init_expanded_tree</a>(&amp;b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ad7fa6f29977ceceff224c214a23aa839">tree</a>)) {</div>
-<div class="line"><span class="lineno">  217</span>        snprintf(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a>, <span class="keyword">sizeof</span>(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a>), <span class="stringliteral">&quot;%s(): Cannot allocate space for expanded tree of descriptors\n&quot;</span>, __func__);</div>
-<div class="line"><span class="lineno">  218</span>        <span class="keywordflow">return</span> 1;</div>
-<div class="line"><span class="lineno">  219</span>    }</div>
-<div class="line"><span class="lineno">  220</span> </div>
-<div class="line"><span class="lineno">  221</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="bufrdeco__internal_8h.html#a42a27bd5a2c991671d4b1e403486d6e3">bufrdeco_init_subset_bitacora</a>(b))</div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8c_source.html#l00186">186</a> of file <a class="el" href="bufrdeco_8c_source.html">bufrdeco.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  187</span>{</div>
+<div class="line"><span class="lineno">  188</span>    <span class="keyword">struct </span><a class="code hl_struct" href="structbufr__tables.html">bufr_tables</a>* tb;</div>
+<div class="line"><span class="lineno">  189</span>    <span class="keyword">struct </span><a class="code hl_struct" href="structbufr__tables__cache.html">bufr_tables_cache</a> ch;</div>
+<div class="line"><span class="lineno">  190</span>    FILE *out, *err;</div>
+<div class="line"><span class="lineno">  191</span>    uint32_t mask;</div>
+<div class="line"><span class="lineno">  192</span>    <span class="keywordtype">char</span> tables_dir[<a class="code hl_define" href="bufrdeco_8h.html#a8d0527d51ed9aa220996a6761fd1311c">BUFRDECO_PATH_LENGTH</a>];</div>
+<div class="line"><span class="lineno">  193</span>    <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a>(b != NULL);</div>
+<div class="line"><span class="lineno">  194</span> </div>
+<div class="line"><span class="lineno">  195</span>    <span class="comment">// save the data we do not reset</span></div>
+<div class="line"><span class="lineno">  196</span>    memcpy(&amp;ch, &amp;b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a7b905518741b6fb16e8387c66e42a60e">cache</a>, <span class="keyword">sizeof</span>(<span class="keyword">struct</span> <a class="code hl_struct" href="structbufr__tables__cache.html">bufr_tables_cache</a>));</div>
+<div class="line"><span class="lineno">  197</span>    <a class="code hl_define" href="bufrdeco_8h.html#a1dfa79363b49b1e663dc37920ecb89b3">strncpy_safe</a>(tables_dir, b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ab2c6f6f7063e6c1d6ef416ad3af75c02">bufrtables_dir</a>, <a class="code hl_define" href="bufrdeco_8h.html#a8d0527d51ed9aa220996a6761fd1311c">BUFRDECO_PATH_LENGTH</a>);</div>
+<div class="line"><span class="lineno">  198</span>    tb = b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ab14126b70642ce84fde7d0fbe37662da">tables</a>;</div>
+<div class="line"><span class="lineno">  199</span>    mask = b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a22b38bbd630adc6a582ad2861c1f7787">mask</a>;</div>
+<div class="line"><span class="lineno">  200</span>    out = b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ac93aabeeb10c0f35e62a23b75590235f">out</a>;</div>
+<div class="line"><span class="lineno">  201</span>    err = b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a38dd4a6191aa1eeb5ce4dbf1b1c96ed6">err</a>;</div>
+<div class="line"><span class="lineno">  202</span>    <a class="code hl_function" href="bufrdeco__internal_8h.html#a14e60e0905769f56485daf274c486d81">bufrdeco_free_subset_sequence_data</a>(&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a1fc826906a1abe2cab6272f16e60feb6">seq</a>));</div>
+<div class="line"><span class="lineno">  203</span>    <a class="code hl_function" href="bufrdeco__internal_8h.html#ada70fb2f449cb542b987acee73b8d494">bufrdeco_free_compressed_data_references</a>(&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a8321adc42a6d83888d2e0833c871c687">refs</a>));</div>
+<div class="line"><span class="lineno">  204</span>    <a class="code hl_function" href="bufrdeco__internal_8h.html#aae49b482b2986da2bc5971ee16e33048">bufrdeco_free_expanded_tree</a>(&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ad7fa6f29977ceceff224c214a23aa839">tree</a>));</div>
+<div class="line"><span class="lineno">  205</span>    <a class="code hl_function" href="bufrdeco__internal_8h.html#a5b5f882b643f32686ecae247e71974ac">bufrdeco_free_bitmap_array</a>(&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a16e9ef0d0725017a0fec29bc70f7081f">bitmap</a>));</div>
+<div class="line"><span class="lineno">  206</span>    <a class="code hl_function" href="bufrdeco__internal_8h.html#aafbd7ebab84d4f0415c5da309557d9b5">bufrdeco_free_decode_subset_bitacora</a>(&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>));</div>
+<div class="line"><span class="lineno">  207</span>    memset(b, 0, <span class="keyword">sizeof</span>(<span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco.html">bufrdeco</a>));</div>
+<div class="line"><span class="lineno">  208</span> </div>
+<div class="line"><span class="lineno">  209</span>    <span class="comment">// Restore data</span></div>
+<div class="line"><span class="lineno">  210</span>    b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ac93aabeeb10c0f35e62a23b75590235f">out</a> = out;</div>
+<div class="line"><span class="lineno">  211</span>    b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a38dd4a6191aa1eeb5ce4dbf1b1c96ed6">err</a> = err;</div>
+<div class="line"><span class="lineno">  212</span>    b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a22b38bbd630adc6a582ad2861c1f7787">mask</a> = mask;</div>
+<div class="line"><span class="lineno">  213</span>    b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ab14126b70642ce84fde7d0fbe37662da">tables</a> = tb;</div>
+<div class="line"><span class="lineno">  214</span>    memcpy(&amp;b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a7b905518741b6fb16e8387c66e42a60e">cache</a>, &amp;ch, <span class="keyword">sizeof</span>(<span class="keyword">struct</span> <a class="code hl_struct" href="structbufr__tables__cache.html">bufr_tables_cache</a>));</div>
+<div class="line"><span class="lineno">  215</span>    <span class="comment">// the tables dir set by the caller (bufrdeco_set_tables_dir(), -t) is kept for the next BUFR,</span></div>
+<div class="line"><span class="lineno">  216</span>    <span class="comment">// otherwise from the second BUFR on the default dirs (installed tables, if any) would be used</span></div>
+<div class="line"><span class="lineno">  217</span>    <a class="code hl_define" href="bufrdeco_8h.html#a1dfa79363b49b1e663dc37920ecb89b3">strncpy_safe</a>(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ab2c6f6f7063e6c1d6ef416ad3af75c02">bufrtables_dir</a>, tables_dir, <a class="code hl_define" href="bufrdeco_8h.html#a8d0527d51ed9aa220996a6761fd1311c">BUFRDECO_PATH_LENGTH</a>);</div>
+<div class="line"><span class="lineno">  218</span> </div>
+<div class="line"><span class="lineno">  219</span>    <span class="comment">// allocate memory for expanded tree of descriptors</span></div>
+<div class="line"><span class="lineno">  220</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="bufrdeco__internal_8h.html#a1d746042472e89d5c6092582919d1b98">bufrdeco_init_expanded_tree</a>(&amp;b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ad7fa6f29977ceceff224c214a23aa839">tree</a>)) {</div>
+<div class="line"><span class="lineno">  221</span>        snprintf(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a>, <span class="keyword">sizeof</span>(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a>), <span class="stringliteral">&quot;%s(): Cannot allocate space for expanded tree of descriptors\n&quot;</span>, __func__);</div>
 <div class="line"><span class="lineno">  222</span>        <span class="keywordflow">return</span> 1;</div>
-<div class="line"><span class="lineno">  223</span> </div>
-<div class="line"><span class="lineno">  224</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  225</span>}</div>
+<div class="line"><span class="lineno">  223</span>    }</div>
+<div class="line"><span class="lineno">  224</span> </div>
+<div class="line"><span class="lineno">  225</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="bufrdeco__internal_8h.html#a42a27bd5a2c991671d4b1e403486d6e3">bufrdeco_init_subset_bitacora</a>(b))</div>
+<div class="line"><span class="lineno">  226</span>        <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  227</span> </div>
+<div class="line"><span class="lineno">  228</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  229</span>}</div>
 <div class="ttc" id="abufrdeco_8h_html_a8d0527d51ed9aa220996a6761fd1311c"><div class="ttname"><a href="bufrdeco_8h.html#a8d0527d51ed9aa220996a6761fd1311c">BUFRDECO_PATH_LENGTH</a></div><div class="ttdeci">#define BUFRDECO_PATH_LENGTH</div><div class="ttdoc">Length for files/directory path strings.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00364">bufrdeco.h:364</a></div></div>
 <div class="ttc" id="astructbufr__tables__cache_html"><div class="ttname"><a href="structbufr__tables__cache.html">bufr_tables_cache</a></div><div class="ttdoc">Struct to store the cache of structs bufr_tables.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l01082">bufrdeco.h:1082</a></div></div>
 <div class="ttc" id="astructbufr__tables_html"><div class="ttname"><a href="structbufr__tables.html">bufr_tables</a></div><div class="ttdoc">Contains all tables needed to parse a bufr file.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l01070">bufrdeco.h:1070</a></div></div>
 <div class="ttc" id="astructbufrdeco_html_ab2c6f6f7063e6c1d6ef416ad3af75c02"><div class="ttname"><a href="structbufrdeco.html#ab2c6f6f7063e6c1d6ef416ad3af75c02">bufrdeco::bufrtables_dir</a></div><div class="ttdeci">char bufrtables_dir[BUFRDECO_PATH_LENGTH]</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l01117">bufrdeco.h:1117</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l01112">bufrdeco::bitacora</a>, <a class="el" href="bufrdeco_8h_source.html#l01114">bufrdeco::bitmap</a>, <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00450">bufrdeco_free_bitmap_array()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00310">bufrdeco_free_compressed_data_references()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00569">bufrdeco_free_decode_subset_bitacora()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00089">bufrdeco_free_expanded_tree()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00183">bufrdeco_free_subset_sequence_data()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00070">bufrdeco_init_expanded_tree()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00508">bufrdeco_init_subset_bitacora()</a>, <a class="el" href="bufrdeco_8h_source.html#l00364">BUFRDECO_PATH_LENGTH</a>, <a class="el" href="bufrdeco_8c_source.html#l00182">bufrdeco_reset()</a>, <a class="el" href="bufrdeco_8h_source.html#l01117">bufrdeco::bufrtables_dir</a>, <a class="el" href="bufrdeco_8h_source.html#l01107">bufrdeco::cache</a>, <a class="el" href="bufrdeco_8h_source.html#l01120">bufrdeco::err</a>, <a class="el" href="bufrdeco_8h_source.html#l01118">bufrdeco::error</a>, <a class="el" href="bufrdeco_8h_source.html#l01099">bufrdeco::mask</a>, <a class="el" href="bufrdeco_8h_source.html#l01119">bufrdeco::out</a>, <a class="el" href="bufrdeco_8h_source.html#l01111">bufrdeco::refs</a>, <a class="el" href="bufrdeco_8h_source.html#l01113">bufrdeco::seq</a>, <a class="el" href="bufrdeco_8h_source.html#l00407">strncpy_safe</a>, <a class="el" href="bufrdeco_8h_source.html#l01106">bufrdeco::tables</a>, and <a class="el" href="bufrdeco_8h_source.html#l01108">bufrdeco::tree</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l01112">bufrdeco::bitacora</a>, <a class="el" href="bufrdeco_8h_source.html#l01114">bufrdeco::bitmap</a>, <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00446">bufrdeco_free_bitmap_array()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00310">bufrdeco_free_compressed_data_references()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00566">bufrdeco_free_decode_subset_bitacora()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00089">bufrdeco_free_expanded_tree()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00183">bufrdeco_free_subset_sequence_data()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00070">bufrdeco_init_expanded_tree()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00505">bufrdeco_init_subset_bitacora()</a>, <a class="el" href="bufrdeco_8h_source.html#l00364">BUFRDECO_PATH_LENGTH</a>, <a class="el" href="bufrdeco_8c_source.html#l00186">bufrdeco_reset()</a>, <a class="el" href="bufrdeco_8h_source.html#l01117">bufrdeco::bufrtables_dir</a>, <a class="el" href="bufrdeco_8h_source.html#l01107">bufrdeco::cache</a>, <a class="el" href="bufrdeco_8h_source.html#l01120">bufrdeco::err</a>, <a class="el" href="bufrdeco_8h_source.html#l01118">bufrdeco::error</a>, <a class="el" href="bufrdeco_8h_source.html#l01099">bufrdeco::mask</a>, <a class="el" href="bufrdeco_8h_source.html#l01119">bufrdeco::out</a>, <a class="el" href="bufrdeco_8h_source.html#l01111">bufrdeco::refs</a>, <a class="el" href="bufrdeco_8h_source.html#l01113">bufrdeco::seq</a>, <a class="el" href="bufrdeco_8h_source.html#l00407">strncpy_safe</a>, <a class="el" href="bufrdeco_8h_source.html#l01106">bufrdeco::tables</a>, and <a class="el" href="bufrdeco_8h_source.html#l01108">bufrdeco::tree</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00182">bufrdeco_reset()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00186">bufrdeco_reset()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1175,15 +1174,15 @@ Here is the caller graph for this function:</div>
 <dl class="section return"><dt>Returns</dt><dd>If succeeded return 0, otherwise 1</dd></dl>
 <p>Without calling to this funcion, the default is stderr </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8c_source.html#l00251">251</a> of file <a class="el" href="bufrdeco_8c_source.html">bufrdeco.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  252</span>{</div>
-<div class="line"><span class="lineno">  253</span>    b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a38dd4a6191aa1eeb5ce4dbf1b1c96ed6">err</a> = err;</div>
-<div class="line"><span class="lineno">  254</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  255</span>}</div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8c_source.html#l00255">255</a> of file <a class="el" href="bufrdeco_8c_source.html">bufrdeco.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  256</span>{</div>
+<div class="line"><span class="lineno">  257</span>    b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a38dd4a6191aa1eeb5ce4dbf1b1c96ed6">err</a> = err;</div>
+<div class="line"><span class="lineno">  258</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  259</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco_8c_source.html#l00251">bufrdeco_set_err_stream()</a>, and <a class="el" href="bufrdeco_8h_source.html#l01120">bufrdeco::err</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco_8c_source.html#l00255">bufrdeco_set_err_stream()</a>, and <a class="el" href="bufrdeco_8h_source.html#l01120">bufrdeco::err</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00251">bufrdeco_set_err_stream()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00255">bufrdeco_set_err_stream()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1235,15 +1234,15 @@ Here is the caller graph for this function:</div>
 <dl class="section return"><dt>Returns</dt><dd>If succeeded return 0, otherwise 1</dd></dl>
 <p>Without calling to this funcion, the default is stdout </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8c_source.html#l00236">236</a> of file <a class="el" href="bufrdeco_8c_source.html">bufrdeco.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  237</span>{</div>
-<div class="line"><span class="lineno">  238</span>    b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ac93aabeeb10c0f35e62a23b75590235f">out</a> = out;</div>
-<div class="line"><span class="lineno">  239</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  240</span>}</div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8c_source.html#l00240">240</a> of file <a class="el" href="bufrdeco_8c_source.html">bufrdeco.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  241</span>{</div>
+<div class="line"><span class="lineno">  242</span>    b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ac93aabeeb10c0f35e62a23b75590235f">out</a> = out;</div>
+<div class="line"><span class="lineno">  243</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  244</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco_8c_source.html#l00236">bufrdeco_set_out_stream()</a>, and <a class="el" href="bufrdeco_8h_source.html#l01119">bufrdeco::out</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco_8c_source.html#l00240">bufrdeco_set_out_stream()</a>, and <a class="el" href="bufrdeco_8h_source.html#l01119">bufrdeco::out</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00236">bufrdeco_set_out_stream()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00240">bufrdeco_set_out_stream()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1284,18 +1283,18 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8c_source.html#l00298">298</a> of file <a class="el" href="bufrdeco_8c_source.html">bufrdeco.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  299</span>{</div>
-<div class="line"><span class="lineno">  300</span>    <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a>(b != NULL, 1);</div>
-<div class="line"><span class="lineno">  301</span> </div>
-<div class="line"><span class="lineno">  302</span>    <span class="keywordflow">if</span> (tables_dir != NULL)</div>
-<div class="line"><span class="lineno">  303</span>        <a class="code hl_define" href="bufrdeco_8h.html#a1dfa79363b49b1e663dc37920ecb89b3">strncpy_safe</a>(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ab2c6f6f7063e6c1d6ef416ad3af75c02">bufrtables_dir</a>, tables_dir, <a class="code hl_define" href="bufrdeco_8h.html#a8d0527d51ed9aa220996a6761fd1311c">BUFRDECO_PATH_LENGTH</a>);</div>
-<div class="line"><span class="lineno">  304</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  305</span>}</div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8c_source.html#l00302">302</a> of file <a class="el" href="bufrdeco_8c_source.html">bufrdeco.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  303</span>{</div>
+<div class="line"><span class="lineno">  304</span>    <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a>(b != NULL, 1);</div>
+<div class="line"><span class="lineno">  305</span> </div>
+<div class="line"><span class="lineno">  306</span>    <span class="keywordflow">if</span> (tables_dir != NULL)</div>
+<div class="line"><span class="lineno">  307</span>        <a class="code hl_define" href="bufrdeco_8h.html#a1dfa79363b49b1e663dc37920ecb89b3">strncpy_safe</a>(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ab2c6f6f7063e6c1d6ef416ad3af75c02">bufrtables_dir</a>, tables_dir, <a class="code hl_define" href="bufrdeco_8h.html#a8d0527d51ed9aa220996a6761fd1311c">BUFRDECO_PATH_LENGTH</a>);</div>
+<div class="line"><span class="lineno">  308</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  309</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00430">bufrdeco_assert_with_return_val</a>, <a class="el" href="bufrdeco_8h_source.html#l00364">BUFRDECO_PATH_LENGTH</a>, <a class="el" href="bufrdeco_8c_source.html#l00298">bufrdeco_set_tables_dir()</a>, <a class="el" href="bufrdeco_8h_source.html#l01117">bufrdeco::bufrtables_dir</a>, and <a class="el" href="bufrdeco_8h_source.html#l00407">strncpy_safe</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00430">bufrdeco_assert_with_return_val</a>, <a class="el" href="bufrdeco_8h_source.html#l00364">BUFRDECO_PATH_LENGTH</a>, <a class="el" href="bufrdeco_8c_source.html#l00302">bufrdeco_set_tables_dir()</a>, <a class="el" href="bufrdeco_8h_source.html#l01117">bufrdeco::bufrtables_dir</a>, and <a class="el" href="bufrdeco_8h_source.html#l00407">strncpy_safe</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00298">bufrdeco_set_tables_dir()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00302">bufrdeco_set_tables_dir()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

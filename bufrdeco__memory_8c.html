@@ -19,7 +19,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">bufr2synop<span id="projectnumber">&#160;1.0.2</span>
+   <div id="projectname">bufr2synop<span id="projectnumber">&#160;1.0.3</span>
    </div>
   </td>
  </tr>
@@ -175,28 +175,28 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco__memory_8c_source.html#l00629">629</a> of file <a class="el" href="bufrdeco__memory_8c_source.html">bufrdeco_memory.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  630</span>{</div>
-<div class="line"><span class="lineno">  631</span>  <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a> (afa != NULL &amp;&amp; added != NULL );</div>
-<div class="line"><span class="lineno">  632</span> </div>
-<div class="line"><span class="lineno">  633</span>  <span class="keywordflow">if</span> ( afa-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__array.html#af3e76499e704c3dd515e7d42382293da">nd</a> == (<a class="code hl_define" href="bufrdeco_8h.html#a8365fad852e1cf045e047a4d90d93d7b">BUFRDECO_MAX_ASSOCIATED_FIELD_STACK</a> * 4) )</div>
-<div class="line"><span class="lineno">  634</span>    <span class="keywordflow">return</span> 1; <span class="comment">// cannot pop associated field</span></div>
-<div class="line"><span class="lineno">  635</span>    </div>
-<div class="line"><span class="lineno">  636</span>  <span class="comment">// copy the struct  </span></div>
-<div class="line"><span class="lineno">  637</span>  memcpy (&amp;(afa-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__array.html#a2c512e1b6dcf2d4d0cede29edd153821">afield</a>[afa-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__array.html#af3e76499e704c3dd515e7d42382293da">nd</a>]), added, sizeof (<span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__associated__field.html">bufrdeco_associated_field</a> ));</div>
-<div class="line"><span class="lineno">  638</span>  <span class="comment">// set the count</span></div>
-<div class="line"><span class="lineno">  639</span>  (afa-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__array.html#af3e76499e704c3dd515e7d42382293da">nd</a>)++;</div>
-<div class="line"><span class="lineno">  640</span>  <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  641</span>}</div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco__memory_8c_source.html#l00626">626</a> of file <a class="el" href="bufrdeco__memory_8c_source.html">bufrdeco_memory.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  627</span>{</div>
+<div class="line"><span class="lineno">  628</span>  <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a> (afa != NULL &amp;&amp; added != NULL );</div>
+<div class="line"><span class="lineno">  629</span> </div>
+<div class="line"><span class="lineno">  630</span>  <span class="keywordflow">if</span> ( afa-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__array.html#af3e76499e704c3dd515e7d42382293da">nd</a> == (<a class="code hl_define" href="bufrdeco_8h.html#a8365fad852e1cf045e047a4d90d93d7b">BUFRDECO_MAX_ASSOCIATED_FIELD_STACK</a> * 4) )</div>
+<div class="line"><span class="lineno">  631</span>    <span class="keywordflow">return</span> 1; <span class="comment">// cannot pop associated field</span></div>
+<div class="line"><span class="lineno">  632</span>    </div>
+<div class="line"><span class="lineno">  633</span>  <span class="comment">// copy the struct  </span></div>
+<div class="line"><span class="lineno">  634</span>  memcpy (&amp;(afa-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__array.html#a2c512e1b6dcf2d4d0cede29edd153821">afield</a>[afa-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__array.html#af3e76499e704c3dd515e7d42382293da">nd</a>]), added, sizeof (<span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__associated__field.html">bufrdeco_associated_field</a> ));</div>
+<div class="line"><span class="lineno">  635</span>  <span class="comment">// set the count</span></div>
+<div class="line"><span class="lineno">  636</span>  (afa-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__array.html#af3e76499e704c3dd515e7d42382293da">nd</a>)++;</div>
+<div class="line"><span class="lineno">  637</span>  <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  638</span>}</div>
 <div class="ttc" id="abufrdeco_8h_html_a142902ec0ad75f8ae60946f7e3065f42"><div class="ttname"><a href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a></div><div class="ttdeci">#define bufrdeco_assert(__my_expr__)</div><div class="ttdoc">Check a expression and exit if it fails.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00417">bufrdeco.h:417</a></div></div>
 <div class="ttc" id="abufrdeco_8h_html_a8365fad852e1cf045e047a4d90d93d7b"><div class="ttname"><a href="bufrdeco_8h.html#a8365fad852e1cf045e047a4d90d93d7b">BUFRDECO_MAX_ASSOCIATED_FIELD_STACK</a></div><div class="ttdeci">#define BUFRDECO_MAX_ASSOCIATED_FIELD_STACK</div><div class="ttdoc">Max number of associated_fields_defined in a struct bufrdeco_associated_field_stack.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00268">bufrdeco.h:268</a></div></div>
 <div class="ttc" id="astructbufrdeco__associated__field__array_html_a2c512e1b6dcf2d4d0cede29edd153821"><div class="ttname"><a href="structbufrdeco__associated__field__array.html#a2c512e1b6dcf2d4d0cede29edd153821">bufrdeco_associated_field_array::afield</a></div><div class="ttdeci">struct bufrdeco_associated_field afield[BUFRDECO_MAX_ASSOCIATED_FIELD_STACK *256]</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00579">bufrdeco.h:579</a></div></div>
 <div class="ttc" id="astructbufrdeco__associated__field__array_html_af3e76499e704c3dd515e7d42382293da"><div class="ttname"><a href="structbufrdeco__associated__field__array.html#af3e76499e704c3dd515e7d42382293da">bufrdeco_associated_field_array::nd</a></div><div class="ttdeci">buf_t nd</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00578">bufrdeco.h:578</a></div></div>
 <div class="ttc" id="astructbufrdeco__associated__field_html"><div class="ttname"><a href="structbufrdeco__associated__field.html">bufrdeco_associated_field</a></div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00565">bufrdeco.h:565</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00579">bufrdeco_associated_field_array::afield</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00629">bufrdeco_add_associated_field()</a>, <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco_8h_source.html#l00268">BUFRDECO_MAX_ASSOCIATED_FIELD_STACK</a>, and <a class="el" href="bufrdeco_8h_source.html#l00578">bufrdeco_associated_field_array::nd</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00579">bufrdeco_associated_field_array::afield</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00626">bufrdeco_add_associated_field()</a>, <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco_8h_source.html#l00268">BUFRDECO_MAX_ASSOCIATED_FIELD_STACK</a>, and <a class="el" href="bufrdeco_8h_source.html#l00578">bufrdeco_associated_field_array::nd</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__memory_8c_source.html#l00629">bufrdeco_add_associated_field()</a>, and <a class="el" href="bufrdeco__f2_8c_source.html#l00460">bufrdeco_parse_f2_compressed()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__memory_8c_source.html#l00626">bufrdeco_add_associated_field()</a>, and <a class="el" href="bufrdeco__f2_8c_source.html#l00464">bufrdeco_parse_f2_compressed()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -262,30 +262,30 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco__memory_8c_source.html#l00477">477</a> of file <a class="el" href="bufrdeco__memory_8c_source.html">bufrdeco_memory.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  478</span>{</div>
-<div class="line"><span class="lineno">  479</span>  <span class="keywordflow">if</span> ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a66cac2c14bbc849f9220214b65ede6b9">nd</a> &lt; b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#ae3a918dc341a05aa9ce496609ec94a5a">dim</a> - 1 )</div>
-<div class="line"><span class="lineno">  480</span>    {</div>
-<div class="line"><span class="lineno">  481</span>      <span class="comment">// Copy the source event to array</span></div>
-<div class="line"><span class="lineno">  482</span>      memcpy (&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a819bce9f40476ff969fa851084f078cb">event</a>[b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a66cac2c14bbc849f9220214b65ede6b9">nd</a>]), event, sizeof (<span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__decode__subset__event.html">bufrdeco_decode_subset_event</a> ) );</div>
-<div class="line"><span class="lineno">  483</span><span class="preprocessor">#ifdef __DEBUG      </span></div>
-<div class="line"><span class="lineno">  484</span>      <a class="code hl_function" href="bufrdeco__internal_8h.html#a9b08c1103995c2c210dacec0a3ac69fb">bufrdeco_print_event</a>(event, b);</div>
-<div class="line"><span class="lineno">  485</span><span class="preprocessor">#endif</span></div>
-<div class="line"><span class="lineno">  486</span>      ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a66cac2c14bbc849f9220214b65ede6b9">nd</a> )++;</div>
-<div class="line"><span class="lineno">  487</span>      <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  488</span>    }</div>
-<div class="line"><span class="lineno">  489</span>  <span class="keywordflow">else</span> <span class="keywordflow">if</span> ( <a class="code hl_function" href="bufrdeco__internal_8h.html#a435f8aa5d1c1fac5acff81e197e88b06">bufrdeco_increase_decode_subset_bitacora_array</a>( &amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>) ) )</div>
-<div class="line"><span class="lineno">  490</span>    {</div>
-<div class="line"><span class="lineno">  491</span>      snprintf ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a>, sizeof ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a> ), <span class="stringliteral">&quot;%s(): Reached limit. Consider increas BUFR_NMAXSEQ\n&quot;</span>, __func__ );</div>
-<div class="line"><span class="lineno">  492</span>      <span class="keywordflow">return</span> 1;</div>
-<div class="line"><span class="lineno">  493</span>    }</div>
-<div class="line"><span class="lineno">  494</span>    </div>
-<div class="line"><span class="lineno">  495</span>  <span class="comment">// add now  </span></div>
-<div class="line"><span class="lineno">  496</span>  memcpy (&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a819bce9f40476ff969fa851084f078cb">event</a>[b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a66cac2c14bbc849f9220214b65ede6b9">nd</a>]), event, sizeof (<span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__decode__subset__event.html">bufrdeco_decode_subset_event</a> ) );</div>
-<div class="line"><span class="lineno">  497</span>  ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a66cac2c14bbc849f9220214b65ede6b9">nd</a> )++;</div>
-<div class="line"><span class="lineno">  498</span>   <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  499</span>}</div>
-<div class="ttc" id="abufrdeco__internal_8h_html_a435f8aa5d1c1fac5acff81e197e88b06"><div class="ttname"><a href="bufrdeco__internal_8h.html#a435f8aa5d1c1fac5acff81e197e88b06">bufrdeco_increase_decode_subset_bitacora_array</a></div><div class="ttdeci">int bufrdeco_increase_decode_subset_bitacora_array(struct bufrdeco_decode_subset_bitacora *dsb)</div><div class="ttdoc">doubles the allocated space for a struct bufrdeco_decode_subset_bitacora whenever is posible</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__memory_8c_source.html#l00540">bufrdeco_memory.c:540</a></div></div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco__memory_8c_source.html#l00474">474</a> of file <a class="el" href="bufrdeco__memory_8c_source.html">bufrdeco_memory.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  475</span>{</div>
+<div class="line"><span class="lineno">  476</span>  <span class="keywordflow">if</span> ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a66cac2c14bbc849f9220214b65ede6b9">nd</a> &lt; b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#ae3a918dc341a05aa9ce496609ec94a5a">dim</a> - 1 )</div>
+<div class="line"><span class="lineno">  477</span>    {</div>
+<div class="line"><span class="lineno">  478</span>      <span class="comment">// Copy the source event to array</span></div>
+<div class="line"><span class="lineno">  479</span>      memcpy (&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a819bce9f40476ff969fa851084f078cb">event</a>[b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a66cac2c14bbc849f9220214b65ede6b9">nd</a>]), event, sizeof (<span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__decode__subset__event.html">bufrdeco_decode_subset_event</a> ) );</div>
+<div class="line"><span class="lineno">  480</span><span class="preprocessor">#ifdef __DEBUG      </span></div>
+<div class="line"><span class="lineno">  481</span>      <a class="code hl_function" href="bufrdeco__internal_8h.html#a9b08c1103995c2c210dacec0a3ac69fb">bufrdeco_print_event</a>(event, b);</div>
+<div class="line"><span class="lineno">  482</span><span class="preprocessor">#endif</span></div>
+<div class="line"><span class="lineno">  483</span>      ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a66cac2c14bbc849f9220214b65ede6b9">nd</a> )++;</div>
+<div class="line"><span class="lineno">  484</span>      <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  485</span>    }</div>
+<div class="line"><span class="lineno">  486</span>  <span class="keywordflow">else</span> <span class="keywordflow">if</span> ( <a class="code hl_function" href="bufrdeco__internal_8h.html#a435f8aa5d1c1fac5acff81e197e88b06">bufrdeco_increase_decode_subset_bitacora_array</a>( &amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>) ) )</div>
+<div class="line"><span class="lineno">  487</span>    {</div>
+<div class="line"><span class="lineno">  488</span>      snprintf ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a>, sizeof ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a> ), <span class="stringliteral">&quot;%s(): Reached limit. Consider increas BUFR_NMAXSEQ\n&quot;</span>, __func__ );</div>
+<div class="line"><span class="lineno">  489</span>      <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  490</span>    }</div>
+<div class="line"><span class="lineno">  491</span>    </div>
+<div class="line"><span class="lineno">  492</span>  <span class="comment">// add now  </span></div>
+<div class="line"><span class="lineno">  493</span>  memcpy (&amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a819bce9f40476ff969fa851084f078cb">event</a>[b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a66cac2c14bbc849f9220214b65ede6b9">nd</a>]), event, sizeof (<span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__decode__subset__event.html">bufrdeco_decode_subset_event</a> ) );</div>
+<div class="line"><span class="lineno">  494</span>  ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a66cac2c14bbc849f9220214b65ede6b9">nd</a> )++;</div>
+<div class="line"><span class="lineno">  495</span>   <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  496</span>}</div>
+<div class="ttc" id="abufrdeco__internal_8h_html_a435f8aa5d1c1fac5acff81e197e88b06"><div class="ttname"><a href="bufrdeco__internal_8h.html#a435f8aa5d1c1fac5acff81e197e88b06">bufrdeco_increase_decode_subset_bitacora_array</a></div><div class="ttdeci">int bufrdeco_increase_decode_subset_bitacora_array(struct bufrdeco_decode_subset_bitacora *dsb)</div><div class="ttdoc">doubles the allocated space for a struct bufrdeco_decode_subset_bitacora whenever is posible</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__memory_8c_source.html#l00537">bufrdeco_memory.c:537</a></div></div>
 <div class="ttc" id="abufrdeco__internal_8h_html_a9b08c1103995c2c210dacec0a3ac69fb"><div class="ttname"><a href="bufrdeco__internal_8h.html#a9b08c1103995c2c210dacec0a3ac69fb">bufrdeco_print_event</a></div><div class="ttdeci">int bufrdeco_print_event(const struct bufrdeco_decode_subset_event *e, const struct bufrdeco *b)</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__print_8c_source.html#l00637">bufrdeco_print.c:637</a></div></div>
 <div class="ttc" id="astructbufrdeco__decode__subset__bitacora_html_a66cac2c14bbc849f9220214b65ede6b9"><div class="ttname"><a href="structbufrdeco__decode__subset__bitacora.html#a66cac2c14bbc849f9220214b65ede6b9">bufrdeco_decode_subset_bitacora::nd</a></div><div class="ttdeci">buf_t nd</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00804">bufrdeco.h:804</a></div></div>
 <div class="ttc" id="astructbufrdeco__decode__subset__bitacora_html_a819bce9f40476ff969fa851084f078cb"><div class="ttname"><a href="structbufrdeco__decode__subset__bitacora.html#a819bce9f40476ff969fa851084f078cb">bufrdeco_decode_subset_bitacora::event</a></div><div class="ttdeci">struct bufrdeco_decode_subset_event * event</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00805">bufrdeco.h:805</a></div></div>
@@ -294,9 +294,9 @@ Here is the caller graph for this function:</div>
 <div class="ttc" id="astructbufrdeco_html_aca978b1776eb372b7ff97db6ae92a08a"><div class="ttname"><a href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bufrdeco::bitacora</a></div><div class="ttdeci">struct bufrdeco_decode_subset_bitacora bitacora</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l01112">bufrdeco.h:1112</a></div></div>
 <div class="ttc" id="astructbufrdeco_html_ae34e327b324693e4e50477945c1e22aa"><div class="ttname"><a href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">bufrdeco::error</a></div><div class="ttdeci">char error[1024]</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l01118">bufrdeco.h:1118</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l01112">bufrdeco::bitacora</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00477">bufrdeco_add_event_to_bitacora()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00540">bufrdeco_increase_decode_subset_bitacora_array()</a>, <a class="el" href="bufrdeco__print_8c_source.html#l00637">bufrdeco_print_event()</a>, <a class="el" href="bufrdeco_8h_source.html#l00803">bufrdeco_decode_subset_bitacora::dim</a>, <a class="el" href="bufrdeco_8h_source.html#l01118">bufrdeco::error</a>, <a class="el" href="bufrdeco_8h_source.html#l00805">bufrdeco_decode_subset_bitacora::event</a>, and <a class="el" href="bufrdeco_8h_source.html#l00804">bufrdeco_decode_subset_bitacora::nd</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l01112">bufrdeco::bitacora</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00474">bufrdeco_add_event_to_bitacora()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00537">bufrdeco_increase_decode_subset_bitacora_array()</a>, <a class="el" href="bufrdeco__print_8c_source.html#l00637">bufrdeco_print_event()</a>, <a class="el" href="bufrdeco_8h_source.html#l00803">bufrdeco_decode_subset_bitacora::dim</a>, <a class="el" href="bufrdeco_8h_source.html#l01118">bufrdeco::error</a>, <a class="el" href="bufrdeco_8h_source.html#l00805">bufrdeco_decode_subset_bitacora::event</a>, and <a class="el" href="bufrdeco_8h_source.html#l00804">bufrdeco_decode_subset_bitacora::nd</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__memory_8c_source.html#l00477">bufrdeco_add_event_to_bitacora()</a>, <a class="el" href="bufrdeco__data_8c_source.html#l00585">bufrdeco_decode_replicated_subsequence()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l00438">bufrdeco_decode_replicated_subsequence_compressed()</a>, <a class="el" href="bufrdeco__data_8c_source.html#l00142">bufrdeco_decode_subset_data_recursive()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l00076">bufrdeco_parse_compressed_recursive()</a>, and <a class="el" href="bufrdeco__f2_8c_source.html#l00460">bufrdeco_parse_f2_compressed()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__memory_8c_source.html#l00474">bufrdeco_add_event_to_bitacora()</a>, <a class="el" href="bufrdeco__data_8c_source.html#l00596">bufrdeco_decode_replicated_subsequence()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l00444">bufrdeco_decode_replicated_subsequence_compressed()</a>, <a class="el" href="bufrdeco__data_8c_source.html#l00142">bufrdeco_decode_subset_data_recursive()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l00076">bufrdeco_parse_compressed_recursive()</a>, and <a class="el" href="bufrdeco__f2_8c_source.html#l00464">bufrdeco_parse_f2_compressed()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -394,27 +394,23 @@ Here is the caller graph for this function:</div>
 <div class="line"><span class="lineno">  395</span> </div>
 <div class="line"><span class="lineno">  396</span>  <span class="keywordflow">if</span> ( nba &lt; <a class="code hl_define" href="bufrdeco_8h.html#a94aa94961515a95c6c6606941bc77e4a">BUFR_MAX_BITMAPS</a> )</div>
 <div class="line"><span class="lineno">  397</span>    {</div>
-<div class="line"><span class="lineno">  398</span>      <span class="keywordflow">if</span> ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a16e9ef0d0725017a0fec29bc70f7081f">bitmap</a>.<a class="code hl_variable" href="structbufrdeco__bitmap__array.html#a7ffd56b28d0383e15b8491a455427513">bmap</a>[nba] != NULL )</div>
-<div class="line"><span class="lineno">  399</span>        {</div>
-<div class="line"><span class="lineno">  400</span>          <span class="comment">// the bitmap already is allocated</span></div>
-<div class="line"><span class="lineno">  401</span>          <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  402</span>        }</div>
-<div class="line"><span class="lineno">  403</span>      <span class="comment">// let&#39;s try to allocate it!</span></div>
-<div class="line"><span class="lineno">  404</span>      <span class="keywordflow">if</span> ( ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a16e9ef0d0725017a0fec29bc70f7081f">bitmap</a>.<a class="code hl_variable" href="structbufrdeco__bitmap__array.html#a7ffd56b28d0383e15b8491a455427513">bmap</a>[nba] = ( <span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__bitmap.html">bufrdeco_bitmap</a> * ) calloc ( 1, <span class="keyword">sizeof</span> ( <span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__bitmap.html">bufrdeco_bitmap</a> ) ) ) == NULL )</div>
-<div class="line"><span class="lineno">  405</span>        {</div>
-<div class="line"><span class="lineno">  406</span>          snprintf ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a>, sizeof ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a> ),<span class="stringliteral">&quot;%s(): Cannot allocate space for struct bufrdeco_bitmap\n&quot;</span>,  __func__ );</div>
-<div class="line"><span class="lineno">  407</span>          <span class="keywordflow">return</span> 1;</div>
-<div class="line"><span class="lineno">  408</span>        }</div>
-<div class="line"><span class="lineno">  409</span>      <span class="comment">// Update de counter</span></div>
-<div class="line"><span class="lineno">  410</span>      ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a16e9ef0d0725017a0fec29bc70f7081f">bitmap</a>.<a class="code hl_variable" href="structbufrdeco__bitmap__array.html#a9c22f57bb792510e20025071f453deda">nba</a> )++;</div>
-<div class="line"><span class="lineno">  411</span>      <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  412</span>    }</div>
-<div class="line"><span class="lineno">  413</span>  <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">  414</span>    {</div>
-<div class="line"><span class="lineno">  415</span>      snprintf ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a>, sizeof ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a> ),<span class="stringliteral">&quot;%s(): Too much bitmaps to allocate. The limit is %d\n&quot;</span>, __func__, <a class="code hl_define" href="bufrdeco_8h.html#a94aa94961515a95c6c6606941bc77e4a">BUFR_MAX_BITMAPS</a> );</div>
-<div class="line"><span class="lineno">  416</span>      <span class="keywordflow">return</span> 1;</div>
-<div class="line"><span class="lineno">  417</span>    }</div>
-<div class="line"><span class="lineno">  418</span>}</div>
+<div class="line"><span class="lineno">  398</span>      <span class="comment">// The bitmaps of the previous subset are still allocated, and clean</span></div>
+<div class="line"><span class="lineno">  399</span>      <span class="keywordflow">if</span> ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a16e9ef0d0725017a0fec29bc70f7081f">bitmap</a>.<a class="code hl_variable" href="structbufrdeco__bitmap__array.html#a7ffd56b28d0383e15b8491a455427513">bmap</a>[nba] == NULL &amp;&amp;</div>
+<div class="line"><span class="lineno">  400</span>           ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a16e9ef0d0725017a0fec29bc70f7081f">bitmap</a>.<a class="code hl_variable" href="structbufrdeco__bitmap__array.html#a7ffd56b28d0383e15b8491a455427513">bmap</a>[nba] = ( <span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__bitmap.html">bufrdeco_bitmap</a> * ) calloc ( 1, <span class="keyword">sizeof</span> ( <span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__bitmap.html">bufrdeco_bitmap</a> ) ) ) == NULL )</div>
+<div class="line"><span class="lineno">  401</span>        {</div>
+<div class="line"><span class="lineno">  402</span>          snprintf ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a>, sizeof ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a> ),<span class="stringliteral">&quot;%s(): Cannot allocate space for struct bufrdeco_bitmap\n&quot;</span>,  __func__ );</div>
+<div class="line"><span class="lineno">  403</span>          <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  404</span>        }</div>
+<div class="line"><span class="lineno">  405</span>      <span class="comment">// Update de counter</span></div>
+<div class="line"><span class="lineno">  406</span>      ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a16e9ef0d0725017a0fec29bc70f7081f">bitmap</a>.<a class="code hl_variable" href="structbufrdeco__bitmap__array.html#a9c22f57bb792510e20025071f453deda">nba</a> )++;</div>
+<div class="line"><span class="lineno">  407</span>      <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  408</span>    }</div>
+<div class="line"><span class="lineno">  409</span>  <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">  410</span>    {</div>
+<div class="line"><span class="lineno">  411</span>      snprintf ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a>, sizeof ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ae34e327b324693e4e50477945c1e22aa">error</a> ),<span class="stringliteral">&quot;%s(): Too much bitmaps to allocate. The limit is %d\n&quot;</span>, __func__, <a class="code hl_define" href="bufrdeco_8h.html#a94aa94961515a95c6c6606941bc77e4a">BUFR_MAX_BITMAPS</a> );</div>
+<div class="line"><span class="lineno">  412</span>      <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  413</span>    }</div>
+<div class="line"><span class="lineno">  414</span>}</div>
 <div class="ttc" id="abufrdeco_8h_html_a94aa94961515a95c6c6606941bc77e4a"><div class="ttname"><a href="bufrdeco_8h.html#a94aa94961515a95c6c6606941bc77e4a">BUFR_MAX_BITMAPS</a></div><div class="ttdeci">#define BUFR_MAX_BITMAPS</div><div class="ttdoc">Max number of structs bufrdeco_bitmap that can be allocated in a struct bufrdeco_bitmap_array.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00256">bufrdeco.h:256</a></div></div>
 <div class="ttc" id="abufrdeco_8h_html_af6877a6452e15016fe0769da9ecc0aff"><div class="ttname"><a href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a></div><div class="ttdeci">uint32_t buf_t</div><div class="ttdoc">Type to set offsets and dimension of arrays or counters used in bufrdeco.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00380">bufrdeco.h:380</a></div></div>
 <div class="ttc" id="astructbufrdeco__bitmap__array_html_a7ffd56b28d0383e15b8491a455427513"><div class="ttname"><a href="structbufrdeco__bitmap__array.html#a7ffd56b28d0383e15b8491a455427513">bufrdeco_bitmap_array::bmap</a></div><div class="ttdeci">struct bufrdeco_bitmap * bmap[BUFR_MAX_BITMAPS]</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00541">bufrdeco.h:541</a></div></div>
@@ -424,7 +420,7 @@ Here is the caller graph for this function:</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l01114">bufrdeco::bitmap</a>, <a class="el" href="bufrdeco_8h_source.html#l00541">bufrdeco_bitmap_array::bmap</a>, <a class="el" href="bufrdeco_8h_source.html#l00256">BUFR_MAX_BITMAPS</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00388">bufrdeco_allocate_bitmap()</a>, <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco_8h_source.html#l01118">bufrdeco::error</a>, and <a class="el" href="bufrdeco_8h_source.html#l00540">bufrdeco_bitmap_array::nba</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__memory_8c_source.html#l00388">bufrdeco_allocate_bitmap()</a>, <a class="el" href="bufrdeco__internal_8h.html#a95598c43e44148be2e1de4c9c6827697">bufrdeco_explained_flag_csv_val()</a>, <a class="el" href="bufrdeco__f2_8c_source.html#l00460">bufrdeco_parse_f2_compressed()</a>, and <a class="el" href="bufrdeco__f2_8c_source.html#l00039">bufrdeco_parse_f2_descriptor()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__memory_8c_source.html#l00388">bufrdeco_allocate_bitmap()</a>, <a class="el" href="bufrdeco__internal_8h.html#a95598c43e44148be2e1de4c9c6827697">bufrdeco_explained_flag_csv_val()</a>, <a class="el" href="bufrdeco__f2_8c_source.html#l00464">bufrdeco_parse_f2_compressed()</a>, and <a class="el" href="bufrdeco__f2_8c_source.html#l00039">bufrdeco_parse_f2_descriptor()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -510,25 +506,25 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>If succeeded return 0, otherwise 1 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco__memory_8c_source.html#l00427">427</a> of file <a class="el" href="bufrdeco__memory_8c_source.html">bufrdeco_memory.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  428</span>{</div>
-<div class="line"><span class="lineno">  429</span>  <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> i;</div>
-<div class="line"><span class="lineno">  430</span> </div>
-<div class="line"><span class="lineno">  431</span>  <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a> ( b != NULL );</div>
-<div class="line"><span class="lineno">  432</span>  </div>
-<div class="line"><span class="lineno">  433</span>  <span class="keywordflow">for</span> ( i = 0; i &lt; b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a16e9ef0d0725017a0fec29bc70f7081f">bitmap</a>.<a class="code hl_variable" href="structbufrdeco__bitmap__array.html#a9c22f57bb792510e20025071f453deda">nba</a> ; i++ )</div>
-<div class="line"><span class="lineno">  434</span>    {</div>
-<div class="line"><span class="lineno">  435</span>      <span class="keywordflow">if</span> ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a16e9ef0d0725017a0fec29bc70f7081f">bitmap</a>.<a class="code hl_variable" href="structbufrdeco__bitmap__array.html#a7ffd56b28d0383e15b8491a455427513">bmap</a>[i] == NULL )</div>
-<div class="line"><span class="lineno">  436</span>        <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  437</span>      memset ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a16e9ef0d0725017a0fec29bc70f7081f">bitmap</a>.<a class="code hl_variable" href="structbufrdeco__bitmap__array.html#a7ffd56b28d0383e15b8491a455427513">bmap</a>[i], 0, sizeof ( <span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__bitmap.html">bufrdeco_bitmap</a> ) );</div>
-<div class="line"><span class="lineno">  438</span>    }</div>
-<div class="line"><span class="lineno">  439</span>  b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a16e9ef0d0725017a0fec29bc70f7081f">bitmap</a>.<a class="code hl_variable" href="structbufrdeco__bitmap__array.html#a9c22f57bb792510e20025071f453deda">nba</a> = 0;</div>
-<div class="line"><span class="lineno">  440</span>  <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  441</span>}</div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco__memory_8c_source.html#l00423">423</a> of file <a class="el" href="bufrdeco__memory_8c_source.html">bufrdeco_memory.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  424</span>{</div>
+<div class="line"><span class="lineno">  425</span>  <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> i;</div>
+<div class="line"><span class="lineno">  426</span> </div>
+<div class="line"><span class="lineno">  427</span>  <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a> ( b != NULL );</div>
+<div class="line"><span class="lineno">  428</span>  </div>
+<div class="line"><span class="lineno">  429</span>  <span class="keywordflow">for</span> ( i = 0; i &lt; b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a16e9ef0d0725017a0fec29bc70f7081f">bitmap</a>.<a class="code hl_variable" href="structbufrdeco__bitmap__array.html#a9c22f57bb792510e20025071f453deda">nba</a> ; i++ )</div>
+<div class="line"><span class="lineno">  430</span>    {</div>
+<div class="line"><span class="lineno">  431</span>      <span class="keywordflow">if</span> ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a16e9ef0d0725017a0fec29bc70f7081f">bitmap</a>.<a class="code hl_variable" href="structbufrdeco__bitmap__array.html#a7ffd56b28d0383e15b8491a455427513">bmap</a>[i] == NULL )</div>
+<div class="line"><span class="lineno">  432</span>        <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  433</span>      memset ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a16e9ef0d0725017a0fec29bc70f7081f">bitmap</a>.<a class="code hl_variable" href="structbufrdeco__bitmap__array.html#a7ffd56b28d0383e15b8491a455427513">bmap</a>[i], 0, sizeof ( <span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__bitmap.html">bufrdeco_bitmap</a> ) );</div>
+<div class="line"><span class="lineno">  434</span>    }</div>
+<div class="line"><span class="lineno">  435</span>  b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a16e9ef0d0725017a0fec29bc70f7081f">bitmap</a>.<a class="code hl_variable" href="structbufrdeco__bitmap__array.html#a9c22f57bb792510e20025071f453deda">nba</a> = 0;</div>
+<div class="line"><span class="lineno">  436</span>  <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  437</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l01114">bufrdeco::bitmap</a>, <a class="el" href="bufrdeco_8h_source.html#l00541">bufrdeco_bitmap_array::bmap</a>, <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00427">bufrdeco_clean_bitmaps()</a>, and <a class="el" href="bufrdeco_8h_source.html#l00540">bufrdeco_bitmap_array::nba</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l01114">bufrdeco::bitmap</a>, <a class="el" href="bufrdeco_8h_source.html#l00541">bufrdeco_bitmap_array::bmap</a>, <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00423">bufrdeco_clean_bitmaps()</a>, and <a class="el" href="bufrdeco_8h_source.html#l00540">bufrdeco_bitmap_array::nba</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__memory_8c_source.html#l00427">bufrdeco_clean_bitmaps()</a>, <a class="el" href="bufrdeco__data_8c_source.html#l00062">bufrdeco_decode_data_subset()</a>, and <a class="el" href="bufrdeco__internal_8h.html#a95598c43e44148be2e1de4c9c6827697">bufrdeco_explained_flag_csv_val()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__memory_8c_source.html#l00423">bufrdeco_clean_bitmaps()</a>, <a class="el" href="bufrdeco__data_8c_source.html#l00062">bufrdeco_decode_data_subset()</a>, and <a class="el" href="bufrdeco__internal_8h.html#a95598c43e44148be2e1de4c9c6827697">bufrdeco_explained_flag_csv_val()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -730,27 +726,28 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>If succeeded return 0, otherwise 1 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco__memory_8c_source.html#l00450">450</a> of file <a class="el" href="bufrdeco__memory_8c_source.html">bufrdeco_memory.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  451</span>{</div>
-<div class="line"><span class="lineno">  452</span>  <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> i;</div>
-<div class="line"><span class="lineno">  453</span> </div>
-<div class="line"><span class="lineno">  454</span>  <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a> ( a != NULL );</div>
-<div class="line"><span class="lineno">  455</span>  </div>
-<div class="line"><span class="lineno">  456</span>  <span class="keywordflow">for</span> ( i = 0; i &lt; a-&gt;<a class="code hl_variable" href="structbufrdeco__bitmap__array.html#a9c22f57bb792510e20025071f453deda">nba</a> ; i++ )</div>
-<div class="line"><span class="lineno">  457</span>    {</div>
-<div class="line"><span class="lineno">  458</span>      <span class="keywordflow">if</span> ( a-&gt;<a class="code hl_variable" href="structbufrdeco__bitmap__array.html#a7ffd56b28d0383e15b8491a455427513">bmap</a>[i] == NULL )</div>
-<div class="line"><span class="lineno">  459</span>        <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  460</span> </div>
-<div class="line"><span class="lineno">  461</span>      free ( ( <span class="keywordtype">void</span>* ) a-&gt;<a class="code hl_variable" href="structbufrdeco__bitmap__array.html#a7ffd56b28d0383e15b8491a455427513">bmap</a>[i] );</div>
-<div class="line"><span class="lineno">  462</span>      a-&gt;<a class="code hl_variable" href="structbufrdeco__bitmap__array.html#a7ffd56b28d0383e15b8491a455427513">bmap</a>[i] = NULL;</div>
-<div class="line"><span class="lineno">  463</span>    }</div>
-<div class="line"><span class="lineno">  464</span>  a-&gt;<a class="code hl_variable" href="structbufrdeco__bitmap__array.html#a9c22f57bb792510e20025071f453deda">nba</a> = 0;</div>
-<div class="line"><span class="lineno">  465</span>  <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  466</span>}</div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco__memory_8c_source.html#l00446">446</a> of file <a class="el" href="bufrdeco__memory_8c_source.html">bufrdeco_memory.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  447</span>{</div>
+<div class="line"><span class="lineno">  448</span>  <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> i;</div>
+<div class="line"><span class="lineno">  449</span> </div>
+<div class="line"><span class="lineno">  450</span>  <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a> ( a != NULL );</div>
+<div class="line"><span class="lineno">  451</span>  </div>
+<div class="line"><span class="lineno">  452</span>  <span class="comment">// nba is 0 after bufrdeco_clean_bitmaps (), but the bitmaps are still allocated</span></div>
+<div class="line"><span class="lineno">  453</span>  <span class="keywordflow">for</span> ( i = 0; i &lt; <a class="code hl_define" href="bufrdeco_8h.html#a94aa94961515a95c6c6606941bc77e4a">BUFR_MAX_BITMAPS</a> ; i++ )</div>
+<div class="line"><span class="lineno">  454</span>    {</div>
+<div class="line"><span class="lineno">  455</span>      <span class="keywordflow">if</span> ( a-&gt;<a class="code hl_variable" href="structbufrdeco__bitmap__array.html#a7ffd56b28d0383e15b8491a455427513">bmap</a>[i] == NULL )</div>
+<div class="line"><span class="lineno">  456</span>        <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  457</span> </div>
+<div class="line"><span class="lineno">  458</span>      free ( ( <span class="keywordtype">void</span>* ) a-&gt;<a class="code hl_variable" href="structbufrdeco__bitmap__array.html#a7ffd56b28d0383e15b8491a455427513">bmap</a>[i] );</div>
+<div class="line"><span class="lineno">  459</span>      a-&gt;<a class="code hl_variable" href="structbufrdeco__bitmap__array.html#a7ffd56b28d0383e15b8491a455427513">bmap</a>[i] = NULL;</div>
+<div class="line"><span class="lineno">  460</span>    }</div>
+<div class="line"><span class="lineno">  461</span>  a-&gt;<a class="code hl_variable" href="structbufrdeco__bitmap__array.html#a9c22f57bb792510e20025071f453deda">nba</a> = 0;</div>
+<div class="line"><span class="lineno">  462</span>  <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  463</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00541">bufrdeco_bitmap_array::bmap</a>, <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00450">bufrdeco_free_bitmap_array()</a>, and <a class="el" href="bufrdeco_8h_source.html#l00540">bufrdeco_bitmap_array::nba</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00541">bufrdeco_bitmap_array::bmap</a>, <a class="el" href="bufrdeco_8h_source.html#l00256">BUFR_MAX_BITMAPS</a>, <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00446">bufrdeco_free_bitmap_array()</a>, and <a class="el" href="bufrdeco_8h_source.html#l00540">bufrdeco_bitmap_array::nba</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00268">bufrdeco_close()</a>, <a class="el" href="bufrdeco__internal_8h.html#a95598c43e44148be2e1de4c9c6827697">bufrdeco_explained_flag_csv_val()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00450">bufrdeco_free_bitmap_array()</a>, and <a class="el" href="bufrdeco_8c_source.html#l00182">bufrdeco_reset()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00272">bufrdeco_close()</a>, <a class="el" href="bufrdeco__internal_8h.html#a95598c43e44148be2e1de4c9c6827697">bufrdeco_explained_flag_csv_val()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00446">bufrdeco_free_bitmap_array()</a>, and <a class="el" href="bufrdeco_8c_source.html#l00186">bufrdeco_reset()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -819,7 +816,7 @@ Here is the caller graph for this function:</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00310">bufrdeco_free_compressed_data_references()</a>, and <a class="el" href="bufrdeco_8h_source.html#l00815">bufrdeco_compressed_data_references::refs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00268">bufrdeco_close()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00310">bufrdeco_free_compressed_data_references()</a>, and <a class="el" href="bufrdeco_8c_source.html#l00182">bufrdeco_reset()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00272">bufrdeco_close()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00310">bufrdeco_free_compressed_data_references()</a>, and <a class="el" href="bufrdeco_8c_source.html#l00186">bufrdeco_reset()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -871,21 +868,21 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>If succeeded return 0, otherwise 1 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco__memory_8c_source.html#l00569">569</a> of file <a class="el" href="bufrdeco__memory_8c_source.html">bufrdeco_memory.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  570</span>{</div>
-<div class="line"><span class="lineno">  571</span>  <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a> ( dsb != NULL );</div>
-<div class="line"><span class="lineno">  572</span>  </div>
-<div class="line"><span class="lineno">  573</span>  <span class="keywordflow">if</span> ( dsb-&gt;<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a819bce9f40476ff969fa851084f078cb">event</a> != NULL )</div>
-<div class="line"><span class="lineno">  574</span>    {</div>
-<div class="line"><span class="lineno">  575</span>      free ( ( <span class="keywordtype">void</span> * ) dsb-&gt;<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a819bce9f40476ff969fa851084f078cb">event</a> );</div>
-<div class="line"><span class="lineno">  576</span>      dsb-&gt;<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a819bce9f40476ff969fa851084f078cb">event</a> = NULL;</div>
-<div class="line"><span class="lineno">  577</span>    }</div>
-<div class="line"><span class="lineno">  578</span>  <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  579</span>}</div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco__memory_8c_source.html#l00566">566</a> of file <a class="el" href="bufrdeco__memory_8c_source.html">bufrdeco_memory.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  567</span>{</div>
+<div class="line"><span class="lineno">  568</span>  <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a> ( dsb != NULL );</div>
+<div class="line"><span class="lineno">  569</span>  </div>
+<div class="line"><span class="lineno">  570</span>  <span class="keywordflow">if</span> ( dsb-&gt;<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a819bce9f40476ff969fa851084f078cb">event</a> != NULL )</div>
+<div class="line"><span class="lineno">  571</span>    {</div>
+<div class="line"><span class="lineno">  572</span>      free ( ( <span class="keywordtype">void</span> * ) dsb-&gt;<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a819bce9f40476ff969fa851084f078cb">event</a> );</div>
+<div class="line"><span class="lineno">  573</span>      dsb-&gt;<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a819bce9f40476ff969fa851084f078cb">event</a> = NULL;</div>
+<div class="line"><span class="lineno">  574</span>    }</div>
+<div class="line"><span class="lineno">  575</span>  <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  576</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00569">bufrdeco_free_decode_subset_bitacora()</a>, and <a class="el" href="bufrdeco_8h_source.html#l00805">bufrdeco_decode_subset_bitacora::event</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00566">bufrdeco_free_decode_subset_bitacora()</a>, and <a class="el" href="bufrdeco_8h_source.html#l00805">bufrdeco_decode_subset_bitacora::event</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00268">bufrdeco_close()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00569">bufrdeco_free_decode_subset_bitacora()</a>, and <a class="el" href="bufrdeco_8c_source.html#l00182">bufrdeco_reset()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00272">bufrdeco_close()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00566">bufrdeco_free_decode_subset_bitacora()</a>, and <a class="el" href="bufrdeco_8c_source.html#l00186">bufrdeco_reset()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -951,7 +948,7 @@ Here is the caller graph for this function:</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, and <a class="el" href="bufrdeco__memory_8c_source.html#l00089">bufrdeco_free_expanded_tree()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00268">bufrdeco_close()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00089">bufrdeco_free_expanded_tree()</a>, and <a class="el" href="bufrdeco_8c_source.html#l00182">bufrdeco_reset()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00272">bufrdeco_close()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00089">bufrdeco_free_expanded_tree()</a>, and <a class="el" href="bufrdeco_8c_source.html#l00186">bufrdeco_reset()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1017,7 +1014,7 @@ Here is the caller graph for this function:</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00183">bufrdeco_free_subset_sequence_data()</a>, and <a class="el" href="bufrdeco_8h_source.html#l00506">bufrdeco_subset_sequence_data::sequence</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00268">bufrdeco_close()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00183">bufrdeco_free_subset_sequence_data()</a>, and <a class="el" href="bufrdeco_8c_source.html#l00182">bufrdeco_reset()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00272">bufrdeco_close()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00183">bufrdeco_free_subset_sequence_data()</a>, and <a class="el" href="bufrdeco_8c_source.html#l00186">bufrdeco_reset()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1083,7 +1080,7 @@ Here is the caller graph for this function:</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, and <a class="el" href="bufrdeco__memory_8c_source.html#l00051">bufrdeco_free_tables()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00268">bufrdeco_close()</a>, and <a class="el" href="bufrdeco__memory_8c_source.html#l00051">bufrdeco_free_tables()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00272">bufrdeco_close()</a>, and <a class="el" href="bufrdeco__memory_8c_source.html#l00051">bufrdeco_free_tables()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1159,7 +1156,7 @@ Here is the caller graph for this function:</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="bufrdeco__memory_8c_source.html#l00363">bufrdeco_increase_compressed_data_references_count()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00332">bufrdeco_increase_compressed_ref_array()</a>, <a class="el" href="bufrdeco_8h_source.html#l00813">bufrdeco_compressed_data_references::dim</a>, <a class="el" href="bufrdeco_8h_source.html#l01118">bufrdeco::error</a>, and <a class="el" href="bufrdeco_8h_source.html#l00814">bufrdeco_compressed_data_references::nd</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l00438">bufrdeco_decode_replicated_subsequence_compressed()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00363">bufrdeco_increase_compressed_data_references_count()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l00076">bufrdeco_parse_compressed_recursive()</a>, and <a class="el" href="bufrdeco__f2_8c_source.html#l00460">bufrdeco_parse_f2_compressed()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l00444">bufrdeco_decode_replicated_subsequence_compressed()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00363">bufrdeco_increase_compressed_data_references_count()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l00076">bufrdeco_parse_compressed_recursive()</a>, and <a class="el" href="bufrdeco__f2_8c_source.html#l00464">bufrdeco_parse_f2_compressed()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1367,7 +1364,7 @@ Here is the caller graph for this function:</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00136">BUFR_NMAXSEQ</a>, <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00206">bufrdeco_increase_data_array()</a>, <a class="el" href="bufrdeco_8h_source.html#l00503">bufrdeco_subset_sequence_data::dim</a>, and <a class="el" href="bufrdeco_8h_source.html#l00506">bufrdeco_subset_sequence_data::sequence</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l01238">bufr_decode_subset_data_compressed()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00206">bufrdeco_increase_data_array()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00237">bufrdeco_increase_subset_sequence_data_count()</a>, and <a class="el" href="bufrdeco__f2_8c_source.html#l00039">bufrdeco_parse_f2_descriptor()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l01265">bufr_decode_subset_data_compressed()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00206">bufrdeco_increase_data_array()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00237">bufrdeco_increase_subset_sequence_data_count()</a>, and <a class="el" href="bufrdeco__f2_8c_source.html#l00039">bufrdeco_parse_f2_descriptor()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1444,32 +1441,32 @@ Here is the caller graph for this function:</div>
 <dl class="section return"><dt>Returns</dt><dd>0 when success, otherwise return 1 and the struct is unmodified</dd></dl>
 <p>The amount of data in a bufr must be huge. In a first moment, the dimension of a sequence of structs <a class="el" href="structbufrdeco__decode__subset__bitacora.html" title="bufrdeco_decode_subset_bitacora">bufrdeco_decode_subset_bitacora</a> is <a class="el" href="bufrdeco_8h.html#a007901e6f18755e08bdca0222737f4e0" title="BUFR_NMAXSEQ">BUFR_NMAXSEQ</a> but may be increased. This function task is try to double the allocated dimension and reallocate it. </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco__memory_8c_source.html#l00540">540</a> of file <a class="el" href="bufrdeco__memory_8c_source.html">bufrdeco_memory.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  541</span>{</div>
-<div class="line"><span class="lineno">  542</span>  <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a> ( dsb != NULL );</div>
-<div class="line"><span class="lineno">  543</span> </div>
-<div class="line"><span class="lineno">  544</span>  <span class="keywordflow">if</span> ( dsb-&gt;<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#ae3a918dc341a05aa9ce496609ec94a5a">dim</a> &lt; ( <a class="code hl_define" href="bufrdeco_8h.html#a007901e6f18755e08bdca0222737f4e0">BUFR_NMAXSEQ</a> * 16 ) ) <span class="comment">// check if reached the limit</span></div>
-<div class="line"><span class="lineno">  545</span>    {</div>
-<div class="line"><span class="lineno">  546</span>      <span class="keywordflow">if</span> ( ( dsb-&gt;<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a819bce9f40476ff969fa851084f078cb">event</a> = ( <span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__decode__subset__event.html">bufrdeco_decode_subset_event</a> * ) realloc ( ( <span class="keywordtype">void</span> * ) dsb-&gt;<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a819bce9f40476ff969fa851084f078cb">event</a>,</div>
-<div class="line"><span class="lineno">  547</span>                           dsb-&gt;<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#ae3a918dc341a05aa9ce496609ec94a5a">dim</a> * 2 * sizeof ( <span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__decode__subset__event.html">bufrdeco_decode_subset_event</a> ) ) ) == NULL )</div>
-<div class="line"><span class="lineno">  548</span>        {</div>
-<div class="line"><span class="lineno">  549</span>          <span class="keywordflow">return</span> 1;</div>
-<div class="line"><span class="lineno">  550</span>        }</div>
-<div class="line"><span class="lineno">  551</span>      <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">  552</span>        {</div>
-<div class="line"><span class="lineno">  553</span>          dsb-&gt;<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#ae3a918dc341a05aa9ce496609ec94a5a">dim</a> *= 2;</div>
-<div class="line"><span class="lineno">  554</span>          <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  555</span>        }</div>
-<div class="line"><span class="lineno">  556</span>    }</div>
-<div class="line"><span class="lineno">  557</span>  <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">  558</span>    {</div>
-<div class="line"><span class="lineno">  559</span>      <span class="keywordflow">return</span> 1;</div>
-<div class="line"><span class="lineno">  560</span>    }</div>
-<div class="line"><span class="lineno">  561</span>}</div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco__memory_8c_source.html#l00537">537</a> of file <a class="el" href="bufrdeco__memory_8c_source.html">bufrdeco_memory.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  538</span>{</div>
+<div class="line"><span class="lineno">  539</span>  <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a> ( dsb != NULL );</div>
+<div class="line"><span class="lineno">  540</span> </div>
+<div class="line"><span class="lineno">  541</span>  <span class="keywordflow">if</span> ( dsb-&gt;<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#ae3a918dc341a05aa9ce496609ec94a5a">dim</a> &lt; ( <a class="code hl_define" href="bufrdeco_8h.html#a007901e6f18755e08bdca0222737f4e0">BUFR_NMAXSEQ</a> * 16 ) ) <span class="comment">// check if reached the limit</span></div>
+<div class="line"><span class="lineno">  542</span>    {</div>
+<div class="line"><span class="lineno">  543</span>      <span class="keywordflow">if</span> ( ( dsb-&gt;<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a819bce9f40476ff969fa851084f078cb">event</a> = ( <span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__decode__subset__event.html">bufrdeco_decode_subset_event</a> * ) realloc ( ( <span class="keywordtype">void</span> * ) dsb-&gt;<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a819bce9f40476ff969fa851084f078cb">event</a>,</div>
+<div class="line"><span class="lineno">  544</span>                           dsb-&gt;<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#ae3a918dc341a05aa9ce496609ec94a5a">dim</a> * 2 * sizeof ( <span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__decode__subset__event.html">bufrdeco_decode_subset_event</a> ) ) ) == NULL )</div>
+<div class="line"><span class="lineno">  545</span>        {</div>
+<div class="line"><span class="lineno">  546</span>          <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  547</span>        }</div>
+<div class="line"><span class="lineno">  548</span>      <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">  549</span>        {</div>
+<div class="line"><span class="lineno">  550</span>          dsb-&gt;<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#ae3a918dc341a05aa9ce496609ec94a5a">dim</a> *= 2;</div>
+<div class="line"><span class="lineno">  551</span>          <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  552</span>        }</div>
+<div class="line"><span class="lineno">  553</span>    }</div>
+<div class="line"><span class="lineno">  554</span>  <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">  555</span>    {</div>
+<div class="line"><span class="lineno">  556</span>      <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  557</span>    }</div>
+<div class="line"><span class="lineno">  558</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00136">BUFR_NMAXSEQ</a>, <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00540">bufrdeco_increase_decode_subset_bitacora_array()</a>, <a class="el" href="bufrdeco_8h_source.html#l00803">bufrdeco_decode_subset_bitacora::dim</a>, and <a class="el" href="bufrdeco_8h_source.html#l00805">bufrdeco_decode_subset_bitacora::event</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00136">BUFR_NMAXSEQ</a>, <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00537">bufrdeco_increase_decode_subset_bitacora_array()</a>, <a class="el" href="bufrdeco_8h_source.html#l00803">bufrdeco_decode_subset_bitacora::dim</a>, and <a class="el" href="bufrdeco_8h_source.html#l00805">bufrdeco_decode_subset_bitacora::event</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__memory_8c_source.html#l00477">bufrdeco_add_event_to_bitacora()</a>, and <a class="el" href="bufrdeco__memory_8c_source.html#l00540">bufrdeco_increase_decode_subset_bitacora_array()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__memory_8c_source.html#l00474">bufrdeco_add_event_to_bitacora()</a>, and <a class="el" href="bufrdeco__memory_8c_source.html#l00537">bufrdeco_increase_decode_subset_bitacora_array()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1580,7 +1577,7 @@ Here is the caller graph for this function:</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="bufrdeco__memory_8c_source.html#l00206">bufrdeco_increase_data_array()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00237">bufrdeco_increase_subset_sequence_data_count()</a>, <a class="el" href="bufrdeco_8h_source.html#l00503">bufrdeco_subset_sequence_data::dim</a>, <a class="el" href="bufrdeco_8h_source.html#l01118">bufrdeco::error</a>, and <a class="el" href="bufrdeco_8h_source.html#l00504">bufrdeco_subset_sequence_data::nd</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__data_8c_source.html#l00585">bufrdeco_decode_replicated_subsequence()</a>, <a class="el" href="bufrdeco__data_8c_source.html#l00142">bufrdeco_decode_subset_data_recursive()</a>, and <a class="el" href="bufrdeco__memory_8c_source.html#l00237">bufrdeco_increase_subset_sequence_data_count()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__data_8c_source.html#l00596">bufrdeco_decode_replicated_subsequence()</a>, <a class="el" href="bufrdeco__data_8c_source.html#l00142">bufrdeco_decode_subset_data_recursive()</a>, and <a class="el" href="bufrdeco__memory_8c_source.html#l00237">bufrdeco_increase_subset_sequence_data_count()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1750,7 +1747,7 @@ Here is the caller graph for this function:</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, and <a class="el" href="bufrdeco__memory_8c_source.html#l00070">bufrdeco_init_expanded_tree()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00139">bufrdeco_init()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00070">bufrdeco_init_expanded_tree()</a>, and <a class="el" href="bufrdeco_8c_source.html#l00182">bufrdeco_reset()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco_8c_source.html#l00143">bufrdeco_init()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00070">bufrdeco_init_expanded_tree()</a>, and <a class="el" href="bufrdeco_8c_source.html#l00186">bufrdeco_reset()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1802,32 +1799,32 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>if succeeded return 0. Exit with failure otherwise </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco__memory_8c_source.html#l00508">508</a> of file <a class="el" href="bufrdeco__memory_8c_source.html">bufrdeco_memory.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  509</span>{</div>
-<div class="line"><span class="lineno">  510</span>  <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a> ( b != NULL );</div>
-<div class="line"><span class="lineno">  511</span>  </div>
-<div class="line"><span class="lineno">  512</span>  <span class="keywordflow">if</span> ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a819bce9f40476ff969fa851084f078cb">event</a> != NULL &amp;&amp; b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#ae3a918dc341a05aa9ce496609ec94a5a">dim</a> != 0 )</div>
-<div class="line"><span class="lineno">  513</span>    {</div>
-<div class="line"><span class="lineno">  514</span>      b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a66cac2c14bbc849f9220214b65ede6b9">nd</a> = 0; <span class="comment">// Here we set the used elements to 0 of dim</span></div>
-<div class="line"><span class="lineno">  515</span>    }</div>
-<div class="line"><span class="lineno">  516</span>  <span class="keywordflow">else</span> <span class="keywordflow">if</span> ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a819bce9f40476ff969fa851084f078cb">event</a> == NULL )</div>
-<div class="line"><span class="lineno">  517</span>    {</div>
-<div class="line"><span class="lineno">  518</span>      <span class="comment">// Here memory is still not allocated. Proceed to allocate with BUFR_NMAXSEQ</span></div>
-<div class="line"><span class="lineno">  519</span>      <span class="keywordflow">if</span> ( ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a819bce9f40476ff969fa851084f078cb">event</a> = ( <span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__decode__subset__event.html">bufrdeco_decode_subset_event</a> * ) calloc ( 1, <a class="code hl_define" href="bufrdeco_8h.html#a007901e6f18755e08bdca0222737f4e0">BUFR_NMAXSEQ</a> * <span class="keyword">sizeof</span> ( <span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__decode__subset__event.html">bufrdeco_decode_subset_event</a> ) ) ) == NULL )</div>
-<div class="line"><span class="lineno">  520</span>        {</div>
-<div class="line"><span class="lineno">  521</span>          fprintf ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a38dd4a6191aa1eeb5ce4dbf1b1c96ed6">err</a>,<span class="stringliteral">&quot;%s(): Cannot allocate memory for bufrdeco_decode_subset_bitacora array\n&quot;</span>, __func__ );</div>
-<div class="line"><span class="lineno">  522</span>          <span class="keywordflow">return</span> 1;</div>
-<div class="line"><span class="lineno">  523</span>        }</div>
-<div class="line"><span class="lineno">  524</span>      b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a66cac2c14bbc849f9220214b65ede6b9">nd</a> = 0; <span class="comment">// Set de used elements </span></div>
-<div class="line"><span class="lineno">  525</span>      b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#ae3a918dc341a05aa9ce496609ec94a5a">dim</a> = <a class="code hl_define" href="bufrdeco_8h.html#a007901e6f18755e08bdca0222737f4e0">BUFR_NMAXSEQ</a>; <span class="comment">// Set de allocated buf_t elements in index array</span></div>
-<div class="line"><span class="lineno">  526</span>    }</div>
-<div class="line"><span class="lineno">  527</span>  <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  528</span>}</div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco__memory_8c_source.html#l00505">505</a> of file <a class="el" href="bufrdeco__memory_8c_source.html">bufrdeco_memory.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  506</span>{</div>
+<div class="line"><span class="lineno">  507</span>  <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a> ( b != NULL );</div>
+<div class="line"><span class="lineno">  508</span>  </div>
+<div class="line"><span class="lineno">  509</span>  <span class="keywordflow">if</span> ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a819bce9f40476ff969fa851084f078cb">event</a> != NULL &amp;&amp; b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#ae3a918dc341a05aa9ce496609ec94a5a">dim</a> != 0 )</div>
+<div class="line"><span class="lineno">  510</span>    {</div>
+<div class="line"><span class="lineno">  511</span>      b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a66cac2c14bbc849f9220214b65ede6b9">nd</a> = 0; <span class="comment">// Here we set the used elements to 0 of dim</span></div>
+<div class="line"><span class="lineno">  512</span>    }</div>
+<div class="line"><span class="lineno">  513</span>  <span class="keywordflow">else</span> <span class="keywordflow">if</span> ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a819bce9f40476ff969fa851084f078cb">event</a> == NULL )</div>
+<div class="line"><span class="lineno">  514</span>    {</div>
+<div class="line"><span class="lineno">  515</span>      <span class="comment">// Here memory is still not allocated. Proceed to allocate with BUFR_NMAXSEQ</span></div>
+<div class="line"><span class="lineno">  516</span>      <span class="keywordflow">if</span> ( ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a819bce9f40476ff969fa851084f078cb">event</a> = ( <span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__decode__subset__event.html">bufrdeco_decode_subset_event</a> * ) calloc ( 1, <a class="code hl_define" href="bufrdeco_8h.html#a007901e6f18755e08bdca0222737f4e0">BUFR_NMAXSEQ</a> * <span class="keyword">sizeof</span> ( <span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__decode__subset__event.html">bufrdeco_decode_subset_event</a> ) ) ) == NULL )</div>
+<div class="line"><span class="lineno">  517</span>        {</div>
+<div class="line"><span class="lineno">  518</span>          fprintf ( b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a38dd4a6191aa1eeb5ce4dbf1b1c96ed6">err</a>,<span class="stringliteral">&quot;%s(): Cannot allocate memory for bufrdeco_decode_subset_bitacora array\n&quot;</span>, __func__ );</div>
+<div class="line"><span class="lineno">  519</span>          <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  520</span>        }</div>
+<div class="line"><span class="lineno">  521</span>      b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#a66cac2c14bbc849f9220214b65ede6b9">nd</a> = 0; <span class="comment">// Set de used elements </span></div>
+<div class="line"><span class="lineno">  522</span>      b-&gt;<a class="code hl_variable" href="structbufrdeco.html#aca978b1776eb372b7ff97db6ae92a08a">bitacora</a>.<a class="code hl_variable" href="structbufrdeco__decode__subset__bitacora.html#ae3a918dc341a05aa9ce496609ec94a5a">dim</a> = <a class="code hl_define" href="bufrdeco_8h.html#a007901e6f18755e08bdca0222737f4e0">BUFR_NMAXSEQ</a>; <span class="comment">// Set de allocated buf_t elements in index array</span></div>
+<div class="line"><span class="lineno">  523</span>    }</div>
+<div class="line"><span class="lineno">  524</span>  <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  525</span>}</div>
 <div class="ttc" id="astructbufrdeco_html_a38dd4a6191aa1eeb5ce4dbf1b1c96ed6"><div class="ttname"><a href="structbufrdeco.html#a38dd4a6191aa1eeb5ce4dbf1b1c96ed6">bufrdeco::err</a></div><div class="ttdeci">FILE * err</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l01120">bufrdeco.h:1120</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l01112">bufrdeco::bitacora</a>, <a class="el" href="bufrdeco_8h_source.html#l00136">BUFR_NMAXSEQ</a>, <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00508">bufrdeco_init_subset_bitacora()</a>, <a class="el" href="bufrdeco_8h_source.html#l00803">bufrdeco_decode_subset_bitacora::dim</a>, <a class="el" href="bufrdeco_8h_source.html#l01120">bufrdeco::err</a>, <a class="el" href="bufrdeco_8h_source.html#l00805">bufrdeco_decode_subset_bitacora::event</a>, and <a class="el" href="bufrdeco_8h_source.html#l00804">bufrdeco_decode_subset_bitacora::nd</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l01112">bufrdeco::bitacora</a>, <a class="el" href="bufrdeco_8h_source.html#l00136">BUFR_NMAXSEQ</a>, <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00505">bufrdeco_init_subset_bitacora()</a>, <a class="el" href="bufrdeco_8h_source.html#l00803">bufrdeco_decode_subset_bitacora::dim</a>, <a class="el" href="bufrdeco_8h_source.html#l01120">bufrdeco::err</a>, <a class="el" href="bufrdeco_8h_source.html#l00805">bufrdeco_decode_subset_bitacora::event</a>, and <a class="el" href="bufrdeco_8h_source.html#l00804">bufrdeco_decode_subset_bitacora::nd</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__data_8c_source.html#l00062">bufrdeco_decode_data_subset()</a>, <a class="el" href="bufrdeco_8c_source.html#l00139">bufrdeco_init()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00508">bufrdeco_init_subset_bitacora()</a>, and <a class="el" href="bufrdeco_8c_source.html#l00182">bufrdeco_reset()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__data_8c_source.html#l00062">bufrdeco_decode_data_subset()</a>, <a class="el" href="bufrdeco_8c_source.html#l00143">bufrdeco_init()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00505">bufrdeco_init_subset_bitacora()</a>, and <a class="el" href="bufrdeco_8c_source.html#l00186">bufrdeco_reset()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1981,7 +1978,7 @@ Here is the caller graph for this function:</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, and <a class="el" href="bufrdeco__memory_8c_source.html#l00032">bufrdeco_init_tables()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__wmo_8c_source.html#l00251">bufr_read_tables()</a>, <a class="el" href="bufrdeco_8c_source.html#l00139">bufrdeco_init()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00032">bufrdeco_init_tables()</a>, <a class="el" href="bufrdeco__wmo_8c_source.html#l00358">bufrdeco_store_tables()</a>, and <a class="el" href="bufrdeco__memory_8c_source.html#l00116">bufrdeco_substitute_tables()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__wmo_8c_source.html#l00251">bufr_read_tables()</a>, <a class="el" href="bufrdeco_8c_source.html#l00143">bufrdeco_init()</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00032">bufrdeco_init_tables()</a>, <a class="el" href="bufrdeco__wmo_8c_source.html#l00358">bufrdeco_store_tables()</a>, and <a class="el" href="bufrdeco__memory_8c_source.html#l00116">bufrdeco_substitute_tables()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -2057,27 +2054,27 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>If succeeded return 0, otherwise 1 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco__memory_8c_source.html#l00587">587</a> of file <a class="el" href="bufrdeco__memory_8c_source.html">bufrdeco_memory.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  588</span>{</div>
-<div class="line"><span class="lineno">  589</span>  </div>
-<div class="line"><span class="lineno">  590</span>  <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a> (afs != NULL &amp;&amp; popped != NULL );</div>
-<div class="line"><span class="lineno">  591</span>  <span class="keywordflow">if</span> ( afs-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__stack.html#a30e6126541b56ccb7f8d0ae30d9162c7">nd</a> == 0)</div>
-<div class="line"><span class="lineno">  592</span>    <span class="keywordflow">return</span> 1; <span class="comment">// cannot pop associated field</span></div>
-<div class="line"><span class="lineno">  593</span>    </div>
-<div class="line"><span class="lineno">  594</span>  <span class="comment">// copy the struct  </span></div>
-<div class="line"><span class="lineno">  595</span>  memcpy (popped, &amp;(afs-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__stack.html#a23955d71cde6c2942fe1b0405d89ebc2">afield</a>[afs-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__stack.html#a30e6126541b56ccb7f8d0ae30d9162c7">nd</a> -1]), sizeof (<span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__associated__field.html">bufrdeco_associated_field</a> ));</div>
-<div class="line"><span class="lineno">  596</span>  <span class="comment">// clear in the stack</span></div>
-<div class="line"><span class="lineno">  597</span>  memset (&amp;afs-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__stack.html#a23955d71cde6c2942fe1b0405d89ebc2">afield</a>[afs-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__stack.html#a30e6126541b56ccb7f8d0ae30d9162c7">nd</a> - 1], 0, sizeof (<span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__associated__field.html">bufrdeco_associated_field</a> ));</div>
-<div class="line"><span class="lineno">  598</span>  <span class="comment">// set the count</span></div>
-<div class="line"><span class="lineno">  599</span>  (afs-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__stack.html#a30e6126541b56ccb7f8d0ae30d9162c7">nd</a>)--;</div>
-<div class="line"><span class="lineno">  600</span>  <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  601</span>}</div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco__memory_8c_source.html#l00584">584</a> of file <a class="el" href="bufrdeco__memory_8c_source.html">bufrdeco_memory.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  585</span>{</div>
+<div class="line"><span class="lineno">  586</span>  </div>
+<div class="line"><span class="lineno">  587</span>  <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a> (afs != NULL &amp;&amp; popped != NULL );</div>
+<div class="line"><span class="lineno">  588</span>  <span class="keywordflow">if</span> ( afs-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__stack.html#a30e6126541b56ccb7f8d0ae30d9162c7">nd</a> == 0)</div>
+<div class="line"><span class="lineno">  589</span>    <span class="keywordflow">return</span> 1; <span class="comment">// cannot pop associated field</span></div>
+<div class="line"><span class="lineno">  590</span>    </div>
+<div class="line"><span class="lineno">  591</span>  <span class="comment">// copy the struct  </span></div>
+<div class="line"><span class="lineno">  592</span>  memcpy (popped, &amp;(afs-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__stack.html#a23955d71cde6c2942fe1b0405d89ebc2">afield</a>[afs-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__stack.html#a30e6126541b56ccb7f8d0ae30d9162c7">nd</a> -1]), sizeof (<span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__associated__field.html">bufrdeco_associated_field</a> ));</div>
+<div class="line"><span class="lineno">  593</span>  <span class="comment">// clear in the stack</span></div>
+<div class="line"><span class="lineno">  594</span>  memset (&amp;afs-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__stack.html#a23955d71cde6c2942fe1b0405d89ebc2">afield</a>[afs-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__stack.html#a30e6126541b56ccb7f8d0ae30d9162c7">nd</a> - 1], 0, sizeof (<span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__associated__field.html">bufrdeco_associated_field</a> ));</div>
+<div class="line"><span class="lineno">  595</span>  <span class="comment">// set the count</span></div>
+<div class="line"><span class="lineno">  596</span>  (afs-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__stack.html#a30e6126541b56ccb7f8d0ae30d9162c7">nd</a>)--;</div>
+<div class="line"><span class="lineno">  597</span>  <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  598</span>}</div>
 <div class="ttc" id="astructbufrdeco__associated__field__stack_html_a23955d71cde6c2942fe1b0405d89ebc2"><div class="ttname"><a href="structbufrdeco__associated__field__stack.html#a23955d71cde6c2942fe1b0405d89ebc2">bufrdeco_associated_field_stack::afield</a></div><div class="ttdeci">struct bufrdeco_associated_field afield[BUFRDECO_MAX_ASSOCIATED_FIELD_STACK]</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00574">bufrdeco.h:574</a></div></div>
 <div class="ttc" id="astructbufrdeco__associated__field__stack_html_a30e6126541b56ccb7f8d0ae30d9162c7"><div class="ttname"><a href="structbufrdeco__associated__field__stack.html#a30e6126541b56ccb7f8d0ae30d9162c7">bufrdeco_associated_field_stack::nd</a></div><div class="ttdeci">buf_t nd</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00573">bufrdeco.h:573</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00574">bufrdeco_associated_field_stack::afield</a>, <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00587">bufrdeco_pop_associated_field()</a>, and <a class="el" href="bufrdeco_8h_source.html#l00573">bufrdeco_associated_field_stack::nd</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00574">bufrdeco_associated_field_stack::afield</a>, <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00584">bufrdeco_pop_associated_field()</a>, and <a class="el" href="bufrdeco_8h_source.html#l00573">bufrdeco_associated_field_stack::nd</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__f2_8c_source.html#l00460">bufrdeco_parse_f2_compressed()</a>, <a class="el" href="bufrdeco__f2_8c_source.html#l00039">bufrdeco_parse_f2_descriptor()</a>, and <a class="el" href="bufrdeco__memory_8c_source.html#l00587">bufrdeco_pop_associated_field()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__f2_8c_source.html#l00464">bufrdeco_parse_f2_compressed()</a>, <a class="el" href="bufrdeco__f2_8c_source.html#l00039">bufrdeco_parse_f2_descriptor()</a>, and <a class="el" href="bufrdeco__memory_8c_source.html#l00584">bufrdeco_pop_associated_field()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -2155,23 +2152,23 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco__memory_8c_source.html#l00609">609</a> of file <a class="el" href="bufrdeco__memory_8c_source.html">bufrdeco_memory.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  610</span>{</div>
-<div class="line"><span class="lineno">  611</span>  <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a> (afs != NULL &amp;&amp; pushed != NULL );</div>
-<div class="line"><span class="lineno">  612</span> </div>
-<div class="line"><span class="lineno">  613</span>  <span class="keywordflow">if</span> ( afs-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__stack.html#a30e6126541b56ccb7f8d0ae30d9162c7">nd</a> == <a class="code hl_define" href="bufrdeco_8h.html#a8365fad852e1cf045e047a4d90d93d7b">BUFRDECO_MAX_ASSOCIATED_FIELD_STACK</a> )</div>
-<div class="line"><span class="lineno">  614</span>    <span class="keywordflow">return</span> 1; <span class="comment">// cannot pop associated field</span></div>
-<div class="line"><span class="lineno">  615</span>    </div>
-<div class="line"><span class="lineno">  616</span>  <span class="comment">// copy the struct  </span></div>
-<div class="line"><span class="lineno">  617</span>  memcpy (&amp;(afs-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__stack.html#a23955d71cde6c2942fe1b0405d89ebc2">afield</a>[afs-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__stack.html#a30e6126541b56ccb7f8d0ae30d9162c7">nd</a>]), pushed, sizeof (<span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__associated__field.html">bufrdeco_associated_field</a> ));</div>
-<div class="line"><span class="lineno">  618</span>  <span class="comment">// set the count</span></div>
-<div class="line"><span class="lineno">  619</span>  (afs-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__stack.html#a30e6126541b56ccb7f8d0ae30d9162c7">nd</a>)++;</div>
-<div class="line"><span class="lineno">  620</span>  <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  621</span>}</div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco__memory_8c_source.html#l00606">606</a> of file <a class="el" href="bufrdeco__memory_8c_source.html">bufrdeco_memory.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  607</span>{</div>
+<div class="line"><span class="lineno">  608</span>  <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a> (afs != NULL &amp;&amp; pushed != NULL );</div>
+<div class="line"><span class="lineno">  609</span> </div>
+<div class="line"><span class="lineno">  610</span>  <span class="keywordflow">if</span> ( afs-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__stack.html#a30e6126541b56ccb7f8d0ae30d9162c7">nd</a> == <a class="code hl_define" href="bufrdeco_8h.html#a8365fad852e1cf045e047a4d90d93d7b">BUFRDECO_MAX_ASSOCIATED_FIELD_STACK</a> )</div>
+<div class="line"><span class="lineno">  611</span>    <span class="keywordflow">return</span> 1; <span class="comment">// cannot pop associated field</span></div>
+<div class="line"><span class="lineno">  612</span>    </div>
+<div class="line"><span class="lineno">  613</span>  <span class="comment">// copy the struct  </span></div>
+<div class="line"><span class="lineno">  614</span>  memcpy (&amp;(afs-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__stack.html#a23955d71cde6c2942fe1b0405d89ebc2">afield</a>[afs-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__stack.html#a30e6126541b56ccb7f8d0ae30d9162c7">nd</a>]), pushed, sizeof (<span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__associated__field.html">bufrdeco_associated_field</a> ));</div>
+<div class="line"><span class="lineno">  615</span>  <span class="comment">// set the count</span></div>
+<div class="line"><span class="lineno">  616</span>  (afs-&gt;<a class="code hl_variable" href="structbufrdeco__associated__field__stack.html#a30e6126541b56ccb7f8d0ae30d9162c7">nd</a>)++;</div>
+<div class="line"><span class="lineno">  617</span>  <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  618</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00574">bufrdeco_associated_field_stack::afield</a>, <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco_8h_source.html#l00268">BUFRDECO_MAX_ASSOCIATED_FIELD_STACK</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00609">bufrdeco_push_associated_field()</a>, and <a class="el" href="bufrdeco_8h_source.html#l00573">bufrdeco_associated_field_stack::nd</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00574">bufrdeco_associated_field_stack::afield</a>, <a class="el" href="bufrdeco_8h_source.html#l00417">bufrdeco_assert</a>, <a class="el" href="bufrdeco_8h_source.html#l00268">BUFRDECO_MAX_ASSOCIATED_FIELD_STACK</a>, <a class="el" href="bufrdeco__memory_8c_source.html#l00606">bufrdeco_push_associated_field()</a>, and <a class="el" href="bufrdeco_8h_source.html#l00573">bufrdeco_associated_field_stack::nd</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__f2_8c_source.html#l00460">bufrdeco_parse_f2_compressed()</a>, <a class="el" href="bufrdeco__f2_8c_source.html#l00039">bufrdeco_parse_f2_descriptor()</a>, and <a class="el" href="bufrdeco__memory_8c_source.html#l00609">bufrdeco_push_associated_field()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__f2_8c_source.html#l00464">bufrdeco_parse_f2_compressed()</a>, <a class="el" href="bufrdeco__f2_8c_source.html#l00039">bufrdeco_parse_f2_descriptor()</a>, and <a class="el" href="bufrdeco__memory_8c_source.html#l00606">bufrdeco_push_associated_field()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
