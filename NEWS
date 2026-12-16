@@ -27,6 +27,8 @@ Not released yet
   were lost.
 - libbufr2tac: a subset with the data of several stations gives no report. It gave one that mixed
   them, as in the BUFR of UMRR (Latvia) of May 2021, with 25 stations in one subset.
+- libbufr2tac: the state identifier (0 01 101) was copied into a field of 80 bytes without checking
+  its length. It is now cut to 79 characters.
 
 1.0.2 (2026-12-10)
 ------------------

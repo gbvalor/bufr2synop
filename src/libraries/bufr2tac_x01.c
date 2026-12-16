@@ -155,14 +155,11 @@ int syn_parse_x01(struct synop_chunks* syn, struct bufr2tac_subset_state* s)
         break;
 
     case 101: // 0 01 101 . State identifier
-        if (strlen(s->a->ctable) <= 256) {
-            strcpy(aux, s->a->ctable);
-            adjust_string(aux);
-            strcpy(s->country, aux);
-            s->mask |= SUBSET_MASK_HAVE_COUNTRY;
-        } else {
-            bufr2tac_set_error(s, 1, "syn_parse_x01()", "State identifier length > 256. Cannot set s->country");
-        }
+        // aux and s->country are 80 bytes: a longer text from the code table is truncated, never overflowed
+        snprintf(aux, sizeof(aux), "%s", s->a->ctable);
+        adjust_string(aux);
+        snprintf(s->country, sizeof(s->country), "%s", aux);
+        s->mask |= SUBSET_MASK_HAVE_COUNTRY;
         break;
 
     case 125: // 0 01 125 . WIGOS identifier series
@@ -282,14 +279,11 @@ int buoy_parse_x01(struct buoy_chunks* b, struct bufr2tac_subset_state* s)
         break;
 
     case 101: // 0 01 101 . State identifier
-        if (strlen(s->a->ctable) <= 256) {
-            strcpy(aux, s->a->ctable);
-            adjust_string(aux);
-            strcpy(s->country, aux);
-            s->mask |= SUBSET_MASK_HAVE_COUNTRY;
-        } else {
-            bufr2tac_set_error(s, 1, "buoy_parse_x01()", "State identifier length > 256. Cannot set s->country");
-        }
+        // aux and s->country are 80 bytes: a longer text from the code table is truncated, never overflowed
+        snprintf(aux, sizeof(aux), "%s", s->a->ctable);
+        adjust_string(aux);
+        snprintf(s->country, sizeof(s->country), "%s", aux);
+        s->mask |= SUBSET_MASK_HAVE_COUNTRY;
         break;
 
     case 125: // 0 01 125 . WIGOS identifier series
@@ -513,14 +507,11 @@ int temp_parse_x01(struct temp_chunks* t, struct bufr2tac_subset_state* s)
         break;
 
     case 101: // 0 01 101 . State identifier
-        if (strlen(s->a->ctable) <= 256) {
-            strcpy(aux, s->a->ctable);
-            adjust_string(aux);
-            strcpy(s->country, aux);
-            s->mask |= SUBSET_MASK_HAVE_COUNTRY;
-        } else {
-            bufr2tac_set_error(s, 1, "temp_parse_x01()", "State identifier length > 256. Cannot set s->country");
-        }
+        // aux and s->country are 80 bytes: a longer text from the code table is truncated, never overflowed
+        snprintf(aux, sizeof(aux), "%s", s->a->ctable);
+        adjust_string(aux);
+        snprintf(s->country, sizeof(s->country), "%s", aux);
+        s->mask |= SUBSET_MASK_HAVE_COUNTRY;
         break;
 
     case 125: // 0 01 125 . WIGOS identifier series
