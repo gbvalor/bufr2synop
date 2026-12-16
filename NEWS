@@ -25,6 +25,8 @@ Not released yet
 - libbufrdeco: numbers of more than 32 bits can be read, if the BUFR is not compressed. The wave spectra
   of the buoys (3 15 010) have 38 bits: the decoding stopped there and the reports of the next subsets
   were lost.
+- libbufr2tac: a subset with the data of several stations gives no report. It gave one that mixed
+  them, as in the BUFR of UMRR (Latvia) of May 2021, with 25 stations in one subset.
 
 1.0.2 (2026-12-10)
 ------------------

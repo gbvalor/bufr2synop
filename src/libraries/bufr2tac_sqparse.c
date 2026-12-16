@@ -63,6 +63,44 @@ int find_descriptor_interval ( const int *haystack, size_t nlst, int needlemin, 
 }
 
 /*!
+  \fn static int find_other_station(const struct bufr_subset_sequence_data *sq, int *first, int *other)
+  \brief Check if a subset has the data of more than one station
+  \param [in] sq Pointer to struct \ref bufr_subset_sequence_data with the values of the subset
+  \param [out] first WMO index (IIiii) of the first station
+  \param [out] other WMO index (IIiii) of the first station that differs from it
+  \return 1 if there is a different station, 0 otherwise
+*/
+static int find_other_station ( const struct bufr_subset_sequence_data *sq, int *first, int *other )
+{
+  size_t i;
+  int block = -1, index;
+
+  *first = -1;
+  for ( i = 0; i < sq->nd; i++ )
+    {
+      const struct bufr_atom_data *a = &sq->sequence[i];
+
+      if ( a->desc.f != 0 || a->desc.x != 1 || ( a->mask & DESCRIPTOR_VALUE_MISSING ) ||
+           a->val < 0.0 || a->val > 999.0 ) // out of the range of IIiii
+        continue;
+      if ( a->desc.y == 1 ) // 0 01 001, WMO block number
+        block = ( int ) a->val;
+      else if ( a->desc.y == 2 && block >= 0 ) // 0 01 002, WMO station number
+        {
+          index = block * 1000 + ( int ) a->val;
+          if ( *first < 0 )
+            *first = index;
+          else if ( index != *first )
+            {
+              *other = index;
+              return 1;
+            }
+        }
+    }
+  return 0;
+}
+
+/*!
   \fn int parse_subset_sequence(struct metreport *m, struct bufr_subset_sequence_data *sq, struct bufr2tac_subset_state *st,  const int *kdtlst, size_t nlst, const int *ksec1, char *err)
   \brief Parse a sequence of expanded descriptors for a subset
   \param [in,out] m Pointer to struct \ref metreport where to set the data
@@ -76,8 +114,18 @@ int find_descriptor_interval ( const int *haystack, size_t nlst, int needlemin, 
 */
 int parse_subset_sequence ( struct metreport *m, struct bufr_subset_sequence_data *sq, struct bufr2tac_subset_state *st,  const int *kdtlst, size_t nlst, const int *ksec1, char *err )
 {
+  int station, other;
+
   /* Clean the state */
   memset ( st, 0, sizeof ( struct bufr2tac_subset_state ) );
+
+  // Some BUFR repeat the template for several stations in one subset (25 of Latvia, UMRR 2021). A report
+  // is made from one subset, so it would mix the data of all of them
+  if ( find_other_station ( sq, &station, &other ) )
+    {
+      snprintf ( err, ERR_SIZE, "Several stations in one subset (%05d, %05d...)", station, other );
+      return 1;
+    }
 
   /* First task to do is figure out the type of report */
   switch ( ksec1[5] )
