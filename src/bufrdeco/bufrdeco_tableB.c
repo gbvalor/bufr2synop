@@ -638,7 +638,8 @@ int bufrdeco_tableB_val ( struct bufr_atom_data *a, struct bufrdeco *b, const st
 {
   buf_t i, nbits = 0;
   uint32_t ival;
-  uint8_t has_data;
+  int64_t raw = 0; // the number as it is in Section 4
+  uint8_t has_data, has_data_high = 0;
   int32_t /*escale = 0,*/ reference = 0;
   struct bufr_tableB *tb;
 
@@ -771,11 +772,22 @@ int bufrdeco_tableB_val ( struct bufr_atom_data *a, struct bufrdeco *b, const st
       nbits += b->state.added_bit_length;
     }
 
+  // 2 01 YYY can make a number wider than 32 bits, as the 38 bits of the wave spectra of 3 15 010
+  if ( nbits > 32 && nbits < 64 )
+    {
+      get_bits_as_uint32_t ( &ival, &has_data_high, &b->sec4.raw[4], & ( b->state.bit_offset ), nbits - 32 );
+      raw = ( int64_t ) ival << 32;
+      nbits = 32;
+    }
+
   if ( get_bits_as_uint32_t ( &ival, &has_data, &b->sec4.raw[4], & ( b->state.bit_offset ), nbits ) == 0 )
     {
       snprintf ( b->error, sizeof ( b->error ), "%s(): Cannot get bits from '%s'\n", __func__, d->c );
       return 1;
     }
+
+  raw += ival;
+  has_data |= has_data_high;
 
   // patch for delayed descriptor: it allways have data
   if ( a->desc.x == 31 )
@@ -794,15 +806,15 @@ int bufrdeco_tableB_val ( struct bufr_atom_data *a, struct bufrdeco *b, const st
       // Get a numeric number
       if ( a->escale >= 0 && a->escale < 8 )
         {
-          a->val = ( double ) ( ( int32_t ) ival + reference ) * pow10neg[ ( size_t ) a->escale];
+          a->val = ( double ) ( raw + reference ) * pow10neg[ ( size_t ) a->escale];
         }
       else if ( a->escale < 0 && a->escale > -8 )
         {
-          a->val = ( double ) ( ( int32_t ) ival + reference ) * pow10pos[ ( size_t ) ( -a->escale )];
+          a->val = ( double ) ( raw + reference ) * pow10pos[ ( size_t ) ( -a->escale )];
         }
       else
         {
-          a->val = ( double ) ( ( int32_t ) ival + reference ) * Exp10 ( ( double ) ( -a->escale ) );
+          a->val = ( double ) ( raw + reference ) * Exp10 ( ( double ) ( -a->escale ) );
         }
 
       if ( strstr ( a->unit, "CODE TABLE" ) == a->unit || strstr ( a->unit, "Code table" ) == a->unit )
