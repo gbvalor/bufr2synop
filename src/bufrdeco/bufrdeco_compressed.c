@@ -234,6 +234,8 @@ int bufrdeco_parse_compressed_recursive ( struct bufrdeco_compressed_data_refere
           if ( b->state.stat1_active &&
                seq->lseq[i].x == 8 && seq->lseq[i].y == 23 )
             {
+              if ( bufrdeco_check_bitmap ( b, 0, 0 ) )
+                return 1;
               k = b->bitmap.bmap[b->bitmap.nba - 1]->ns1; // index of first statistical var
               b->bitmap.bmap[b->bitmap.nba - 1]->stat1_desc[k] = r->nd; // Set the index of statistical parameter
               // update the number of quality variables for the bitmap
@@ -254,6 +256,8 @@ int bufrdeco_parse_compressed_recursive ( struct bufrdeco_compressed_data_refere
           if ( b->state.dstat_active &&
                seq->lseq[i].x == 8 && seq->lseq[i].y == 24 )
             {
+              if ( bufrdeco_check_bitmap ( b, 0, 0 ) )
+                return 1;
               k = b->bitmap.bmap[b->bitmap.nba - 1]->nds; // index un stqts
               b->bitmap.bmap[b->bitmap.nba - 1]->dstat_desc[k] = r->nd; // Set the value of statistical parameter
               // update the number of quality variables for the bitmap
@@ -320,7 +324,8 @@ int bufrdeco_parse_compressed_recursive ( struct bufrdeco_compressed_data_refere
                 }
 
               // call to decode a replicated subsequence
-              bufrdeco_decode_replicated_subsequence_compressed ( r, &replicator, b );
+              if ( bufrdeco_decode_replicated_subsequence_compressed ( r, &replicator, b ) )
+                return 1;
 
               // and then set again bitamping to 0, because it is finished
               b->state.bitmaping = 0;
@@ -365,7 +370,8 @@ int bufrdeco_parse_compressed_recursive ( struct bufrdeco_compressed_data_refere
                 }
 
               // call to decode a replicated subsequence
-              bufrdeco_decode_replicated_subsequence_compressed ( r, &replicator, b );
+              if ( bufrdeco_decode_replicated_subsequence_compressed ( r, &replicator, b ) )
+                return 1;
 
               // and then set again bitamping to 0, because it is finished
               b->state.bitmaping = 0;
@@ -572,6 +578,11 @@ int bufrdeco_decode_replicated_subsequence_compressed ( struct bufrdeco_compress
               // precede the 2 22 YYY to 2 32 YYY operators.
               if ( l->lseq[i].x == 31 && l->lseq[i].y == 31 && b->state.bitmaping )
                 {
+                  if ( ( buf_t ) b->state.bitmaping > r->nd )
+                    {
+                      snprintf ( b->error, sizeof ( b->error ), "%s(): The bitmap is bigger than the data before it\n", __func__ );
+                      return 1;
+                    }
                   // Mark the init of bitmap
                   if ( ixloop == 0 )
                     b->bitmap.bmap[b->bitmap.nba - 1]->nb0 = r->nd;
@@ -589,6 +600,8 @@ int bufrdeco_decode_replicated_subsequence_compressed ( struct bufrdeco_compress
               if ( b->state.quality_active &&
                    l->lseq[i].x == 33 )
                 {
+                  if ( bufrdeco_check_bitmap ( b, ixloop, 0 ) )
+                    return 1;
                   if ( ixloop == 0 )   // here ixloop is refered to those bits = 0 in the bimap
                     {
                       k = b->bitmap.bmap[b->bitmap.nba - 1]->nq; // index un quality_given_by array to set
@@ -612,6 +625,8 @@ int bufrdeco_decode_replicated_subsequence_compressed ( struct bufrdeco_compress
               if ( b->state.stat1_active &&
                    l->lseq[i].x == 8 && l->lseq[i].y == 23 )
                 {
+                  if ( bufrdeco_check_bitmap ( b, ixloop, 0 ) )
+                    return 1;
                   if ( ixloop == 0 )
                     {
                       k = b->bitmap.bmap[b->bitmap.nba - 1]->ns1; // index un stqts
@@ -638,6 +653,8 @@ int bufrdeco_decode_replicated_subsequence_compressed ( struct bufrdeco_compress
               if ( b->state.dstat_active &&
                    l->lseq[i].x == 8 && l->lseq[i].y == 24 )
                 {
+                  if ( bufrdeco_check_bitmap ( b, ixloop, 0 ) )
+                    return 1;
                   if ( ixloop == 0 )
                     {
                       k = b->bitmap.bmap[b->bitmap.nba - 1]->nds; // index un stqts
@@ -704,7 +721,8 @@ int bufrdeco_decode_replicated_subsequence_compressed ( struct bufrdeco_compress
                   replicator.ixdel = i;
                   replicator.ndesc = l->lseq[i].x;
                   replicator.nloops = l->lseq[i].y;
-                  bufrdeco_decode_replicated_subsequence_compressed ( r, & replicator, b );
+                  if ( bufrdeco_decode_replicated_subsequence_compressed ( r, & replicator, b ) )
+                    return 1;
                   ixd += replicator.ndesc; // update ixd properly
                 }
               else
@@ -737,7 +755,8 @@ int bufrdeco_decode_replicated_subsequence_compressed ( struct bufrdeco_compress
                     return 1;
                   replicator.nloops = ( size_t ) rf->ref0;
 
-                  bufrdeco_decode_replicated_subsequence_compressed ( r, &replicator, b );
+                  if ( bufrdeco_decode_replicated_subsequence_compressed ( r, &replicator, b ) )
+                    return 1;
                   ixd += replicator.ndesc + 1; // update ixd properly
                 }
 
@@ -777,6 +796,8 @@ int bufrdeco_decode_replicated_subsequence_compressed ( struct bufrdeco_compress
               // Case of subsituted values
               if ( b->state.subs_active && l->lseq[i].x == 23 && l->lseq[i].y == 255 )
                 {
+                  if ( bufrdeco_check_bitmap ( b, ixloop, 1 ) )
+                    return 1;
                   k = b->bitmap.bmap[b->bitmap.nba - 1]->bitmap_to[ixloop]; // ref which is bitmaped_to
                   // Get the bitmaped descriptor k
                   rf = & ( r->refs[r->nd] );
@@ -784,7 +805,7 @@ int bufrdeco_decode_replicated_subsequence_compressed ( struct bufrdeco_compress
                     {
                       b->bitmap.bmap[b->bitmap.nba - 1]->subs = r->nd;
                     }
-                  if ( bufrdeco_tableB_compressed ( rf, b, & ( l->lseq[k] ), 0 ) )
+                  if ( bufrdeco_tableB_compressed ( rf, b, r->refs[k].desc, 0 ) )
                     {
                       return 1;
                     }
@@ -811,6 +832,8 @@ int bufrdeco_decode_replicated_subsequence_compressed ( struct bufrdeco_compress
               // Case of replaced/retained values
               if ( b->state.retained_active && l->lseq[i].x == 32 && l->lseq[i].y == 255 )
                 {
+                  if ( bufrdeco_check_bitmap ( b, ixloop, 1 ) )
+                    return 1;
                   // Get the bitmaped descriptor k
                   k = b->bitmap.bmap[b->bitmap.nba - 1]->bitmap_to[ixloop];
                   rf = & ( r->refs[r->nd] );
@@ -818,7 +841,7 @@ int bufrdeco_decode_replicated_subsequence_compressed ( struct bufrdeco_compress
                     {
                       b->bitmap.bmap[b->bitmap.nba - 1]->retain = r->nd;
                     }
-                  if ( bufrdeco_tableB_compressed ( rf, b, & ( l->lseq[k] ), 0 ) )
+                  if ( bufrdeco_tableB_compressed ( rf, b, r->refs[k].desc, 0 ) )
                     {
                       return 1;
                     }
@@ -856,6 +879,8 @@ int bufrdeco_decode_replicated_subsequence_compressed ( struct bufrdeco_compress
               // descriptor.
               if ( b->state.stat1_active && l->lseq[i].x == 24 && l->lseq[i].y == 255 )
                 {
+                  if ( bufrdeco_check_bitmap ( b, ixloop, 1 ) )
+                    return 1;
                   // Get the bitmaped descriptor k to which is related
                   k = b->bitmap.bmap[b->bitmap.nba - 1]->bitmap_to[ixloop];
                   rf = & ( r->refs[r->nd] );
@@ -908,6 +933,8 @@ int bufrdeco_decode_replicated_subsequence_compressed ( struct bufrdeco_compress
               // be centred around zero.
               if ( b->state.dstat_active && l->lseq[i].x == 25 && l->lseq[i].y == 255 )
                 {
+                  if ( bufrdeco_check_bitmap ( b, ixloop, 1 ) )
+                    return 1;
 
                   // Get the bitmaped descriptor k
                   k = b->bitmap.bmap[b->bitmap.nba - 1]->bitmap_to[ixloop];
@@ -1099,7 +1126,7 @@ int bufrdeco_get_atom_data_from_compressed_data_ref ( struct bufr_atom_data *a, 
       if ( r->inc_bits == 0 )
         {
           // case of all data same, so copy the local ref
-          strcpy ( a->cval, r->cref0 );
+          snprintf ( a->cval, sizeof ( a->cval ), "%s", r->cref0 ); // a longer text is cut
           a->mask |= DESCRIPTOR_HAVE_STRING_VALUE;
         }
       else

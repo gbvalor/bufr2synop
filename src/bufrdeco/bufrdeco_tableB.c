@@ -404,15 +404,28 @@ int bufr_find_tableB_index ( buf_t *index, struct bufr_tableB *tb, const char *k
 }
 
 /*!
-  \fn int bufrdeco_tableB_compressed ( struct bufrdeco_compressed_ref *r, struct bufrdeco *b, struct bufr_descriptor *d, int mode )
-  \brief get data from table B when parsing compressed data references
-  \param [out] r Pointer to a struct \ref bufrdeco_compressed_ref where to set results
-  \param [in,out] b Basic container struct \ref bufrdeco
-  \param [in] d Pointer to the reference struct \ref bufr_descriptor
-  \param [in] mode If 0 then we are getting the data itself for a descriptor. If mode = 1 then we are dealing with associated bits
-  \return If succeeded returns 0. If problem returns 1. If mode = 1 and no associated bits returns -1
+  \fn int bufrdeco_check_end_of_sec4 ( struct bufrdeco *b, const struct bufr_descriptor *d )
+  \brief Check that the bits already read are inside Section 4
+  \param [in,out] b Pointer to the basic struct \ref bufrdeco
+  \param [in] d Descriptor just read, for the error message
+  \return 0 if they are inside, 1 otherwise
 */
-int bufrdeco_tableB_compressed ( struct bufrdeco_compressed_ref *r, struct bufrdeco *b, struct bufr_descriptor *d, int mode )
+int bufrdeco_check_end_of_sec4 ( struct bufrdeco *b, const struct bufr_descriptor *d )
+{
+  // bit_offset counts from the fifth byte of the section
+  if ( b->state.bit_offset + 32 > b->sec4.length * 8 )
+    {
+      snprintf ( b->error, sizeof ( b->error ), "%s(): The data of '%s' go past the end of Section 4\n", __func__, d->c );
+      return 1;
+    }
+  return 0;
+}
+
+/*!
+  \fn static int read_tableB_compressed ( struct bufrdeco_compressed_ref *r, struct bufrdeco *b, struct bufr_descriptor *d, int mode )
+  \brief The work of \ref bufrdeco_tableB_compressed, without the check of the end of Section 4
+*/
+static int read_tableB_compressed ( struct bufrdeco_compressed_ref *r, struct bufrdeco *b, struct bufr_descriptor *d, int mode )
 {
   buf_t i;
   uint32_t ival;
@@ -627,19 +640,32 @@ int bufrdeco_tableB_compressed ( struct bufrdeco_compressed_ref *r, struct bufrd
 }
 
 /*!
-  \fn int bufrdeco_tableB_val ( struct bufr_atom_data *a, struct bufrdeco *b, const struct bufr_descriptor *d )
-  \brief Get data from a table B descriptor
-  \param [out] a Pointer to a struct \ref bufr_atom_data where to set the results
-  \param [in,out] b Pointer to the basic struct \ref bufrdeco
-  \param [in] d Pointer to the target descriptor
-  \return  0 if success, 1 otherwise
+  \fn int bufrdeco_tableB_compressed ( struct bufrdeco_compressed_ref *r, struct bufrdeco *b, struct bufr_descriptor *d, int mode )
+  \brief get data from table B when parsing compressed data references
+  \param [out] r Pointer to a struct \ref bufrdeco_compressed_ref where to set results
+  \param [in,out] b Basic container struct \ref bufrdeco
+  \param [in] d Pointer to the reference struct \ref bufr_descriptor
+  \param [in] mode If 0 then we are getting the data itself for a descriptor. If mode = 1 then we are dealing with associated bits
+  \return If succeeded returns 0. If problem returns 1. If mode = 1 and no associated bits returns -1
 */
-int bufrdeco_tableB_val ( struct bufr_atom_data *a, struct bufrdeco *b, const struct bufr_descriptor *d, buf_t mode )
+int bufrdeco_tableB_compressed ( struct bufrdeco_compressed_ref *r, struct bufrdeco *b, struct bufr_descriptor *d, int mode )
+{
+  int res = read_tableB_compressed ( r, b, d, mode );
+
+  return ( res == 0 ) ? bufrdeco_check_end_of_sec4 ( b, d ) : res;
+}
+
+/*!
+  \fn static int read_tableB_val ( struct bufr_atom_data *a, struct bufrdeco *b, const struct bufr_descriptor *d, buf_t mode )
+  \brief The work of \ref bufrdeco_tableB_val, without the check of the end of Section 4
+*/
+static int read_tableB_val ( struct bufr_atom_data *a, struct bufrdeco *b, const struct bufr_descriptor *d, buf_t mode )
 {
   buf_t i, nbits = 0;
   uint32_t ival;
   int64_t raw = 0; // the number as it is in Section 4
   uint8_t has_data, has_data_high = 0;
+  char text[256]; // 2 08 YYY allows up to 255 characters
   int32_t /*escale = 0,*/ reference = 0;
   struct bufr_tableB *tb;
 
@@ -735,7 +761,7 @@ int bufrdeco_tableB_val ( struct bufr_atom_data *a, struct bufrdeco *b, const st
 
   // case of difference statistics active
   if ( b->state.dstat_active )
-    reference = - ( ( int32_t ) 1 << ( tb->item[i].nbits ) );
+    reference = ( tb->item[i].nbits < 31 ) ? - ( ( int32_t ) 1 << ( tb->item[i].nbits ) ) : 0;
   else
     reference = tb->item[i].reference;
 
@@ -745,11 +771,12 @@ int bufrdeco_tableB_val ( struct bufr_atom_data *a, struct bufrdeco *b, const st
       if ( b->state.fixed_ccitt != 0 ) // can be changed by 2 08 YYY operator
         nbits = 8 * b->state.fixed_ccitt;
 
-      if ( get_bits_as_char_array ( a->cval, &has_data, &b->sec4.raw[4], & ( b->state.bit_offset ), nbits ) == 0 )
+      if ( get_bits_as_char_array ( text, &has_data, &b->sec4.raw[4], & ( b->state.bit_offset ), nbits ) == 0 )
         {
           snprintf ( b->error, sizeof ( b->error ), "%s(): Cannot get uchars from '%s'\n", __func__, d->c );
           return 1;
         }
+      snprintf ( a->cval, sizeof ( a->cval ), "%s", text ); // a longer text is cut
       if ( has_data == 0 )
         {
           a->mask |= DESCRIPTOR_VALUE_MISSING;
@@ -844,5 +871,20 @@ int bufrdeco_tableB_val ( struct bufr_atom_data *a, struct bufrdeco *b, const st
     }
 
   return 0;
+}
+
+/*!
+  \fn int bufrdeco_tableB_val ( struct bufr_atom_data *a, struct bufrdeco *b, const struct bufr_descriptor *d )
+  \brief Get data from a table B descriptor
+  \param [out] a Pointer to a struct \ref bufr_atom_data where to set the results
+  \param [in,out] b Pointer to the basic struct \ref bufrdeco
+  \param [in] d Pointer to the target descriptor
+  \return  0 if success, 1 otherwise
+*/
+int bufrdeco_tableB_val ( struct bufr_atom_data *a, struct bufrdeco *b, const struct bufr_descriptor *d, buf_t mode )
+{
+  int res = read_tableB_val ( a, b, d, mode );
+
+  return ( res == 0 ) ? bufrdeco_check_end_of_sec4 ( b, d ) : res;
 }
 

@@ -1,0 +1,3 @@
+# tests/regression/inputs/20210516001939_ISMD21_UMRR_160000.bufr
+# Guessed GTS Header: 20210516001939 ISMD21 UMRR 160000 BBB
+# bufrdeco_parse_tree_recursive(): The tree of descriptors needs more than 128 sequences

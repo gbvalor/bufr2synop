@@ -423,6 +423,13 @@ int bufrdeco_tableD_get_descriptors_array ( struct bufr_sequence *s, struct bufr
 
   s->ndesc = 0;
 
+  if ( nv > NMAXSEQ_DESCRIPTORS )
+    {
+      snprintf ( b->error, sizeof ( b->error ), "%s(): sequence '%s' has %u descriptors, the limit is %u\n", __func__, key,
+                 nv, ( buf_t ) NMAXSEQ_DESCRIPTORS );
+      return 1;
+    }
+
   // read all descriptors
   for ( j = 0; j < nv && ( i + j ) < td->nlines ; j++ )
     {

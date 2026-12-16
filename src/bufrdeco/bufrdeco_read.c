@@ -205,6 +205,30 @@ int bufrdeco_extract_bufr(struct bufrdeco* b, char* filename, const char* bufr_x
 }
 
 /*!
+  \fn static int check_section(struct bufrdeco* b, int sec, buf_t offset, buf_t min, const uint8_t* bufrx, buf_t size)
+  \brief Check that a section of the BUFR is inside the message
+  \param [in,out] b Pointer to the basic struct \ref bufrdeco
+  \param [in] sec Number of the section, for the error message
+  \param [in] offset Position of the section in the message
+  \param [in] min Bytes that the section has at least
+  \param [in] bufrx The message
+  \param [in] size Bytes of the message, with the last '7777'
+  \return 0 if it is inside, 1 otherwise
+*/
+static int check_section(struct bufrdeco* b, int sec, buf_t offset, buf_t min, const uint8_t* bufrx, buf_t size)
+{
+    buf_t length = 0;
+
+    if (offset + min + 4 <= size)
+        length = three_bytes_to_uint32(&bufrx[offset]);
+    if (length < min || offset + length + 4 > size) {
+        snprintf(b->error, sizeof(b->error), "%s(): Section %d does not fit in the message\n", __func__, sec);
+        return 1;
+    }
+    return 0;
+}
+
+/*!
   \fn int bufrdeco_read_buffer ( struct bufrdeco *b, uint8_t *bufrx, size_t size  )
   \brief Read a memory buffer and does preliminary and first decode pass
   \param [in,out] b Pointer to struct \ref bufrdeco
@@ -276,6 +300,8 @@ int bufrdeco_read_buffer(struct bufrdeco* b, uint8_t* bufrx, buf_t size)
 
     /******************* section 1 *****************************/
     c = &bufrx[8]; // pointer to begin of sec1
+    if (check_section(b, 1, c - bufrx, b->sec0.edition == 4 ? 22 : 17, bufrx, size))
+        return 1;
     switch (b->sec0.edition) {
     case 3:
         b->sec1.length = three_bytes_to_uint32(c);
@@ -340,6 +366,8 @@ int bufrdeco_read_buffer(struct bufrdeco* b, uint8_t* bufrx, buf_t size)
 
     /******************* section 2 (Optional) ******************/
     if (b->sec1.options & 0x80) {
+        if (check_section(b, 2, c - bufrx, 4, bufrx, size))
+            return 1;
         b->sec2.length = three_bytes_to_uint32(c);
         if (b->sec2.length > BUFR_LEN_SEC2) {
             snprintf(b->error, sizeof(b->error), "%s(): Sec2 length %u is over limit %u \n", __func__, b->sec2.length, BUFR_LEN_SEC2);
@@ -353,6 +381,8 @@ int bufrdeco_read_buffer(struct bufrdeco* b, uint8_t* bufrx, buf_t size)
         bufrdeco_print_json_sec2(b->out, b);
 
     /******************* section 3 *****************************/
+    if (check_section(b, 3, c - bufrx, 7, bufrx, size))
+        return 1;
     b->sec3.length = three_bytes_to_uint32(c);
     if (b->sec3.length > BUFR_LEN_SEC3) {
         snprintf(b->error, sizeof(b->error), "%s(): Sec3 length %u is over limit %u\n", __func__, b->sec3.length, BUFR_LEN_SEC3);
@@ -384,6 +414,8 @@ int bufrdeco_read_buffer(struct bufrdeco* b, uint8_t* bufrx, buf_t size)
         bufrdeco_print_json_sec3(b->out, b);
 
     /******************* section 4 *****************************/
+    if (check_section(b, 4, c - bufrx, 4, bufrx, size))
+        return 1;
     b->sec4.length = three_bytes_to_uint32(c);
 
     // we copy 4 byte more without danger because of latest '7777' and to use fastest exctracting bits algorithm

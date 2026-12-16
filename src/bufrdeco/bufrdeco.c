@@ -123,7 +123,11 @@ int bufrdeco_parse_tree(struct bufrdeco* b)
     bufrdeco_assert(b != NULL);
 
     // here we start the parse
-    return bufrdeco_parse_tree_recursive(b, NULL, 0, NULL);
+    if (bufrdeco_parse_tree_recursive(b, NULL, 0, NULL)) {
+        b->tree->nseq = 0; // a tree parsed in part must not be used to decode the data
+        return 1;
+    }
+    return 0;
 }
 
 /*!

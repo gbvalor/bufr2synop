@@ -148,6 +148,7 @@ char* bufrdeco_explained_flag_csv_val(char* expl, size_t dim, struct bufr_tableC
 int bufrdeco_tableD_get_descriptors_array(struct bufr_sequence* s, struct bufrdeco* b,
     const char* key);
 int bufrdeco_tableB_val(struct bufr_atom_data* a, struct bufrdeco* b, const struct bufr_descriptor* d, buf_t mode);
+int bufrdeco_check_end_of_sec4(struct bufrdeco* b, const struct bufr_descriptor* d);
 int bufr_find_tableB_index(buf_t* index, struct bufr_tableB* tb, const char* key);
 void bufr_restore_original_tableB_references(struct bufr_tableB* tb);
 int get_table_b_reference_from_uint32_t(int32_t* target, uint8_t bits, uint32_t source);
@@ -159,6 +160,7 @@ int bufrdeco_allocate_bitmap(struct bufrdeco* b);
 int bufrdeco_clean_bitmaps(struct bufrdeco* b);
 int bufrdeco_free_bitmap_array(struct bufrdeco_bitmap_array* a);
 int bufrdeco_add_to_bitmap(struct bufrdeco_bitmap* bm, buf_t index_to, buf_t index_by);
+int bufrdeco_check_bitmap(struct bufrdeco* b, buf_t ixloop, int marker);
 int bufrdeco_get_bitmaped_info(struct bufrdeco_bitmap_related_vars* brv, uint32_t target, struct bufrdeco* b);
 
 // utilities for descriptors

@@ -470,6 +470,33 @@ int bufrdeco_add_to_bitmap ( struct bufrdeco_bitmap *bm, buf_t index_to, buf_t i
 }
 
 /*!
+  \fn int bufrdeco_check_bitmap ( struct bufrdeco *b, buf_t ixloop, int marker )
+  \brief Check that the current bitmap has the element that a descriptor needs
+  \param [in,out] b Pointer to the current struct \ref bufrdeco
+  \param [in] ixloop Index of the element, which is the index of the loop of the replicator
+  \param [in] marker 0 for a descriptor of class 33 or 8, otherwise it is a marker operator (2 23 255, 2 24 255...)
+  \return 0 if it has it, 1 otherwise
+
+  A wrong BUFR can use a bitmap that it has not defined, or more elements than the bitmap has.
+*/
+int bufrdeco_check_bitmap ( struct bufrdeco *b, buf_t ixloop, int marker )
+{
+  const struct bufrdeco_bitmap *bm = b->bitmap.nba ? b->bitmap.bmap[b->bitmap.nba - 1] : NULL;
+  buf_t n; // parameters of the active operator
+
+  if ( bm != NULL )
+    {
+      n = b->state.quality_active ? bm->nq : ( b->state.stat1_active ? bm->ns1 : ( b->state.dstat_active ? bm->nds : 0 ) );
+      if ( marker && ixloop < bm->nb && ( n || ( ! b->state.stat1_active && ! b->state.dstat_active ) ) )
+        return 0;
+      if ( ! marker && ixloop < BUFR_MAX_BITMAP_PRESENT_DATA && ( ixloop || n < BUFR_MAX_QUALITY_DATA ) )
+        return 0;
+    }
+  snprintf ( b->error, sizeof ( b->error ), "%s(): The data need a bitmap that is not defined, or bigger than it is\n", __func__ );
+  return 1;
+}
+
+/*!
  * \fn int bufrdeco_get_bitmaped_info ( struct bufrdeco_bitmap_related_vars *brv, uint32_t target, struct bufrdeco *b )
  * \brief Get bitmap info searching into bitmaps
  * \param [out] brv pointer to struct \ref bufrdeco_bitmap_related_vars where to set the results

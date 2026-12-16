@@ -395,13 +395,9 @@ int bufrdeco_allocate_bitmap ( struct bufrdeco *b )
 
   if ( nba < BUFR_MAX_BITMAPS )
     {
-      if ( b->bitmap.bmap[nba] != NULL )
-        {
-          // the bitmap already is allocated
-          return 0;
-        }
-      // let's try to allocate it!
-      if ( ( b->bitmap.bmap[nba] = ( struct bufrdeco_bitmap * ) calloc ( 1, sizeof ( struct bufrdeco_bitmap ) ) ) == NULL )
+      // The bitmaps of the previous subset are still allocated, and clean
+      if ( b->bitmap.bmap[nba] == NULL &&
+           ( b->bitmap.bmap[nba] = ( struct bufrdeco_bitmap * ) calloc ( 1, sizeof ( struct bufrdeco_bitmap ) ) ) == NULL )
         {
           snprintf ( b->error, sizeof ( b->error ),"%s(): Cannot allocate space for struct bufrdeco_bitmap\n",  __func__ );
           return 1;
@@ -453,7 +449,8 @@ int bufrdeco_free_bitmap_array ( struct bufrdeco_bitmap_array *a )
 
   bufrdeco_assert ( a != NULL );
   
-  for ( i = 0; i < a->nba ; i++ )
+  // nba is 0 after bufrdeco_clean_bitmaps (), but the bitmaps are still allocated
+  for ( i = 0; i < BUFR_MAX_BITMAPS ; i++ )
     {
       if ( a->bmap[i] == NULL )
         continue;

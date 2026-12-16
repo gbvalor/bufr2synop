@@ -28,7 +28,7 @@
   \brief Set to a struct \ref bufr_sequence an unexpanded descriptor array from sec3 in a BUFR report
   \param [out] s Pointer to the target struct \ref bufr_sequence
   \param [in] b Pointer to the base struct \ref bufrdeco
-  \return If succeeded return 0
+  \return If succeeded return 0, 1 if Section 3 has more than NMAXSEQ_DESCRIPTORS descriptors
 
   Here we get a struct \ref bufr_sequence from the data about descriptors stored in sec3 of a bufr report
 */
@@ -38,6 +38,14 @@ int get_unexpanded_descriptor_array_from_sec3 ( struct bufr_sequence *s, struct 
 
   bufrdeco_assert (b != NULL && s != NULL);
   
+  // Section 3 can have more descriptors than a sequence of the tree
+  if ( b->sec3.ndesc > NMAXSEQ_DESCRIPTORS )
+    {
+      snprintf ( b->error, sizeof ( b->error ), "%s(): %u descriptors in Section 3, the limit is %u\n", __func__,
+                 b->sec3.ndesc, ( buf_t ) NMAXSEQ_DESCRIPTORS );
+      return 1;
+    }
+
   // First we copy the array descriptors in sec3 as level0
   for ( i = 0; i < b->sec3.ndesc ; i++ )
     {
@@ -78,22 +86,15 @@ int bufrdeco_parse_tree_recursive ( struct bufrdeco *b, struct bufr_sequence *fa
       l->iseq = 0; // first
       memcpy ( l->name, "Main sequence from SEC3", sizeof ( "Main sequence from SEC3" ) ); // Name of sequence
       // here we get l->ndesc and l->lsec[] array
-      get_unexpanded_descriptor_array_from_sec3 ( l, b );
+      if ( get_unexpanded_descriptor_array_from_sec3 ( l, b ) )
+        {
+          return 1;
+        }
     }
   else
     {
-      // First increase nseq counter
-      if ( b->tree->nseq < NMAXSEQ_DESCRIPTORS )
-        {
-          ( b->tree->nseq ) ++;
-        }
-      else
-        {
-          // No more bufr_sequence permitted
-          snprintf ( b->error, sizeof (b->error),"%s(): Reached max number of bufr_sequence. "
-                    "Use bigger NMAXSEQ_LAYER \n" , __func__);
-          return 1;
-        }
+      // First increase nseq counter. The caller has checked that there is room
+      ( b->tree->nseq ) ++;
       buf_t nl = b->tree->nseq; // To write code easily
       l = & ( b->tree->seq[nl - 1] ); // To write code easily
       strcpy ( l->key, key ); // Set the key of sequence in table d (f == 3)
@@ -133,12 +134,21 @@ int bufrdeco_parse_tree_recursive ( struct bufrdeco *b, struct bufr_sequence *fa
       // Case of replication
       if ( d->f == 1 )
         {
-          for ( j = 0; j < d->x; j++ )
+          buf_t first = ( d->y == 0 ) ? i + 2 : i + 1; // a delayed replicator follows if y == 0
+          if ( first + d->x > l->ndesc )
             {
-              if ( d->y == 0 )
-                l->replicated[j + i + 2]++; // a delayed replicator follow
-              else
-                l->replicated[j + i + 1]++; // No delayed descriptor
+              snprintf ( b->error, sizeof ( b->error ), "%s(): replicator '%s' goes past the end of its sequence\n", __func__, d->c );
+              return 1;
+            }
+          if ( d->y == 0 && ( l->lseq[i + 1].f != 0 || l->lseq[i + 1].x != 31 ) )
+            {
+              snprintf ( b->error, sizeof ( b->error ), "%s(): '%s' after the replicator '%s' is not a replication factor\n", __func__,
+                         l->lseq[i + 1].c, d->c );
+              return 1;
+            }
+          for ( j = first; j < first + d->x; j++ )
+            {
+              l->replicated[j]++;
             }
         }
 
@@ -234,6 +244,12 @@ int bufrdeco_parse_tree_recursive ( struct bufrdeco *b, struct bufr_sequence *fa
         {
           l->sons[i] = NULL;
           continue;
+        }
+      if ( b->tree->nseq >= BUFR_MAX_EXPANDED_SEQUENCES )
+        {
+          snprintf ( b->error, sizeof ( b->error ), "%s(): The tree of descriptors needs more than %u sequences\n", __func__,
+                     BUFR_MAX_EXPANDED_SEQUENCES );
+          return 1;
         }
       l->sons[i] = & ( b->tree->seq[b->tree->nseq] );
       l->sons[i]->replicated[0] = l->replicated[i]; // This is a trick to pass replication level to sons

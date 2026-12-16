@@ -8,6 +8,20 @@ version is a tag of the repository. "TAC" is the Traditional Alphanumeric Code o
 Not released yet
 ----------------
 
+- libbufrdeco: a wrong BUFR is rejected with an error where it read or wrote out of its memory:
+  - more than 128 sequences in the tree of descriptors (the check allowed 256), or more than 256
+    descriptors in Section 3;
+  - a section longer than the message;
+  - a replicator that goes past the end of its sequence, or without a valid replication factor;
+  - quality, substituted or statistical values of a bitmap that is not defined, or smaller.
+- libbufrdeco: when Section 4 ends before the data of a subset, it gives an error, also in compressed
+  BUFR. It went on reading zeros, or what was left in memory, as data.
+- libbufrdeco: an error in replicated data is no longer ignored: the subset is rejected.
+- libbufrdeco: the second and next subsets of a BUFR that is not compressed and defines bitmaps
+  (2 36 000) used the bitmap before the first one, out of the memory. The descriptor of the
+  substituted, replaced and statistical values is now the one that the bitmap gives.
+- libbufrdeco: texts of more than 127 characters (2 05 YYY, 2 08 YYY) are cut to that length. They
+  were written past the end of their field.
 - libbufrdeco: numbers of more than 32 bits can be read, if the BUFR is not compressed. The wave spectra
   of the buoys (3 15 010) have 38 bits: the decoding stopped there and the reports of the next subsets
   were lost.

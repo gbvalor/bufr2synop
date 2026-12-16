@@ -1,0 +1,5 @@
+# BUFR of UMRR (Latvia) of 2021-05-16 that repeats 3 07 096 for 25 stations in one subset, so the tree of
+# descriptors needs more than 128 sequences. It wrote past the end of the tree; now it is rejected.
+INPUT=20210516001939_ISMD21_UMRR_160000.bufr
+ARGS="-D 1"
+GOLDEN=tree_many_sequences.out

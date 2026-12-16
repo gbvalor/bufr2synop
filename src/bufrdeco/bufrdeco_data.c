@@ -377,6 +377,8 @@ int bufrdeco_decode_subset_data_recursive ( struct bufrdeco_subset_sequence_data
           if ( b->state.stat1_active &&
                seq->lseq[i].x == 8 && seq->lseq[i].y == 23 )
             {
+              if ( bufrdeco_check_bitmap ( b, 0, 0 ) )
+                return 1;
               k = b->bitmap.bmap[b->bitmap.nba - 1]->ns1; // index un stqts
               b->bitmap.bmap[b->bitmap.nba - 1]->stat1_desc[k] = d->nd; // Set the value of statistical parameter
               // update the number of quality variables for the bitmap
@@ -398,6 +400,8 @@ int bufrdeco_decode_subset_data_recursive ( struct bufrdeco_subset_sequence_data
           if ( b->state.dstat_active &&
                seq->lseq[i].x == 8 && seq->lseq[i].y == 24 )
             {
+              if ( bufrdeco_check_bitmap ( b, 0, 0 ) )
+                return 1;
               k = b->bitmap.bmap[b->bitmap.nba - 1]->nds; // index in stats
               b->bitmap.bmap[b->bitmap.nba - 1]->dstat_desc[k] = d->nd; // Set the value of statistical parameter
               // update the number of quality variables for the bitmap
@@ -468,7 +472,8 @@ int bufrdeco_decode_subset_data_recursive ( struct bufrdeco_subset_sequence_data
                   b->state.bitmaping = replicator.nloops; // set it properly
                 }
 
-              bufrdeco_decode_replicated_subsequence ( d, &replicator, b );
+              if ( bufrdeco_decode_replicated_subsequence ( d, &replicator, b ) )
+                return 1;
 
               // and then set again bitmaping to 0, because it is finished
               b->state.bitmaping = 0;
@@ -486,6 +491,11 @@ int bufrdeco_decode_subset_data_recursive ( struct bufrdeco_subset_sequence_data
               // here we read ndesc from delayed replicator descriptor
               if ( bufrdeco_tableB_val ( a, b, & ( seq->lseq[i + 1] ), 0 ) )
                 {
+                  return 1;
+                }
+              if ( a->val < 0.0 || a->val > 65535.0 )
+                {
+                  snprintf ( b->error, sizeof ( b->error ), "%s(): Bad replication factor\n", __func__ );
                   return 1;
                 }
 
@@ -516,7 +526,8 @@ int bufrdeco_decode_subset_data_recursive ( struct bufrdeco_subset_sequence_data
               if ( bufrdeco_increase_subset_sequence_data_count ( d, b ) )
                 return 1;
 
-              bufrdeco_decode_replicated_subsequence ( d, &replicator, b );
+              if ( bufrdeco_decode_replicated_subsequence ( d, &replicator, b ) )
+                return 1;
 
               // and then set again bitamping to 0, because it is finished
               b->state.bitmaping = 0;
@@ -763,6 +774,11 @@ int bufrdeco_decode_replicated_subsequence ( struct bufrdeco_subset_sequence_dat
               // precede the 2 22 YYY to 2 32 YYY operators.
               if ( l->lseq[i].x == 31 && l->lseq[i].y == 31 && b->state.bitmaping )
                 {
+                  if ( ( buf_t ) b->state.bitmaping > d->nd )
+                    {
+                      snprintf ( b->error, sizeof ( b->error ), "%s(): The bitmap is bigger than the data before it\n", __func__ );
+                      return 1;
+                    }
                   // remember that b->state.bitmapiing is ne number of loops in replication
                   if ( d->sequence[d->nd].val == 0.0 ) // Check if it is meaning present data
                     {
@@ -780,6 +796,8 @@ int bufrdeco_decode_replicated_subsequence ( struct bufrdeco_subset_sequence_dat
               if ( b->state.quality_active &&
                    l->lseq[i].x == 33 )
                 {
+                  if ( bufrdeco_check_bitmap ( b, ixloop, 0 ) )
+                    return 1;
                   if ( ixloop == 0 )
                     {
                       k = b->bitmap.bmap[b->bitmap.nba - 1]->nq;
@@ -802,6 +820,8 @@ int bufrdeco_decode_replicated_subsequence ( struct bufrdeco_subset_sequence_dat
               if ( b->state.stat1_active &&
                    l->lseq[i].x == 8 && l->lseq[i].y == 23 )
                 {
+                  if ( bufrdeco_check_bitmap ( b, ixloop, 0 ) )
+                    return 1;
                   if ( ixloop == 0 )
                     {
                       k = b->bitmap.bmap[b->bitmap.nba - 1]->ns1; // index un stqts
@@ -825,6 +845,8 @@ int bufrdeco_decode_replicated_subsequence ( struct bufrdeco_subset_sequence_dat
               if ( b->state.dstat_active &&
                    l->lseq[i].x == 8 && l->lseq[i].y == 24 )
                 {
+                  if ( bufrdeco_check_bitmap ( b, ixloop, 0 ) )
+                    return 1;
                   if ( ixloop == 0 )
                     {
                       k = b->bitmap.bmap[b->bitmap.nba - 1]->nds; // index in stats
@@ -884,7 +906,8 @@ int bufrdeco_decode_replicated_subsequence ( struct bufrdeco_subset_sequence_dat
                   replicator.ixdel = i;
                   replicator.ndesc = l->lseq[i].x;
                   replicator.nloops = l->lseq[i].y;
-                  bufrdeco_decode_replicated_subsequence ( d, &replicator, b );
+                  if ( bufrdeco_decode_replicated_subsequence ( d, &replicator, b ) )
+                    return 1;
                   ixd += replicator.ndesc; // update ixd properly
                 }
               else
@@ -895,6 +918,11 @@ int bufrdeco_decode_replicated_subsequence ( struct bufrdeco_subset_sequence_dat
                   // here we read ndesc from delayed replicator descriptor
                   if ( bufrdeco_tableB_val ( & ( d->sequence[d->nd] ), b, & ( l->lseq[i + 1] ), 0 ) )
                     {
+                      return 1;
+                    }
+                  if ( d->sequence[d->nd].val < 0.0 || d->sequence[d->nd].val > 65535.0 )
+                    {
+                      snprintf ( b->error, sizeof ( b->error ), "%s(): Bad replication factor\n", __func__ );
                       return 1;
                     }
 
@@ -915,7 +943,8 @@ int bufrdeco_decode_replicated_subsequence ( struct bufrdeco_subset_sequence_dat
                   if ( bufrdeco_increase_subset_sequence_data_count ( d, b ) )
                     return 1;
 
-                  bufrdeco_decode_replicated_subsequence ( d, &replicator, b );
+                  if ( bufrdeco_decode_replicated_subsequence ( d, &replicator, b ) )
+                    return 1;
                   ixd += replicator.ndesc + 1; // update ixd properly
                 }
               //i = r->ixdel + r->ndesc; // update i properly
@@ -953,6 +982,8 @@ int bufrdeco_decode_replicated_subsequence ( struct bufrdeco_subset_sequence_dat
               // Case of subsituted values
               if ( b->state.subs_active && l->lseq[i].x == 23 && l->lseq[i].y == 255 )
                 {
+                  if ( bufrdeco_check_bitmap ( b, ixloop, 1 ) )
+                    return 1;
                   a = & ( d->sequence[d->nd] );
 
                   // Get the bitmaped descriptor k
@@ -961,7 +992,7 @@ int bufrdeco_decode_replicated_subsequence ( struct bufrdeco_subset_sequence_dat
                     {
                       b->bitmap.bmap[b->bitmap.nba - 1]->subs = d->nd;
                     }
-                  if ( bufrdeco_tableB_val ( a, b, & ( l->lseq[k] ), 0 ) )
+                  if ( bufrdeco_tableB_val ( a, b, & ( d->sequence[k].desc ), 0 ) )
                     {
                       return 1;
                     }
@@ -988,6 +1019,8 @@ int bufrdeco_decode_replicated_subsequence ( struct bufrdeco_subset_sequence_dat
               // Case of replaced/retained values
               if ( b->state.retained_active && l->lseq[i].x == 32 && l->lseq[i].y == 255 )
                 {
+                  if ( bufrdeco_check_bitmap ( b, ixloop, 1 ) )
+                    return 1;
                   a = & ( d->sequence[d->nd] );
 
                   // Get the bitmaped descriptor k
@@ -996,7 +1029,7 @@ int bufrdeco_decode_replicated_subsequence ( struct bufrdeco_subset_sequence_dat
                     {
                       b->bitmap.bmap[b->bitmap.nba - 1]->retain = d->nd;
                     }
-                  if ( bufrdeco_tableB_val ( a, b, & ( l->lseq[k] ), 0 ) )
+                  if ( bufrdeco_tableB_val ( a, b, & ( d->sequence[k].desc ), 0 ) )
                     {
                       return 1;
                     }
@@ -1033,6 +1066,8 @@ int bufrdeco_decode_replicated_subsequence ( struct bufrdeco_subset_sequence_dat
               // descriptor.
               if ( b->state.stat1_active && l->lseq[i].x == 24 && l->lseq[i].y == 255 )
                 {
+                  if ( bufrdeco_check_bitmap ( b, ixloop, 1 ) )
+                    return 1;
                   a = & ( d->sequence[d->nd] );
                   // Get the bitmaped descriptor k to which is related
                   k = b->bitmap.bmap[b->bitmap.nba - 1]->bitmap_to[ixloop];
@@ -1041,7 +1076,7 @@ int bufrdeco_decode_replicated_subsequence ( struct bufrdeco_subset_sequence_dat
                       b->bitmap.bmap[b->bitmap.nba - 1]->stat1[b->bitmap.bmap[b->bitmap.nba - 1]->ns1 -1] = d->nd;
                     }
 
-                  if ( bufrdeco_tableB_val ( & ( d->sequence[d->nd] ), b, & ( l->lseq[k] ), 0 ) )
+                  if ( bufrdeco_tableB_val ( & ( d->sequence[d->nd] ), b, & ( d->sequence[k].desc ), 0 ) )
                     {
                       return 1;
                     }
@@ -1083,6 +1118,8 @@ int bufrdeco_decode_replicated_subsequence ( struct bufrdeco_subset_sequence_dat
               // be centred around zero.
               if ( b->state.dstat_active && l->lseq[i].x == 25 && l->lseq[i].y == 255 )
                 {
+                  if ( bufrdeco_check_bitmap ( b, ixloop, 1 ) )
+                    return 1;
 
                   a = & ( d->sequence[d->nd] );
                   // Get the bitmaped descriptor k
@@ -1094,7 +1131,7 @@ int bufrdeco_decode_replicated_subsequence ( struct bufrdeco_subset_sequence_dat
                     }
 
                   // in bufrdeco_tableB_val() is taken into acount when is difference statistics active
-                  if ( bufrdeco_tableB_val ( & ( d->sequence[d->nd] ), b, & ( l->lseq[k] ), 0 ) )
+                  if ( bufrdeco_tableB_val ( & ( d->sequence[d->nd] ), b, & ( d->sequence[k].desc ), 0 ) )
                     {
                       return 1;
                     }

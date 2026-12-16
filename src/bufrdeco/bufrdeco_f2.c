@@ -41,6 +41,7 @@ int bufrdeco_parse_f2_descriptor(struct bufrdeco_subset_sequence_data* s, const 
     buf_t nbits;
     struct bufr_atom_data* a;
     uint8_t has_data;
+    char text[256]; // 2 05 YYY allows up to 255 characters
     struct bufrdeco_associated_field af;
 
     // Check args
@@ -142,10 +143,13 @@ int bufrdeco_parse_f2_descriptor(struct bufrdeco_subset_sequence_data* s, const 
         nbits = 8 * d->y;
         a = &(s->sequence[s->nd]);
         memcpy(&a->desc, d, sizeof(struct bufr_descriptor));
-        if (get_bits_as_char_array(a->cval, &has_data, &b->sec4.raw[4], &(b->state.bit_offset), nbits) == 0) {
+        if (get_bits_as_char_array(text, &has_data, &b->sec4.raw[4], &(b->state.bit_offset), nbits) == 0) {
             snprintf(b->error, sizeof(b->error), "%s(): Cannot get %u uchars from '%s'\n", __func__, d->y, d->c);
             return 1;
         }
+        if (bufrdeco_check_end_of_sec4(b, d))
+            return 1;
+        snprintf(a->cval, sizeof(a->cval), "%s", text); // a longer text is cut
         if (has_data == 0) {
             a->mask |= DESCRIPTOR_VALUE_MISSING;
         } else {
@@ -583,6 +587,8 @@ int bufrdeco_parse_f2_compressed(struct bufrdeco_compressed_data_references* r, 
         }
         rf->inc_bits = ival;
         b->state.bit_offset += rf->inc_bits * 8 * b->sec3.subsets;
+        if (bufrdeco_check_end_of_sec4(b, d))
+            return 1;
 
         // Set the event to mark the data descriptor
         {
