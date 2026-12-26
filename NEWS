@@ -21,6 +21,8 @@ Not released yet
 - libbufrdeco: the biggest tables were cut. Since version 39 the last sequences of table D were not
   read (87 in version 46), nor the last descriptors of table B of version 46 with some local tables. The
   limits are now 4096 lines for table B and 16384 for table D.
+- libbufrdeco: the cache of tables (bufrtotac -T) read them again for almost each BUFR, because it did
+  not save the version of the first ones, and it did not free one of them at the end.
 - libbufrdeco: when a centre uses local tables, some descriptors of table B were lost: the first one of
   the local table, the WMO one after each descriptor that the local table replaces, and in some tables
   whole classes. The BUFR that use them could not be decoded. Since 0.36.0.

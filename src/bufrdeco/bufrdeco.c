@@ -271,6 +271,8 @@ int bufrdeco_set_err_stream(FILE* err, struct bufrdeco* b)
 */
 int bufrdeco_close(struct bufrdeco* b)
 {
+    buf_t i;
+
     bufrdeco_assert(b != NULL);
 
     // first deallocate all memory
@@ -278,12 +280,13 @@ int bufrdeco_close(struct bufrdeco* b)
     bufrdeco_free_compressed_data_references(&(b->refs));
     bufrdeco_free_expanded_tree(&(b->tree));
     bufrdeco_free_decode_subset_bitacora(&(b->bitacora));
-    if (b->mask & BUFRDECO_USE_TABLES_CACHE) {
-        bufrdeco_free_cache_tables(&(b->cache));
-        b->tables = 0;
-    } else {
-        bufrdeco_free_tables(&(b->tables));
+    // b->tables can be an element of the cache or not: when no BUFR was read, or the cache was set later
+    for (i = 0; i < BUFRDECO_TABLES_CACHE_SIZE; i++) {
+        if (b->cache.tab[i] == b->tables)
+            b->tables = NULL;
     }
+    bufrdeco_free_tables(&(b->tables));
+    bufrdeco_free_cache_tables(&(b->cache));
     bufrdeco_free_bitmap_array(&(b->bitmap));
 
     return 0;

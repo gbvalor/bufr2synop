@@ -62,8 +62,6 @@ int bufrdeco_increase_subset_sequence_data_count(struct bufrdeco_subset_sequence
 int bufrdeco_free_compressed_data_references(struct bufrdeco_compressed_data_references* rf);
 int bufrdeco_init_compressed_data_references(struct bufrdeco_compressed_data_references* rf);
 int bufrdeco_increase_compressed_ref_array(struct bufrdeco_compressed_data_references* r);
-int bufrdeco_store_tables(struct bufr_tables** t, struct bufr_tables_cache* c, uint8_t ver, uint8_t local_ver, uint8_t centre, uint8_t subcentre);
-int bufrdeco_cache_tables_search(const struct bufr_tables_cache* c, uint8_t ver, uint8_t local_ver, uint8_t centre, uint8_t subcentre);
 int bufrdeco_free_cache_tables(struct bufr_tables_cache* c);
 int bufrdeco_add_event_to_bitacora(struct bufrdeco* b, const struct bufrdeco_decode_subset_event* event);
 int bufrdeco_init_subset_bitacora(struct bufrdeco* b);

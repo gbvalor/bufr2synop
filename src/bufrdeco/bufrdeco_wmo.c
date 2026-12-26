@@ -241,6 +241,114 @@ int get_wmo_tablenames ( struct bufrdeco *b )
 }
 
 /*!
+  \fn static int bufrdeco_is_cached ( const struct bufrdeco *b )
+  \brief Checks whether b->tables is an element of the cache
+  \param [in] b Pointer to the basic struct
+  \return 1 if it is, 0 otherwise
+*/
+static int bufrdeco_is_cached ( const struct bufrdeco *b )
+{
+  buf_t i;
+
+  for ( i = 0; i < BUFRDECO_TABLES_CACHE_SIZE; i++ )
+    {
+      if ( b->tables != NULL && b->cache.tab[i] == b->tables )
+        return 1;
+    }
+  return 0;
+}
+
+/*!
+  \fn static int bufrdeco_same_tables ( const struct bufr_tables *t, const struct bufr_tables *n )
+  \brief Checks whether some tables were read from the files that are needed now
+  \param [in] t Tables already read
+  \param [in] n Struct with the paths of the files needed
+  \return 1 if they are the same files, 0 otherwise
+
+  A table that could not be read has an empty old_path, so it is never the same.
+*/
+static int bufrdeco_same_tables ( const struct bufr_tables *t, const struct bufr_tables *n )
+{
+  return strcmp ( t->b.old_path, n->b.path ) == 0 && strcmp ( t->b.local_path_old, n->b.local_path ) == 0 &&
+         strcmp ( t->c.old_path, n->c.path ) == 0 && strcmp ( t->c.local_path_old, n->c.local_path ) == 0 &&
+         strcmp ( t->d.old_path, n->d.path ) == 0 && strcmp ( t->d.local_path_old, n->d.local_path ) == 0;
+}
+
+/*!
+  \fn static int bufrdeco_cache_get_tables ( struct bufrdeco *b )
+  \brief Sets b->tables to the element of the cache with the tables of a BUFR, or to the one where to read them
+  \param [in,out] b Pointer to the basic struct, with Section 1 already parsed
+  \return 0 on success, 1 otherwise
+
+  The key is the path of the files, not the version and the centre: most of the centres have no local
+  tables and share the ones of WMO. When they are not in the cache the oldest element is replaced.
+*/
+static int bufrdeco_cache_get_tables ( struct bufrdeco *b )
+{
+  struct bufr_tables_cache *c = & ( b->cache );
+  struct bufr_tables *names, *t = NULL;
+  buf_t i;
+
+  if ( b->tables == NULL && bufrdeco_init_tables ( & ( b->tables ) ) )
+    {
+      snprintf ( b->error, sizeof ( b->error ), "%s(): Cannot allocate memory for tables\n", __func__ );
+      return 1;
+    }
+
+  // The paths are written in the current tables. This does not spoil them: what was read is in old_path
+  if ( get_wmo_tablenames ( b ) )
+    {
+      snprintf ( b->error, sizeof ( b->error ),"%s(): Cannot find bufr tables\n", __func__ );
+      return 1;
+    }
+  names = b->tables;
+
+  for ( i = 0; i < BUFRDECO_TABLES_CACHE_SIZE && t == NULL; i++ )
+    {
+      if ( c->tab[i] != NULL && bufrdeco_same_tables ( c->tab[i], names ) )
+        t = c->tab[i];
+    }
+
+  if ( t == NULL )
+    {
+      i = c->next;
+      if ( c->tab[i] == NULL )
+        {
+          // the tables allocated by bufrdeco_init() are the first element
+          if ( bufrdeco_is_cached ( b ) == 0 )
+            c->tab[i] = b->tables;
+          else if ( bufrdeco_init_tables ( & ( c->tab[i] ) ) )
+            {
+              snprintf ( b->error, sizeof ( b->error ), "%s(): Cannot allocate memory for tables\n", __func__ );
+              return 1;
+            }
+          ( c->nt )++;
+        }
+      t = c->tab[i];
+      c->ver[i] = ( int8_t ) b->sec1.master_version;
+      c->local_ver[i] = ( int8_t ) b->sec1.master_local;
+      c->centre[i] = ( int8_t ) b->sec1.centre;
+      c->subcentre[i] = ( int8_t ) b->sec1.subcentre;
+      c->next = ( i + 1 ) % BUFRDECO_TABLES_CACHE_SIZE;
+    }
+
+  if ( t != names )
+    {
+      memcpy ( t->b.path, names->b.path, sizeof ( t->b.path ) );
+      memcpy ( t->b.local_path, names->b.local_path, sizeof ( t->b.local_path ) );
+      memcpy ( t->c.path, names->c.path, sizeof ( t->c.path ) );
+      memcpy ( t->c.local_path, names->c.local_path, sizeof ( t->c.local_path ) );
+      memcpy ( t->d.path, names->d.path, sizeof ( t->d.path ) );
+      memcpy ( t->d.local_path, names->d.local_path, sizeof ( t->d.local_path ) );
+      // the tables that are not in the cache have no other owner
+      if ( bufrdeco_is_cached ( b ) == 0 )
+        bufrdeco_free_tables ( & ( b->tables ) );
+      b->tables = t;
+    }
+  return 0;
+}
+
+/*!
   \fn int bufr_read_tables (struct bufrdeco *b)
   \brief Read the tables according with bufr file data from a bufr table directory
   \param [in,out] b Basic struct with needed data
@@ -250,66 +358,14 @@ int get_wmo_tablenames ( struct bufrdeco *b )
 */
 int bufr_read_tables ( struct bufrdeco *b )
 {
-  int index;
-  buf_t i;
   bufrdeco_assert ( b != NULL );
-  struct bufr_tableB *tb;
 
   if ( b->mask & BUFRDECO_USE_TABLES_CACHE )
     {
       // When using cache, member b->tables is actually a pointer in array b->cache.tab[]
-
-      if ( ( index = bufrdeco_cache_tables_search ( & ( b->cache ), b->sec1.master_version, b->sec1.master_local, b->sec1.centre, b->sec1.subcentre ) ) >= 0 )
+      if ( bufrdeco_cache_get_tables ( b ) )
         {
-#ifdef __DEBUG
-          printf ( "# Found tables in cache for version %u index %d\n", b->sec1.master_version, index );
-#endif
-          // hit cache, then the only task is to change member b->tables, and restore original values from item im tableB
-          b->tables = b->cache.tab[index];
-          tb = & ( b->tables->b );
-
-          for ( i = 0; i < tb->nlines ; i++ )
-            {
-              tb->item[i].scale = tb->item[i].scale_ori;
-              tb->item[i].reference = tb->item[i].reference_ori;
-              tb->item[i].nbits = tb->item[i].nbits_ori;
-              tb->item[i].changed = 0;
-            }
-
-          // all done
-          return 0;
-        }
-      else
-        {
-#ifdef __DEBUG
-          printf ( "# Tables for version %u not found in cache. Stored in index %u\n", b->sec1.master_version, b->cache.next );
-#endif
-          // If not in cache, the new master version tables has to be stored. This implies that
-          bufrdeco_store_tables ( & ( b->tables ), & ( b->cache ), b->sec1.master_version, b->sec1.master_local, b->sec1.centre, b->sec1.subcentre );
-
-          // get tablenames
-          if ( get_wmo_tablenames ( b ) )
-            {
-              snprintf ( b->error, sizeof ( b->error ),"%s(): Cannot find bufr tables\n", __func__ );
-              return 1;
-            }
-
-          // Missed cache
-          if ( bufr_read_tableB ( b ) )
-            {
-              return 1;
-            }
-
-          if ( bufr_read_tableC ( b ) )
-            {
-              return 1;
-            }
-
-          if ( bufr_read_tableD ( b ) )
-            {
-              return 1;
-            }
-
+          return 1;
         }
     }
   else
@@ -326,83 +382,14 @@ int bufr_read_tables ( struct bufrdeco *b )
           snprintf ( b->error, sizeof ( b->error ),"%s(): Cannot find bufr tables\n", __func__ );
           return 1;
         }
+    }
 
-      // And now read tables
-      if ( bufr_read_tableB ( b ) )
-        {
-          return 1;
-        }
-
-      if ( bufr_read_tableC ( b ) )
-        {
-          return 1;
-        }
-
-      if ( bufr_read_tableD ( b ) )
-        {
-          return 1;
-        }
+  // And now read the tables. If they are the ones already in b->tables, only the original values are restored
+  if ( bufr_read_tableB ( b ) || bufr_read_tableC ( b ) || bufr_read_tableD ( b ) )
+    {
+      return 1;
     }
   return 0;
-}
-
-/*!
- *  \fn int bufrdeco_store_tables ( struct bufr_tables **t, struct bufr_tables_cache *c,  uint8_t ver )
- *  \brief Init an element of array c->tab[] if still not allocated. If allocated clean it and set *t pointing to this element
- *  \param [out] t Pointer to array of struct \ref bufr_tables
- *  \param [in,out] c Pointer to struct \ref bufr_tables_cache
- *  \param [in] ver Version of tables acting as key
- *  \return if success return 0
- *
- */
-int bufrdeco_store_tables ( struct bufr_tables **t, struct bufr_tables_cache *c,  uint8_t ver, uint8_t local_ver, uint8_t centre, uint8_t subcentre )
-{
-  if ( c->tab[c->next] == NULL )
-    {
-      // Init the array element
-      bufrdeco_init_tables ( & ( c->tab[c->next] ) );
-
-      // increase the counter of allocated elements
-      ( c->nt )++;
-    }
-  else
-    {
-      // Clean the element in array with zeroes
-      memset ( c->tab[c->next], 0, sizeof ( struct bufr_tables ) );
-
-      // sets the proper version as a key of element
-      c->ver[c->next] = ver;
-      c->local_ver[c->next] = local_ver;
-      c->centre[c->next] = centre;
-      c->subcentre[c->next] = subcentre;
-    }
-
-  // t will point to array element
-  *t = c->tab[c->next];
-
-  // Set the member 'next'. It marks the next element in array it will be modified when failing a search in future
-  c->next = ( c->next + 1 ) % BUFRDECO_TABLES_CACHE_SIZE;
-  return 0;
-}
-
-/*!
- * \fn int bufrdeco_cache_tables_search ( struct bufr_tables_cache *c, uint8_t ver )
- * \brief Search a struct \ref bufr_tables in \ref bufr_tables_cache 
- * \param [in] c Pointer to the struct \ref bufr_tables_cache where to search
- * \param [in] ver Small int with the master version acting as a key in the search
- * 
- * \return The index of found struct. If no struct found returns -1
- */
-int bufrdeco_cache_tables_search ( const struct bufr_tables_cache *c, uint8_t ver, uint8_t local_ver, uint8_t centre, uint8_t subcentre )
-{
-  buf_t i = 0;
-
-  for ( i = 0; i < BUFRDECO_TABLES_CACHE_SIZE ; i++ )
-    {
-      if ( c->ver[i] == ver && c->local_ver[i] == local_ver && c->centre[i] == centre && c->subcentre[i] == subcentre )
-        return i; // found
-    }
-  return -1; // Not found
 }
 
 /*!
