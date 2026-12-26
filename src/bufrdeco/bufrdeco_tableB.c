@@ -122,7 +122,7 @@ int bufr_read_tableB ( struct bufrdeco *b )
   struct bufr_descriptor desc;
   struct bufr_tableB_csv_row row_master;
   struct bufr_tableB_csv_row row_local;
-  const struct bufr_tableB_csv_row *row;
+  struct bufr_tableB_csv_row row; // a copy: row_master and row_local already have the next line when it is stored
 
   bufrdeco_assert ( b != NULL );
 
@@ -224,7 +224,7 @@ int bufr_read_tableB ( struct bufrdeco *b )
     {
       if ( have_local && ( ! have_master || row_local.fxy <= row_master.fxy ) )
         {
-          row = &row_local;
+          row = row_local;
           if ( have_master && row_local.fxy == row_master.fxy )
             {
               have_master = bufr_tableB_read_next_csv_row ( t, tb->path, &row_master, b );
@@ -246,7 +246,7 @@ int bufr_read_tableB ( struct bufrdeco *b )
         }
       else
         {
-          row = &row_master;
+          row = row_master;
           have_master = bufr_tableB_read_next_csv_row ( t, tb->path, &row_master, b );
           if ( have_master < 0 )
             {
@@ -259,7 +259,7 @@ int bufr_read_tableB ( struct bufrdeco *b )
             }
         }
 
-      uint32_t_to_descriptor ( &desc, row->fxy );
+      uint32_t_to_descriptor ( &desc, row.fxy );
       tb->item[i].changed = 0; // Original from table B
       tb->item[i].x = desc.x; // x
       tb->item[i].y = desc.y; // y
@@ -272,16 +272,16 @@ int bufr_read_tableB ( struct bufrdeco *b )
       tb->y_ref[desc.x][desc.y] = i - tb->x_start[desc.x]; // mark the position from start of first x
       ( tb->num[desc.x] )++;
 
-      memcpy ( tb->item[i].name, row->name, sizeof ( tb->item[i].name ) );
-      memcpy ( tb->item[i].unit, row->unit, sizeof ( tb->item[i].unit ) );
+      memcpy ( tb->item[i].name, row.name, sizeof ( tb->item[i].name ) );
+      memcpy ( tb->item[i].unit, row.unit, sizeof ( tb->item[i].unit ) );
 
-      tb->item[i].scale_ori = row->scale;
+      tb->item[i].scale_ori = row.scale;
       tb->item[i].scale = tb->item[i].scale_ori;
 
-      tb->item[i].reference_ori = row->reference;
+      tb->item[i].reference_ori = row.reference;
       tb->item[i].reference = tb->item[i].reference_ori;
 
-      tb->item[i].nbits_ori = row->nbits;
+      tb->item[i].nbits_ori = row.nbits;
       tb->item[i].nbits = tb->item[i].nbits_ori;
 
       i++;
