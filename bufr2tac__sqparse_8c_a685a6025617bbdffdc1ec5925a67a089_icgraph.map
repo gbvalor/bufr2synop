@@ -1,0 +1,7 @@
+<map id="bufr2tac_count_observations" name="bufr2tac_count_observations">
+<area shape="rect" id="Node000001" title="Gives how many observations has the subset just decoded by bufrdeco." alt="" coords="207,29,395,55"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="337,14,326,10,301,8,278,10,265,15,263,20,269,30,264,28,257,21,262,11,276,5,301,3,328,5,343,15"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,29,159,55"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="189,42,159,45,159,40,194,42"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="119,15,107,10,82,8,59,10,46,15,44,20,50,29,45,29,38,21,43,11,58,5,82,3,109,5,124,14"/>
+</map>

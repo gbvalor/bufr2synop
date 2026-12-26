@@ -1,0 +1,13 @@
+<map id="print_json_string" name="print_json_string">
+<area shape="rect" id="Node000001" title="Prints the content of a json string, with &#39;&quot;&#39;, &#39;\&#39; and control characters escaped." alt="" coords="319,67,435,92"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="406,51,397,48,377,45,359,47,349,52,347,57,352,67,347,65,342,58,345,48,357,42,377,40,399,43,411,52"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__json_8c.html#a24ba8af81ae3de6871c5234983bb9ab4" title="Prints a single alphanumeric report in JSON format." alt="" coords="131,29,271,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="301,64,265,58,265,53,306,64"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__inventory_8c.html#a2253138742865ee24738e673736aef3f" title="Prints an inventory in json format." alt="" coords="132,103,270,128"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="306,94,268,105,267,99,301,95"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="226,14,218,10,201,8,185,10,176,15,174,20,179,30,174,28,169,21,172,11,183,5,201,3,220,5,231,14"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__json_8c.html#a08bd22eacf6bf70d230c002e5d1c46f4" title="prints a struct metreport in json format" alt="" coords="5,29,83,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="113,44,84,45,82,40,117,41"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="69,15,61,10,44,8,28,10,19,15,17,20,22,28,17,30,12,21,15,11,26,5,44,3,63,5,74,13"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="226,87,218,84,201,81,185,83,176,88,174,93,179,103,174,101,169,94,172,84,183,78,201,76,220,79,231,88"/>
+</map>

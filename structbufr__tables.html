@@ -19,7 +19,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">bufr2synop<span id="projectnumber">&#160;1.0.3</span>
+   <div id="projectname">bufr2synop<span id="projectnumber">&#160;1.1.0</span>
    </div>
   </td>
  </tr>
@@ -70,19 +70,19 @@ Collaboration diagram for bufr_tables:</div>
 <div class="dyncontent">
 <div class="center"><img src="structbufr__tables__coll__graph.png" border="0" usemap="#abufr__tables_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="abufr__tables_coll__map" id="abufr__tables_coll__map">
-<area shape="rect" title="Contains all tables needed to parse a bufr file." alt="" coords="250,199,336,224"/>
-<area shape="rect" href="structbufr__tableB.html" title="Store a table B readed from a file formated and named as ECMWF bufrdc package." alt="" coords="93,102,181,128"/>
-<area shape="poly" title=" " alt="" coords="170,133,275,197,270,199,169,138"/>
-<area shape="rect" href="structbufr__tableB__decoded__item.html" title="Store parameters for a descriptor in table b, i. e. with f = 0." alt="" coords="5,5,181,31"/>
-<area shape="poly" title=" " alt="" coords="106,43,134,101,129,102,104,48"/>
-<area shape="rect" href="structbufr__tableC.html" title="Store a table C readed from a file formated and named as ECMWF bufrdc package." alt="" coords="249,102,337,128"/>
-<area shape="poly" title=" " alt="" coords="295,141,295,199,291,197,291,145"/>
-<area shape="rect" href="structbufr__tableC__decoded__item.html" title="Store parameters for a descriptor in table C, i. e. for Table code and flags Remember this is NOT the..." alt="" coords="205,5,381,31"/>
-<area shape="poly" title=" " alt="" coords="295,44,295,103,291,100,291,48"/>
-<area shape="rect" href="structbufr__tableD.html" title="Store a table D readed from a file formated and named as ECMWF bufrdc package." alt="" coords="410,102,498,128"/>
-<area shape="poly" title=" " alt="" coords="423,135,315,201,313,196,418,136"/>
-<area shape="rect" href="structbufr__tableD__decoded__item.html" title="Store parameters for a line in table D (sequence of descritors)." alt="" coords="405,5,581,31"/>
-<area shape="poly" title=" " alt="" coords="485,44,461,103,457,100,480,47"/>
+<area shape="rect" title="Contains all tables needed to parse a bufr file." alt="" coords="173,199,258,224"/>
+<area shape="rect" href="structbufr__tableB.html" title="Store a table B readed from a file formated and named as ECMWF bufrdc package." alt="" coords="5,102,93,128"/>
+<area shape="poly" title=" " alt="" coords="84,133,196,197,192,200,83,138"/>
+<area shape="rect" href="structbufr__tableC.html" title="Store a table C readed from a file formated and named as ECMWF bufrdc package." alt="" coords="117,102,205,128"/>
+<area shape="poly" title=" " alt="" coords="177,139,211,198,206,198,174,144"/>
+<area shape="rect" href="structbufr__tableC__decoded__item.html" title="Store parameters for a descriptor in table C, i. e. for Table code and flags Remember this is NOT the..." alt="" coords="29,5,205,31"/>
+<area shape="poly" title=" " alt="" coords="130,43,158,101,153,101,128,48"/>
+<area shape="rect" href="structbufr__tableD.html" title="Store a table D readed from a file formated and named as ECMWF bufrdc package." alt="" coords="229,102,317,128"/>
+<area shape="poly" title=" " alt="" coords="260,140,225,200,221,196,256,142"/>
+<area shape="rect" href="structbufr__tableD__decoded__item.html" title="Store parameters for a line in table D (sequence of descritors)." alt="" coords="229,5,405,31"/>
+<area shape="poly" title=" " alt="" coords="307,43,281,103,277,100,303,47"/>
+<area shape="rect" href="structbufr__tableB__decoded__item.html" title="Store parameters for a descriptor in table b, i. e. with f = 0." alt="" coords="341,102,517,128"/>
+<area shape="poly" title=" " alt="" coords="391,134,244,201,242,196,385,134"/>
 </map>
 <center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -91,12 +91,13 @@ Data Fields</h2></td></tr>
 <tr class="memitem:a802b87d22571cb777fcb448f25f5b623" id="r_a802b87d22571cb777fcb448f25f5b623"><td class="memItemLeft">struct <a class="el" href="structbufr__tableB.html">bufr_tableB</a>&#160;</td><td class="memItemRight"><a class="el" href="#a802b87d22571cb777fcb448f25f5b623">b</a></td></tr>
 <tr class="memitem:ab6a6c476d4d892759df77288fe2f33dd" id="r_ab6a6c476d4d892759df77288fe2f33dd"><td class="memItemLeft">struct <a class="el" href="structbufr__tableC.html">bufr_tableC</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab6a6c476d4d892759df77288fe2f33dd">c</a></td></tr>
 <tr class="memitem:a3b639f317cb9812f366e6bf49a1892c9" id="r_a3b639f317cb9812f366e6bf49a1892c9"><td class="memItemLeft">struct <a class="el" href="structbufr__tableD.html">bufr_tableD</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3b639f317cb9812f366e6bf49a1892c9">d</a></td></tr>
+<tr class="memitem:a7637dfe070b2430a89efd1146e899d1f" id="r_a7637dfe070b2430a89efd1146e899d1f"><td class="memItemLeft">struct <a class="el" href="structbufr__tableB__decoded__item.html">bufr_tableB_decoded_item</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7637dfe070b2430a89efd1146e899d1f">b_item</a> [<a class="el" href="bufrdeco_8h.html#a3a0bed60ebad95583b3dede051da5d61">BUFR_MAXLINES_TABLEB</a>]</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Contains all tables needed to parse a bufr file. </p>
 <p>All readed files need to be named an formed as ECMWF bufrdc package </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l01070">1070</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l01079">1079</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
 <a id="a802b87d22571cb777fcb448f25f5b623" name="a802b87d22571cb777fcb448f25f5b623"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a802b87d22571cb777fcb448f25f5b623">&#9670;&#160;</a></span>b</h2>
@@ -111,9 +112,28 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>Table B </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l01071">1071</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l01080">1080</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__tableB_8c_source.html#l00112">bufr_read_tableB()</a>, <a class="el" href="bufrdeco__wmo_8c_source.html#l00251">bufr_read_tables()</a>, <a class="el" href="bufrdeco__print_8c_source.html#l00265">bufrdeco_fprint_tree_recursive()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l01007">bufrdeco_get_atom_data_from_compressed_data_ref()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l00076">bufrdeco_parse_compressed_recursive()</a>, <a class="el" href="bufrdeco__f2_8c_source.html#l00464">bufrdeco_parse_f2_compressed()</a>, <a class="el" href="bufrdeco__f2_8c_source.html#l00039">bufrdeco_parse_f2_descriptor()</a>, <a class="el" href="bufrdeco__tree_8c_source.html#l00068">bufrdeco_parse_tree_recursive()</a>, <a class="el" href="bufrdeco__json_8c_source.html#l00302">bufrdeco_print_json_sec1()</a>, <a class="el" href="bufrdeco__json_8c_source.html#l00407">bufrdeco_print_json_tree_recursive()</a>, <a class="el" href="bufrdeco__wmo_8c_source.html#l00047">get_wmo_tablenames()</a>, <a class="el" href="bufrdeco__print_8c_source.html#l00082">sprint_sec1_info()</a>, and <a class="el" href="bufrdeco__print__html_8c_source.html#l00055">sprint_sec1_info_html()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__tableB_8c_source.html#l00112">bufr_read_tableB()</a>, <a class="el" href="bufrdeco__wmo_8c_source.html#l00359">bufr_read_tables()</a>, <a class="el" href="bufrdeco__print_8c_source.html#l00265">bufrdeco_fprint_tree_recursive()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l01007">bufrdeco_get_atom_data_from_compressed_data_ref()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l00076">bufrdeco_parse_compressed_recursive()</a>, <a class="el" href="bufrdeco__f2_8c_source.html#l00464">bufrdeco_parse_f2_compressed()</a>, <a class="el" href="bufrdeco__f2_8c_source.html#l00039">bufrdeco_parse_f2_descriptor()</a>, <a class="el" href="bufrdeco__tree_8c_source.html#l00068">bufrdeco_parse_tree_recursive()</a>, <a class="el" href="bufrdeco__json_8c_source.html#l00302">bufrdeco_print_json_sec1()</a>, <a class="el" href="bufrdeco__json_8c_source.html#l00407">bufrdeco_print_json_tree_recursive()</a>, <a class="el" href="bufrdeco__wmo_8c_source.html#l00047">get_wmo_tablenames()</a>, <a class="el" href="bufrdeco__print_8c_source.html#l00082">sprint_sec1_info()</a>, and <a class="el" href="bufrdeco__print__html_8c_source.html#l00055">sprint_sec1_info_html()</a>.</p>
+
+</div>
+</div>
+<a id="a7637dfe070b2430a89efd1146e899d1f" name="a7637dfe070b2430a89efd1146e899d1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7637dfe070b2430a89efd1146e899d1f">&#9670;&#160;</a></span>b_item</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct <a class="el" href="structbufr__tableB__decoded__item.html">bufr_tableB_decoded_item</a> bufr_tables::b_item[<a class="el" href="bufrdeco_8h.html#a3a0bed60ebad95583b3dede051da5d61">BUFR_MAXLINES_TABLEB</a>]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Lines of table B </p>
+
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l01083">1083</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="bufrdeco__tableB_8c_source.html#l00112">bufr_read_tableB()</a>.</p>
 
 </div>
 </div>
@@ -130,9 +150,9 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>Table C </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l01072">1072</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l01081">1081</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__tableC_8c_source.html#l00110">bufr_read_tableC()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l01007">bufrdeco_get_atom_data_from_compressed_data_ref()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l00076">bufrdeco_parse_compressed_recursive()</a>, <a class="el" href="bufrdeco__json_8c_source.html#l00302">bufrdeco_print_json_sec1()</a>, <a class="el" href="bufrdeco__wmo_8c_source.html#l00047">get_wmo_tablenames()</a>, <a class="el" href="bufrdeco__print_8c_source.html#l00082">sprint_sec1_info()</a>, and <a class="el" href="bufrdeco__print__html_8c_source.html#l00055">sprint_sec1_info_html()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__tableC_8c_source.html#l00110">bufr_read_tableC()</a>, <a class="el" href="bufrdeco__wmo_8c_source.html#l00401">bufrdeco_free_cache_tables()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l01007">bufrdeco_get_atom_data_from_compressed_data_ref()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l00076">bufrdeco_parse_compressed_recursive()</a>, <a class="el" href="bufrdeco__json_8c_source.html#l00302">bufrdeco_print_json_sec1()</a>, <a class="el" href="bufrdeco__wmo_8c_source.html#l00047">get_wmo_tablenames()</a>, <a class="el" href="bufrdeco__print_8c_source.html#l00082">sprint_sec1_info()</a>, and <a class="el" href="bufrdeco__print__html_8c_source.html#l00055">sprint_sec1_info_html()</a>.</p>
 
 </div>
 </div>
@@ -149,7 +169,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>Table D </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l01073">1073</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l01082">1082</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__tableD_8c_source.html#l00166">bufr_read_tableD()</a>, <a class="el" href="bufrdeco__json_8c_source.html#l00302">bufrdeco_print_json_sec1()</a>, <a class="el" href="bufrdeco__tableD_8c_source.html#l00386">bufrdeco_tableD_get_descriptors_array()</a>, <a class="el" href="bufrdeco__wmo_8c_source.html#l00047">get_wmo_tablenames()</a>, <a class="el" href="bufrdeco__print_8c_source.html#l00082">sprint_sec1_info()</a>, and <a class="el" href="bufrdeco__print__html_8c_source.html#l00055">sprint_sec1_info_html()</a>.</p>
 

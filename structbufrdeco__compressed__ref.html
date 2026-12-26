@@ -19,7 +19,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">bufr2synop<span id="projectnumber">&#160;1.0.3</span>
+   <div id="projectname">bufr2synop<span id="projectnumber">&#160;1.1.0</span>
    </div>
   </td>
  </tr>
@@ -113,7 +113,7 @@ Data Fields</h2></td></tr>
 <div class="textblock"><p>Struct to hold the needed reference bit offsets, descriptor tree and replications in a compressed BUFR. </p>
 <p>In a compressed bufr it is supossed that all subsets are coded under the same expanded tree, included the delayed descriptors. So the length of data in every subset is the same. To access to a field data we would need these strutcs <a class="el" href="structbufrdeco__compressed__ref.html" title="bufrdeco_compressed_ref">bufrdeco_compressed_ref</a> </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00740">740</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00746">746</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
 <a id="a53492f1bdfaeb4af8de6e586fe6a845b" name="a53492f1bdfaeb4af8de6e586fe6a845b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a53492f1bdfaeb4af8de6e586fe6a845b">&#9670;&#160;</a></span>associated_to</h2>
@@ -128,7 +128,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>Index of element in a struct <a class="el" href="structbufrdeco__compressed__data__references.html" title="bufrdeco_compressed_data_references">bufrdeco_compressed_data_references</a> which this is associated to </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00764">764</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00770">770</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l00444">bufrdeco_decode_replicated_subsequence_compressed()</a>, and <a class="el" href="bufrdeco__compressed_8c_source.html#l00076">bufrdeco_parse_compressed_recursive()</a>.</p>
 
@@ -147,7 +147,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>first bit offset, i.e, most significant bit for ref0 </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00747">747</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00753">753</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l01007">bufrdeco_get_atom_data_from_compressed_data_ref()</a>, and <a class="el" href="bufrdeco__print_8c_source.html#l00565">fprint_bufrdeco_compressed_ref()</a>.</p>
 
@@ -166,7 +166,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>Index in the bitacora related to this struct </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00741">741</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00747">747</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l00444">bufrdeco_decode_replicated_subsequence_compressed()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l01007">bufrdeco_get_atom_data_from_compressed_data_ref()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l00076">bufrdeco_parse_compressed_recursive()</a>, and <a class="el" href="bufrdeco__f2_8c_source.html#l00464">bufrdeco_parse_f2_compressed()</a>.</p>
 
@@ -185,7 +185,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>Index element in a struct <a class="el" href="structbufrdeco__compressed__data__references.html" title="bufrdeco_compressed_data_references">bufrdeco_compressed_data_references</a> which this one is mapping to </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00757">757</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00763">763</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l00444">bufrdeco_decode_replicated_subsequence_compressed()</a>, and <a class="el" href="bufrdeco__compressed_8c_source.html#l01007">bufrdeco_get_atom_data_from_compressed_data_ref()</a>.</p>
 
@@ -204,7 +204,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>bits for data or associated in table B </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00744">744</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00750">750</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l00444">bufrdeco_decode_replicated_subsequence_compressed()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l01007">bufrdeco_get_atom_data_from_compressed_data_ref()</a>, and <a class="el" href="bufrdeco__print_8c_source.html#l00565">fprint_bufrdeco_compressed_ref()</a>.</p>
 
@@ -223,7 +223,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>Local reference in case of string </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00749">749</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00755">755</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l01007">bufrdeco_get_atom_data_from_compressed_data_ref()</a>, <a class="el" href="bufrdeco__f2_8c_source.html#l00464">bufrdeco_parse_f2_compressed()</a>, and <a class="el" href="bufrdeco__print_8c_source.html#l00565">fprint_bufrdeco_compressed_ref()</a>.</p>
 
@@ -242,7 +242,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>associated descriptor </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00753">753</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00759">759</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l00444">bufrdeco_decode_replicated_subsequence_compressed()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l01007">bufrdeco_get_atom_data_from_compressed_data_ref()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l00076">bufrdeco_parse_compressed_recursive()</a>, <a class="el" href="bufrdeco__f2_8c_source.html#l00464">bufrdeco_parse_f2_compressed()</a>, and <a class="el" href="bufrdeco__print_8c_source.html#l00565">fprint_bufrdeco_compressed_ref()</a>.</p>
 
@@ -261,7 +261,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>escale for a expanded data in subset </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00750">750</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00756">756</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l01007">bufrdeco_get_atom_data_from_compressed_data_ref()</a>, and <a class="el" href="bufrdeco__print_8c_source.html#l00565">fprint_bufrdeco_compressed_ref()</a>.</p>
 
@@ -280,7 +280,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>1 if has any subset with valid data. 0 if missing in all subsets </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00743">743</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00749">749</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l01007">bufrdeco_get_atom_data_from_compressed_data_ref()</a>, <a class="el" href="bufrdeco__f2_8c_source.html#l00464">bufrdeco_parse_f2_compressed()</a>, and <a class="el" href="bufrdeco__print_8c_source.html#l00565">fprint_bufrdeco_compressed_ref()</a>.</p>
 
@@ -299,7 +299,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>number of inc bits for every subset </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00745">745</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00751">751</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l01007">bufrdeco_get_atom_data_from_compressed_data_ref()</a>, <a class="el" href="bufrdeco__f2_8c_source.html#l00464">bufrdeco_parse_f2_compressed()</a>, and <a class="el" href="bufrdeco__print_8c_source.html#l00565">fprint_bufrdeco_compressed_ref()</a>.</p>
 
@@ -318,7 +318,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>0 if is not associated data </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00742">742</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00748">748</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l01265">bufr_decode_subset_data_compressed()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l01007">bufrdeco_get_atom_data_from_compressed_data_ref()</a>, and <a class="el" href="bufrdeco__print_8c_source.html#l00565">fprint_bufrdeco_compressed_ref()</a>.</p>
 
@@ -337,7 +337,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>Index element in a struct <a class="el" href="structbufrdeco__compressed__data__references.html" title="bufrdeco_compressed_data_references">bufrdeco_compressed_data_references</a> which bitmap this one </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00756">756</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00762">762</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l00444">bufrdeco_decode_replicated_subsequence_compressed()</a>, and <a class="el" href="bufrdeco__compressed_8c_source.html#l01007">bufrdeco_get_atom_data_from_compressed_data_ref()</a>.</p>
 
@@ -356,7 +356,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>index of the array where this struct belongs </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00755">755</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00761">761</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l00444">bufrdeco_decode_replicated_subsequence_compressed()</a>.</p>
 
@@ -375,7 +375,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>String with the name of descriptor </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00751">751</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00757">757</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l01007">bufrdeco_get_atom_data_from_compressed_data_ref()</a>, <a class="el" href="bufrdeco__f2_8c_source.html#l00464">bufrdeco_parse_f2_compressed()</a>, and <a class="el" href="bufrdeco__print_8c_source.html#l00565">fprint_bufrdeco_compressed_ref()</a>.</p>
 
@@ -394,7 +394,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>Index of element in a struct <a class="el" href="structbufrdeco__compressed__data__references.html" title="bufrdeco_compressed_data_references">bufrdeco_compressed_data_references</a> which qualifies this one </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00759">759</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00765">765</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 </div>
 </div>
@@ -411,7 +411,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>reference for a expanded data in table B </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00746">746</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00752">752</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l00444">bufrdeco_decode_replicated_subsequence_compressed()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l01007">bufrdeco_get_atom_data_from_compressed_data_ref()</a>, and <a class="el" href="bufrdeco__print_8c_source.html#l00565">fprint_bufrdeco_compressed_ref()</a>.</p>
 
@@ -430,7 +430,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>local reference for a expanded data in subsets </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00748">748</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00754">754</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l00444">bufrdeco_decode_replicated_subsequence_compressed()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l01007">bufrdeco_get_atom_data_from_compressed_data_ref()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l00076">bufrdeco_parse_compressed_recursive()</a>, and <a class="el" href="bufrdeco__print_8c_source.html#l00565">fprint_bufrdeco_compressed_ref()</a>.</p>
 
@@ -449,7 +449,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>Index of element in struct <a class="el" href="structbufrdeco__compressed__data__references.html" title="bufrdeco_compressed_data_references">bufrdeco_compressed_data_references</a> which this one is related to </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00758">758</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00764">764</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l00444">bufrdeco_decode_replicated_subsequence_compressed()</a>, and <a class="el" href="bufrdeco__compressed_8c_source.html#l01007">bufrdeco_get_atom_data_from_compressed_data_ref()</a>.</p>
 
@@ -468,7 +468,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>Index of a replicated descriptor in a replication interval at current level, first 1 </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00760">760</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00766">766</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l00444">bufrdeco_decode_replicated_subsequence_compressed()</a>.</p>
 
@@ -487,7 +487,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>Index of loop of a replicated descriptor in replication interval at current level, first 1 </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00761">761</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00767">767</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l00444">bufrdeco_decode_replicated_subsequence_compressed()</a>.</p>
 
@@ -506,7 +506,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>Amount of descriptors in a replication interval at current level </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00762">762</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00768">768</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l00444">bufrdeco_decode_replicated_subsequence_compressed()</a>.</p>
 
@@ -525,7 +525,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>Amount of loops in a replication interval at current level </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00763">763</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00769">769</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l00444">bufrdeco_decode_replicated_subsequence_compressed()</a>.</p>
 
@@ -544,7 +544,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>associated sequence </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00754">754</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00760">760</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l00444">bufrdeco_decode_replicated_subsequence_compressed()</a>, and <a class="el" href="bufrdeco__compressed_8c_source.html#l00076">bufrdeco_parse_compressed_recursive()</a>.</p>
 
@@ -563,7 +563,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>String with the name of units </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00752">752</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00758">758</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l01007">bufrdeco_get_atom_data_from_compressed_data_ref()</a>, <a class="el" href="bufrdeco__f2_8c_source.html#l00464">bufrdeco_parse_f2_compressed()</a>, and <a class="el" href="bufrdeco__print_8c_source.html#l00565">fprint_bufrdeco_compressed_ref()</a>.</p>
 

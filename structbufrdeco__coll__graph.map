@@ -1,76 +1,76 @@
 <map id="bufrdeco" name="bufrdeco">
-<area shape="rect" id="Node000001" title="This struct contains all needed data to parse and decode a BUFR file." alt="" coords="1298,451,1370,476"/>
-<area shape="rect" id="Node000002" href="$structgts__header.html" title="stores WMO GTS header info" alt="" coords="1048,15,1133,40"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1147,18,1181,18,1215,23,1248,35,1276,55,1296,87,1310,133,1320,190,1328,251,1334,370,1335,452,1330,449,1329,371,1322,252,1315,191,1305,134,1291,89,1272,59,1246,40,1214,28,1180,24,1149,23"/>
-<area shape="rect" id="Node000003" href="$structbufr__sec0.html" title="Store de parsed section 0." alt="" coords="1051,68,1129,94"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1144,72,1178,72,1213,76,1247,88,1276,108,1293,135,1307,175,1324,277,1332,379,1335,452,1330,449,1327,380,1319,277,1301,177,1289,138,1272,112,1245,93,1212,82,1177,77,1146,77"/>
-<area shape="rect" id="Node000004" href="$structbufr__sec1.html" title="Store de parsed section 1 of a bufr file." alt="" coords="1051,121,1129,147"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1144,125,1178,125,1213,130,1247,142,1276,162,1291,184,1303,217,1321,302,1330,389,1334,452,1330,449,1325,389,1315,303,1298,219,1286,187,1272,166,1244,146,1212,135,1177,131,1146,130"/>
-<area shape="rect" id="Node000005" href="$structbufr__sec2.html" title="Store a parsed sec2 from a bufr file including rawdata." alt="" coords="1051,171,1129,196"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="1144,176,1177,177,1213,183,1247,195,1276,215,1289,233,1300,260,1317,328,1334,452,1329,449,1312,329,1295,262,1284,236,1272,219,1244,200,1211,188,1177,183,1145,181"/>
-<area shape="rect" id="Node000006" href="$structbufr__sec3.html" title="Store a parsed sec3 from a bufr file including rawdata." alt="" coords="499,397,577,423"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="592,408,853,415,1023,422,1197,433,1236,436,1275,442,1300,451,1295,452,1274,448,1235,441,1196,438,1023,427,852,420,593,414"/>
-<area shape="rect" id="Node000007" href="$structbufr__descriptor.html" title="BUFR descriptor." alt="" coords="40,747,147,772"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="108,732,142,678,193,609,257,537,294,504,332,475,374,452,418,434,501,415,496,418,420,439,376,457,335,479,297,508,261,541,197,612,147,681,113,734"/>
-<area shape="rect" id="Node000018" href="$structbufr__sequence.html" title="Stores an unexpanded sequence of descriptors." alt="" coords="351,832,458,858"/>
-<area shape="poly" id="edge21_Node000018_Node000007" title=" " alt="" coords="158,774,356,830,352,833,158,780"/>
-<area shape="rect" id="Node000026" href="$structbufrdeco__compressed__ref.html" title="Struct to hold the needed reference bit offsets, descriptor tree and replications in a compressed BUF..." alt="" coords="601,704,773,730"/>
-<area shape="poly" id="edge29_Node000026_Node000007" title=" " alt="" coords="162,752,602,721,600,726,164,757"/>
-<area shape="rect" id="Node000030" href="$structbufr__atom__data.html" title="Contains all the information for a single data related with a descriptor in a expanded squence." alt="" coords="631,921,743,947"/>
-<area shape="poly" id="edge35_Node000030_Node000007" title=" " alt="" coords="131,778,207,820,269,860,297,876,335,891,379,903,415,907,499,913,634,929,628,930,499,918,415,913,378,908,333,896,294,880,266,864,204,825,131,783"/>
-<area shape="rect" id="Node000008" href="$structbufr__sec4.html" title="Store a parsed sec4 from a bufr file including rawdata." alt="" coords="1051,269,1129,295"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="1144,279,1177,282,1212,290,1246,302,1276,322,1302,352,1319,388,1329,423,1334,452,1329,449,1324,424,1314,390,1297,355,1273,326,1243,307,1210,295,1177,288,1146,284"/>
-<area shape="rect" id="Node000009" href="$structbufr__tables.html" title="Contains all tables needed to parse a bufr file." alt="" coords="644,296,730,322"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="745,311,1045,341,1192,362,1245,372,1276,383,1294,397,1309,415,1330,451,1324,450,1305,418,1291,401,1273,387,1244,377,1192,367,1044,347,746,316"/>
-<area shape="rect" id="Node000016" href="$structbufr__tables__cache.html" title="Struct to store the cache of structs bufr_tables." alt="" coords="1026,220,1154,246"/>
-<area shape="poly" id="edge16_Node000016_Node000009" title=" " alt="" coords="744,296,1028,243,1024,246,746,301"/>
-<area shape="rect" id="Node000010" href="$structbufr__tableB.html" title="Store a table B readed from a file formated and named as ECMWF bufrdc package." alt="" coords="361,243,448,268"/>
-<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="463,262,578,282,647,298,642,300,577,288,464,267"/>
-<area shape="rect" id="Node000011" href="$structbufr__tableB__decoded__item.html" title="Store parameters for a descriptor in table b, i. e. with f = 0." alt="" coords="6,243,181,268"/>
-<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="195,253,362,254,358,258,198,258"/>
-<area shape="rect" id="Node000012" href="$structbufr__tableC.html" title="Store a table C readed from a file formated and named as ECMWF bufrdc package." alt="" coords="360,296,448,322"/>
-<area shape="poly" id="edge11_Node000009_Node000012" title=" " alt="" coords="463,307,646,307,642,311,465,311"/>
-<area shape="rect" id="Node000013" href="$structbufr__tableC__decoded__item.html" title="Store parameters for a descriptor in table C, i. e. for Table code and flags Remember this is NOT the..." alt="" coords="5,296,182,322"/>
-<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="196,307,362,307,358,311,199,311"/>
-<area shape="rect" id="Node000014" href="$structbufr__tableD.html" title="Store a table D readed from a file formated and named as ECMWF bufrdc package." alt="" coords="360,349,448,375"/>
-<area shape="poly" id="edge13_Node000009_Node000014" title=" " alt="" coords="463,353,577,335,646,320,642,323,578,340,465,358"/>
-<area shape="rect" id="Node000015" href="$structbufr__tableD__decoded__item.html" title="Store parameters for a line in table D (sequence of descritors)." alt="" coords="5,349,182,375"/>
-<area shape="poly" id="edge14_Node000014_Node000015" title=" " alt="" coords="196,360,362,360,358,364,199,365"/>
-<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="1169,229,1226,240,1252,252,1276,268,1294,289,1309,313,1326,365,1334,414,1335,452,1331,449,1329,415,1321,366,1304,315,1290,292,1273,272,1250,256,1224,245,1170,234"/>
-<area shape="rect" id="Node000017" href="$structbufrdeco__expanded__tree.html" title="Array of structs bufr_sequence from which bufr expanded tree is made." alt="" coords="797,828,960,854"/>
-<area shape="poly" id="edge17_Node000001_Node000017" title=" " alt="" coords="975,853,1027,855,1084,854,1141,846,1195,829,1222,817,1241,803,1256,785,1272,760,1290,721,1304,681,1322,598,1329,526,1331,479,1334,475,1334,526,1327,599,1309,682,1295,723,1277,762,1261,788,1245,807,1225,822,1197,834,1142,851,1084,859,1027,861,976,858"/>
-<area shape="poly" id="edge18_Node000017_Node000018" title=" " alt="" coords="473,842,799,840,794,843,473,847"/>
-<area shape="poly" id="edge19_Node000018_Node000018" title=" " alt="" coords="379,815,388,808,404,805,420,808,429,814,432,823,427,834,423,830,427,823,425,817,418,813,404,811,390,813,382,819"/>
-<area shape="poly" id="edge30_Node000026_Node000018" title=" " alt="" coords="445,823,576,756,600,743,642,729,638,731,602,747,579,761,448,827"/>
-<area shape="poly" id="edge36_Node000030_Node000018" title=" " alt="" coords="444,863,500,887,568,907,634,924,628,924,566,912,498,892,444,868"/>
-<area shape="rect" id="Node000019" href="$structbufr__sequence__index__range.html" title="range of indexes in a struct bufr_sequence where a condition must me chequed or marked,..." alt="" coords="21,1018,166,1059"/>
-<area shape="poly" id="edge20_Node000018_Node000019" title=" " alt="" coords="141,1007,308,904,381,860,385,857,311,909,144,1012"/>
-<area shape="rect" id="Node000020" href="$structbufrdeco__decoding__data__state.html" title="stores the state when expanding a sequence." alt="" coords="1009,511,1171,552"/>
-<area shape="poly" id="edge22_Node000001_Node000020" title=" " alt="" coords="1186,524,1231,516,1273,503,1297,490,1316,478,1321,475,1300,494,1275,508,1232,521,1188,529"/>
-<area shape="rect" id="Node000021" href="$structbufrdeco__bitmap.html" title="Stores all needed data for a bufr bitmap." alt="" coords="628,597,746,623"/>
-<area shape="poly" id="edge23_Node000020_Node000021" title=" " alt="" coords="760,594,959,556,1011,548,1006,550,961,561,762,599"/>
-<area shape="rect" id="Node000031" href="$structbufrdeco__bitmap__array.html" title="Stores all structs bufrdeco_bitmap for a bufr bitmap." alt="" coords="1014,641,1167,667"/>
-<area shape="poly" id="edge38_Node000031_Node000021" title=" " alt="" coords="746,625,797,636,910,648,1016,654,1011,655,910,653,796,641,746,630"/>
-<area shape="rect" id="Node000022" href="$structbufrdeco__associated__field__stack.html" title=" " alt="" coords="616,509,758,549"/>
-<area shape="poly" id="edge24_Node000020_Node000022" title=" " alt="" coords="773,527,1011,530,1006,532,774,532"/>
-<area shape="rect" id="Node000023" href="$structbufrdeco__associated__field.html" title=" " alt="" coords="334,489,475,529"/>
-<area shape="poly" id="edge25_Node000022_Node000023" title=" " alt="" coords="490,515,499,516,618,525,614,527,499,521,492,520"/>
-<area shape="rect" id="Node000033" href="$structbufrdeco__associated__field__array.html" title=" " alt="" coords="808,445,949,485"/>
-<area shape="poly" id="edge41_Node000033_Node000023" title=" " alt="" coords="489,494,499,493,665,477,810,468,805,471,665,483,499,498,492,499"/>
-<area shape="rect" id="Node000024" href="$structbufrdeco__subset__bit__offsets.html" title="Array of offset in bits for every subset in a non&#45;compressed bufr. Offset is counted in bits from the..." alt="" coords="1021,577,1159,617"/>
-<area shape="poly" id="edge26_Node000001_Node000024" title=" " alt="" coords="1174,586,1225,571,1273,547,1291,531,1305,512,1325,479,1329,475,1310,515,1295,535,1276,552,1227,576,1176,591"/>
-<area shape="rect" id="Node000025" href="$structbufrdeco__compressed__data__references.html" title="Manage an array of structs bufrdeco_compressed_ref." alt="" coords="1016,691,1165,732"/>
-<area shape="poly" id="edge27_Node000001_Node000025" title=" " alt="" coords="1180,703,1229,689,1252,677,1272,661,1290,640,1304,616,1321,563,1329,513,1331,479,1334,475,1334,514,1326,564,1308,618,1294,643,1276,665,1255,681,1231,694,1181,709"/>
-<area shape="poly" id="edge28_Node000025_Node000026" title=" " alt="" coords="788,713,1018,712,1013,713,789,718"/>
-<area shape="rect" id="Node000027" href="$structbufrdeco__decode__subset__bitacora.html" title="store all the history and events of a decoding subset" alt="" coords="1007,757,1173,797"/>
-<area shape="poly" id="edge31_Node000001_Node000027" title=" " alt="" coords="1188,765,1234,749,1254,737,1272,721,1284,702,1295,675,1311,603,1330,479,1333,475,1317,604,1300,676,1289,705,1276,724,1257,741,1236,754,1189,770"/>
-<area shape="rect" id="Node000028" href="$structbufrdeco__decode__subset__event.html" title="A struct with an event when decoding a subset data in a bufr report." alt="" coords="604,757,770,797"/>
-<area shape="poly" id="edge32_Node000027_Node000028" title=" " alt="" coords="785,774,1009,776,1004,778,786,780"/>
-<area shape="rect" id="Node000029" href="$structbufrdeco__subset__sequence__data.html" title="Contains all the information for a subset in a expanded squence This is a version to use with bufrdec..." alt="" coords="984,943,1196,968"/>
-<area shape="poly" id="edge33_Node000001_Node000029" title=" " alt="" coords="1171,968,1198,968,1225,964,1251,955,1272,940,1284,914,1295,865,1312,724,1330,479,1334,475,1317,725,1300,866,1289,916,1276,943,1253,959,1227,969,1199,973,1171,973"/>
-<area shape="poly" id="edge34_Node000029_Node000030" title=" " alt="" coords="758,935,986,950,981,950,758,941"/>
-<area shape="poly" id="edge37_Node000001_Node000031" title=" " alt="" coords="1181,643,1230,628,1252,616,1272,601,1296,571,1313,536,1329,479,1333,475,1318,538,1301,573,1276,605,1255,620,1232,633,1183,648"/>
-<area shape="rect" id="Node000032" href="$structbufrdeco__bitmap__related__vars.html" title="Contains data related to a target variable with the aid of a bitmap." alt="" coords="992,893,1188,919"/>
-<area shape="poly" id="edge39_Node000001_Node000032" title=" " alt="" coords="1203,914,1241,905,1258,896,1272,885,1292,854,1306,806,1317,748,1324,684,1330,560,1331,479,1335,475,1335,560,1329,684,1322,749,1312,808,1297,856,1276,888,1260,901,1242,910,1204,919"/>
-<area shape="poly" id="edge40_Node000001_Node000033" title=" " alt="" coords="964,462,1300,463,1295,465,965,467"/>
+<area shape="rect" id="Node000001" title="This struct contains all needed data to parse and decode a BUFR file." alt="" coords="1332,462,1404,487"/>
+<area shape="rect" id="Node000002" href="$structgts__header.html" title="stores WMO GTS header info" alt="" coords="1082,15,1167,41"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1181,18,1215,18,1249,23,1282,35,1310,55,1330,88,1345,135,1355,193,1362,257,1369,379,1369,462,1365,460,1363,379,1357,257,1350,194,1339,137,1325,90,1306,59,1280,40,1248,28,1214,24,1183,23"/>
+<area shape="rect" id="Node000003" href="$structbufr__sec0.html" title="Store de parsed section 0." alt="" coords="1085,68,1163,94"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1178,72,1212,72,1247,76,1281,88,1310,109,1328,136,1341,178,1359,282,1367,388,1369,462,1364,460,1362,389,1353,283,1336,179,1323,139,1306,112,1279,93,1246,82,1211,77,1180,77"/>
+<area shape="rect" id="Node000004" href="$structbufr__sec1.html" title="Store de parsed section 1 of a bufr file." alt="" coords="1085,122,1163,147"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1178,125,1212,125,1247,130,1281,142,1310,162,1326,185,1338,220,1355,307,1365,397,1368,462,1364,460,1360,398,1350,308,1333,221,1321,188,1306,166,1278,146,1246,135,1211,131,1180,130"/>
+<area shape="rect" id="Node000005" href="$structbufr__sec2.html" title="Store a parsed sec2 from a bufr file including rawdata." alt="" coords="1085,171,1163,197"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="1178,176,1212,177,1247,183,1281,195,1310,215,1323,234,1334,262,1352,334,1368,462,1363,460,1346,335,1329,264,1319,237,1306,219,1278,200,1245,188,1211,183,1179,181"/>
+<area shape="rect" id="Node000006" href="$structbufr__sec3.html" title="Store a parsed sec3 from a bufr file including rawdata." alt="" coords="533,943,611,969"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="626,971,689,989,767,1007,858,1022,955,1030,1054,1026,1102,1018,1148,1007,1193,990,1234,968,1272,940,1306,906,1324,873,1338,823,1349,763,1356,698,1363,572,1365,490,1368,486,1368,572,1361,698,1354,764,1344,824,1329,875,1310,909,1276,944,1237,972,1195,995,1150,1012,1103,1024,1054,1031,955,1035,857,1027,766,1012,687,994,626,976"/>
+<area shape="rect" id="Node000007" href="$structbufr__descriptor.html" title="BUFR descriptor." alt="" coords="40,839,147,865"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="120,872,160,902,207,927,250,940,295,949,386,959,469,960,535,959,530,960,469,965,386,964,295,954,249,945,205,932,157,907,119,878"/>
+<area shape="rect" id="Node000018" href="$structbufr__sequence.html" title="Stores an unexpanded sequence of descriptors." alt="" coords="368,707,474,733"/>
+<area shape="poly" id="edge21_Node000018_Node000007" title=" " alt="" coords="136,830,205,800,385,731,382,735,207,805,139,834"/>
+<area shape="rect" id="Node000026" href="$structbufrdeco__compressed__ref.html" title="Struct to hold the needed reference bit offsets, descriptor tree and replications in a compressed BUF..." alt="" coords="635,836,807,862"/>
+<area shape="poly" id="edge29_Node000026_Node000007" title=" " alt="" coords="162,855,334,867,421,869,509,867,637,858,632,860,509,872,421,875,334,872,163,861"/>
+<area shape="rect" id="Node000030" href="$structbufr__atom__data.html" title="Contains all the information for a single data related with a descriptor in a expanded squence." alt="" coords="665,714,777,739"/>
+<area shape="poly" id="edge35_Node000030_Node000007" title=" " alt="" coords="162,846,423,827,544,813,586,805,610,796,618,786,621,775,624,762,634,750,662,737,667,735,637,754,629,765,626,776,623,789,613,801,588,810,545,818,423,833,164,851"/>
+<area shape="rect" id="Node000008" href="$structbufr__sec4.html" title="Store a parsed sec4 from a bufr file including rawdata." alt="" coords="1085,270,1163,295"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="1178,279,1211,282,1246,289,1280,302,1310,322,1337,355,1354,394,1364,432,1368,462,1363,460,1359,433,1349,396,1332,358,1307,326,1277,307,1244,294,1211,287,1179,284"/>
+<area shape="rect" id="Node000009" href="$structbufr__tables.html" title="Contains all tables needed to parse a bufr file." alt="" coords="678,304,764,330"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="778,317,867,323,981,335,1106,354,1231,384,1272,398,1310,420,1357,461,1351,461,1307,425,1270,403,1230,389,1105,360,980,340,867,328,780,322"/>
+<area shape="rect" id="Node000016" href="$structbufr__tables__cache.html" title="Struct to store the cache of structs bufr_tables." alt="" coords="1060,220,1188,246"/>
+<area shape="poly" id="edge16_Node000016_Node000009" title=" " alt="" coords="778,303,1062,245,1058,248,780,308"/>
+<area shape="rect" id="Node000010" href="$structbufr__tableB.html" title="Store a table B readed from a file formated and named as ECMWF bufrdc package." alt="" coords="378,278,465,303"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="480,293,680,312,675,315,481,298"/>
+<area shape="rect" id="Node000011" href="$structbufr__tableC.html" title="Store a table C readed from a file formated and named as ECMWF bufrdc package." alt="" coords="377,224,466,250"/>
+<area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="480,242,545,253,612,269,695,303,690,304,611,274,544,258,482,247"/>
+<area shape="rect" id="Node000012" href="$structbufr__tableC__decoded__item.html" title="Store parameters for a descriptor in table C, i. e. for Table code and flags Remember this is NOT the..." alt="" coords="5,224,182,250"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="196,235,379,235,375,239,198,239"/>
+<area shape="rect" id="Node000013" href="$structbufr__tableD.html" title="Store a table D readed from a file formated and named as ECMWF bufrdc package." alt="" coords="377,331,466,357"/>
+<area shape="poly" id="edge12_Node000009_Node000013" title=" " alt="" coords="480,340,611,332,680,324,676,326,612,337,482,345"/>
+<area shape="rect" id="Node000014" href="$structbufr__tableD__decoded__item.html" title="Store parameters for a line in table D (sequence of descritors)." alt="" coords="5,331,182,357"/>
+<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="196,341,379,342,375,346,198,346"/>
+<area shape="rect" id="Node000015" href="$structbufr__tableB__decoded__item.html" title="Store parameters for a descriptor in table b, i. e. with f = 0." alt="" coords="334,384,509,410"/>
+<area shape="poly" id="edge14_Node000009_Node000015" title=" " alt="" coords="523,386,611,367,657,348,699,329,695,332,659,353,612,372,526,390"/>
+<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="1203,229,1260,240,1287,251,1310,268,1329,290,1344,316,1362,371,1369,423,1369,462,1365,460,1364,423,1357,372,1339,318,1325,294,1307,272,1284,256,1258,245,1204,234"/>
+<area shape="rect" id="Node000017" href="$structbufrdeco__expanded__tree.html" title="Array of structs bufr_sequence from which bufr expanded tree is made." alt="" coords="831,654,994,679"/>
+<area shape="poly" id="edge17_Node000001_Node000017" title=" " alt="" coords="1009,677,1062,679,1118,676,1175,667,1229,650,1255,635,1278,616,1316,570,1343,523,1360,490,1364,486,1348,525,1321,573,1282,620,1258,639,1231,654,1176,672,1119,682,1062,684,1010,682"/>
+<area shape="poly" id="edge18_Node000017_Node000018" title=" " alt="" coords="489,701,533,693,691,676,833,669,828,670,691,681,533,698,491,706"/>
+<area shape="poly" id="edge19_Node000018_Node000018" title=" " alt="" coords="393,690,403,683,421,680,439,682,449,689,452,698,447,708,443,705,447,698,445,692,437,687,421,686,405,688,396,694"/>
+<area shape="poly" id="edge30_Node000026_Node000018" title=" " alt="" coords="465,737,636,813,687,836,682,836,634,818,465,742"/>
+<area shape="poly" id="edge36_Node000030_Node000018" title=" " alt="" coords="490,719,667,724,662,726,491,724"/>
+<area shape="rect" id="Node000019" href="$structbufr__sequence__index__range.html" title="range of indexes in a struct bufr_sequence where a condition must me chequed or marked,..." alt="" coords="21,699,166,740"/>
+<area shape="poly" id="edge20_Node000018_Node000019" title=" " alt="" coords="181,717,370,718,366,722,182,722"/>
+<area shape="rect" id="Node000020" href="$structbufrdeco__decoding__data__state.html" title="stores the state when expanding a sequence." alt="" coords="1043,511,1205,552"/>
+<area shape="poly" id="edge22_Node000001_Node000020" title=" " alt="" coords="1220,519,1308,500,1341,489,1346,487,1309,505,1222,525"/>
+<area shape="rect" id="Node000021" href="$structbufrdeco__bitmap.html" title="Stores all needed data for a bufr bitmap." alt="" coords="662,503,780,529"/>
+<area shape="poly" id="edge23_Node000020_Node000021" title=" " alt="" coords="795,520,831,523,1045,531,1040,532,831,528,796,525"/>
+<area shape="rect" id="Node000031" href="$structbufrdeco__bitmap__array.html" title="Stores all structs bufrdeco_bitmap for a bufr bitmap." alt="" coords="1048,462,1201,487"/>
+<area shape="poly" id="edge38_Node000031_Node000021" title=" " alt="" coords="795,504,830,500,1050,480,1045,482,831,505,796,509"/>
+<area shape="rect" id="Node000022" href="$structbufrdeco__associated__field__stack.html" title=" " alt="" coords="650,558,792,599"/>
+<area shape="poly" id="edge24_Node000020_Node000022" title=" " alt="" coords="806,573,897,567,994,556,1045,549,1040,551,994,561,897,572,808,578"/>
+<area shape="rect" id="Node000023" href="$structbufrdeco__associated__field.html" title=" " alt="" coords="351,486,492,527"/>
+<area shape="poly" id="edge25_Node000022_Node000023" title=" " alt="" coords="507,524,652,560,647,562,508,530"/>
+<area shape="rect" id="Node000033" href="$structbufrdeco__associated__field__array.html" title=" " alt="" coords="842,398,983,439"/>
+<area shape="poly" id="edge41_Node000033_Node000023" title=" " alt="" coords="506,489,843,429,839,433,508,494"/>
+<area shape="rect" id="Node000024" href="$structbufrdeco__subset__bit__offsets.html" title="Array of offset in bits for every subset in a non&#45;compressed bufr. Offset is counted in bits from the..." alt="" coords="1055,577,1193,617"/>
+<area shape="poly" id="edge26_Node000001_Node000024" title=" " alt="" coords="1208,581,1259,566,1307,542,1336,515,1357,489,1361,486,1340,518,1310,546,1261,571,1209,586"/>
+<area shape="rect" id="Node000025" href="$structbufrdeco__compressed__data__references.html" title="Manage an array of structs bufrdeco_compressed_ref." alt="" coords="1050,829,1199,869"/>
+<area shape="poly" id="edge27_Node000001_Node000025" title=" " alt="" coords="1214,850,1264,839,1287,828,1306,813,1322,788,1334,751,1352,654,1361,556,1365,490,1368,485,1366,556,1357,655,1340,752,1327,790,1310,816,1290,833,1266,844,1215,855"/>
+<area shape="poly" id="edge28_Node000025_Node000026" title=" " alt="" coords="822,846,1052,849,1047,849,823,852"/>
+<area shape="rect" id="Node000027" href="$structbufrdeco__decode__subset__bitacora.html" title="store all the history and events of a decoding subset" alt="" coords="1041,763,1207,804"/>
+<area shape="poly" id="edge31_Node000001_Node000027" title=" " alt="" coords="1222,790,1268,781,1288,771,1306,758,1320,738,1332,708,1349,629,1359,546,1364,490,1368,486,1364,547,1354,629,1337,710,1325,741,1310,762,1291,776,1269,786,1223,795"/>
+<area shape="rect" id="Node000028" href="$structbufrdeco__decode__subset__event.html" title="A struct with an event when decoding a subset data in a bufr report." alt="" coords="638,763,804,804"/>
+<area shape="poly" id="edge32_Node000027_Node000028" title=" " alt="" coords="820,781,1043,783,1038,784,820,786"/>
+<area shape="rect" id="Node000029" href="$structbufrdeco__subset__sequence__data.html" title="Contains all the information for a subset in a expanded squence This is a version to use with bufrdec..." alt="" coords="1018,714,1230,739"/>
+<area shape="poly" id="edge33_Node000001_Node000029" title=" " alt="" coords="1245,731,1278,722,1307,705,1318,689,1328,665,1345,602,1364,489,1367,485,1350,603,1333,667,1323,692,1310,709,1280,727,1247,736"/>
+<area shape="poly" id="edge34_Node000029_Node000030" title=" " alt="" coords="792,724,1020,726,1015,727,793,729"/>
+<area shape="poly" id="edge37_Node000001_Node000031" title=" " alt="" coords="1216,472,1335,474,1330,475,1217,477"/>
+<area shape="rect" id="Node000032" href="$structbufrdeco__bitmap__related__vars.html" title="Contains data related to a target variable with the aid of a bitmap." alt="" coords="1026,894,1222,919"/>
+<area shape="poly" id="edge39_Node000001_Node000032" title=" " alt="" coords="1237,904,1275,892,1306,870,1324,841,1338,796,1348,742,1355,682,1363,566,1365,490,1368,485,1368,566,1361,682,1353,742,1343,797,1329,843,1310,874,1277,897,1238,910"/>
+<area shape="poly" id="edge40_Node000001_Node000033" title=" " alt="" coords="998,413,1145,418,1228,427,1309,444,1347,461,1341,461,1308,449,1227,432,1145,423,999,418"/>
 </map>

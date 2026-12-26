@@ -1,7 +1,10 @@
 <map id="descriptor_to_integer" name="descriptor_to_integer">
-<area shape="rect" id="Node000001" title="parse a descriptor and sets an integer in the decimal format as fxxyyy" alt="" coords="207,29,349,55"/>
-<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="310,14,300,10,278,8,257,10,246,15,244,20,250,30,245,28,239,21,242,11,256,5,278,3,302,5,316,15"/>
-<area shape="rect" id="Node000002" href="$bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,29,159,55"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,42,159,45,159,40,194,42"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="114,15,104,10,82,8,61,10,50,15,48,20,54,29,49,29,43,21,47,11,60,5,82,3,106,5,120,15"/>
+<area shape="rect" id="Node000001" title="parse a descriptor and sets an integer in the decimal format as fxxyyy" alt="" coords="436,29,578,55"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="542,14,531,10,507,8,485,10,473,15,471,20,477,30,472,28,465,21,469,11,484,5,507,3,533,5,547,15"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__sqparse_8c.html#a3c90889543ee6b5eed04e8694918f1e8" title="Gets the TAC of one of the observations of the subset just decoded by bufrdeco." alt="" coords="207,29,388,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="418,42,389,45,389,40,423,42"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="332,14,322,10,297,8,275,10,263,15,261,20,267,30,262,28,255,21,260,11,274,5,297,3,323,5,338,15"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,29,159,55"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="189,42,159,45,159,40,194,42"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="118,15,107,10,82,8,59,10,47,15,44,20,51,29,46,29,39,21,43,11,58,5,82,3,108,5,123,14"/>
 </map>

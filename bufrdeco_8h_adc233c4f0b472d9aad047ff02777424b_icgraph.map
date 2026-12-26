@@ -1,4 +1,7 @@
 <map id="bufrdeco_get_target_subset_sequence_data" name="bufrdeco_get_target_subset_sequence_data">
-<area shape="rect" id="Node000001" title="Prepare the struct bufrdeco to get data from the solicited subset." alt="" coords="5,29,168,70"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="111,14,103,10,86,8,71,10,62,14,59,20,60,29,55,28,54,19,59,11,70,5,87,3,104,5,116,14"/>
+<area shape="rect" id="Node000001" title="Prepare the struct bufrdeco to get data from the solicited subset." alt="" coords="207,29,369,70"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="320,13,309,10,288,8,268,10,257,15,252,20,254,30,249,27,247,19,253,10,267,5,288,3,310,5,325,14"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__inventory_8c.html#a9cadd89ee5adf227a643ab60136c38ee" title="Gets the list of stations of a BUFR, without making the reports." alt="" coords="5,37,159,62"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,50,159,52,159,47,194,49"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="116,22,106,18,82,15,60,17,49,22,46,28,52,36,47,37,41,28,45,18,59,12,82,10,107,13,122,22"/>
 </map>

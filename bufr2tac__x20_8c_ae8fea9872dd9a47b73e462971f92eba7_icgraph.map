@@ -1,16 +1,19 @@
 <map id="m_to_H1H1" name="m_to_H1H1">
-<area shape="rect" id="Node000001" title="converts the altitude of the upper surface of clouds below the station into H&#39;H&#39; string code" alt="" coords="785,29,876,55"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="854,13,847,10,830,8,815,10,807,14,805,20,809,30,805,28,800,21,803,11,813,5,830,3,849,5,859,15"/>
-<area shape="rect" id="Node000002" href="$bufr2tac__x20_8c.html#a6303f60df17a2c5678aaf424b5c52f7c" title="Parse a expanded descriptor with X = 20 (observed phenomena)." alt="" coords="627,29,737,55"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="766,42,737,45,737,40,772,42"/>
-<area shape="poly" id="edge9_Node000002_Node000002" title=" " alt="" coords="706,13,698,10,682,8,667,10,659,14,657,20,661,30,656,28,652,21,655,11,665,5,682,3,700,5,711,15"/>
-<area shape="rect" id="Node000003" href="$bufr2tac__synop_8c.html#a3178eb404dc66ceccd7a08a3c719c2aa" title="parses a subset sequence as an Land fixed SYNOP FM&#45;12, SHIP FM&#45;13 or SYNOP&#45;mobil FM&#45;14 report" alt="" coords="417,29,579,55"/>
-<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="609,42,580,45,580,40,614,42"/>
-<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="528,14,519,10,498,8,479,10,469,15,466,20,472,30,467,28,461,21,465,11,477,5,498,3,520,5,533,15"/>
-<area shape="rect" id="Node000004" href="$bufr2tac__sqparse_8c.html#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="207,29,369,55"/>
-<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="399,42,370,45,370,40,404,42"/>
-<area shape="poly" id="edge8_Node000004_Node000004" title=" " alt="" coords="322,14,312,10,288,8,266,10,255,15,252,20,258,30,253,28,247,21,251,11,265,5,288,3,313,5,327,15"/>
-<area shape="rect" id="Node000005" href="$bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,29,159,55"/>
-<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="188,42,159,45,159,40,194,42"/>
-<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="116,15,106,10,82,8,60,10,49,15,46,20,52,29,47,29,41,21,45,11,59,5,82,3,107,5,122,15"/>
+<area shape="rect" id="Node000001" title="converts the altitude of the upper surface of clouds below the station into H&#39;H&#39; string code" alt="" coords="1014,29,1105,55"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="1083,13,1076,10,1060,8,1044,10,1036,14,1035,20,1039,30,1034,28,1029,21,1032,11,1043,5,1060,3,1078,5,1089,15"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__x20_8c.html#a6303f60df17a2c5678aaf424b5c52f7c" title="Parse a expanded descriptor with X = 20 (observed phenomena)." alt="" coords="857,29,966,55"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="996,42,966,45,966,40,1001,42"/>
+<area shape="poly" id="edge11_Node000002_Node000002" title=" " alt="" coords="935,13,928,10,911,8,896,10,888,14,886,20,890,30,886,28,881,21,884,11,894,5,911,3,930,5,940,15"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__synop_8c.html#a3178eb404dc66ceccd7a08a3c719c2aa" title="parses a subset sequence as an Land fixed SYNOP FM&#45;12, SHIP FM&#45;13 or SYNOP&#45;mobil FM&#45;14 report" alt="" coords="646,29,809,55"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="838,42,809,45,809,40,844,42"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="758,14,748,10,727,8,708,10,698,15,696,20,701,30,696,28,690,21,694,11,707,5,728,3,750,5,763,15"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__sqparse_8c.html#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="436,29,598,55"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="628,42,599,45,599,40,634,42"/>
+<area shape="poly" id="edge10_Node000004_Node000004" title=" " alt="" coords="552,14,541,10,517,8,495,10,483,15,480,20,487,30,482,28,475,21,479,11,494,5,517,3,543,5,558,15"/>
+<area shape="rect" id="Node000005" href="$bufr2tac__sqparse_8c.html#a3c90889543ee6b5eed04e8694918f1e8" title="Gets the TAC of one of the observations of the subset just decoded by bufrdeco." alt="" coords="207,29,388,55"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="418,42,389,45,388,40,423,42"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="333,14,322,10,297,8,275,10,262,15,260,20,266,30,261,28,254,21,259,11,273,5,297,3,324,5,339,15"/>
+<area shape="rect" id="Node000006" href="$bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,29,159,55"/>
+<area shape="poly" id="edge8_Node000005_Node000006" title=" " alt="" coords="189,42,159,45,159,40,194,42"/>
+<area shape="poly" id="edge9_Node000006_Node000006" title=" " alt="" coords="118,15,107,10,82,8,59,10,47,15,44,20,51,29,46,29,39,21,43,11,58,5,82,3,108,5,123,14"/>
 </map>

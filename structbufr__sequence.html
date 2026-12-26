@@ -19,7 +19,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">bufr2synop<span id="projectnumber">&#160;1.0.3</span>
+   <div id="projectname">bufr2synop<span id="projectnumber">&#160;1.1.0</span>
    </div>
   </td>
  </tr>
@@ -102,7 +102,7 @@ Data Fields</h2></td></tr>
 <p>First <a class="el" href="structbufr__sequence.html" title="Stores an unexpanded sequence of descriptors.">bufr_sequence</a> is the sequence of descriptors in sec3 after byte 8. This is a <a class="el" href="structbufr__sequence.html" title="Stores an unexpanded sequence of descriptors.">bufr_sequence</a> in level 0.</p>
 <p>When a sequence descriptor is found in a layer, the sequence entries found in table D form this descriptor is a son <a class="el" href="structbufr__sequence.html" title="Stores an unexpanded sequence of descriptors.">bufr_sequence</a>. This son has then a father and also can have one or more sons. The index level is incremented by one every step it go into decendents. </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00633">633</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00639">639</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
 <a id="af7c1baa5b2d4ddccd8023accff513fca" name="af7c1baa5b2d4ddccd8023accff513fca"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af7c1baa5b2d4ddccd8023accff513fca">&#9670;&#160;</a></span>cat_forecast</h2>
@@ -117,7 +117,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>struct <a class="el" href="structbufr__sequence__index__range.html" title="bufr_sequence_index_range">bufr_sequence_index_range</a> with a categorical forecasts range </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00642">642</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00648">648</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__tree_8c_source.html#l00068">bufrdeco_parse_tree_recursive()</a>.</p>
 
@@ -136,7 +136,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>struct <a class="el" href="structbufr__sequence__index__range.html" title="bufr_sequence_index_range">bufr_sequence_index_range</a> with a conditioning event range </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00641">641</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00647">647</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__tree_8c_source.html#l00068">bufrdeco_parse_tree_recursive()</a>.</p>
 
@@ -155,7 +155,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>struct <a class="el" href="structbufr__sequence__index__range.html" title="bufr_sequence_index_range">bufr_sequence_index_range</a> with an event range </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00640">640</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00646">646</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__compressed_8c_source.html#l00444">bufrdeco_decode_replicated_subsequence_compressed()</a>, and <a class="el" href="bufrdeco__tree_8c_source.html#l00068">bufrdeco_parse_tree_recursive()</a>.</p>
 
@@ -174,7 +174,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>Pointer to the father struct. It should be NULL if level = 0 </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00637">637</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00643">643</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__tree_8c_source.html#l00068">bufrdeco_parse_tree_recursive()</a>.</p>
 
@@ -193,7 +193,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>Index of a descriptor in father to which this sequence is expanded </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00638">638</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00644">644</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__tree_8c_source.html#l00068">bufrdeco_parse_tree_recursive()</a>.</p>
 
@@ -212,7 +212,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>number of sequence when parsing a tree. for recursion level 0 in sec3 is asigned 0. Is the index in member seq in struct bufereco_expanded_tree </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00647">647</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00653">653</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__data_8c_source.html#l00596">bufrdeco_decode_replicated_subsequence()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l00444">bufrdeco_decode_replicated_subsequence_compressed()</a>, <a class="el" href="bufrdeco__data_8c_source.html#l00142">bufrdeco_decode_subset_data_recursive()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l00076">bufrdeco_parse_compressed_recursive()</a>, and <a class="el" href="bufrdeco__tree_8c_source.html#l00068">bufrdeco_parse_tree_recursive()</a>.</p>
 
@@ -231,7 +231,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>the key </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00634">634</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00640">640</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__tree_8c_source.html#l00068">bufrdeco_parse_tree_recursive()</a>, and <a class="el" href="bufrdeco__json_8c_source.html#l00094">bufrdeco_print_json_sequence_descriptor_header()</a>.</p>
 
@@ -250,7 +250,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>The recursion level. descriptors in sec3 are level 0 </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00635">635</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00641">641</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__print_8c_source.html#l00265">bufrdeco_fprint_tree_recursive()</a>, and <a class="el" href="bufrdeco__tree_8c_source.html#l00068">bufrdeco_parse_tree_recursive()</a>.</p>
 
@@ -269,7 +269,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>Array of recursion level of replication 0 = no replicated. N = level of rep Array of unexpanded descriptors </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00644">644</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00650">650</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__data_8c_source.html#l00596">bufrdeco_decode_replicated_subsequence()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l00444">bufrdeco_decode_replicated_subsequence_compressed()</a>, <a class="el" href="bufrdeco__data_8c_source.html#l00142">bufrdeco_decode_subset_data_recursive()</a>, <a class="el" href="bufrdeco__print_8c_source.html#l00265">bufrdeco_fprint_tree_recursive()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l00076">bufrdeco_parse_compressed_recursive()</a>, <a class="el" href="bufrdeco__tree_8c_source.html#l00068">bufrdeco_parse_tree_recursive()</a>, <a class="el" href="bufrdeco__json_8c_source.html#l00407">bufrdeco_print_json_tree_recursive()</a>, <a class="el" href="bufrdeco__tableD_8c_source.html#l00386">bufrdeco_tableD_get_descriptors_array()</a>, and <a class="el" href="bufrdeco__tree_8c_source.html#l00035">get_unexpanded_descriptor_array_from_sec3()</a>.</p>
 
@@ -288,7 +288,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>Name of sequence if any </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00649">649</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00655">655</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__print_8c_source.html#l00265">bufrdeco_fprint_tree_recursive()</a>, <a class="el" href="bufrdeco__tree_8c_source.html#l00068">bufrdeco_parse_tree_recursive()</a>, <a class="el" href="bufrdeco__json_8c_source.html#l00094">bufrdeco_print_json_sequence_descriptor_header()</a>, <a class="el" href="bufrdeco__json_8c_source.html#l00407">bufrdeco_print_json_tree_recursive()</a>, and <a class="el" href="bufrdeco__tableD_8c_source.html#l00386">bufrdeco_tableD_get_descriptors_array()</a>.</p>
 
@@ -307,7 +307,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>Number of unexpanded descriptor of a layer </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00636">636</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00642">642</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__data_8c_source.html#l00142">bufrdeco_decode_subset_data_recursive()</a>, <a class="el" href="bufrdeco__print_8c_source.html#l00265">bufrdeco_fprint_tree_recursive()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l00076">bufrdeco_parse_compressed_recursive()</a>, <a class="el" href="bufrdeco__tree_8c_source.html#l00068">bufrdeco_parse_tree_recursive()</a>, <a class="el" href="bufrdeco__json_8c_source.html#l00407">bufrdeco_print_json_tree_recursive()</a>, <a class="el" href="bufrdeco__tableD_8c_source.html#l00386">bufrdeco_tableD_get_descriptors_array()</a>, and <a class="el" href="bufrdeco__tree_8c_source.html#l00035">get_unexpanded_descriptor_array_from_sec3()</a>.</p>
 
@@ -326,7 +326,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>struct <a class="el" href="structbufr__sequence__index__range.html" title="bufr_sequence_index_range">bufr_sequence_index_range</a> with no data descriptor range </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00639">639</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00645">645</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__data_8c_source.html#l00596">bufrdeco_decode_replicated_subsequence()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l00444">bufrdeco_decode_replicated_subsequence_compressed()</a>, <a class="el" href="bufrdeco__data_8c_source.html#l00142">bufrdeco_decode_subset_data_recursive()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l00076">bufrdeco_parse_compressed_recursive()</a>, and <a class="el" href="bufrdeco__tree_8c_source.html#l00068">bufrdeco_parse_tree_recursive()</a>.</p>
 
@@ -344,7 +344,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00643">643</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00649">649</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__print_8c_source.html#l00265">bufrdeco_fprint_tree_recursive()</a>, <a class="el" href="bufrdeco__tree_8c_source.html#l00068">bufrdeco_parse_tree_recursive()</a>, and <a class="el" href="bufrdeco__json_8c_source.html#l00407">bufrdeco_print_json_tree_recursive()</a>.</p>
 
@@ -363,7 +363,7 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>Array of pointers to sons. It must be NULL except for sequence descriptors. </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00645">645</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bufrdeco_8h_source.html#l00651">651</a> of file <a class="el" href="bufrdeco_8h_source.html">bufrdeco.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="bufrdeco__data_8c_source.html#l00596">bufrdeco_decode_replicated_subsequence()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l00444">bufrdeco_decode_replicated_subsequence_compressed()</a>, <a class="el" href="bufrdeco__data_8c_source.html#l00142">bufrdeco_decode_subset_data_recursive()</a>, <a class="el" href="bufrdeco__print_8c_source.html#l00265">bufrdeco_fprint_tree_recursive()</a>, <a class="el" href="bufrdeco__compressed_8c_source.html#l00076">bufrdeco_parse_compressed_recursive()</a>, <a class="el" href="bufrdeco__tree_8c_source.html#l00068">bufrdeco_parse_tree_recursive()</a>, and <a class="el" href="bufrdeco__json_8c_source.html#l00407">bufrdeco_print_json_tree_recursive()</a>.</p>
 

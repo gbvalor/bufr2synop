@@ -1,0 +1,5 @@
+<map id="bufr2tac_station" name="bufr2tac_station">
+<area shape="rect" id="Node000001" title="A station of a BUFR, as given by bufr2tac_get_inventory()." alt="" coords="5,102,120,128"/>
+<area shape="rect" id="Node000002" href="$structwigos__id.html" title="WIGOS station identifier." alt="" coords="26,5,99,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="65,45,65,102,60,101,60,48"/>
+</map>

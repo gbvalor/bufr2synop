@@ -1,0 +1,7 @@
+<map id="bufr2tac_find_station" name="bufr2tac_find_station">
+<area shape="rect" id="Node000001" title="Finds a station and time in an inventory." alt="" coords="191,29,333,55"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="293,14,283,10,262,8,242,10,232,15,229,20,235,30,230,28,224,21,228,11,241,5,262,3,285,5,298,15"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__inventory_8c.html#a2253138742865ee24738e673736aef3f" title="Prints an inventory in json format." alt="" coords="5,29,143,55"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="173,42,143,45,143,40,178,42"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="105,14,95,10,74,8,54,10,44,15,42,20,47,29,42,29,36,21,40,11,53,5,74,3,97,5,110,14"/>
+</map>

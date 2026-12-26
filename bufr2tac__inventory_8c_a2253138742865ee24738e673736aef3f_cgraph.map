@@ -1,0 +1,10 @@
+<map id="print_json_inventory" name="print_json_inventory">
+<area shape="rect" id="Node000001" title="Prints an inventory in json format." alt="" coords="5,67,143,92"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="42,67,36,58,40,48,53,42,74,40,97,43,110,51,105,52,95,48,74,45,54,47,44,52,42,57,47,66"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__inventory_8c.html#aed53fad28f4646b1fbdab9d2c7f670ea" title="Finds a station and time in an inventory." alt="" coords="191,29,333,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="141,63,181,58,176,60,143,69"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__json_8c.html#ac740c07600daa5b704b1e6e4487ef017" title="Prints the content of a json string, with &#39;&quot;&#39;, &#39;\&#39; and control characters escaped." alt="" coords="204,103,320,128"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="143,90,192,101,186,102,143,95"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="230,28,224,21,228,11,241,5,262,3,285,5,298,14,293,14,283,10,262,8,242,10,232,15,229,20,235,30"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="230,101,224,94,228,84,241,78,262,76,285,79,298,88,293,87,283,84,262,81,242,83,232,88,229,93,235,103"/>
+</map>

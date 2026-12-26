@@ -19,7 +19,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">bufr2synop<span id="projectnumber">&#160;1.0.3</span>
+   <div id="projectname">bufr2synop<span id="projectnumber">&#160;1.1.0</span>
    </div>
   </td>
  </tr>
@@ -138,14 +138,439 @@ Functions</h2></td></tr>
 <tr class="memdesc:a1699ae101fbbf1a557d908b1e3aeab7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Try to find a descriptor in an array between two limits.  <br /></td></tr>
 <tr class="memitem:a38c2068ccd7f8d8e964b3b5dfee765a8" id="r_a38c2068ccd7f8d8e964b3b5dfee765a8"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a38c2068ccd7f8d8e964b3b5dfee765a8">parse_subset_sequence</a> (struct <a class="el" href="structmetreport.html">metreport</a> *m, struct <a class="el" href="bufr2tac_8h.html#a401ed992e7d736ce43c1ba8a0360f4a1">bufr_subset_sequence_data</a> *sq, struct <a class="el" href="structbufr2tac__subset__state.html">bufr2tac_subset_state</a> *st, const int *kdtlst, size_t nlst, const int *ksec1, char *err)</td></tr>
 <tr class="memdesc:a38c2068ccd7f8d8e964b3b5dfee765a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse a sequence of expanded descriptors for a subset.  <br /></td></tr>
+<tr class="memitem:a685a6025617bbdffdc1ec5925a67a089" id="r_a685a6025617bbdffdc1ec5925a67a089"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a685a6025617bbdffdc1ec5925a67a089">bufr2tac_count_observations</a> (const struct <a class="el" href="structbufrdeco.html">bufrdeco</a> *b)</td></tr>
+<tr class="memdesc:a685a6025617bbdffdc1ec5925a67a089"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives how many observations has the subset just decoded by bufrdeco.  <br /></td></tr>
 <tr class="memitem:a6cdbddf4068553a6274bdabfcd68e2c1" id="r_a6cdbddf4068553a6274bdabfcd68e2c1"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a6cdbddf4068553a6274bdabfcd68e2c1">bufr2tac_parse_subset</a> (struct <a class="el" href="structmetreport.html">metreport</a> *m, struct <a class="el" href="structbufr2tac__subset__state.html">bufr2tac_subset_state</a> *st, struct <a class="el" href="structbufrdeco.html">bufrdeco</a> *b, char *err)</td></tr>
 <tr class="memdesc:a6cdbddf4068553a6274bdabfcd68e2c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the TAC of the subset just decoded by bufrdeco.  <br /></td></tr>
+<tr class="memitem:a3c90889543ee6b5eed04e8694918f1e8" id="r_a3c90889543ee6b5eed04e8694918f1e8"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a3c90889543ee6b5eed04e8694918f1e8">bufr2tac_parse_observation</a> (struct <a class="el" href="structmetreport.html">metreport</a> *m, struct <a class="el" href="structbufr2tac__subset__state.html">bufr2tac_subset_state</a> *st, struct <a class="el" href="structbufrdeco.html">bufrdeco</a> *b, int k, char *err)</td></tr>
+<tr class="memdesc:a3c90889543ee6b5eed04e8694918f1e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the TAC of one of the observations of the subset just decoded by bufrdeco.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>file with the code to parse a sequence of descriptors for a subset </p>
 
 <p class="definition">Definition in file <a class="el" href="bufr2tac__sqparse_8c_source.html">bufr2tac_sqparse.c</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a685a6025617bbdffdc1ec5925a67a089" name="a685a6025617bbdffdc1ec5925a67a089"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a685a6025617bbdffdc1ec5925a67a089">&#9670;&#160;</a></span>bufr2tac_count_observations()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int bufr2tac_count_observations </td>
+          <td>(</td>
+          <td class="paramtype">const struct <a class="el" href="structbufrdeco.html">bufrdeco</a> *</td>          <td class="paramname"><span class="paramname"><em>b</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gives how many observations has the subset just decoded by bufrdeco. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">b</td><td>Pointer to the <a class="el" href="structbufrdeco.html" title="bufrdeco">bufrdeco</a> with the subset already decoded </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The amount of observations. It is 1 for almost all the BUFR, 0 if there is no data</dd></dl>
+<p>Each one gives a report with <a class="el" href="#a3c90889543ee6b5eed04e8694918f1e8" title="Gets the TAC of one of the observations of the subset just decoded by bufrdeco.">bufr2tac_parse_observation()</a> </p>
+
+<p class="definition">Definition at line <a class="el" href="bufr2tac__sqparse_8c_source.html#l00354">354</a> of file <a class="el" href="bufr2tac__sqparse_8c_source.html">bufr2tac_sqparse.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  355</span>{</div>
+<div class="line"><span class="lineno">  356</span>  <span class="keywordtype">size_t</span> start, len;</div>
+<div class="line"><span class="lineno">  357</span> </div>
+<div class="line"><span class="lineno">  358</span>  <span class="keywordflow">if</span> ( b == NULL || b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a1fc826906a1abe2cab6272f16e60feb6">seq</a>.<a class="code hl_variable" href="structbufrdeco__subset__sequence__data.html#aa76a7edd3c8a3b18c97f004ff29b8988">sequence</a> == NULL || b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a1fc826906a1abe2cab6272f16e60feb6">seq</a>.<a class="code hl_variable" href="structbufrdeco__subset__sequence__data.html#af9439bb9ba5c91fb0afed15e12b55a06">nd</a> == 0 )</div>
+<div class="line"><span class="lineno">  359</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  360</span>  <span class="keywordflow">return</span> ( <span class="keywordtype">int</span> ) find_observations ( &amp;b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a1fc826906a1abe2cab6272f16e60feb6">seq</a>, &amp;start, &amp;len );</div>
+<div class="line"><span class="lineno">  361</span>}</div>
+<div class="ttc" id="astructbufrdeco__subset__sequence__data_html_aa76a7edd3c8a3b18c97f004ff29b8988"><div class="ttname"><a href="structbufrdeco__subset__sequence__data.html#aa76a7edd3c8a3b18c97f004ff29b8988">bufrdeco_subset_sequence_data::sequence</a></div><div class="ttdeci">struct bufr_atom_data * sequence</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00512">bufrdeco.h:512</a></div></div>
+<div class="ttc" id="astructbufrdeco__subset__sequence__data_html_af9439bb9ba5c91fb0afed15e12b55a06"><div class="ttname"><a href="structbufrdeco__subset__sequence__data.html#af9439bb9ba5c91fb0afed15e12b55a06">bufrdeco_subset_sequence_data::nd</a></div><div class="ttdeci">buf_t nd</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00510">bufrdeco.h:510</a></div></div>
+<div class="ttc" id="astructbufrdeco_html_a1fc826906a1abe2cab6272f16e60feb6"><div class="ttname"><a href="structbufrdeco.html#a1fc826906a1abe2cab6272f16e60feb6">bufrdeco::seq</a></div><div class="ttdeci">struct bufrdeco_subset_sequence_data seq</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l01123">bufrdeco.h:1123</a></div></div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="bufr2tac__sqparse_8c_source.html#l00354">bufr2tac_count_observations()</a>, <a class="el" href="bufrdeco_8h_source.html#l00510">bufrdeco_subset_sequence_data::nd</a>, <a class="el" href="bufrdeco_8h_source.html#l01123">bufrdeco::seq</a>, and <a class="el" href="bufrdeco_8h_source.html#l00512">bufrdeco_subset_sequence_data::sequence</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="bufr2tac__sqparse_8c_source.html#l00354">bufr2tac_count_observations()</a>, and <a class="el" href="bufr2tac__sqparse_8c_source.html#l00386">bufr2tac_parse_subset()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="bufr2tac__sqparse_8c_a685a6025617bbdffdc1ec5925a67a089_cgraph.png" border="0" usemap="#abufr2tac__sqparse_8c_a685a6025617bbdffdc1ec5925a67a089_cgraph" loading="lazy" alt=""/></div>
+<map name="abufr2tac__sqparse_8c_a685a6025617bbdffdc1ec5925a67a089_cgraph" id="abufr2tac__sqparse_8c_a685a6025617bbdffdc1ec5925a67a089_cgraph">
+<area shape="rect" title="Gives how many observations has the subset just decoded by bufrdeco." alt="" coords="5,29,194,55"/>
+<area shape="poly" title=" " alt="" coords="67,29,62,21,65,11,78,5,100,3,122,5,136,14,130,14,121,10,99,8,80,10,69,15,67,20,73,29"/>
+</map>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="bufr2tac__sqparse_8c_a685a6025617bbdffdc1ec5925a67a089_icgraph.png" border="0" usemap="#abufr2tac__sqparse_8c_a685a6025617bbdffdc1ec5925a67a089_icgraph" loading="lazy" alt=""/></div>
+<map name="abufr2tac__sqparse_8c_a685a6025617bbdffdc1ec5925a67a089_icgraph" id="abufr2tac__sqparse_8c_a685a6025617bbdffdc1ec5925a67a089_icgraph">
+<area shape="rect" title="Gives how many observations has the subset just decoded by bufrdeco." alt="" coords="207,29,395,55"/>
+<area shape="poly" title=" " alt="" coords="337,14,326,10,301,8,278,10,265,15,263,20,269,30,264,28,257,21,262,11,276,5,301,3,328,5,343,15"/>
+<area shape="rect" href="bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,29,159,55"/>
+<area shape="poly" title=" " alt="" coords="189,42,159,45,159,40,194,42"/>
+<area shape="poly" title=" " alt="" coords="119,15,107,10,82,8,59,10,46,15,44,20,50,29,45,29,38,21,43,11,58,5,82,3,109,5,124,14"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a3c90889543ee6b5eed04e8694918f1e8" name="a3c90889543ee6b5eed04e8694918f1e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c90889543ee6b5eed04e8694918f1e8">&#9670;&#160;</a></span>bufr2tac_parse_observation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int bufr2tac_parse_observation </td>
+          <td>(</td>
+          <td class="paramtype">struct <a class="el" href="structmetreport.html">metreport</a> *</td>          <td class="paramname"><span class="paramname"><em>m</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">struct <a class="el" href="structbufr2tac__subset__state.html">bufr2tac_subset_state</a> *</td>          <td class="paramname"><span class="paramname"><em>st</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">struct <a class="el" href="structbufrdeco.html">bufrdeco</a> *</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>k</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>err</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gets the TAC of one of the observations of the subset just decoded by bufrdeco. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">m</td><td>Pointer to the <a class="el" href="structmetreport.html" title="metreport">metreport</a> where to set the report, as in <a class="el" href="#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco.">bufr2tac_parse_subset()</a>. It has to be cleaned before each observation </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">st</td><td>Pointer to the <a class="el" href="structbufr2tac__subset__state.html" title="bufr2tac_subset_state">bufr2tac_subset_state</a> used while parsing (cleaned here) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">b</td><td>Pointer to the <a class="el" href="structbufrdeco.html" title="bufrdeco">bufrdeco</a> with the subset already decoded </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">k</td><td>Index of the observation, from 0 to <a class="el" href="#a685a6025617bbdffdc1ec5925a67a089" title="Gives how many observations has the subset just decoded by bufrdeco.">bufr2tac_count_observations()</a> - 1 </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">err</td><td>String of at least ERR_SIZE chars where to write the error, if any </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 if the observation gives a report, 1 otherwise (err says why)</dd></dl>
+<p>The report is made only with the data of the station and the ones of this observation, so a value that is missing in it is not taken from another one. </p>
+
+<p class="definition">Definition at line <a class="el" href="bufr2tac__sqparse_8c_source.html#l00407">407</a> of file <a class="el" href="bufr2tac__sqparse_8c_source.html">bufr2tac_sqparse.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  408</span>{</div>
+<div class="line"><span class="lineno">  409</span>  <span class="keyword">struct </span><a class="code hl_struct" href="structbufrdeco__subset__sequence__data.html">bufrdeco_subset_sequence_data</a> one, *sq;</div>
+<div class="line"><span class="lineno">  410</span>  <span class="keywordtype">int</span> ksec1[40]; <span class="comment">// only elements 5 and 6 are used, the layout comes from the ECMWF bufrdc library</span></div>
+<div class="line"><span class="lineno">  411</span>  <span class="keywordtype">int</span> *kdtlst, res;</div>
+<div class="line"><span class="lineno">  412</span>  <span class="keywordtype">size_t</span> i, nlst, nobs, start, len;</div>
+<div class="line"><span class="lineno">  413</span> </div>
+<div class="line"><span class="lineno">  414</span>  <span class="keywordflow">if</span> ( m == NULL || st == NULL || b == NULL || err == NULL )</div>
+<div class="line"><span class="lineno">  415</span>    {</div>
+<div class="line"><span class="lineno">  416</span>      <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  417</span>    }</div>
+<div class="line"><span class="lineno">  418</span> </div>
+<div class="line"><span class="lineno">  419</span>  nlst = ( size_t ) b-&gt;<a class="code hl_variable" href="structbufrdeco.html#abb756c92c56bb507a2283cdf9af3e081">sec3</a>.<a class="code hl_variable" href="structbufr__sec3.html#a8074fee674913afca5d91b9ded0a8bfc">ndesc</a>;</div>
+<div class="line"><span class="lineno">  420</span>  <span class="keywordflow">if</span> ( nlst == 0 )</div>
+<div class="line"><span class="lineno">  421</span>    {</div>
+<div class="line"><span class="lineno">  422</span>      snprintf ( err, <a class="code hl_define" href="bufrdeco_8h.html#ab8ec876fcda7e6cbfb9acf78d3e9275a">ERR_SIZE</a>, <span class="stringliteral">&quot;%s(): no descriptors in Section 3&quot;</span>, __func__ );</div>
+<div class="line"><span class="lineno">  423</span>      <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  424</span>    }</div>
+<div class="line"><span class="lineno">  425</span> </div>
+<div class="line"><span class="lineno">  426</span>  <span class="keywordflow">if</span> ( ( kdtlst = ( <span class="keywordtype">int</span> * ) calloc ( nlst, <span class="keyword">sizeof</span> ( <span class="keywordtype">int</span> ) ) ) == NULL )</div>
+<div class="line"><span class="lineno">  427</span>    {</div>
+<div class="line"><span class="lineno">  428</span>      snprintf ( err, <a class="code hl_define" href="bufrdeco_8h.html#ab8ec876fcda7e6cbfb9acf78d3e9275a">ERR_SIZE</a>, <span class="stringliteral">&quot;%s(): cannot alloc memory for the descriptor list&quot;</span>, __func__ );</div>
+<div class="line"><span class="lineno">  429</span>      <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  430</span>    }</div>
+<div class="line"><span class="lineno">  431</span> </div>
+<div class="line"><span class="lineno">  432</span>  sq = &amp;b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a1fc826906a1abe2cab6272f16e60feb6">seq</a>;</div>
+<div class="line"><span class="lineno">  433</span>  nobs = find_observations ( sq, &amp;start, &amp;len );</div>
+<div class="line"><span class="lineno">  434</span>  <span class="keywordflow">if</span> ( k &lt; 0 || ( <span class="keywordtype">size_t</span> ) k &gt;= nobs )</div>
+<div class="line"><span class="lineno">  435</span>    {</div>
+<div class="line"><span class="lineno">  436</span>      snprintf ( err, <a class="code hl_define" href="bufrdeco_8h.html#ab8ec876fcda7e6cbfb9acf78d3e9275a">ERR_SIZE</a>, <span class="stringliteral">&quot;%s(): the subset has no observation %d&quot;</span>, __func__, k );</div>
+<div class="line"><span class="lineno">  437</span>      free ( ( <span class="keywordtype">void</span> * ) kdtlst );</div>
+<div class="line"><span class="lineno">  438</span>      <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  439</span>    }</div>
+<div class="line"><span class="lineno">  440</span>  <span class="keywordflow">if</span> ( nobs &gt; 1 )</div>
+<div class="line"><span class="lineno">  441</span>    {</div>
+<div class="line"><span class="lineno">  442</span>      <span class="comment">// the data of the station followed by the ones of this observation</span></div>
+<div class="line"><span class="lineno">  443</span>      one = b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a1fc826906a1abe2cab6272f16e60feb6">seq</a>;</div>
+<div class="line"><span class="lineno">  444</span>      one.<a class="code hl_variable" href="structbufrdeco__subset__sequence__data.html#af9439bb9ba5c91fb0afed15e12b55a06">nd</a> = start + len;</div>
+<div class="line"><span class="lineno">  445</span>      one.dim = one.nd;</div>
+<div class="line"><span class="lineno">  446</span>      <span class="keywordflow">if</span> ( ( one.sequence = ( <span class="keyword">struct</span> <a class="code hl_struct" href="structbufr__atom__data.html">bufr_atom_data</a> * ) malloc ( one.nd * sizeof ( <span class="keyword">struct</span> <a class="code hl_struct" href="structbufr__atom__data.html">bufr_atom_data</a> ) ) ) == NULL )</div>
+<div class="line"><span class="lineno">  447</span>        {</div>
+<div class="line"><span class="lineno">  448</span>          snprintf ( err, <a class="code hl_define" href="bufrdeco_8h.html#ab8ec876fcda7e6cbfb9acf78d3e9275a">ERR_SIZE</a>, <span class="stringliteral">&quot;%s(): cannot alloc memory for the observation&quot;</span>, __func__ );</div>
+<div class="line"><span class="lineno">  449</span>          free ( ( <span class="keywordtype">void</span> * ) kdtlst );</div>
+<div class="line"><span class="lineno">  450</span>          <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  451</span>        }</div>
+<div class="line"><span class="lineno">  452</span>      memcpy ( one.sequence, b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a1fc826906a1abe2cab6272f16e60feb6">seq</a>.<a class="code hl_variable" href="structbufrdeco__subset__sequence__data.html#aa76a7edd3c8a3b18c97f004ff29b8988">sequence</a>, start * sizeof ( <span class="keyword">struct</span> <a class="code hl_struct" href="structbufr__atom__data.html">bufr_atom_data</a> ) );</div>
+<div class="line"><span class="lineno">  453</span>      memcpy ( one.sequence + start, b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a1fc826906a1abe2cab6272f16e60feb6">seq</a>.<a class="code hl_variable" href="structbufrdeco__subset__sequence__data.html#aa76a7edd3c8a3b18c97f004ff29b8988">sequence</a> + start + ( <span class="keywordtype">size_t</span> ) k * len, len * sizeof ( <span class="keyword">struct</span> <a class="code hl_struct" href="structbufr__atom__data.html">bufr_atom_data</a> ) );</div>
+<div class="line"><span class="lineno">  454</span>      sq = &amp;one;</div>
+<div class="line"><span class="lineno">  455</span>    }</div>
+<div class="line"><span class="lineno">  456</span> </div>
+<div class="line"><span class="lineno">  457</span>  <span class="comment">// descriptors as integers FXXYYY, as the ECMWF library gave them</span></div>
+<div class="line"><span class="lineno">  458</span>  <span class="keywordflow">for</span> ( i = 0; i &lt; nlst; i++ )</div>
+<div class="line"><span class="lineno">  459</span>    {</div>
+<div class="line"><span class="lineno">  460</span>      <a class="code hl_function" href="bufr2tac_8h.html#a9d91dad1dc85acd4e4dfc6641fe760e3">descriptor_to_integer</a> ( &amp;kdtlst[i], &amp;b-&gt;<a class="code hl_variable" href="structbufrdeco.html#abb756c92c56bb507a2283cdf9af3e081">sec3</a>.<a class="code hl_variable" href="structbufr__sec3.html#a4a938ff8fbcd2cdc55dcb1613df0c902">unexpanded</a>[i] );</div>
+<div class="line"><span class="lineno">  461</span>    }</div>
+<div class="line"><span class="lineno">  462</span> </div>
+<div class="line"><span class="lineno">  463</span>  memset ( ksec1, 0, <span class="keyword">sizeof</span> ( ksec1 ) );</div>
+<div class="line"><span class="lineno">  464</span>  ksec1[5] = b-&gt;<a class="code hl_variable" href="structbufrdeco.html#af2d68974365e46b75886745133b7103f">sec1</a>.<a class="code hl_variable" href="structbufr__sec1.html#a84fca514cecb128171c2a28cce22443c">category</a>;</div>
+<div class="line"><span class="lineno">  465</span>  ksec1[6] = b-&gt;<a class="code hl_variable" href="structbufrdeco.html#af2d68974365e46b75886745133b7103f">sec1</a>.<a class="code hl_variable" href="structbufr__sec1.html#a93f1c0bcf96daa843b05860b10345345">subcategory</a>;</div>
+<div class="line"><span class="lineno">  466</span> </div>
+<div class="line"><span class="lineno">  467</span>  m-&gt;<a class="code hl_variable" href="structmetreport.html#a8f060ff2f2fd57594a21a71900350e1b">h</a> = &amp;b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ac07c4f7588a564a88acd4b21b591233a">header</a>;</div>
+<div class="line"><span class="lineno">  468</span>  res = <a class="code hl_function" href="bufr2tac_8h.html#ab835a0135bcdf893031c94705a2a4dae">parse_subset_sequence</a> ( m, sq, st, kdtlst, nlst, ksec1, err );</div>
+<div class="line"><span class="lineno">  469</span>  <span class="keywordflow">if</span> ( nobs &gt; 1 )</div>
+<div class="line"><span class="lineno">  470</span>    {</div>
+<div class="line"><span class="lineno">  471</span>      free ( ( <span class="keywordtype">void</span> * ) one.sequence );</div>
+<div class="line"><span class="lineno">  472</span>      st-&gt;<a class="code hl_variable" href="structbufr2tac__subset__state.html#a51c16575cef80e470784783fa620666c">a</a> = st-&gt;<a class="code hl_variable" href="structbufr2tac__subset__state.html#a2b3d7546c0698e67b872be0e1393863a">a1</a> = NULL; <span class="comment">// they pointed to the data just freed</span></div>
+<div class="line"><span class="lineno">  473</span>    }</div>
+<div class="line"><span class="lineno">  474</span>  free ( ( <span class="keywordtype">void</span> * ) kdtlst );</div>
+<div class="line"><span class="lineno">  475</span>  <span class="keywordflow">return</span> res;</div>
+<div class="line"><span class="lineno">  476</span>}</div>
+<div class="ttc" id="abufr2tac_8h_html_a9d91dad1dc85acd4e4dfc6641fe760e3"><div class="ttname"><a href="bufr2tac_8h.html#a9d91dad1dc85acd4e4dfc6641fe760e3">descriptor_to_integer</a></div><div class="ttdeci">BUFR2TAC_API int descriptor_to_integer(int *id, const struct bufr_descriptor *d)</div><div class="ttdoc">parse a descriptor and sets an integer in the decimal format as fxxyyy</div><div class="ttdef"><b>Definition</b> <a href="bufr2tac__utils_8c_source.html#l00100">bufr2tac_utils.c:100</a></div></div>
+<div class="ttc" id="abufr2tac_8h_html_ab835a0135bcdf893031c94705a2a4dae"><div class="ttname"><a href="bufr2tac_8h.html#ab835a0135bcdf893031c94705a2a4dae">parse_subset_sequence</a></div><div class="ttdeci">BUFR2TAC_API int parse_subset_sequence(struct metreport *m, struct bufr_subset_sequence_data *sq, struct bufr2tac_subset_state *st, const int *kdtlst, size_t nlst, const int *ksec1, char *err)</div><div class="ttdoc">Parse a sequence of expanded descriptors for a subset.</div><div class="ttdef"><b>Definition</b> <a href="bufr2tac__sqparse_8c_source.html#l00115">bufr2tac_sqparse.c:115</a></div></div>
+<div class="ttc" id="abufrdeco_8h_html_ab8ec876fcda7e6cbfb9acf78d3e9275a"><div class="ttname"><a href="bufrdeco_8h.html#ab8ec876fcda7e6cbfb9acf78d3e9275a">ERR_SIZE</a></div><div class="ttdeci">#define ERR_SIZE</div><div class="ttdoc">Size (in bytes) of error strings.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00375">bufrdeco.h:375</a></div></div>
+<div class="ttc" id="astructbufr2tac__subset__state_html_a2b3d7546c0698e67b872be0e1393863a"><div class="ttname"><a href="structbufr2tac__subset__state.html#a2b3d7546c0698e67b872be0e1393863a">bufr2tac_subset_state::a1</a></div><div class="ttdeci">struct bufr_atom_data * a1</div><div class="ttdef"><b>Definition</b> <a href="bufr2tac_8h_source.html#l00326">bufr2tac.h:326</a></div></div>
+<div class="ttc" id="astructbufr2tac__subset__state_html_a51c16575cef80e470784783fa620666c"><div class="ttname"><a href="structbufr2tac__subset__state.html#a51c16575cef80e470784783fa620666c">bufr2tac_subset_state::a</a></div><div class="ttdeci">struct bufr_atom_data * a</div><div class="ttdef"><b>Definition</b> <a href="bufr2tac_8h_source.html#l00325">bufr2tac.h:325</a></div></div>
+<div class="ttc" id="astructbufr__atom__data_html"><div class="ttname"><a href="structbufr__atom__data.html">bufr_atom_data</a></div><div class="ttdoc">Contains all the information for a single data related with a descriptor in a expanded squence.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00483">bufrdeco.h:483</a></div></div>
+<div class="ttc" id="astructbufr__sec1_html_a84fca514cecb128171c2a28cce22443c"><div class="ttname"><a href="structbufr__sec1.html#a84fca514cecb128171c2a28cce22443c">bufr_sec1::category</a></div><div class="ttdeci">uint8_t category</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00924">bufrdeco.h:924</a></div></div>
+<div class="ttc" id="astructbufr__sec1_html_a93f1c0bcf96daa843b05860b10345345"><div class="ttname"><a href="structbufr__sec1.html#a93f1c0bcf96daa843b05860b10345345">bufr_sec1::subcategory</a></div><div class="ttdeci">uint8_t subcategory</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00925">bufrdeco.h:925</a></div></div>
+<div class="ttc" id="astructbufr__sec3_html_a4a938ff8fbcd2cdc55dcb1613df0c902"><div class="ttname"><a href="structbufr__sec3.html#a4a938ff8fbcd2cdc55dcb1613df0c902">bufr_sec3::unexpanded</a></div><div class="ttdeci">struct bufr_descriptor unexpanded[BUFR_LEN_UNEXPANDED_DESCRIPTOR]</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00957">bufrdeco.h:957</a></div></div>
+<div class="ttc" id="astructbufr__sec3_html_a8074fee674913afca5d91b9ded0a8bfc"><div class="ttname"><a href="structbufr__sec3.html#a8074fee674913afca5d91b9ded0a8bfc">bufr_sec3::ndesc</a></div><div class="ttdeci">uint32_t ndesc</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00956">bufrdeco.h:956</a></div></div>
+<div class="ttc" id="astructbufrdeco__subset__sequence__data_html"><div class="ttname"><a href="structbufrdeco__subset__sequence__data.html">bufrdeco_subset_sequence_data</a></div><div class="ttdoc">Contains all the information for a subset in a expanded squence This is a version to use with bufrdec...</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00508">bufrdeco.h:508</a></div></div>
+<div class="ttc" id="astructbufrdeco_html_abb756c92c56bb507a2283cdf9af3e081"><div class="ttname"><a href="structbufrdeco.html#abb756c92c56bb507a2283cdf9af3e081">bufrdeco::sec3</a></div><div class="ttdeci">struct bufr_sec3 sec3</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l01114">bufrdeco.h:1114</a></div></div>
+<div class="ttc" id="astructbufrdeco_html_ac07c4f7588a564a88acd4b21b591233a"><div class="ttname"><a href="structbufrdeco.html#ac07c4f7588a564a88acd4b21b591233a">bufrdeco::header</a></div><div class="ttdeci">struct gts_header header</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l01110">bufrdeco.h:1110</a></div></div>
+<div class="ttc" id="astructbufrdeco_html_af2d68974365e46b75886745133b7103f"><div class="ttname"><a href="structbufrdeco.html#af2d68974365e46b75886745133b7103f">bufrdeco::sec1</a></div><div class="ttdeci">struct bufr_sec1 sec1</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l01112">bufrdeco.h:1112</a></div></div>
+<div class="ttc" id="astructmetreport_html_a8f060ff2f2fd57594a21a71900350e1b"><div class="ttname"><a href="structmetreport.html#a8f060ff2f2fd57594a21a71900350e1b">metreport::h</a></div><div class="ttdeci">struct gts_header * h</div><div class="ttdef"><b>Definition</b> <a href="bufr2tac_8h_source.html#l00407">bufr2tac.h:407</a></div></div>
+</div><!-- fragment -->
+<p class="reference">References <a class="el" href="bufr2tac_8h_source.html#l00325">bufr2tac_subset_state::a</a>, <a class="el" href="bufr2tac_8h_source.html#l00326">bufr2tac_subset_state::a1</a>, <a class="el" href="bufr2tac__sqparse_8c_source.html#l00407">bufr2tac_parse_observation()</a>, <a class="el" href="bufrdeco_8h_source.html#l00924">bufr_sec1::category</a>, <a class="el" href="bufr2tac__utils_8c_source.html#l00100">descriptor_to_integer()</a>, <a class="el" href="bufrdeco_8h_source.html#l00509">bufrdeco_subset_sequence_data::dim</a>, <a class="el" href="bufrdeco_8h_source.html#l00375">ERR_SIZE</a>, <a class="el" href="bufr2tac_8h_source.html#l00407">metreport::h</a>, <a class="el" href="bufrdeco_8h_source.html#l01110">bufrdeco::header</a>, <a class="el" href="bufrdeco_8h_source.html#l00510">bufrdeco_subset_sequence_data::nd</a>, <a class="el" href="bufrdeco_8h_source.html#l00956">bufr_sec3::ndesc</a>, <a class="el" href="bufr2tac__sqparse_8c_source.html#l00115">parse_subset_sequence()</a>, <a class="el" href="bufrdeco_8h_source.html#l01112">bufrdeco::sec1</a>, <a class="el" href="bufrdeco_8h_source.html#l01114">bufrdeco::sec3</a>, <a class="el" href="bufrdeco_8h_source.html#l01123">bufrdeco::seq</a>, <a class="el" href="bufrdeco_8h_source.html#l00512">bufrdeco_subset_sequence_data::sequence</a>, <a class="el" href="bufrdeco_8h_source.html#l00925">bufr_sec1::subcategory</a>, and <a class="el" href="bufrdeco_8h_source.html#l00957">bufr_sec3::unexpanded</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="bufr2tac__sqparse_8c_source.html#l00407">bufr2tac_parse_observation()</a>, and <a class="el" href="bufr2tac__sqparse_8c_source.html#l00386">bufr2tac_parse_subset()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="bufr2tac__sqparse_8c_a3c90889543ee6b5eed04e8694918f1e8_cgraph.png" border="0" usemap="#abufr2tac__sqparse_8c_a3c90889543ee6b5eed04e8694918f1e8_cgraph" loading="lazy" alt=""/></div>
+<map name="abufr2tac__sqparse_8c_a3c90889543ee6b5eed04e8694918f1e8_cgraph" id="abufr2tac__sqparse_8c_a3c90889543ee6b5eed04e8694918f1e8_cgraph">
+<area shape="rect" title="Gets the TAC of one of the observations of the subset just decoded by bufrdeco." alt="" coords="5,1329,187,1354"/>
+<area shape="poly" title=" " alt="" coords="59,1329,52,1320,57,1310,71,1304,96,1302,123,1305,138,1313,133,1315,121,1310,96,1307,73,1310,60,1314,58,1320,64,1328"/>
+<area shape="rect" href="bufr2tac__utils_8c.html#a0101224d7ef37a6f1196f3a6417104d0" title="parse a descriptor and sets an integer in the decimal format as fxxyyy" alt="" coords="245,1292,387,1317"/>
+<area shape="poly" title=" " alt="" coords="174,1326,231,1317,228,1321,178,1330"/>
+<area shape="rect" href="bufr2tac__sqparse_8c.html#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="235,1365,397,1390"/>
+<area shape="poly" title=" " alt="" coords="177,1353,222,1360,217,1364,180,1357"/>
+<area shape="poly" title=" " alt="" coords="280,1292,274,1283,278,1273,292,1267,316,1265,342,1268,356,1276,351,1278,340,1273,316,1270,294,1272,282,1277,279,1282,285,1290"/>
+<area shape="poly" title=" " alt="" coords="280,1365,274,1356,278,1346,292,1340,316,1338,342,1341,356,1349,351,1351,340,1346,316,1343,294,1345,282,1350,279,1356,285,1364"/>
+<area shape="rect" href="bufr2tac__error_8c.html#a06f8b7c6bc4aef894c7bf8db682cdbdc" title="Print errors from the error stack according to the debug level." alt="" coords="460,297,593,322"/>
+<area shape="poly" title=" " alt="" coords="353,1363,377,1348,395,1328,404,1303,410,1263,416,1146,414,829,412,662,414,513,423,397,431,357,443,332,448,329,446,333,447,335,436,359,428,398,419,513,417,662,419,829,422,1146,415,1263,409,1304,399,1331,380,1352,357,1366"/>
+<area shape="rect" href="bufr2tac__sqparse_8c.html#af31d549edcbdec9368c7822be78ffbfc" title="Try to find a descriptor in an array." alt="" coords="473,370,579,396"/>
+<area shape="poly" title=" " alt="" coords="353,1363,377,1348,395,1328,411,1291,422,1246,427,1193,429,1134,423,1003,410,863,399,724,396,595,400,537,408,485,422,441,443,405,460,393,457,398,447,409,427,443,413,486,405,537,402,595,405,723,416,863,428,1003,434,1134,432,1193,427,1247,416,1293,399,1331,380,1352,357,1366"/>
+<area shape="rect" href="bufr2tac__sqparse_8c.html#a1699ae101fbbf1a557d908b1e3aeab7e" title="Try to find a descriptor in an array between two limits." alt="" coords="448,444,604,469"/>
+<area shape="poly" title=" " alt="" coords="353,1363,377,1348,395,1328,410,1294,420,1252,425,1204,427,1150,422,1029,411,900,401,772,399,653,403,600,411,552,424,511,443,479,447,477,445,482,447,482,429,514,416,553,408,600,405,653,407,772,416,900,427,1029,432,1150,430,1204,425,1253,415,1296,399,1331,380,1352,357,1366"/>
+<area shape="rect" href="bufr2tac__buoy_8c.html#ad8bb92861ee8db76f664f8fa8923a099" title=" " alt="" coords="448,2384,604,2409"/>
+<area shape="poly" title=" " alt="" coords="321,1389,522,2368,516,2368,318,1393"/>
+<area shape="rect" href="bufr2tac__climat_8c.html#a9a64417498c5d0c1c66d9006e2ff8a45" title=" " alt="" coords="445,1365,607,1390"/>
+<area shape="poly" title=" " alt="" coords="396,1376,431,1376,427,1379,399,1380"/>
+<area shape="rect" href="bufr2tac__pilot_8c.html#ad34a860d034aa790d2c58fac62c8ae5f" title="parses a subset sequence as a FM 32 PILOT, FM 33 PILOT SHIP or FM 34 PILOT MOBIL report" alt="" coords="450,517,602,542"/>
+<area shape="poly" title=" " alt="" coords="353,1363,377,1348,395,1328,409,1297,418,1259,423,1215,425,1165,421,1055,412,937,404,820,402,711,406,663,413,619,425,582,443,552,447,550,445,555,447,555,430,584,418,620,411,663,407,711,409,820,417,937,426,1055,430,1165,428,1215,423,1260,414,1299,399,1331,380,1352,357,1366"/>
+<area shape="rect" href="bufr2tac__synop_8c.html#a3178eb404dc66ceccd7a08a3c719c2aa" title="parses a subset sequence as an Land fixed SYNOP FM&#45;12, SHIP FM&#45;13 or SYNOP&#45;mobil FM&#45;14 report" alt="" coords="445,850,607,876"/>
+<area shape="poly" title=" " alt="" coords="349,1363,374,1348,395,1328,430,1273,458,1213,480,1150,496,1087,515,973,524,894,525,889,520,974,502,1088,485,1151,463,1215,435,1275,399,1331,377,1352,353,1366"/>
+<area shape="rect" href="bufr2tac__temp_8c.html#a592db452b503cfcb75c74616ffe39548" title=" " alt="" coords="448,590,604,616"/>
+<area shape="poly" title=" " alt="" coords="352,1363,376,1348,395,1328,413,1283,424,1223,430,1153,432,1077,432,928,435,864,442,813,457,761,475,710,513,627,511,633,480,712,462,763,448,814,441,864,438,928,437,1077,435,1153,429,1224,418,1285,399,1331,379,1352,356,1366"/>
+<area shape="rect" href="bufr2tac__print__buoy_8c.html#a51573ce51e49d8b9734d1f9240e346da" title="Prints a complete buoy report into the alphanum string." alt="" coords="466,2457,587,2482"/>
+<area shape="poly" title=" " alt="" coords="317,1388,324,1572,330,1717,340,1879,356,2044,378,2199,392,2268,408,2329,427,2380,447,2420,460,2435,477,2448,472,2450,456,2439,443,2423,422,2382,403,2331,387,2269,373,2200,350,2045,335,1879,324,1717,318,1573,317,1394"/>
+<area shape="rect" href="bufr2tac__print__climat_8c.html#a6d89af85d1d8674c02c706b824a147a0" title="Prints a complete climat report into a string." alt="" coords="462,2530,590,2556"/>
+<area shape="poly" title=" " alt="" coords="317,1388,322,1583,327,1738,337,1912,352,2089,375,2256,389,2330,406,2395,425,2451,447,2494,460,2508,477,2522,472,2523,456,2512,443,2496,420,2453,401,2397,384,2331,369,2256,347,2090,331,1912,322,1738,317,1584,317,1394"/>
+<area shape="rect" href="bufr2tac__print__pilot_8c.html#a40cc62dd34506d34f448f212f61c7e6f" title="Prints the parts of a PILOT report with wind data, or parts A and B as NIL." alt="" coords="468,2604,585,2629"/>
+<area shape="poly" title=" " alt="" coords="317,1388,320,1595,324,1760,333,1945,348,2135,371,2312,386,2392,404,2462,424,2521,447,2567,460,2582,477,2595,472,2596,456,2586,443,2570,419,2523,399,2463,381,2393,366,2313,343,2135,328,1945,319,1760,315,1595,317,1394"/>
+<area shape="rect" href="bufr2tac__print__synop_8c.html#aa42bc2bdc0d9f7d9639e861800b9ac50" title="Prints a complete synop report into a string." alt="" coords="462,2677,590,2702"/>
+<area shape="poly" title=" " alt="" coords="317,1388,319,1606,322,1781,330,1978,345,2180,368,2369,383,2454,401,2528,423,2591,447,2640,460,2655,477,2668,472,2670,456,2659,443,2643,418,2593,396,2530,378,2455,363,2370,339,2180,325,1979,317,1781,314,1606,317,1394"/>
+<area shape="rect" href="bufr2tac__print__temp_8c.html#adcc2a167374960ed28e4c4d17dfca75a" title="Print the four parts of a decoded TEMP report from a BUFR file into strings." alt="" coords="465,2750,587,2776"/>
+<area shape="poly" title=" " alt="" coords="318,1388,332,1637,358,2058,376,2278,397,2476,421,2629,434,2681,447,2714,460,2728,477,2742,472,2743,456,2732,443,2716,429,2683,416,2630,392,2477,371,2279,353,2058,327,1637,317,1394"/>
+<area shape="poly" title=" " alt="" coords="491,297,484,288,488,278,503,272,526,270,552,273,566,281,561,283,550,278,526,275,504,277,492,282,489,288,496,296"/>
+<area shape="poly" title=" " alt="" coords="491,370,484,362,488,352,503,346,526,344,552,346,566,354,561,357,550,351,526,349,504,351,492,356,489,361,496,369"/>
+<area shape="poly" title=" " alt="" coords="491,444,484,435,488,425,503,419,526,417,552,420,566,428,561,430,550,425,526,422,504,424,492,429,489,434,496,442"/>
+<area shape="poly" title=" " alt="" coords="491,2383,484,2375,488,2365,503,2359,526,2357,552,2360,566,2368,561,2370,550,2365,526,2362,504,2364,492,2369,489,2374,496,2383"/>
+<area shape="rect" href="bufr2tac__mrproper_8c.html#ad61df10b35d34ae45a44d870fa0ae3f2" title="cleans a buoy_chunks struct" alt="" coords="682,2584,823,2625"/>
+<area shape="poly" title=" " alt="" coords="591,2407,609,2418,623,2434,631,2450,636,2481,640,2513,646,2529,657,2545,692,2575,687,2576,653,2549,642,2531,635,2514,631,2482,625,2452,618,2437,606,2422,592,2412"/>
+<area shape="rect" href="bufr2tac__error_8c.html#ab52ce835237abc33899f7f78c8023f3f" title="Count the number of errors with a specific severity in the error stack." alt="" coords="675,843,830,883"/>
+<area shape="poly" title=" " alt="" coords="526,2383,587,1623,627,1164,643,1011,653,945,674,915,704,890,702,895,678,918,658,947,648,1012,632,1165,592,1624,531,2384"/>
+<area shape="rect" href="bufr2tac__utils_8c.html#a514b99ab1edf4d466f60f0e243b8eb27" title="Converts the value of a descriptor to int." alt="" coords="898,970,1043,996"/>
+<area shape="poly" title=" " alt="" coords="526,2382,535,2328,556,2249,573,2206,594,2163,621,2123,654,2089,680,2072,706,2065,756,2066,780,2068,804,2066,826,2057,848,2039,860,2016,872,1979,894,1868,913,1721,929,1556,953,1228,967,1014,968,1009,958,1229,935,1556,918,1722,899,1869,877,1980,865,2018,852,2042,829,2062,805,2071,780,2073,756,2072,706,2071,682,2077,657,2093,625,2127,599,2166,578,2208,562,2251,541,2329,531,2384"/>
+<area shape="rect" href="bufr2tac__x01_8c.html#a5212280b7ff69cb2b4638650fc2ed238" title="Parse a expanded descriptor with X = 01 (Station identification)." alt="" coords="694,2673,811,2698"/>
+<area shape="poly" title=" " alt="" coords="593,2407,609,2418,629,2446,637,2473,639,2500,637,2526,634,2553,635,2580,641,2607,657,2635,674,2651,696,2666,691,2666,671,2655,653,2638,636,2609,629,2580,629,2553,631,2526,633,2500,632,2474,624,2448,605,2422,594,2412"/>
+<area shape="rect" href="bufr2tac__x02_8c.html#aa3e7d18b6f44a1b874510fbfb1c4c43f" title="Parse a expanded descriptor with X = 02 (Instrumentation and station type)." alt="" coords="694,2746,811,2772"/>
+<area shape="poly" title=" " alt="" coords="594,2407,609,2419,633,2456,643,2492,643,2528,637,2563,631,2599,630,2635,637,2671,657,2709,673,2725,693,2739,688,2740,669,2729,653,2713,632,2673,625,2635,626,2598,632,2563,637,2528,638,2493,629,2458,605,2422,595,2412"/>
+<area shape="rect" href="bufr2tac__x04_8c.html#ab71429be3c91886b9983d76af3054d50" title="Parse a expanded descriptor with X = 04 (Date and time)." alt="" coords="694,2820,811,2845"/>
+<area shape="poly" title=" " alt="" coords="594,2407,609,2419,627,2442,638,2465,649,2511,647,2555,638,2600,629,2644,625,2689,633,2735,643,2759,657,2783,672,2798,692,2812,687,2813,669,2802,653,2786,638,2761,628,2736,620,2689,624,2643,633,2599,641,2555,643,2511,633,2467,622,2445,605,2422,595,2412"/>
+<area shape="rect" href="bufr2tac__x05_8c.html#a2ca6e5b32c6d7b123a39469139382b35" title="Parse a expanded descriptor with X = 05 (Latitude and bearings)." alt="" coords="694,2893,811,2918"/>
+<area shape="poly" title=" " alt="" coords="595,2407,609,2419,630,2447,643,2475,651,2502,655,2529,651,2583,639,2636,627,2689,621,2743,623,2770,629,2798,640,2827,657,2856,672,2872,692,2886,686,2886,669,2876,653,2859,635,2829,624,2800,618,2771,616,2743,621,2688,634,2635,645,2582,649,2530,646,2503,638,2477,625,2450,605,2422,595,2412"/>
+<area shape="rect" href="bufr2tac__x06_8c.html#a8bc51328fe43e276b87edc62cb2a6091" title="Parse a expanded descriptor with X = 06 (Longitude)." alt="" coords="694,2966,811,2992"/>
+<area shape="poly" title=" " alt="" coords="595,2407,609,2419,621,2438,630,2463,639,2524,640,2596,637,2674,634,2751,633,2824,640,2885,647,2910,658,2929,672,2945,691,2959,686,2959,669,2949,653,2933,643,2912,635,2886,628,2824,628,2751,632,2673,635,2596,634,2524,625,2464,617,2441,605,2422,595,2412"/>
+<area shape="rect" href="bufr2tac__x07_8c.html#a123bdaa7a4ea2ab50b54847ae8065539" title="Parse a expanded descriptor with X = 07 (Vertical position/depths)." alt="" coords="694,3040,811,3065"/>
+<area shape="poly" title=" " alt="" coords="595,2407,609,2419,623,2441,633,2469,642,2539,642,2621,637,2710,632,2799,631,2882,638,2952,646,2980,658,3003,672,3018,691,3033,686,3033,669,3022,653,3006,641,2982,633,2953,626,2882,627,2799,632,2710,637,2621,636,2539,627,2471,618,2444,605,2422,595,2412"/>
+<area shape="rect" href="bufr2tac__x08_8c.html#a56107a0e63c3fe2a858f2fcac1faa603" title="Parse a expanded descriptor with X = 08 (Significance qualifiers)." alt="" coords="694,3113,811,3138"/>
+<area shape="poly" title=" " alt="" coords="595,2407,609,2419,625,2444,635,2476,645,2554,644,2647,638,2746,631,2846,629,2940,636,3019,645,3051,658,3076,672,3092,691,3106,686,3106,668,3096,653,3079,640,3052,631,3020,624,2940,626,2846,632,2746,639,2646,639,2554,630,2477,620,2446,605,2422,596,2412"/>
+<area shape="rect" href="bufr2tac__x10_8c.html#a7f84d42cff21769067b73129d547bfb7" title="Parse a expanded descriptor with X = 10 (air pressure)." alt="" coords="694,3186,811,3212"/>
+<area shape="poly" title=" " alt="" coords="595,2407,609,2419,626,2447,637,2482,644,2523,648,2569,646,2672,638,2783,630,2894,627,2998,629,3044,634,3085,644,3121,658,3149,672,3165,691,3179,686,3179,668,3169,653,3153,639,3123,629,3086,624,3044,621,2998,625,2894,633,2782,641,2672,642,2569,639,2524,632,2483,621,2449,605,2422,596,2412"/>
+<area shape="rect" href="bufr2tac__x11_8c.html#a5f491aa3de4795c7c9895598bccc9cac" title="Parse a expanded descriptor with X = 11 (wind)." alt="" coords="694,3260,811,3285"/>
+<area shape="poly" title=" " alt="" coords="595,2407,609,2419,628,2450,640,2488,647,2534,650,2584,648,2697,639,2819,629,2941,625,3055,626,3106,632,3152,642,3191,658,3223,672,3238,691,3253,686,3252,668,3242,653,3226,637,3193,627,3153,621,3107,619,3055,623,2941,633,2819,643,2697,645,2584,642,2534,635,2490,623,2452,605,2422,596,2412"/>
+<area shape="rect" href="bufr2tac__x12_8c.html#acaeb71cc40a4327dfb0718f153a1e54b" title="Parse a expanded descriptor with X = 12 (temperature)." alt="" coords="694,3333,811,3358"/>
+<area shape="poly" title=" " alt="" coords="595,2407,609,2419,629,2453,642,2495,650,2544,653,2599,650,2722,639,2856,628,2989,622,3113,624,3169,630,3219,641,3262,658,3296,672,3312,691,3326,685,3325,668,3316,653,3299,636,3264,625,3220,619,3169,617,3113,622,2989,634,2855,645,2722,648,2599,645,2545,637,2496,624,2455,605,2422,596,2412"/>
+<area shape="rect" href="bufr2tac__x13_8c.html#a59affd05179d1563c347cadfda3f37ee" title="Parse a expanded descriptor with X = 13 (precipitation and hydrology)." alt="" coords="694,3406,811,3432"/>
+<area shape="poly" title=" " alt="" coords="595,2407,609,2419,631,2455,645,2501,653,2554,656,2614,652,2748,640,2892,626,3036,620,3171,622,3232,628,3286,640,3332,658,3370,672,3385,691,3400,685,3399,668,3389,653,3372,635,3334,623,3287,616,3232,615,3171,621,3036,634,2891,647,2747,651,2614,648,2555,640,2502,626,2458,605,2422,596,2412"/>
+<area shape="rect" href="bufr2tac__x14_8c.html#aa59c49c046ca85cf217b5b7b596cd3de" title="Parse a expanded descriptor with X = 14 (radiation)." alt="" coords="694,2128,811,2153"/>
+<area shape="poly" title=" " alt="" coords="528,2382,541,2339,566,2280,603,2216,626,2187,654,2162,682,2149,678,2153,657,2167,630,2191,607,2219,571,2282,546,2341,533,2384"/>
+<area shape="rect" href="bufr2tac__x20_8c.html#a3e511adf37e273971ee1cf52081d7c99" title="Parse a expanded descriptor with X = 20 (observed phenomena)." alt="" coords="694,2201,811,2226"/>
+<area shape="poly" title=" " alt="" coords="532,2382,549,2352,576,2312,611,2270,654,2235,681,2224,678,2228,657,2240,615,2274,580,2315,554,2354,536,2385"/>
+<area shape="rect" href="bufr2tac__x22_8c.html#a79e0f34b928b7b2787dc4e1c04cf3b8a" title="Parse a expanded descriptor with X = 22 (Oceanographic data)." alt="" coords="694,2274,811,2300"/>
+<area shape="poly" title=" " alt="" coords="541,2381,590,2345,654,2309,681,2300,677,2304,656,2313,593,2350,545,2385"/>
+<area shape="rect" href="bufr2tac__x31_8c.html#af9e64e05c242fe7bad4fde88154c0414" title="Parse a expanded descriptor with X = 31 (Control/Replication factors)." alt="" coords="694,2348,811,2373"/>
+<area shape="poly" title=" " alt="" coords="603,2382,681,2370,677,2374,606,2386"/>
+<area shape="rect" href="bufr2tac__x33_8c.html#a0ad440149952a9d101b58b13194bc433" title="Parse a expanded descriptor with X = 33 (Quality data)." alt="" coords="694,2421,811,2446"/>
+<area shape="poly" title=" " alt="" coords="603,2407,681,2420,677,2423,605,2412"/>
+<area shape="rect" href="bufr2tac__buoy_8c.html#a1a369fad23de68a43b5cd34f9f1c6144" title="Sets YYGG from YYYYMMDDHHmm extended group." alt="" coords="655,2495,850,2535"/>
+<area shape="poly" title=" " alt="" coords="581,2407,609,2418,634,2437,657,2457,702,2486,697,2487,654,2461,630,2441,606,2423,583,2412"/>
+<area shape="rect" href="bufr2tac__utils_8c.html#a45b7c1686a2c7798777c72386f9a5257" title="Sets the latitude and longitude of a report from the subset state." alt="" coords="678,590,827,616"/>
+<area shape="poly" title=" " alt="" coords="526,2382,557,2011,605,1403,610,1008,615,880,623,765,635,677,643,646,653,627,666,617,664,622,657,630,648,648,640,678,628,766,620,880,616,1008,610,1403,563,2011,531,2383"/>
+<area shape="rect" href="bufr2tac__utils_8c.html#aaeb0b1348d967dccdf492c088172e36a" title="Parse the string YYYYMMDDHHmm[ss] and set a struct met_datetime." alt="" coords="658,753,847,794"/>
+<area shape="poly" title=" " alt="" coords="526,2383,653,806,659,802,656,807,658,808,531,2383"/>
+<area shape="poly" title=" " alt="" coords="711,2583,709,2574,716,2565,731,2559,753,2557,776,2560,792,2568,786,2569,775,2565,752,2563,732,2565,719,2569,714,2575,716,2584"/>
+<area shape="poly" title=" " alt="" coords="711,842,709,833,716,824,731,818,753,816,776,818,791,826,787,828,775,824,752,821,732,823,719,828,714,834,717,842"/>
+<area shape="poly" title=" " alt="" coords="934,970,927,962,931,952,946,946,970,944,997,946,1012,954,1007,956,996,951,970,949,947,951,935,956,932,961,939,969"/>
+<area shape="poly" title=" " alt="" coords="716,2672,709,2664,713,2654,728,2648,753,2646,779,2649,794,2658,789,2659,778,2654,752,2651,729,2654,717,2658,714,2664,721,2673"/>
+<area shape="poly" title=" " alt="" coords="716,2746,709,2738,713,2728,728,2722,753,2720,779,2722,794,2731,789,2732,778,2727,752,2725,729,2727,717,2732,714,2737,721,2746"/>
+<area shape="poly" title=" " alt="" coords="716,2819,709,2811,713,2801,728,2795,753,2793,779,2796,794,2804,789,2805,778,2801,752,2798,729,2800,717,2805,714,2810,721,2819"/>
+<area shape="poly" title=" " alt="" coords="716,2892,709,2884,713,2874,728,2868,753,2866,779,2869,794,2878,789,2878,778,2874,752,2871,729,2874,717,2878,714,2884,721,2893"/>
+<area shape="poly" title=" " alt="" coords="716,2965,709,2958,713,2948,728,2942,753,2940,779,2942,794,2951,789,2952,778,2947,752,2945,729,2947,717,2952,714,2957,721,2966"/>
+<area shape="poly" title=" " alt="" coords="716,3039,709,3031,713,3021,728,3015,753,3013,779,3016,794,3025,789,3025,778,3021,752,3018,729,3020,717,3025,714,3030,721,3040"/>
+<area shape="poly" title=" " alt="" coords="716,3112,709,3104,713,3094,728,3088,753,3086,779,3089,794,3098,789,3098,778,3094,752,3091,729,3094,717,3098,714,3104,721,3113"/>
+<area shape="poly" title=" " alt="" coords="716,3185,709,3178,713,3168,728,3162,753,3160,779,3162,794,3172,789,3171,778,3167,752,3165,729,3167,717,3172,714,3177,721,3187"/>
+<area shape="poly" title=" " alt="" coords="716,3258,709,3251,713,3241,728,3235,753,3233,779,3236,794,3245,789,3244,778,3241,752,3238,729,3240,717,3245,714,3250,721,3260"/>
+<area shape="poly" title=" " alt="" coords="716,3331,709,3324,713,3314,728,3308,753,3306,779,3309,794,3318,789,3318,778,3314,752,3311,729,3314,717,3318,714,3324,721,3333"/>
+<area shape="poly" title=" " alt="" coords="716,3405,709,3398,713,3388,728,3382,753,3380,779,3382,794,3392,789,3391,778,3387,752,3385,729,3387,717,3392,714,3397,721,3407"/>
+<area shape="poly" title=" " alt="" coords="716,2127,709,2119,713,2109,728,2103,753,2101,779,2104,794,2112,789,2114,778,2109,752,2106,729,2108,717,2113,714,2118,721,2127"/>
+<area shape="poly" title=" " alt="" coords="716,2201,709,2192,713,2182,728,2176,753,2174,779,2177,794,2185,789,2187,778,2182,752,2179,729,2182,717,2186,714,2192,721,2200"/>
+<area shape="poly" title=" " alt="" coords="716,2274,709,2266,713,2256,728,2250,753,2248,779,2250,794,2259,789,2260,778,2255,752,2253,729,2255,717,2260,714,2265,721,2274"/>
+<area shape="poly" title=" " alt="" coords="716,2347,709,2339,713,2329,728,2323,753,2321,779,2324,794,2332,789,2333,778,2329,752,2326,729,2328,717,2333,714,2338,721,2347"/>
+<area shape="poly" title=" " alt="" coords="716,2421,709,2412,713,2402,728,2396,753,2394,779,2397,794,2405,789,2407,778,2402,752,2399,729,2402,717,2406,714,2412,721,2420"/>
+<area shape="poly" title=" " alt="" coords="711,2493,709,2485,716,2476,731,2470,753,2468,776,2470,792,2478,786,2480,775,2476,752,2473,732,2475,719,2480,714,2486,717,2495"/>
+<area shape="poly" title=" " alt="" coords="716,590,709,582,713,572,728,566,753,564,779,566,794,574,789,577,778,571,752,569,729,571,717,576,714,581,721,589"/>
+<area shape="poly" title=" " alt="" coords="711,753,709,743,716,734,731,729,753,727,776,729,791,737,787,739,775,734,752,732,732,734,719,739,714,745,717,753"/>
+<area shape="poly" title=" " alt="" coords="526,1364,535,1295,556,1188,573,1127,594,1064,621,1002,653,944,677,915,708,891,705,895,681,919,658,947,626,1004,599,1066,578,1128,561,1189,540,1296,531,1365"/>
+<area shape="poly" title=" " alt="" coords="526,1364,535,1309,556,1230,573,1186,594,1143,621,1104,654,1069,678,1051,701,1039,745,1030,792,1028,849,1018,916,999,912,1003,850,1023,793,1033,746,1036,703,1044,681,1055,657,1073,625,1107,599,1146,578,1188,561,1231,540,1310,532,1365"/>
+<area shape="poly" title=" " alt="" coords="527,1364,593,962,653,627,666,618,663,622,658,630,599,963,532,1365"/>
+<area shape="poly" title=" " alt="" coords="526,1364,538,1257,563,1089,580,1001,601,919,625,852,639,825,653,805,660,802,657,806,657,809,643,828,630,854,606,921,586,1002,568,1090,543,1257,531,1365"/>
+<area shape="poly" title=" " alt="" coords="491,1365,484,1356,488,1346,503,1340,526,1338,552,1341,566,1349,561,1351,550,1346,526,1343,504,1345,492,1350,489,1356,496,1364"/>
+<area shape="rect" href="bufr2tac__mrproper_8c.html#ab50ce5893ccb248e2347b91792fc872c" title="cleans a climat_chunks struct" alt="" coords="678,1988,827,2029"/>
+<area shape="poly" title=" " alt="" coords="529,1388,545,1497,572,1664,590,1752,610,1834,633,1903,658,1951,671,1965,688,1979,683,1980,667,1969,653,1954,628,1905,605,1836,585,1754,567,1665,540,1498,529,1393"/>
+<area shape="rect" href="bufr2tac__utils_8c.html#aadc8b85090056da9f7c2acf6fc318972" title="Check a structure metreport is not from future." alt="" coords="672,982,833,1008"/>
+<area shape="poly" title=" " alt="" coords="526,1364,533,1304,553,1213,569,1163,591,1113,619,1066,654,1025,673,1013,670,1017,657,1029,623,1069,595,1116,574,1165,558,1214,538,1304,531,1365"/>
+<area shape="rect" href="bufr2tac__x01_8c.html#ad365ebf101bf7efa3ee0dd058ec653c2" title="Parse a expanded descriptor with X = 01 (Station identification)." alt="" coords="691,1108,814,1133"/>
+<area shape="poly" title=" " alt="" coords="528,1364,541,1321,565,1261,602,1197,626,1168,654,1142,678,1131,674,1135,657,1146,630,1171,607,1200,570,1263,546,1323,533,1365"/>
+<area shape="rect" href="bufr2tac__x02_8c.html#a90b4bad8753fa0bd538bdf4b15e54663" title="Parse a expanded descriptor with X = 02 (Instrumentation and station type)." alt="" coords="691,1181,814,1206"/>
+<area shape="poly" title=" " alt="" coords="532,1363,549,1333,576,1292,611,1251,654,1215,678,1205,674,1209,657,1220,615,1255,580,1296,554,1335,537,1366"/>
+<area shape="rect" href="bufr2tac__x04_8c.html#aec556236b6d1220c5f6ae61a60003edf" title="Parse a expanded descriptor with X = 04 (Date and time)." alt="" coords="691,1254,814,1280"/>
+<area shape="poly" title=" " alt="" coords="541,1363,590,1326,654,1289,678,1281,674,1285,656,1293,593,1330,546,1366"/>
+<area shape="rect" href="bufr2tac__x05_8c.html#a2bf37e46075ed3575573d8d399bc5d6f" title=" " alt="" coords="691,1328,814,1353"/>
+<area shape="poly" title=" " alt="" coords="606,1362,677,1351,673,1355,609,1366"/>
+<area shape="rect" href="bufr2tac__x06_8c.html#af249a004d41215c0c4e4113aed497e72" title="Parse a expanded descriptor with X = 06 (Longitude)." alt="" coords="691,1401,814,1426"/>
+<area shape="poly" title=" " alt="" coords="606,1388,678,1400,673,1403,609,1393"/>
+<area shape="rect" href="bufr2tac__x07_8c.html#a5d2d1bc8a721ccfe7b194efcb329e2bf" title="Parse a expanded descriptor with X = 07 (Vertical position/heights)." alt="" coords="691,1474,814,1500"/>
+<area shape="poly" title=" " alt="" coords="554,1389,713,1466,708,1468,556,1394"/>
+<area shape="rect" href="bufr2tac__x08_8c.html#acdaddd14d402ad1adf458466820d28e6" title="Parse a expanded descriptor with X = 08 (Significance qualifiers)." alt="" coords="691,1548,814,1573"/>
+<area shape="poly" title=" " alt="" coords="537,1388,587,1446,620,1479,657,1510,706,1540,701,1542,654,1515,617,1483,583,1449,538,1394"/>
+<area shape="rect" href="bufr2tac__x10_8c.html#a7526573f616e4ac29df1d948071527f2" title="Parse a expanded descriptor with X = 10 (air pressure)." alt="" coords="691,1621,814,1646"/>
+<area shape="poly" title=" " alt="" coords="532,1388,551,1427,577,1478,613,1534,657,1584,678,1599,702,1613,697,1615,675,1604,654,1588,609,1537,573,1481,546,1429,533,1394"/>
+<area shape="rect" href="bufr2tac__x11_8c.html#aba60de9babe98cf06b30eb5453cd4924" title="Parse a expanded descriptor with X = 11 (wind)." alt="" coords="691,1694,814,1720"/>
+<area shape="poly" title=" " alt="" coords="530,1388,545,1438,569,1509,606,1587,630,1624,657,1657,676,1673,699,1686,694,1688,673,1677,653,1661,625,1627,601,1589,564,1511,540,1440,530,1393"/>
+<area shape="rect" href="bufr2tac__x12_8c.html#a443ae060f9d3b3971de59f2a273e92d7" title="Parse a expanded descriptor with X = 12 (temperature)." alt="" coords="691,1768,814,1793"/>
+<area shape="poly" title=" " alt="" coords="529,1388,540,1450,561,1540,577,1590,599,1640,625,1688,657,1731,675,1746,697,1760,692,1762,672,1750,653,1734,621,1690,594,1642,572,1592,556,1541,535,1451,529,1394"/>
+<area shape="rect" href="bufr2tac__x13_8c.html#aa1f317808223dc7cd89d48712acbe1ca" title="Parse a expanded descriptor with X = 13 (precipitation and hydrology)." alt="" coords="691,1841,814,1866"/>
+<area shape="poly" title=" " alt="" coords="528,1388,536,1461,553,1570,569,1631,591,1692,620,1751,657,1804,674,1820,696,1833,691,1835,671,1824,653,1807,616,1754,586,1694,564,1632,548,1571,530,1461,528,1394"/>
+<area shape="rect" href="bufr2tac__x14_8c.html#af9c538cc020217b2b355d4f77e1e3ef5" title="Parse a expanded descriptor with X = 14 (radiation)." alt="" coords="691,1914,814,1940"/>
+<area shape="poly" title=" " alt="" coords="527,1388,531,1471,536,1531,546,1599,561,1671,584,1744,616,1814,657,1877,674,1893,695,1906,690,1908,671,1897,653,1881,611,1817,579,1746,556,1673,541,1600,531,1532,526,1472,527,1394"/>
+<area shape="poly" title=" " alt="" coords="711,1987,709,1978,716,1969,731,1963,753,1961,776,1964,792,1972,787,1973,775,1969,752,1967,732,1969,719,1973,714,1979,717,1988"/>
+<area shape="poly" title=" " alt="" coords="716,982,709,974,713,964,728,958,753,956,779,958,794,966,789,968,778,963,752,961,729,963,717,968,714,973,721,981"/>
+<area shape="poly" title=" " alt="" coords="716,1108,709,1099,713,1089,728,1083,753,1081,779,1084,794,1092,789,1094,778,1089,752,1086,729,1088,717,1093,714,1098,721,1107"/>
+<area shape="poly" title=" " alt="" coords="716,1181,709,1172,713,1162,728,1156,753,1154,779,1157,794,1165,789,1167,778,1162,752,1159,729,1162,717,1166,714,1172,721,1180"/>
+<area shape="poly" title=" " alt="" coords="716,1254,709,1246,713,1236,728,1230,753,1228,779,1230,794,1238,789,1240,778,1235,752,1233,729,1235,717,1240,714,1245,721,1253"/>
+<area shape="poly" title=" " alt="" coords="716,1328,709,1319,713,1309,728,1303,753,1301,779,1304,794,1312,789,1314,778,1309,752,1306,729,1308,717,1313,714,1318,721,1327"/>
+<area shape="poly" title=" " alt="" coords="716,1401,709,1392,713,1382,728,1376,753,1374,779,1377,794,1385,789,1387,778,1382,752,1379,729,1382,717,1386,714,1392,721,1400"/>
+<area shape="poly" title=" " alt="" coords="716,1474,709,1466,713,1456,728,1450,753,1448,779,1450,794,1458,789,1460,778,1455,752,1453,729,1455,717,1460,714,1465,721,1473"/>
+<area shape="poly" title=" " alt="" coords="716,1548,709,1539,713,1529,728,1523,753,1521,779,1524,794,1532,789,1534,778,1529,752,1526,729,1528,717,1533,714,1538,721,1547"/>
+<area shape="poly" title=" " alt="" coords="716,1621,709,1612,713,1602,728,1596,753,1594,779,1597,794,1605,789,1607,778,1602,752,1599,729,1602,717,1606,714,1612,721,1620"/>
+<area shape="poly" title=" " alt="" coords="716,1694,709,1686,713,1676,728,1670,753,1668,779,1670,794,1679,789,1680,778,1675,752,1673,729,1675,717,1680,714,1685,721,1693"/>
+<area shape="poly" title=" " alt="" coords="716,1767,709,1759,713,1749,728,1743,753,1741,779,1744,794,1752,789,1754,778,1749,752,1746,729,1748,717,1753,714,1758,721,1767"/>
+<area shape="poly" title=" " alt="" coords="716,1841,709,1832,713,1822,728,1816,753,1814,779,1817,794,1825,789,1827,778,1822,752,1819,729,1822,717,1826,714,1832,721,1840"/>
+<area shape="poly" title=" " alt="" coords="716,1914,709,1906,713,1896,728,1890,753,1888,779,1890,794,1899,789,1900,778,1895,752,1893,729,1895,717,1900,714,1905,721,1913"/>
+<area shape="poly" title=" " alt="" coords="593,541,609,552,631,584,640,615,642,646,638,677,634,707,634,739,640,771,658,804,671,819,689,834,684,835,668,823,653,807,635,772,628,739,629,707,633,676,636,646,635,616,626,586,605,555,595,546"/>
+<area shape="poly" title=" " alt="" coords="572,541,608,551,701,583,697,586,607,556,575,545"/>
+<area shape="poly" title=" " alt="" coords="592,541,609,552,625,572,633,593,637,633,638,673,645,693,657,715,672,730,691,744,686,746,669,734,653,718,640,696,633,674,631,633,628,594,620,575,605,556,594,546"/>
+<area shape="poly" title=" " alt="" coords="491,517,484,508,488,498,503,492,526,490,552,493,566,501,561,503,550,498,526,495,504,497,492,502,489,508,496,516"/>
+<area shape="rect" href="bufr2tac__mrproper_8c.html#a68cdd964fb8f718949f54b4a35b73b95" title="cleans a pilot_chunks struct" alt="" coords="684,29,821,70"/>
+<area shape="poly" title=" " alt="" coords="562,515,586,500,605,480,620,453,630,426,637,375,633,326,623,278,613,230,611,181,615,157,622,132,635,106,653,80,671,66,669,71,657,83,640,109,627,134,620,158,616,182,619,229,628,277,638,325,643,375,635,428,625,455,609,483,590,504,566,518"/>
+<area shape="rect" href="bufr2tac__temp_8c.html#a9d459f1fcbb047c9fe46b82687cb6fa5" title=" " alt="" coords="665,118,840,144"/>
+<area shape="poly" title=" " alt="" coords="562,515,586,500,605,480,626,436,633,394,630,354,622,314,616,274,615,234,626,194,653,153,658,151,655,156,657,157,631,196,620,235,621,274,628,313,635,353,638,395,631,438,610,483,589,504,566,518"/>
+<area shape="rect" href="bufr2tac__utils_8c.html#a33c35ccdce20adbb231a544319ec7374" title="Get YYGG (day and hour) from a struct met_datetime." alt="" coords="671,517,834,542"/>
+<area shape="poly" title=" " alt="" coords="600,528,658,528,654,531,604,532"/>
+<area shape="rect" href="bufr2tac__pilot_8c.html#a34e15d098b7067fc93eafa51acd4215f" title="Parses the sounding levels of a struct temp_raw_data to fill the four parts of a PILOT." alt="" coords="680,192,825,217"/>
+<area shape="poly" title=" " alt="" coords="561,515,585,500,605,480,622,447,629,414,628,383,624,352,621,321,622,291,631,259,653,228,668,218,665,222,657,231,636,262,627,292,626,321,629,352,633,383,634,415,627,448,609,483,589,504,565,518"/>
+<area shape="rect" href="bufr2tac__pilot_8c.html#ad1513256cd2d70ce1346a3740cc47100" title="Sets the vertical wind shear (4vbvbvava) of the maximum wind levels of a PILOT." alt="" coords="679,265,826,306"/>
+<area shape="poly" title=" " alt="" coords="559,515,584,500,605,480,618,459,624,438,626,398,630,358,638,338,653,317,667,308,665,312,657,321,643,341,635,360,632,399,630,439,623,461,609,483,588,504,564,518"/>
+<area shape="rect" href="bufr2tac__utils_8c.html#ac65a3dc3d586a6a3a7be7c7f6ca07445" title="Round a datetime to the nearest whole hour." alt="" coords="683,355,822,395"/>
+<area shape="poly" title=" " alt="" coords="554,515,581,499,605,480,620,460,628,442,636,424,654,405,670,396,667,400,657,409,641,427,633,444,625,463,609,484,584,503,559,518"/>
+<area shape="rect" href="bufr2tac__temp_8c.html#a85bb6eaa609dcae8a273438e7ef29039" title="First pass of a TEMP or a PILOT: parses every descriptor of the subset sequence in order." alt="" coords="676,444,829,469"/>
+<area shape="poly" title=" " alt="" coords="557,514,654,478,680,472,676,476,656,483,561,518"/>
+<area shape="poly" title=" " alt="" coords="711,29,709,19,716,10,731,5,753,3,776,5,791,13,787,15,775,10,752,8,732,10,719,15,714,21,717,29"/>
+<area shape="poly" title=" " alt="" coords="716,118,709,110,713,100,728,94,753,92,779,94,794,102,789,105,778,99,752,97,729,99,717,104,714,109,721,117"/>
+<area shape="poly" title=" " alt="" coords="716,517,709,508,713,498,728,492,753,490,779,493,794,501,789,503,778,498,752,495,729,498,717,502,714,508,721,516"/>
+<area shape="poly" title=" " alt="" coords="716,192,709,183,713,173,728,167,753,165,779,168,794,176,789,178,778,173,752,170,729,172,717,177,714,182,721,191"/>
+<area shape="poly" title=" " alt="" coords="711,265,709,255,716,246,731,241,753,239,776,241,791,249,787,251,775,246,752,244,732,246,719,251,714,257,717,265"/>
+<area shape="poly" title=" " alt="" coords="711,354,709,345,716,336,731,330,753,328,776,330,791,338,787,340,775,336,752,333,732,335,719,340,714,346,717,354"/>
+<area shape="poly" title=" " alt="" coords="828,464,852,478,876,515,898,569,916,635,932,707,956,850,969,955,964,955,951,851,927,708,911,636,893,571,871,518,848,482,830,469"/>
+<area shape="poly" title=" " alt="" coords="716,444,709,435,713,425,728,419,753,417,779,420,794,428,789,430,778,425,752,422,729,424,717,429,714,434,721,443"/>
+<area shape="poly" title=" " alt="" coords="606,861,662,861,658,865,609,865"/>
+<area shape="poly" title=" " alt="" coords="580,874,850,943,916,964,911,966,849,948,582,879"/>
+<area shape="poly" title=" " alt="" coords="528,849,541,806,565,746,602,681,626,652,654,626,666,620,663,624,657,630,630,655,607,684,570,748,546,808,533,851"/>
+<area shape="poly" title=" " alt="" coords="554,848,654,805,676,798,673,802,656,809,558,851"/>
+<area shape="poly" title=" " alt="" coords="549,874,657,937,718,973,713,975,654,941,551,879"/>
+<area shape="poly" title=" " alt="" coords="491,850,484,842,488,832,503,826,526,824,552,826,566,834,561,837,550,831,526,829,504,831,492,836,489,841,496,849"/>
+<area shape="rect" href="bufr2tac__mrproper_8c.html#ad76507cd88fa87371c6687ae0195aca4" title="cleans a synop_chunks struct" alt="" coords="678,664,827,705"/>
+<area shape="poly" title=" " alt="" coords="533,849,580,785,614,748,654,715,666,710,663,714,657,720,618,752,584,789,538,851"/>
+<area shape="poly" title=" " alt="" coords="711,663,709,654,716,645,731,639,753,637,776,640,791,647,787,650,775,645,752,643,732,645,719,649,714,655,717,663"/>
+<area shape="poly" title=" " alt="" coords="533,614,579,700,615,754,657,804,696,833,691,835,654,808,610,757,575,703,534,619"/>
+<area shape="poly" title=" " alt="" coords="603,601,665,601,661,605,606,605"/>
+<area shape="poly" title=" " alt="" coords="540,614,592,661,657,714,702,744,697,746,654,718,588,665,542,619"/>
+<area shape="poly" title=" " alt="" coords="557,588,654,551,680,545,676,549,656,556,561,591"/>
+<area shape="poly" title=" " alt="" coords="559,588,584,573,605,553,617,534,624,515,627,479,631,443,639,424,653,405,670,394,667,399,657,409,643,427,636,444,632,479,629,516,622,536,609,557,587,577,563,591"/>
+<area shape="poly" title=" " alt="" coords="554,588,581,572,605,553,620,534,627,515,636,496,654,478,664,473,661,478,657,482,640,499,632,517,625,536,609,557,584,577,559,591"/>
+<area shape="poly" title=" " alt="" coords="491,590,484,582,488,572,503,566,526,564,552,566,566,574,561,577,550,571,526,569,504,571,492,576,489,581,496,589"/>
+<area shape="poly" title=" " alt="" coords="491,2457,484,2448,488,2438,503,2432,526,2430,552,2433,566,2441,561,2443,550,2438,526,2435,504,2437,492,2442,489,2448,496,2456"/>
+<area shape="poly" title=" " alt="" coords="491,2530,484,2522,488,2512,503,2506,526,2504,552,2506,566,2515,561,2516,550,2511,526,2509,504,2511,492,2516,489,2521,496,2530"/>
+<area shape="poly" title=" " alt="" coords="491,2603,484,2595,488,2585,503,2579,526,2577,552,2580,566,2588,561,2589,550,2585,526,2582,504,2584,492,2589,489,2594,496,2603"/>
+<area shape="poly" title=" " alt="" coords="491,2677,484,2668,488,2658,503,2652,526,2650,552,2653,566,2661,561,2663,550,2658,526,2655,504,2657,492,2662,489,2668,496,2676"/>
+<area shape="poly" title=" " alt="" coords="491,2750,484,2742,488,2732,503,2726,526,2724,552,2726,566,2735,561,2736,550,2731,526,2729,504,2731,492,2736,489,2741,496,2750"/>
+</map>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="bufr2tac__sqparse_8c_a3c90889543ee6b5eed04e8694918f1e8_icgraph.png" border="0" usemap="#abufr2tac__sqparse_8c_a3c90889543ee6b5eed04e8694918f1e8_icgraph" loading="lazy" alt=""/></div>
+<map name="abufr2tac__sqparse_8c_a3c90889543ee6b5eed04e8694918f1e8_icgraph" id="abufr2tac__sqparse_8c_a3c90889543ee6b5eed04e8694918f1e8_icgraph">
+<area shape="rect" title="Gets the TAC of one of the observations of the subset just decoded by bufrdeco." alt="" coords="207,29,388,55"/>
+<area shape="poly" title=" " alt="" coords="333,14,322,10,297,8,275,10,262,15,260,20,266,30,261,28,254,21,259,11,273,5,297,3,324,5,339,15"/>
+<area shape="rect" href="bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,29,159,55"/>
+<area shape="poly" title=" " alt="" coords="189,42,159,45,159,40,194,42"/>
+<area shape="poly" title=" " alt="" coords="118,15,107,10,82,8,59,10,47,15,44,20,51,29,46,29,39,21,43,11,58,5,82,3,108,5,123,14"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="a6cdbddf4068553a6274bdabfcd68e2c1" name="a6cdbddf4068553a6274bdabfcd68e2c1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6cdbddf4068553a6274bdabfcd68e2c1">&#9670;&#160;</a></span>bufr2tac_parse_subset()</h2>
 
@@ -187,266 +612,222 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>0 if the subset gives a report, 1 otherwise (err says why)</dd></dl>
 <p>This is the entry point to libbufr2tac for a program that decodes with libbufrdeco: it does what every such program had to do by itself (bufrtotac, and the filters of ogimet), which is to turn the unexpanded descriptors of Section 3 into integers FXXYYY and to give the data category and the international data subcategory of Section 1, and then calls <a class="el" href="#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset.">parse_subset_sequence()</a>.</p>
+<p>If the subset has several observations, the report is the one of the last. To get all of them see <a class="el" href="#a685a6025617bbdffdc1ec5925a67a089" title="Gives how many observations has the subset just decoded by bufrdeco.">bufr2tac_count_observations()</a> and <a class="el" href="#a3c90889543ee6b5eed04e8694918f1e8" title="Gets the TAC of one of the observations of the subset just decoded by bufrdeco.">bufr2tac_parse_observation()</a>.</p>
 <p>The subcategory is the international one (Common Code Table C-13), not the local one: the choice of report type in <a class="el" href="#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset.">parse_subset_sequence()</a> compares it with the values of C-13. </p>
 
-<p class="definition">Definition at line <a class="el" href="bufr2tac__sqparse_8c_source.html#l00319">319</a> of file <a class="el" href="bufr2tac__sqparse_8c_source.html">bufr2tac_sqparse.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  320</span>{</div>
-<div class="line"><span class="lineno">  321</span>  <span class="keywordtype">int</span> ksec1[40]; <span class="comment">// only elements 5 and 6 are used, the layout comes from the ECMWF bufrdc library</span></div>
-<div class="line"><span class="lineno">  322</span>  <span class="keywordtype">int</span> *kdtlst, res;</div>
-<div class="line"><span class="lineno">  323</span>  <span class="keywordtype">size_t</span> i, nlst;</div>
-<div class="line"><span class="lineno">  324</span> </div>
-<div class="line"><span class="lineno">  325</span>  <span class="keywordflow">if</span> ( m == NULL || st == NULL || b == NULL || err == NULL )</div>
-<div class="line"><span class="lineno">  326</span>    {</div>
-<div class="line"><span class="lineno">  327</span>      <span class="keywordflow">return</span> 1;</div>
-<div class="line"><span class="lineno">  328</span>    }</div>
-<div class="line"><span class="lineno">  329</span> </div>
-<div class="line"><span class="lineno">  330</span>  nlst = ( size_t ) b-&gt;<a class="code hl_variable" href="structbufrdeco.html#abb756c92c56bb507a2283cdf9af3e081">sec3</a>.<a class="code hl_variable" href="structbufr__sec3.html#a8074fee674913afca5d91b9ded0a8bfc">ndesc</a>;</div>
-<div class="line"><span class="lineno">  331</span>  <span class="keywordflow">if</span> ( nlst == 0 )</div>
-<div class="line"><span class="lineno">  332</span>    {</div>
-<div class="line"><span class="lineno">  333</span>      snprintf ( err, <a class="code hl_define" href="bufrdeco_8h.html#ab8ec876fcda7e6cbfb9acf78d3e9275a">ERR_SIZE</a>, <span class="stringliteral">&quot;%s(): no descriptors in Section 3&quot;</span>, __func__ );</div>
-<div class="line"><span class="lineno">  334</span>      <span class="keywordflow">return</span> 1;</div>
-<div class="line"><span class="lineno">  335</span>    }</div>
-<div class="line"><span class="lineno">  336</span> </div>
-<div class="line"><span class="lineno">  337</span>  <span class="keywordflow">if</span> ( ( kdtlst = ( <span class="keywordtype">int</span> * ) calloc ( nlst, <span class="keyword">sizeof</span> ( <span class="keywordtype">int</span> ) ) ) == NULL )</div>
-<div class="line"><span class="lineno">  338</span>    {</div>
-<div class="line"><span class="lineno">  339</span>      snprintf ( err, <a class="code hl_define" href="bufrdeco_8h.html#ab8ec876fcda7e6cbfb9acf78d3e9275a">ERR_SIZE</a>, <span class="stringliteral">&quot;%s(): cannot alloc memory for the descriptor list&quot;</span>, __func__ );</div>
-<div class="line"><span class="lineno">  340</span>      <span class="keywordflow">return</span> 1;</div>
-<div class="line"><span class="lineno">  341</span>    }</div>
-<div class="line"><span class="lineno">  342</span> </div>
-<div class="line"><span class="lineno">  343</span>  <span class="comment">// descriptors as integers FXXYYY, as the ECMWF library gave them</span></div>
-<div class="line"><span class="lineno">  344</span>  <span class="keywordflow">for</span> ( i = 0; i &lt; nlst; i++ )</div>
-<div class="line"><span class="lineno">  345</span>    {</div>
-<div class="line"><span class="lineno">  346</span>      <a class="code hl_function" href="bufr2tac_8h.html#a9d91dad1dc85acd4e4dfc6641fe760e3">descriptor_to_integer</a> ( &amp;kdtlst[i], &amp;b-&gt;<a class="code hl_variable" href="structbufrdeco.html#abb756c92c56bb507a2283cdf9af3e081">sec3</a>.<a class="code hl_variable" href="structbufr__sec3.html#a4a938ff8fbcd2cdc55dcb1613df0c902">unexpanded</a>[i] );</div>
-<div class="line"><span class="lineno">  347</span>    }</div>
-<div class="line"><span class="lineno">  348</span> </div>
-<div class="line"><span class="lineno">  349</span>  memset ( ksec1, 0, <span class="keyword">sizeof</span> ( ksec1 ) );</div>
-<div class="line"><span class="lineno">  350</span>  ksec1[5] = b-&gt;<a class="code hl_variable" href="structbufrdeco.html#af2d68974365e46b75886745133b7103f">sec1</a>.<a class="code hl_variable" href="structbufr__sec1.html#a84fca514cecb128171c2a28cce22443c">category</a>;</div>
-<div class="line"><span class="lineno">  351</span>  ksec1[6] = b-&gt;<a class="code hl_variable" href="structbufrdeco.html#af2d68974365e46b75886745133b7103f">sec1</a>.<a class="code hl_variable" href="structbufr__sec1.html#a93f1c0bcf96daa843b05860b10345345">subcategory</a>;</div>
-<div class="line"><span class="lineno">  352</span> </div>
-<div class="line"><span class="lineno">  353</span>  m-&gt;<a class="code hl_variable" href="structmetreport.html#a8f060ff2f2fd57594a21a71900350e1b">h</a> = &amp;b-&gt;<a class="code hl_variable" href="structbufrdeco.html#ac07c4f7588a564a88acd4b21b591233a">header</a>;</div>
-<div class="line"><span class="lineno">  354</span>  res = <a class="code hl_function" href="bufr2tac_8h.html#ab835a0135bcdf893031c94705a2a4dae">parse_subset_sequence</a> ( m, &amp;b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a1fc826906a1abe2cab6272f16e60feb6">seq</a>, st, kdtlst, nlst, ksec1, err );</div>
-<div class="line"><span class="lineno">  355</span>  free ( ( <span class="keywordtype">void</span> * ) kdtlst );</div>
-<div class="line"><span class="lineno">  356</span>  <span class="keywordflow">return</span> res;</div>
-<div class="line"><span class="lineno">  357</span>}</div>
-<div class="ttc" id="abufr2tac_8h_html_a9d91dad1dc85acd4e4dfc6641fe760e3"><div class="ttname"><a href="bufr2tac_8h.html#a9d91dad1dc85acd4e4dfc6641fe760e3">descriptor_to_integer</a></div><div class="ttdeci">BUFR2TAC_API int descriptor_to_integer(int *id, const struct bufr_descriptor *d)</div><div class="ttdoc">parse a descriptor and sets an integer in the decimal format as fxxyyy</div><div class="ttdef"><b>Definition</b> <a href="bufr2tac__utils_8c_source.html#l00100">bufr2tac_utils.c:100</a></div></div>
-<div class="ttc" id="abufr2tac_8h_html_ab835a0135bcdf893031c94705a2a4dae"><div class="ttname"><a href="bufr2tac_8h.html#ab835a0135bcdf893031c94705a2a4dae">parse_subset_sequence</a></div><div class="ttdeci">BUFR2TAC_API int parse_subset_sequence(struct metreport *m, struct bufr_subset_sequence_data *sq, struct bufr2tac_subset_state *st, const int *kdtlst, size_t nlst, const int *ksec1, char *err)</div><div class="ttdoc">Parse a sequence of expanded descriptors for a subset.</div><div class="ttdef"><b>Definition</b> <a href="bufr2tac__sqparse_8c_source.html#l00115">bufr2tac_sqparse.c:115</a></div></div>
-<div class="ttc" id="abufrdeco_8h_html_ab8ec876fcda7e6cbfb9acf78d3e9275a"><div class="ttname"><a href="bufrdeco_8h.html#ab8ec876fcda7e6cbfb9acf78d3e9275a">ERR_SIZE</a></div><div class="ttdeci">#define ERR_SIZE</div><div class="ttdoc">Size (in bytes) of error strings.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00369">bufrdeco.h:369</a></div></div>
-<div class="ttc" id="astructbufr__sec1_html_a84fca514cecb128171c2a28cce22443c"><div class="ttname"><a href="structbufr__sec1.html#a84fca514cecb128171c2a28cce22443c">bufr_sec1::category</a></div><div class="ttdeci">uint8_t category</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00918">bufrdeco.h:918</a></div></div>
-<div class="ttc" id="astructbufr__sec1_html_a93f1c0bcf96daa843b05860b10345345"><div class="ttname"><a href="structbufr__sec1.html#a93f1c0bcf96daa843b05860b10345345">bufr_sec1::subcategory</a></div><div class="ttdeci">uint8_t subcategory</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00919">bufrdeco.h:919</a></div></div>
-<div class="ttc" id="astructbufr__sec3_html_a4a938ff8fbcd2cdc55dcb1613df0c902"><div class="ttname"><a href="structbufr__sec3.html#a4a938ff8fbcd2cdc55dcb1613df0c902">bufr_sec3::unexpanded</a></div><div class="ttdeci">struct bufr_descriptor unexpanded[BUFR_LEN_UNEXPANDED_DESCRIPTOR]</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00951">bufrdeco.h:951</a></div></div>
-<div class="ttc" id="astructbufr__sec3_html_a8074fee674913afca5d91b9ded0a8bfc"><div class="ttname"><a href="structbufr__sec3.html#a8074fee674913afca5d91b9ded0a8bfc">bufr_sec3::ndesc</a></div><div class="ttdeci">uint32_t ndesc</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00950">bufrdeco.h:950</a></div></div>
-<div class="ttc" id="astructbufrdeco_html_a1fc826906a1abe2cab6272f16e60feb6"><div class="ttname"><a href="structbufrdeco.html#a1fc826906a1abe2cab6272f16e60feb6">bufrdeco::seq</a></div><div class="ttdeci">struct bufrdeco_subset_sequence_data seq</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l01113">bufrdeco.h:1113</a></div></div>
-<div class="ttc" id="astructbufrdeco_html_abb756c92c56bb507a2283cdf9af3e081"><div class="ttname"><a href="structbufrdeco.html#abb756c92c56bb507a2283cdf9af3e081">bufrdeco::sec3</a></div><div class="ttdeci">struct bufr_sec3 sec3</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l01104">bufrdeco.h:1104</a></div></div>
-<div class="ttc" id="astructbufrdeco_html_ac07c4f7588a564a88acd4b21b591233a"><div class="ttname"><a href="structbufrdeco.html#ac07c4f7588a564a88acd4b21b591233a">bufrdeco::header</a></div><div class="ttdeci">struct gts_header header</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l01100">bufrdeco.h:1100</a></div></div>
-<div class="ttc" id="astructbufrdeco_html_af2d68974365e46b75886745133b7103f"><div class="ttname"><a href="structbufrdeco.html#af2d68974365e46b75886745133b7103f">bufrdeco::sec1</a></div><div class="ttdeci">struct bufr_sec1 sec1</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l01102">bufrdeco.h:1102</a></div></div>
-<div class="ttc" id="astructmetreport_html_a8f060ff2f2fd57594a21a71900350e1b"><div class="ttname"><a href="structmetreport.html#a8f060ff2f2fd57594a21a71900350e1b">metreport::h</a></div><div class="ttdeci">struct gts_header * h</div><div class="ttdef"><b>Definition</b> <a href="bufr2tac_8h_source.html#l00407">bufr2tac.h:407</a></div></div>
+<p class="definition">Definition at line <a class="el" href="bufr2tac__sqparse_8c_source.html#l00386">386</a> of file <a class="el" href="bufr2tac__sqparse_8c_source.html">bufr2tac_sqparse.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  387</span>{</div>
+<div class="line"><span class="lineno">  388</span>  <span class="keywordtype">int</span> n = <a class="code hl_function" href="bufr2tac_8h.html#ad8baf8b3b5fd686db411df4559179fda">bufr2tac_count_observations</a> ( b );</div>
+<div class="line"><span class="lineno">  389</span> </div>
+<div class="line"><span class="lineno">  390</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="bufr2tac_8h.html#a10940bde69c0575fe2497d17dc814eb5">bufr2tac_parse_observation</a> ( m, st, b, n &gt; 0 ? n - 1 : 0, err );</div>
+<div class="line"><span class="lineno">  391</span>}</div>
+<div class="ttc" id="abufr2tac_8h_html_a10940bde69c0575fe2497d17dc814eb5"><div class="ttname"><a href="bufr2tac_8h.html#a10940bde69c0575fe2497d17dc814eb5">bufr2tac_parse_observation</a></div><div class="ttdeci">BUFR2TAC_API int bufr2tac_parse_observation(struct metreport *m, struct bufr2tac_subset_state *st, struct bufrdeco *b, int k, char *err)</div><div class="ttdoc">Gets the TAC of one of the observations of the subset just decoded by bufrdeco.</div><div class="ttdef"><b>Definition</b> <a href="bufr2tac__sqparse_8c_source.html#l00407">bufr2tac_sqparse.c:407</a></div></div>
+<div class="ttc" id="abufr2tac_8h_html_ad8baf8b3b5fd686db411df4559179fda"><div class="ttname"><a href="bufr2tac_8h.html#ad8baf8b3b5fd686db411df4559179fda">bufr2tac_count_observations</a></div><div class="ttdeci">BUFR2TAC_API int bufr2tac_count_observations(const struct bufrdeco *b)</div><div class="ttdoc">Gives how many observations has the subset just decoded by bufrdeco.</div><div class="ttdef"><b>Definition</b> <a href="bufr2tac__sqparse_8c_source.html#l00354">bufr2tac_sqparse.c:354</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufr2tac__sqparse_8c_source.html#l00319">bufr2tac_parse_subset()</a>, <a class="el" href="bufrdeco_8h_source.html#l00918">bufr_sec1::category</a>, <a class="el" href="bufr2tac__utils_8c_source.html#l00100">descriptor_to_integer()</a>, <a class="el" href="bufrdeco_8h_source.html#l00369">ERR_SIZE</a>, <a class="el" href="bufr2tac_8h_source.html#l00407">metreport::h</a>, <a class="el" href="bufrdeco_8h_source.html#l01100">bufrdeco::header</a>, <a class="el" href="bufrdeco_8h_source.html#l00950">bufr_sec3::ndesc</a>, <a class="el" href="bufr2tac__sqparse_8c_source.html#l00115">parse_subset_sequence()</a>, <a class="el" href="bufrdeco_8h_source.html#l01102">bufrdeco::sec1</a>, <a class="el" href="bufrdeco_8h_source.html#l01104">bufrdeco::sec3</a>, <a class="el" href="bufrdeco_8h_source.html#l01113">bufrdeco::seq</a>, <a class="el" href="bufrdeco_8h_source.html#l00919">bufr_sec1::subcategory</a>, and <a class="el" href="bufrdeco_8h_source.html#l00951">bufr_sec3::unexpanded</a>.</p>
+<p class="reference">References <a class="el" href="bufr2tac__sqparse_8c_source.html#l00354">bufr2tac_count_observations()</a>, <a class="el" href="bufr2tac__sqparse_8c_source.html#l00407">bufr2tac_parse_observation()</a>, and <a class="el" href="bufr2tac__sqparse_8c_source.html#l00386">bufr2tac_parse_subset()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufr2tac__sqparse_8c_source.html#l00319">bufr2tac_parse_subset()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufr2tac__sqparse_8c_source.html#l00386">bufr2tac_parse_subset()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="bufr2tac__sqparse_8c_a6cdbddf4068553a6274bdabfcd68e2c1_cgraph.png" border="0" usemap="#abufr2tac__sqparse_8c_a6cdbddf4068553a6274bdabfcd68e2c1_cgraph" loading="lazy" alt=""/></div>
 <map name="abufr2tac__sqparse_8c_a6cdbddf4068553a6274bdabfcd68e2c1_cgraph" id="abufr2tac__sqparse_8c_a6cdbddf4068553a6274bdabfcd68e2c1_cgraph">
-<area shape="rect" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,1329,159,1354"/>
-<area shape="poly" title=" " alt="" coords="47,1329,41,1320,45,1310,59,1304,82,1302,107,1305,121,1313,117,1315,106,1310,82,1307,60,1309,49,1314,46,1320,52,1328"/>
-<area shape="rect" href="bufr2tac__utils_8c.html#a0101224d7ef37a6f1196f3a6417104d0" title="parse a descriptor and sets an integer in the decimal format as fxxyyy" alt="" coords="217,1292,359,1317"/>
-<area shape="poly" title=" " alt="" coords="155,1326,203,1318,200,1322,159,1330"/>
-<area shape="rect" href="bufr2tac__sqparse_8c.html#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="207,1365,369,1390"/>
-<area shape="poly" title=" " alt="" coords="157,1353,198,1360,194,1363,161,1357"/>
-<area shape="poly" title=" " alt="" coords="253,1292,247,1283,251,1273,265,1267,288,1265,313,1268,327,1276,322,1278,312,1273,288,1270,266,1272,255,1277,252,1282,258,1290"/>
-<area shape="poly" title=" " alt="" coords="253,1365,247,1356,251,1346,265,1340,288,1338,313,1341,327,1349,322,1351,312,1346,288,1343,266,1345,255,1350,252,1356,258,1364"/>
-<area shape="rect" href="bufr2tac__error_8c.html#a06f8b7c6bc4aef894c7bf8db682cdbdc" title="Print errors from the error stack according to the debug level." alt="" coords="432,297,565,322"/>
-<area shape="poly" title=" " alt="" coords="325,1363,349,1348,367,1328,376,1303,382,1263,388,1146,386,829,384,662,386,513,395,397,403,357,415,332,420,329,418,333,419,335,408,359,400,398,391,513,389,662,391,829,394,1146,387,1263,381,1304,371,1331,352,1352,329,1366"/>
-<area shape="rect" href="bufr2tac__sqparse_8c.html#af31d549edcbdec9368c7822be78ffbfc" title="Try to find a descriptor in an array." alt="" coords="445,370,551,396"/>
-<area shape="poly" title=" " alt="" coords="325,1363,349,1348,367,1328,383,1291,394,1246,399,1193,401,1134,395,1003,382,863,371,724,368,595,372,537,380,485,394,441,415,405,432,393,429,398,419,409,399,443,385,486,377,537,374,595,377,723,388,863,400,1003,406,1134,404,1193,399,1247,388,1293,371,1331,352,1352,329,1366"/>
-<area shape="rect" href="bufr2tac__sqparse_8c.html#a1699ae101fbbf1a557d908b1e3aeab7e" title="Try to find a descriptor in an array between two limits." alt="" coords="420,444,576,469"/>
-<area shape="poly" title=" " alt="" coords="325,1363,349,1348,367,1328,382,1294,392,1252,397,1204,399,1150,394,1029,383,900,373,772,371,653,375,600,383,552,396,511,415,479,419,477,417,482,419,482,401,514,388,553,380,600,377,653,379,772,388,900,399,1029,404,1150,402,1204,397,1253,387,1296,371,1331,352,1352,329,1366"/>
-<area shape="rect" href="bufr2tac__buoy_8c.html#ad8bb92861ee8db76f664f8fa8923a099" title=" " alt="" coords="420,2384,576,2409"/>
-<area shape="poly" title=" " alt="" coords="293,1389,494,2368,488,2368,290,1393"/>
-<area shape="rect" href="bufr2tac__climat_8c.html#a9a64417498c5d0c1c66d9006e2ff8a45" title=" " alt="" coords="417,1365,579,1390"/>
-<area shape="poly" title=" " alt="" coords="368,1376,403,1376,399,1379,371,1380"/>
-<area shape="rect" href="bufr2tac__pilot_8c.html#ad34a860d034aa790d2c58fac62c8ae5f" title="parses a subset sequence as a FM 32 PILOT, FM 33 PILOT SHIP or FM 34 PILOT MOBIL report" alt="" coords="422,517,574,542"/>
-<area shape="poly" title=" " alt="" coords="325,1363,349,1348,367,1328,381,1297,390,1259,395,1215,397,1165,393,1055,384,937,376,820,374,711,378,663,385,619,397,582,415,552,419,550,417,555,419,555,402,584,390,620,383,663,379,711,381,820,389,937,398,1055,402,1165,400,1215,395,1260,386,1299,371,1331,352,1352,329,1366"/>
-<area shape="rect" href="bufr2tac__synop_8c.html#a3178eb404dc66ceccd7a08a3c719c2aa" title="parses a subset sequence as an Land fixed SYNOP FM&#45;12, SHIP FM&#45;13 or SYNOP&#45;mobil FM&#45;14 report" alt="" coords="417,850,579,876"/>
-<area shape="poly" title=" " alt="" coords="321,1363,346,1348,367,1328,402,1273,430,1213,452,1150,468,1087,487,973,496,894,497,889,492,974,474,1088,457,1151,435,1215,407,1275,371,1331,349,1352,325,1366"/>
-<area shape="rect" href="bufr2tac__temp_8c.html#a592db452b503cfcb75c74616ffe39548" title=" " alt="" coords="420,590,576,616"/>
-<area shape="poly" title=" " alt="" coords="324,1363,348,1348,367,1328,385,1283,396,1223,402,1153,404,1077,404,928,407,864,414,813,429,761,447,710,485,627,483,633,452,712,434,763,420,814,413,864,410,928,409,1077,407,1153,401,1224,390,1285,371,1331,351,1352,328,1366"/>
-<area shape="rect" href="bufr2tac__print__buoy_8c.html#a51573ce51e49d8b9734d1f9240e346da" title="Prints a complete buoy report into the alphanum string." alt="" coords="438,2457,559,2482"/>
-<area shape="poly" title=" " alt="" coords="289,1388,296,1572,302,1717,312,1879,328,2044,350,2199,364,2268,380,2329,399,2380,419,2420,432,2435,449,2448,444,2450,428,2439,415,2423,394,2382,375,2331,359,2269,345,2200,322,2045,307,1879,296,1717,290,1573,289,1394"/>
-<area shape="rect" href="bufr2tac__print__climat_8c.html#a6d89af85d1d8674c02c706b824a147a0" title="Prints a complete climat report into a string." alt="" coords="434,2530,562,2556"/>
-<area shape="poly" title=" " alt="" coords="289,1388,294,1583,299,1738,309,1912,324,2089,347,2256,361,2330,378,2395,397,2451,419,2494,432,2508,449,2522,444,2523,428,2512,415,2496,392,2453,373,2397,356,2331,341,2256,319,2090,303,1912,294,1738,289,1584,289,1394"/>
-<area shape="rect" href="bufr2tac__print__pilot_8c.html#a40cc62dd34506d34f448f212f61c7e6f" title="Prints the parts of a PILOT report with wind data, or parts A and B as NIL." alt="" coords="440,2604,557,2629"/>
-<area shape="poly" title=" " alt="" coords="289,1388,292,1595,296,1760,305,1945,320,2135,343,2312,358,2392,376,2462,396,2521,419,2567,432,2582,449,2595,444,2596,428,2586,415,2570,391,2523,371,2463,353,2393,338,2313,315,2135,300,1945,291,1760,287,1595,289,1394"/>
-<area shape="rect" href="bufr2tac__print__synop_8c.html#aa42bc2bdc0d9f7d9639e861800b9ac50" title="Prints a complete synop report into a string." alt="" coords="434,2677,562,2702"/>
-<area shape="poly" title=" " alt="" coords="289,1388,291,1606,294,1781,302,1978,317,2180,340,2369,355,2454,373,2528,395,2591,419,2640,432,2655,449,2668,444,2670,428,2659,415,2643,390,2593,368,2530,350,2455,335,2370,311,2180,297,1979,289,1781,286,1606,289,1394"/>
-<area shape="rect" href="bufr2tac__print__temp_8c.html#adcc2a167374960ed28e4c4d17dfca75a" title="Print the four parts of a decoded TEMP report from a BUFR file into strings." alt="" coords="437,2750,559,2776"/>
-<area shape="poly" title=" " alt="" coords="290,1388,304,1637,330,2058,348,2278,369,2476,393,2629,406,2681,419,2714,432,2728,449,2742,444,2743,428,2732,415,2716,401,2683,388,2630,364,2477,343,2279,325,2058,299,1637,290,1394"/>
-<area shape="poly" title=" " alt="" coords="463,297,456,288,460,278,475,272,498,270,524,273,538,281,533,283,522,278,498,275,476,277,464,282,461,288,468,296"/>
-<area shape="poly" title=" " alt="" coords="463,370,456,362,460,352,475,346,498,344,524,346,538,354,533,357,522,351,498,349,476,351,464,356,461,361,468,369"/>
-<area shape="poly" title=" " alt="" coords="463,444,456,435,460,425,475,419,498,417,524,420,538,428,533,430,522,425,498,422,476,424,464,429,461,434,468,442"/>
-<area shape="poly" title=" " alt="" coords="463,2383,456,2375,460,2365,475,2359,498,2357,524,2360,538,2368,533,2370,522,2365,498,2362,476,2364,464,2369,461,2374,468,2383"/>
-<area shape="rect" href="bufr2tac__mrproper_8c.html#ad61df10b35d34ae45a44d870fa0ae3f2" title="cleans a buoy_chunks struct" alt="" coords="654,2584,795,2625"/>
-<area shape="poly" title=" " alt="" coords="563,2407,581,2418,595,2434,603,2450,608,2481,612,2513,618,2529,629,2545,664,2575,659,2576,625,2549,614,2531,607,2514,603,2482,597,2452,590,2437,578,2422,564,2412"/>
-<area shape="rect" href="bufr2tac__error_8c.html#ab52ce835237abc33899f7f78c8023f3f" title="Count the number of errors with a specific severity in the error stack." alt="" coords="647,843,802,883"/>
-<area shape="poly" title=" " alt="" coords="498,2383,559,1623,599,1164,615,1011,625,945,646,915,676,890,674,895,650,918,630,947,620,1012,604,1165,564,1624,503,2384"/>
-<area shape="rect" href="bufr2tac__utils_8c.html#a514b99ab1edf4d466f60f0e243b8eb27" title="Converts the value of a descriptor to int." alt="" coords="870,970,1015,996"/>
-<area shape="poly" title=" " alt="" coords="498,2382,507,2328,528,2249,545,2206,566,2163,593,2123,626,2089,652,2072,678,2065,728,2066,752,2068,776,2066,798,2057,820,2039,832,2016,844,1979,866,1868,885,1721,901,1556,925,1228,939,1014,940,1009,930,1229,907,1556,890,1722,871,1869,849,1980,837,2018,824,2042,801,2062,777,2071,752,2073,728,2072,678,2071,654,2077,629,2093,597,2127,571,2166,550,2208,534,2251,513,2329,503,2384"/>
-<area shape="rect" href="bufr2tac__x01_8c.html#a5212280b7ff69cb2b4638650fc2ed238" title="Parse a expanded descriptor with X = 01 (Station identification)." alt="" coords="666,2673,783,2698"/>
-<area shape="poly" title=" " alt="" coords="565,2407,581,2418,601,2446,609,2473,611,2500,609,2526,606,2553,607,2580,613,2607,629,2635,646,2651,668,2666,663,2667,643,2655,625,2638,608,2609,601,2580,601,2553,603,2526,605,2500,604,2474,596,2448,577,2422,566,2412"/>
-<area shape="rect" href="bufr2tac__x02_8c.html#aa3e7d18b6f44a1b874510fbfb1c4c43f" title="Parse a expanded descriptor with X = 02 (Instrumentation and station type)." alt="" coords="666,2746,783,2772"/>
-<area shape="poly" title=" " alt="" coords="566,2407,581,2419,605,2456,615,2492,615,2528,609,2563,603,2599,602,2635,609,2671,629,2709,645,2725,665,2739,660,2740,641,2729,625,2713,604,2673,597,2635,598,2598,604,2563,609,2528,610,2493,601,2458,577,2422,567,2412"/>
-<area shape="rect" href="bufr2tac__x04_8c.html#ab71429be3c91886b9983d76af3054d50" title="Parse a expanded descriptor with X = 04 (Date and time)." alt="" coords="666,2820,783,2845"/>
-<area shape="poly" title=" " alt="" coords="566,2407,581,2419,599,2442,610,2465,621,2511,619,2555,610,2600,601,2644,597,2689,605,2735,615,2759,629,2783,644,2798,664,2812,659,2813,641,2802,625,2786,610,2761,600,2736,592,2689,596,2643,605,2599,613,2555,615,2511,605,2467,594,2445,577,2422,567,2412"/>
-<area shape="rect" href="bufr2tac__x05_8c.html#a2ca6e5b32c6d7b123a39469139382b35" title="Parse a expanded descriptor with X = 05 (Latitude and bearings)." alt="" coords="666,2893,783,2918"/>
-<area shape="poly" title=" " alt="" coords="566,2407,581,2419,602,2447,615,2475,623,2502,627,2529,623,2583,611,2636,599,2689,593,2743,595,2770,601,2798,612,2827,629,2856,644,2872,664,2886,658,2886,641,2876,625,2859,607,2829,596,2800,590,2771,588,2743,593,2688,606,2635,617,2582,621,2530,618,2503,610,2477,597,2450,577,2422,567,2412"/>
-<area shape="rect" href="bufr2tac__x06_8c.html#a8bc51328fe43e276b87edc62cb2a6091" title="Parse a expanded descriptor with X = 06 (Longitude)." alt="" coords="666,2966,783,2992"/>
-<area shape="poly" title=" " alt="" coords="567,2407,581,2419,593,2438,602,2463,611,2524,612,2596,609,2674,606,2751,605,2824,612,2885,619,2910,630,2929,644,2945,663,2959,658,2959,641,2949,625,2933,615,2912,607,2886,600,2824,600,2751,604,2673,607,2596,606,2524,597,2464,589,2441,577,2422,567,2412"/>
-<area shape="rect" href="bufr2tac__x07_8c.html#a123bdaa7a4ea2ab50b54847ae8065539" title="Parse a expanded descriptor with X = 07 (Vertical position/depths)." alt="" coords="666,3040,783,3065"/>
-<area shape="poly" title=" " alt="" coords="567,2407,581,2419,595,2441,605,2469,614,2539,614,2621,609,2710,604,2799,603,2882,610,2952,618,2980,630,3003,644,3018,663,3033,658,3033,641,3022,625,3006,613,2982,605,2953,598,2882,599,2799,604,2710,609,2621,608,2539,599,2471,590,2444,577,2422,567,2412"/>
-<area shape="rect" href="bufr2tac__x08_8c.html#a56107a0e63c3fe2a858f2fcac1faa603" title="Parse a expanded descriptor with X = 08 (Significance qualifiers)." alt="" coords="666,3113,783,3138"/>
-<area shape="poly" title=" " alt="" coords="567,2407,581,2419,597,2444,607,2476,617,2554,616,2647,610,2746,603,2846,601,2940,608,3019,617,3051,630,3076,644,3092,663,3106,658,3106,640,3096,625,3079,612,3052,603,3020,596,2940,598,2846,604,2746,611,2646,611,2554,602,2477,592,2446,577,2422,568,2412"/>
-<area shape="rect" href="bufr2tac__x10_8c.html#a7f84d42cff21769067b73129d547bfb7" title="Parse a expanded descriptor with X = 10 (air pressure)." alt="" coords="666,3186,783,3212"/>
-<area shape="poly" title=" " alt="" coords="567,2407,581,2419,598,2447,609,2482,616,2523,620,2569,618,2672,610,2783,602,2894,599,2998,601,3044,606,3085,616,3121,630,3149,644,3165,663,3179,658,3179,640,3169,625,3153,611,3123,601,3086,596,3044,593,2998,597,2894,605,2782,613,2672,614,2569,611,2524,604,2483,593,2449,577,2422,568,2412"/>
-<area shape="rect" href="bufr2tac__x11_8c.html#a5f491aa3de4795c7c9895598bccc9cac" title="Parse a expanded descriptor with X = 11 (wind)." alt="" coords="666,3260,783,3285"/>
-<area shape="poly" title=" " alt="" coords="567,2407,581,2419,600,2450,612,2488,619,2534,622,2584,620,2697,611,2819,601,2941,597,3055,598,3106,604,3152,614,3191,630,3223,644,3238,663,3253,658,3252,640,3242,625,3226,609,3193,599,3153,593,3107,591,3055,595,2941,605,2819,615,2697,617,2584,614,2534,607,2490,595,2452,577,2422,568,2412"/>
-<area shape="rect" href="bufr2tac__x12_8c.html#acaeb71cc40a4327dfb0718f153a1e54b" title="Parse a expanded descriptor with X = 12 (temperature)." alt="" coords="666,3333,783,3358"/>
-<area shape="poly" title=" " alt="" coords="567,2407,581,2419,601,2453,614,2495,622,2544,625,2599,622,2722,611,2856,600,2989,594,3113,596,3169,602,3219,613,3262,630,3296,644,3312,663,3326,657,3325,640,3316,625,3299,608,3264,597,3220,591,3169,589,3113,594,2989,606,2855,617,2722,620,2599,617,2545,609,2496,596,2455,577,2422,568,2412"/>
-<area shape="rect" href="bufr2tac__x13_8c.html#a59affd05179d1563c347cadfda3f37ee" title="Parse a expanded descriptor with X = 13 (precipitation and hydrology)." alt="" coords="666,3406,783,3432"/>
-<area shape="poly" title=" " alt="" coords="567,2407,581,2419,603,2455,617,2501,625,2554,628,2614,624,2748,612,2892,598,3036,592,3171,594,3232,600,3286,612,3332,630,3370,644,3385,663,3400,657,3399,640,3389,625,3372,607,3334,595,3287,588,3232,587,3171,593,3036,606,2891,619,2747,623,2614,620,2555,612,2502,598,2458,577,2422,568,2412"/>
-<area shape="rect" href="bufr2tac__x14_8c.html#aa59c49c046ca85cf217b5b7b596cd3de" title="Parse a expanded descriptor with X = 14 (radiation)." alt="" coords="666,2128,783,2153"/>
-<area shape="poly" title=" " alt="" coords="500,2382,513,2339,538,2280,575,2216,598,2187,626,2162,654,2149,650,2153,629,2167,602,2191,579,2219,543,2282,518,2341,505,2384"/>
-<area shape="rect" href="bufr2tac__x20_8c.html#a3e511adf37e273971ee1cf52081d7c99" title="Parse a expanded descriptor with X = 20 (observed phenomena)." alt="" coords="666,2201,783,2226"/>
-<area shape="poly" title=" " alt="" coords="504,2382,521,2352,548,2312,583,2270,626,2235,653,2224,650,2228,629,2240,587,2274,552,2315,526,2354,508,2385"/>
-<area shape="rect" href="bufr2tac__x22_8c.html#a79e0f34b928b7b2787dc4e1c04cf3b8a" title="Parse a expanded descriptor with X = 22 (Oceanographic data)." alt="" coords="666,2274,783,2300"/>
-<area shape="poly" title=" " alt="" coords="513,2381,562,2345,626,2309,653,2300,649,2304,628,2313,565,2350,517,2385"/>
-<area shape="rect" href="bufr2tac__x31_8c.html#af9e64e05c242fe7bad4fde88154c0414" title="Parse a expanded descriptor with X = 31 (Control/Replication factors)." alt="" coords="666,2348,783,2373"/>
-<area shape="poly" title=" " alt="" coords="575,2382,653,2370,649,2374,578,2386"/>
-<area shape="rect" href="bufr2tac__x33_8c.html#a0ad440149952a9d101b58b13194bc433" title="Parse a expanded descriptor with X = 33 (Quality data)." alt="" coords="666,2421,783,2446"/>
-<area shape="poly" title=" " alt="" coords="575,2407,653,2420,649,2423,577,2412"/>
-<area shape="rect" href="bufr2tac__buoy_8c.html#a1a369fad23de68a43b5cd34f9f1c6144" title="Sets YYGG from YYYYMMDDHHmm extended group." alt="" coords="627,2495,822,2535"/>
-<area shape="poly" title=" " alt="" coords="553,2407,581,2418,606,2437,629,2457,674,2486,669,2487,626,2461,602,2441,578,2423,555,2412"/>
-<area shape="rect" href="bufr2tac__utils_8c.html#a45b7c1686a2c7798777c72386f9a5257" title="Sets the latitude and longitude of a report from the subset state." alt="" coords="650,590,799,616"/>
-<area shape="poly" title=" " alt="" coords="498,2382,529,2011,577,1403,582,1008,587,880,595,765,607,677,615,646,625,627,638,617,636,622,629,630,620,648,612,678,600,766,592,880,588,1008,582,1403,535,2011,503,2383"/>
-<area shape="rect" href="bufr2tac__utils_8c.html#aaeb0b1348d967dccdf492c088172e36a" title="Parse the string YYYYMMDDHHmm[ss] and set a struct met_datetime." alt="" coords="630,753,819,794"/>
-<area shape="poly" title=" " alt="" coords="498,2383,625,806,631,802,628,807,630,808,503,2383"/>
-<area shape="poly" title=" " alt="" coords="683,2583,681,2574,688,2565,703,2559,725,2557,748,2560,764,2568,758,2569,747,2565,724,2563,704,2565,691,2569,686,2575,689,2584"/>
-<area shape="poly" title=" " alt="" coords="683,842,681,833,688,824,703,818,725,816,748,818,763,826,759,828,747,824,724,821,704,823,691,828,686,834,689,842"/>
-<area shape="poly" title=" " alt="" coords="906,970,899,962,903,952,918,946,942,944,969,946,984,954,979,956,968,951,942,949,919,951,907,956,904,961,911,969"/>
-<area shape="poly" title=" " alt="" coords="688,2672,681,2664,685,2654,700,2648,725,2646,751,2649,766,2658,761,2659,750,2654,724,2651,701,2654,689,2658,686,2664,693,2673"/>
-<area shape="poly" title=" " alt="" coords="688,2746,681,2738,685,2728,700,2722,725,2720,751,2722,766,2731,761,2732,750,2727,724,2725,701,2727,689,2732,686,2737,693,2746"/>
-<area shape="poly" title=" " alt="" coords="688,2819,681,2811,685,2801,700,2795,725,2793,751,2796,766,2804,761,2805,750,2801,724,2798,701,2800,689,2805,686,2810,693,2819"/>
-<area shape="poly" title=" " alt="" coords="688,2892,681,2884,685,2874,700,2868,725,2866,751,2869,766,2878,761,2878,750,2874,724,2871,701,2874,689,2878,686,2884,693,2893"/>
-<area shape="poly" title=" " alt="" coords="688,2965,681,2958,685,2948,700,2942,725,2940,751,2942,766,2951,761,2952,750,2947,724,2945,701,2947,689,2952,686,2957,693,2966"/>
-<area shape="poly" title=" " alt="" coords="688,3039,681,3031,685,3021,700,3015,725,3013,751,3016,766,3025,761,3025,750,3021,724,3018,701,3020,689,3025,686,3030,693,3040"/>
-<area shape="poly" title=" " alt="" coords="688,3112,681,3104,685,3094,700,3088,725,3086,751,3089,766,3098,761,3098,750,3094,724,3091,701,3094,689,3098,686,3104,693,3113"/>
-<area shape="poly" title=" " alt="" coords="688,3185,681,3178,685,3168,700,3162,725,3160,751,3162,766,3172,761,3171,750,3167,724,3165,701,3167,689,3172,686,3177,693,3186"/>
-<area shape="poly" title=" " alt="" coords="688,3258,681,3251,685,3241,700,3235,725,3233,751,3236,766,3245,761,3244,750,3241,724,3238,701,3240,689,3245,686,3250,693,3260"/>
-<area shape="poly" title=" " alt="" coords="688,3331,681,3324,685,3314,700,3308,725,3306,751,3309,766,3318,761,3318,750,3314,724,3311,701,3314,689,3318,686,3324,693,3333"/>
-<area shape="poly" title=" " alt="" coords="688,3405,681,3398,685,3388,700,3382,725,3380,751,3382,766,3392,761,3391,750,3387,724,3385,701,3387,689,3392,686,3397,693,3407"/>
-<area shape="poly" title=" " alt="" coords="688,2127,681,2119,685,2109,700,2103,725,2101,751,2104,766,2112,761,2114,750,2109,724,2106,701,2108,689,2113,686,2118,693,2127"/>
-<area shape="poly" title=" " alt="" coords="688,2201,681,2192,685,2182,700,2176,725,2174,751,2177,766,2185,761,2187,750,2182,724,2179,701,2182,689,2186,686,2192,693,2200"/>
-<area shape="poly" title=" " alt="" coords="688,2274,681,2266,685,2256,700,2250,725,2248,751,2250,766,2259,761,2260,750,2255,724,2253,701,2255,689,2260,686,2265,693,2274"/>
-<area shape="poly" title=" " alt="" coords="688,2347,681,2339,685,2329,700,2323,725,2321,751,2324,766,2332,761,2333,750,2329,724,2326,701,2328,689,2333,686,2338,693,2347"/>
-<area shape="poly" title=" " alt="" coords="688,2421,681,2412,685,2402,700,2396,725,2394,751,2397,766,2405,761,2407,750,2402,724,2399,701,2402,689,2406,686,2412,693,2420"/>
-<area shape="poly" title=" " alt="" coords="683,2494,681,2485,688,2476,703,2470,725,2468,748,2470,764,2478,758,2480,747,2476,724,2473,704,2475,691,2480,686,2486,689,2495"/>
-<area shape="poly" title=" " alt="" coords="688,590,681,582,685,572,700,566,725,564,751,566,766,574,761,577,750,571,724,569,701,571,689,576,686,581,693,589"/>
-<area shape="poly" title=" " alt="" coords="683,753,681,743,688,734,703,729,725,727,748,729,763,737,759,739,747,734,724,732,704,734,691,739,686,745,689,753"/>
-<area shape="poly" title=" " alt="" coords="498,1364,507,1295,528,1188,545,1127,566,1064,593,1002,625,944,649,915,680,891,677,895,653,919,630,947,598,1004,571,1066,550,1128,533,1189,512,1296,503,1365"/>
-<area shape="poly" title=" " alt="" coords="498,1364,507,1309,528,1230,545,1186,566,1143,593,1104,626,1069,650,1051,673,1039,717,1030,764,1028,821,1018,888,999,884,1003,822,1023,765,1033,718,1036,675,1044,653,1055,629,1073,597,1107,571,1146,550,1188,533,1231,512,1310,504,1365"/>
-<area shape="poly" title=" " alt="" coords="499,1364,565,962,625,627,638,618,635,622,630,630,571,963,504,1365"/>
-<area shape="poly" title=" " alt="" coords="498,1364,510,1257,535,1089,552,1001,573,919,597,852,611,825,625,805,632,802,629,806,629,809,615,828,602,854,578,921,558,1002,540,1090,515,1257,503,1365"/>
-<area shape="poly" title=" " alt="" coords="463,1365,456,1356,460,1346,475,1340,498,1338,524,1341,538,1349,533,1351,522,1346,498,1343,476,1345,464,1350,461,1356,468,1364"/>
-<area shape="rect" href="bufr2tac__mrproper_8c.html#ab50ce5893ccb248e2347b91792fc872c" title="cleans a climat_chunks struct" alt="" coords="650,1988,799,2029"/>
-<area shape="poly" title=" " alt="" coords="501,1388,517,1497,544,1664,562,1752,582,1834,605,1903,630,1951,643,1965,660,1979,655,1980,639,1969,625,1954,600,1905,577,1836,557,1754,539,1665,512,1498,501,1393"/>
-<area shape="rect" href="bufr2tac__utils_8c.html#aadc8b85090056da9f7c2acf6fc318972" title="Check a structure metreport is not from future." alt="" coords="644,982,805,1008"/>
-<area shape="poly" title=" " alt="" coords="498,1364,505,1304,525,1213,541,1163,563,1113,591,1066,626,1025,645,1013,642,1017,629,1029,595,1069,567,1116,546,1165,530,1214,510,1304,503,1365"/>
-<area shape="rect" href="bufr2tac__x01_8c.html#ad365ebf101bf7efa3ee0dd058ec653c2" title="Parse a expanded descriptor with X = 01 (Station identification)." alt="" coords="663,1108,786,1133"/>
-<area shape="poly" title=" " alt="" coords="500,1364,513,1321,537,1261,574,1197,598,1168,626,1142,650,1131,646,1135,629,1146,602,1171,579,1200,542,1263,518,1323,505,1365"/>
-<area shape="rect" href="bufr2tac__x02_8c.html#a90b4bad8753fa0bd538bdf4b15e54663" title="Parse a expanded descriptor with X = 02 (Instrumentation and station type)." alt="" coords="663,1181,786,1206"/>
-<area shape="poly" title=" " alt="" coords="504,1364,521,1333,548,1292,583,1251,626,1215,650,1205,646,1209,629,1220,587,1255,552,1296,526,1335,509,1365"/>
-<area shape="rect" href="bufr2tac__x04_8c.html#aec556236b6d1220c5f6ae61a60003edf" title="Parse a expanded descriptor with X = 04 (Date and time)." alt="" coords="663,1254,786,1280"/>
-<area shape="poly" title=" " alt="" coords="513,1363,562,1326,626,1289,650,1281,646,1285,628,1293,565,1330,518,1366"/>
-<area shape="rect" href="bufr2tac__x05_8c.html#a2bf37e46075ed3575573d8d399bc5d6f" title=" " alt="" coords="663,1328,786,1353"/>
-<area shape="poly" title=" " alt="" coords="578,1362,649,1351,646,1355,581,1366"/>
-<area shape="rect" href="bufr2tac__x06_8c.html#af249a004d41215c0c4e4113aed497e72" title="Parse a expanded descriptor with X = 06 (Longitude)." alt="" coords="663,1401,786,1426"/>
-<area shape="poly" title=" " alt="" coords="578,1388,650,1400,645,1403,581,1393"/>
-<area shape="rect" href="bufr2tac__x07_8c.html#a5d2d1bc8a721ccfe7b194efcb329e2bf" title="Parse a expanded descriptor with X = 07 (Vertical position/heights)." alt="" coords="663,1474,786,1500"/>
-<area shape="poly" title=" " alt="" coords="526,1389,685,1466,680,1468,528,1394"/>
-<area shape="rect" href="bufr2tac__x08_8c.html#acdaddd14d402ad1adf458466820d28e6" title="Parse a expanded descriptor with X = 08 (Significance qualifiers)." alt="" coords="663,1548,786,1573"/>
-<area shape="poly" title=" " alt="" coords="509,1388,559,1446,592,1479,629,1510,678,1540,673,1542,626,1515,589,1483,555,1449,510,1394"/>
-<area shape="rect" href="bufr2tac__x10_8c.html#a7526573f616e4ac29df1d948071527f2" title="Parse a expanded descriptor with X = 10 (air pressure)." alt="" coords="663,1621,786,1646"/>
-<area shape="poly" title=" " alt="" coords="504,1388,523,1427,549,1478,585,1534,629,1584,650,1599,674,1613,669,1615,647,1604,626,1588,581,1537,545,1481,518,1429,505,1394"/>
-<area shape="rect" href="bufr2tac__x11_8c.html#aba60de9babe98cf06b30eb5453cd4924" title="Parse a expanded descriptor with X = 11 (wind)." alt="" coords="663,1694,786,1720"/>
-<area shape="poly" title=" " alt="" coords="502,1388,517,1438,541,1509,578,1587,602,1624,629,1657,648,1673,671,1686,666,1688,645,1677,625,1661,597,1627,573,1589,536,1511,512,1440,502,1393"/>
-<area shape="rect" href="bufr2tac__x12_8c.html#a443ae060f9d3b3971de59f2a273e92d7" title="Parse a expanded descriptor with X = 12 (temperature)." alt="" coords="663,1768,786,1793"/>
-<area shape="poly" title=" " alt="" coords="501,1388,512,1450,533,1540,549,1590,571,1640,597,1688,629,1731,647,1746,669,1760,664,1762,644,1750,625,1734,593,1690,566,1642,544,1592,528,1541,507,1451,501,1394"/>
-<area shape="rect" href="bufr2tac__x13_8c.html#aa1f317808223dc7cd89d48712acbe1ca" title="Parse a expanded descriptor with X = 13 (precipitation and hydrology)." alt="" coords="663,1841,786,1866"/>
-<area shape="poly" title=" " alt="" coords="500,1388,508,1461,525,1570,541,1631,563,1692,592,1751,629,1804,646,1820,668,1833,663,1835,643,1824,625,1807,588,1754,558,1694,536,1632,520,1571,502,1461,500,1394"/>
-<area shape="rect" href="bufr2tac__x14_8c.html#af9c538cc020217b2b355d4f77e1e3ef5" title="Parse a expanded descriptor with X = 14 (radiation)." alt="" coords="663,1914,786,1940"/>
-<area shape="poly" title=" " alt="" coords="499,1388,503,1471,508,1531,518,1599,533,1671,556,1744,588,1814,629,1877,646,1893,667,1906,662,1908,643,1897,625,1881,583,1817,551,1746,528,1673,513,1600,503,1532,498,1472,499,1394"/>
-<area shape="poly" title=" " alt="" coords="683,1987,681,1978,688,1969,703,1963,725,1961,748,1964,764,1971,759,1973,747,1969,724,1967,704,1969,691,1973,686,1979,689,1988"/>
-<area shape="poly" title=" " alt="" coords="688,982,681,974,685,964,700,958,725,956,751,958,766,966,761,968,750,963,724,961,701,963,689,968,686,973,693,981"/>
-<area shape="poly" title=" " alt="" coords="688,1108,681,1099,685,1089,700,1083,725,1081,751,1084,766,1092,761,1094,750,1089,724,1086,701,1088,689,1093,686,1098,693,1107"/>
-<area shape="poly" title=" " alt="" coords="688,1181,681,1172,685,1162,700,1156,725,1154,751,1157,766,1165,761,1167,750,1162,724,1159,701,1162,689,1166,686,1172,693,1180"/>
-<area shape="poly" title=" " alt="" coords="688,1254,681,1246,685,1236,700,1230,725,1228,751,1230,766,1238,761,1240,750,1235,724,1233,701,1235,689,1240,686,1245,693,1253"/>
-<area shape="poly" title=" " alt="" coords="688,1328,681,1319,685,1309,700,1303,725,1301,751,1304,766,1312,761,1314,750,1309,724,1306,701,1308,689,1313,686,1318,693,1327"/>
-<area shape="poly" title=" " alt="" coords="688,1401,681,1392,685,1382,700,1376,725,1374,751,1377,766,1385,761,1387,750,1382,724,1379,701,1382,689,1386,686,1392,693,1400"/>
-<area shape="poly" title=" " alt="" coords="688,1474,681,1466,685,1456,700,1450,725,1448,751,1450,766,1458,761,1460,750,1455,724,1453,701,1455,689,1460,686,1465,693,1473"/>
-<area shape="poly" title=" " alt="" coords="688,1548,681,1539,685,1529,700,1523,725,1521,751,1524,766,1532,761,1534,750,1529,724,1526,701,1528,689,1533,686,1538,693,1547"/>
-<area shape="poly" title=" " alt="" coords="688,1621,681,1612,685,1602,700,1596,725,1594,751,1597,766,1605,761,1607,750,1602,724,1599,701,1602,689,1606,686,1612,693,1620"/>
-<area shape="poly" title=" " alt="" coords="688,1694,681,1686,685,1676,700,1670,725,1668,751,1670,766,1678,761,1680,750,1675,724,1673,701,1675,689,1680,686,1685,693,1693"/>
-<area shape="poly" title=" " alt="" coords="688,1767,681,1759,685,1749,700,1743,725,1741,751,1744,766,1752,761,1754,750,1749,724,1746,701,1748,689,1753,686,1758,693,1767"/>
-<area shape="poly" title=" " alt="" coords="688,1841,681,1832,685,1822,700,1816,725,1814,751,1817,766,1825,761,1827,750,1822,724,1819,701,1822,689,1826,686,1832,693,1840"/>
-<area shape="poly" title=" " alt="" coords="688,1914,681,1906,685,1896,700,1890,725,1888,751,1890,766,1899,761,1900,750,1895,724,1893,701,1895,689,1900,686,1905,693,1913"/>
-<area shape="poly" title=" " alt="" coords="565,541,581,552,603,584,612,615,614,646,610,677,606,707,606,739,612,771,630,804,643,819,661,834,656,835,640,823,625,807,607,772,600,739,601,707,605,676,608,646,607,616,598,586,577,555,567,546"/>
-<area shape="poly" title=" " alt="" coords="544,541,580,551,673,583,669,586,579,556,547,545"/>
-<area shape="poly" title=" " alt="" coords="564,541,581,552,597,572,605,593,609,633,610,673,617,693,629,715,644,730,663,744,658,746,641,734,625,718,612,696,605,674,603,633,600,594,592,575,577,556,566,546"/>
-<area shape="poly" title=" " alt="" coords="463,517,456,508,460,498,475,492,498,490,524,493,538,501,533,503,522,498,498,495,476,497,464,502,461,508,468,516"/>
-<area shape="rect" href="bufr2tac__mrproper_8c.html#a68cdd964fb8f718949f54b4a35b73b95" title="cleans a pilot_chunks struct" alt="" coords="656,29,793,70"/>
-<area shape="poly" title=" " alt="" coords="534,515,558,500,577,480,592,453,602,426,609,375,605,326,595,278,585,230,583,181,587,157,594,132,607,106,625,80,643,66,641,71,629,83,612,109,599,134,592,158,588,182,591,229,600,277,610,325,615,375,607,428,597,455,581,483,562,504,538,518"/>
-<area shape="rect" href="bufr2tac__temp_8c.html#a9d459f1fcbb047c9fe46b82687cb6fa5" title=" " alt="" coords="637,118,812,144"/>
-<area shape="poly" title=" " alt="" coords="533,515,558,500,577,480,598,436,605,394,602,354,594,314,588,274,587,234,598,194,625,153,630,151,627,156,629,157,603,196,592,235,593,274,600,313,607,353,610,395,603,438,582,483,561,504,538,518"/>
-<area shape="rect" href="bufr2tac__utils_8c.html#a33c35ccdce20adbb231a544319ec7374" title="Get YYGG (day and hour) from a struct met_datetime." alt="" coords="643,517,806,542"/>
-<area shape="poly" title=" " alt="" coords="572,528,630,528,626,531,576,532"/>
-<area shape="rect" href="bufr2tac__pilot_8c.html#a34e15d098b7067fc93eafa51acd4215f" title="Parses the sounding levels of a struct temp_raw_data to fill the four parts of a PILOT." alt="" coords="652,192,797,217"/>
-<area shape="poly" title=" " alt="" coords="533,515,557,500,577,480,594,447,601,414,600,383,596,352,593,321,594,291,603,259,625,228,640,218,637,222,629,231,608,262,599,292,598,321,601,352,605,383,606,415,599,448,581,483,561,504,537,518"/>
-<area shape="rect" href="bufr2tac__pilot_8c.html#ad1513256cd2d70ce1346a3740cc47100" title="Sets the vertical wind shear (4vbvbvava) of the maximum wind levels of a PILOT." alt="" coords="651,265,798,306"/>
-<area shape="poly" title=" " alt="" coords="531,515,556,500,577,480,590,459,596,438,598,398,602,358,610,338,625,317,639,308,637,312,629,321,615,341,607,360,604,399,602,439,595,461,581,483,560,504,536,518"/>
-<area shape="rect" href="bufr2tac__utils_8c.html#ac65a3dc3d586a6a3a7be7c7f6ca07445" title="Round a datetime to the nearest whole hour." alt="" coords="655,355,794,395"/>
-<area shape="poly" title=" " alt="" coords="526,515,553,499,577,480,592,460,600,442,608,424,626,405,642,396,639,400,629,409,613,427,605,444,597,463,581,484,556,503,531,518"/>
-<area shape="rect" href="bufr2tac__temp_8c.html#a85bb6eaa609dcae8a273438e7ef29039" title="First pass of a TEMP or a PILOT: parses every descriptor of the subset sequence in order." alt="" coords="648,444,801,469"/>
-<area shape="poly" title=" " alt="" coords="529,514,626,478,652,472,648,476,628,483,533,518"/>
-<area shape="poly" title=" " alt="" coords="683,29,681,19,688,10,703,5,725,3,748,5,763,13,759,15,747,10,724,8,704,10,691,15,686,21,689,29"/>
-<area shape="poly" title=" " alt="" coords="688,118,681,110,685,100,700,94,725,92,751,94,766,102,761,105,750,99,724,97,701,99,689,104,686,109,693,117"/>
-<area shape="poly" title=" " alt="" coords="688,517,681,508,685,498,700,492,725,490,751,493,766,501,761,503,750,498,724,495,701,498,689,502,686,508,693,516"/>
-<area shape="poly" title=" " alt="" coords="688,192,681,183,685,173,700,167,725,165,751,168,766,176,761,178,750,173,724,170,701,172,689,177,686,182,693,191"/>
-<area shape="poly" title=" " alt="" coords="683,265,681,255,688,246,703,241,725,239,748,241,763,249,759,251,747,246,724,244,704,246,691,251,686,257,689,265"/>
-<area shape="poly" title=" " alt="" coords="683,354,681,345,688,336,703,330,725,328,748,330,763,338,759,340,747,336,724,333,704,335,691,340,686,346,689,354"/>
-<area shape="poly" title=" " alt="" coords="800,464,824,478,848,515,870,569,888,635,904,707,928,850,941,955,936,955,923,851,899,708,883,636,865,571,843,518,820,482,802,469"/>
-<area shape="poly" title=" " alt="" coords="688,444,681,435,685,425,700,419,725,417,751,420,766,428,761,430,750,425,724,422,701,424,689,429,686,434,693,443"/>
-<area shape="poly" title=" " alt="" coords="578,861,634,861,630,865,581,865"/>
-<area shape="poly" title=" " alt="" coords="552,874,822,943,888,964,883,966,821,948,554,879"/>
-<area shape="poly" title=" " alt="" coords="500,849,513,806,537,746,574,681,598,652,626,626,638,620,635,624,629,630,602,655,579,684,542,748,518,808,505,851"/>
-<area shape="poly" title=" " alt="" coords="526,848,626,805,648,798,645,802,628,809,530,851"/>
-<area shape="poly" title=" " alt="" coords="521,874,629,937,690,973,685,975,626,941,523,879"/>
-<area shape="poly" title=" " alt="" coords="463,850,456,842,460,832,475,826,498,824,524,826,538,834,533,837,522,831,498,829,476,831,464,836,461,841,468,849"/>
-<area shape="rect" href="bufr2tac__mrproper_8c.html#ad76507cd88fa87371c6687ae0195aca4" title="cleans a synop_chunks struct" alt="" coords="650,664,799,705"/>
-<area shape="poly" title=" " alt="" coords="505,849,552,785,586,748,626,715,638,710,635,714,629,720,590,752,556,789,510,851"/>
-<area shape="poly" title=" " alt="" coords="683,663,681,654,688,645,703,639,725,637,748,640,763,647,759,650,747,645,724,643,704,645,691,649,686,655,689,663"/>
-<area shape="poly" title=" " alt="" coords="505,614,551,700,587,754,629,804,668,833,663,835,626,808,582,757,547,703,506,619"/>
-<area shape="poly" title=" " alt="" coords="575,601,637,601,633,605,578,605"/>
-<area shape="poly" title=" " alt="" coords="512,614,564,661,629,714,674,744,669,746,626,718,560,665,514,619"/>
-<area shape="poly" title=" " alt="" coords="529,588,626,551,652,545,648,549,628,556,533,591"/>
-<area shape="poly" title=" " alt="" coords="531,588,556,573,577,553,589,534,596,515,599,479,603,443,611,424,625,405,642,394,639,399,629,409,615,427,608,444,604,479,601,516,594,536,581,557,559,577,535,591"/>
-<area shape="poly" title=" " alt="" coords="526,588,553,572,577,553,592,534,599,515,608,496,626,478,636,473,633,478,629,482,612,499,604,517,597,536,581,557,556,577,531,591"/>
-<area shape="poly" title=" " alt="" coords="463,590,456,582,460,572,475,566,498,564,524,566,538,574,533,577,522,571,498,569,476,571,464,576,461,581,468,589"/>
-<area shape="poly" title=" " alt="" coords="463,2457,456,2448,460,2438,475,2432,498,2430,524,2433,538,2441,533,2443,522,2438,498,2435,476,2437,464,2442,461,2448,468,2456"/>
-<area shape="poly" title=" " alt="" coords="463,2530,456,2522,460,2512,475,2506,498,2504,524,2506,538,2515,533,2516,522,2511,498,2509,476,2511,464,2516,461,2521,468,2530"/>
-<area shape="poly" title=" " alt="" coords="463,2603,456,2595,460,2585,475,2579,498,2577,524,2580,538,2588,533,2589,522,2585,498,2582,476,2584,464,2589,461,2594,468,2603"/>
-<area shape="poly" title=" " alt="" coords="463,2677,456,2668,460,2658,475,2652,498,2650,524,2653,538,2661,533,2663,522,2658,498,2655,476,2657,464,2662,461,2668,468,2676"/>
-<area shape="poly" title=" " alt="" coords="463,2750,456,2742,460,2732,475,2726,498,2724,524,2726,538,2735,533,2736,522,2731,498,2729,476,2731,464,2736,461,2741,468,2750"/>
+<area shape="rect" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,1117,159,1143"/>
+<area shape="poly" title=" " alt="" coords="45,1118,38,1109,43,1099,58,1093,82,1091,109,1093,124,1101,119,1104,107,1098,82,1096,59,1098,46,1103,44,1108,50,1116"/>
+<area shape="rect" href="bufr2tac__sqparse_8c.html#a685a6025617bbdffdc1ec5925a67a089" title="Gives how many observations has the subset just decoded by bufrdeco." alt="" coords="207,1080,395,1106"/>
+<area shape="poly" title=" " alt="" coords="157,1115,208,1107,205,1111,161,1119"/>
+<area shape="rect" href="bufr2tac__sqparse_8c.html#a3c90889543ee6b5eed04e8694918f1e8" title="Gets the TAC of one of the observations of the subset just decoded by bufrdeco." alt="" coords="210,1153,392,1179"/>
+<area shape="poly" title=" " alt="" coords="157,1141,206,1149,202,1152,161,1145"/>
+<area shape="poly" title=" " alt="" coords="264,1080,257,1071,262,1062,276,1055,301,1053,328,1056,342,1064,338,1066,326,1061,301,1059,278,1061,265,1065,263,1071,269,1079"/>
+<area shape="poly" title=" " alt="" coords="264,1154,257,1145,262,1135,276,1129,301,1127,328,1129,342,1137,338,1140,326,1134,301,1132,278,1134,265,1139,263,1144,269,1152"/>
+<area shape="rect" href="bufr2tac__utils_8c.html#a0101224d7ef37a6f1196f3a6417104d0" title="parse a descriptor and sets an integer in the decimal format as fxxyyy" alt="" coords="453,1116,595,1142"/>
+<area shape="poly" title=" " alt="" coords="380,1151,439,1141,435,1145,384,1155"/>
+<area shape="rect" href="bufr2tac__sqparse_8c.html#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="443,1189,605,1215"/>
+<area shape="poly" title=" " alt="" coords="383,1177,430,1185,425,1188,386,1182"/>
+<area shape="poly" title=" " alt="" coords="489,1116,482,1107,486,1098,501,1091,524,1089,550,1092,564,1100,559,1102,548,1097,524,1095,502,1097,490,1101,487,1107,494,1115"/>
+<area shape="poly" title=" " alt="" coords="489,1189,482,1181,486,1171,501,1165,524,1163,550,1165,564,1174,559,1176,548,1170,524,1168,502,1170,490,1175,487,1180,494,1188"/>
+<area shape="rect" href="bufr2tac__error_8c.html#a06f8b7c6bc4aef894c7bf8db682cdbdc" title="Print errors from the error stack according to the debug level." alt="" coords="668,305,801,331"/>
+<area shape="poly" title=" " alt="" coords="561,1187,585,1172,603,1153,618,1120,627,1080,632,1034,634,982,629,867,620,744,611,621,609,507,613,456,620,411,633,372,651,341,657,337,654,342,656,344,638,374,626,412,618,457,614,507,616,621,625,743,635,867,639,982,638,1034,632,1081,623,1122,608,1156,588,1177,565,1190"/>
+<area shape="rect" href="bufr2tac__sqparse_8c.html#af31d549edcbdec9368c7822be78ffbfc" title="Try to find a descriptor in an array." alt="" coords="681,379,788,404"/>
+<area shape="poly" title=" " alt="" coords="561,1187,585,1172,603,1153,616,1123,625,1087,632,998,628,893,620,781,613,669,612,565,616,519,623,478,634,442,651,414,668,401,666,406,655,417,639,445,628,479,621,520,617,566,618,669,626,780,634,893,637,998,630,1088,621,1125,608,1156,588,1177,565,1190"/>
+<area shape="rect" href="bufr2tac__sqparse_8c.html#a1699ae101fbbf1a557d908b1e3aeab7e" title="Try to find a descriptor in an array between two limits." alt="" coords="657,452,812,478"/>
+<area shape="poly" title=" " alt="" coords="561,1187,585,1172,603,1153,615,1126,623,1094,630,1013,628,919,621,818,615,717,615,624,618,582,625,545,636,513,651,487,655,486,653,490,656,490,641,515,630,546,624,583,620,624,621,717,626,817,633,919,635,1013,628,1094,620,1128,608,1156,588,1177,565,1190"/>
+<area shape="rect" href="bufr2tac__buoy_8c.html#ad8bb92861ee8db76f664f8fa8923a099" title=" " alt="" coords="657,2157,812,2183"/>
+<area shape="poly" title=" " alt="" coords="530,1213,730,2142,724,2142,527,1218"/>
+<area shape="rect" href="bufr2tac__climat_8c.html#a9a64417498c5d0c1c66d9006e2ff8a45" title=" " alt="" coords="653,1189,816,1215"/>
+<area shape="poly" title=" " alt="" coords="604,1200,640,1201,636,1204,607,1204"/>
+<area shape="rect" href="bufr2tac__pilot_8c.html#ad34a860d034aa790d2c58fac62c8ae5f" title="parses a subset sequence as a FM 32 PILOT, FM 33 PILOT SHIP or FM 34 PILOT MOBIL report" alt="" coords="659,525,810,551"/>
+<area shape="poly" title=" " alt="" coords="561,1187,585,1172,603,1153,614,1129,621,1101,628,1030,627,947,623,857,619,768,619,686,629,616,638,588,651,565,660,558,657,563,655,568,643,590,634,617,624,686,624,768,628,857,632,946,633,1030,627,1102,619,1131,608,1156,588,1177,565,1190"/>
+<area shape="rect" href="bufr2tac__synop_8c.html#a3178eb404dc66ceccd7a08a3c719c2aa" title="parses a subset sequence as an Land fixed SYNOP FM&#45;12, SHIP FM&#45;13 or SYNOP&#45;mobil FM&#45;14 report" alt="" coords="653,729,816,755"/>
+<area shape="poly" title=" " alt="" coords="557,1187,582,1172,603,1152,635,1105,662,1052,683,998,699,944,720,844,731,773,732,768,725,844,704,945,688,1000,666,1055,640,1107,607,1156,585,1176,561,1190"/>
+<area shape="rect" href="bufr2tac__temp_8c.html#a592db452b503cfcb75c74616ffe39548" title=" " alt="" coords="656,603,813,628"/>
+<area shape="poly" title=" " alt="" coords="560,1187,584,1172,603,1153,621,1121,633,1091,644,1035,643,981,634,928,625,875,621,819,627,758,637,726,651,692,673,660,702,635,700,640,677,664,656,694,642,728,633,759,626,819,630,874,640,927,648,980,649,1035,638,1093,626,1124,607,1156,588,1177,565,1190"/>
+<area shape="rect" href="bufr2tac__print__buoy_8c.html#a51573ce51e49d8b9734d1f9240e346da" title="Prints a complete buoy report into the alphanum string." alt="" coords="674,2231,795,2256"/>
+<area shape="poly" title=" " alt="" coords="526,1213,533,1389,551,1681,567,1837,589,1984,618,2108,636,2156,656,2194,668,2209,686,2222,680,2223,665,2213,651,2197,631,2158,613,2109,584,1985,561,1838,545,1681,528,1389,525,1218"/>
+<area shape="rect" href="bufr2tac__print__climat_8c.html#a6d89af85d1d8674c02c706b824a147a0" title="Prints a complete climat report into a string." alt="" coords="670,2304,799,2330"/>
+<area shape="poly" title=" " alt="" coords="526,1213,531,1400,537,1548,547,1714,563,1883,585,2041,600,2111,616,2174,635,2227,656,2267,668,2282,686,2296,680,2296,665,2286,651,2270,630,2229,611,2176,594,2113,580,2042,558,1883,542,1714,532,1548,526,1400,525,1218"/>
+<area shape="rect" href="bufr2tac__print__pilot_8c.html#a40cc62dd34506d34f448f212f61c7e6f" title="Prints the parts of a PILOT report with wind data, or parts A and B as NIL." alt="" coords="676,2377,793,2403"/>
+<area shape="poly" title=" " alt="" coords="526,1213,530,1411,535,1569,544,1746,559,1928,582,2097,597,2173,614,2240,633,2297,656,2341,668,2355,685,2369,680,2370,665,2359,651,2344,628,2299,609,2242,591,2174,577,2098,554,1928,538,1747,529,1569,524,1411,525,1218"/>
+<area shape="rect" href="bufr2tac__print__synop_8c.html#aa42bc2bdc0d9f7d9639e861800b9ac50" title="Prints a complete synop report into a string." alt="" coords="670,2451,799,2476"/>
+<area shape="poly" title=" " alt="" coords="526,1213,528,1423,532,1591,541,1780,555,1973,579,2154,594,2235,611,2307,632,2367,656,2414,668,2429,685,2442,680,2443,665,2433,651,2417,627,2369,606,2308,588,2236,573,2155,550,1974,535,1780,527,1591,523,1423,525,1218"/>
+<area shape="rect" href="bufr2tac__print__temp_8c.html#adcc2a167374960ed28e4c4d17dfca75a" title="Print the four parts of a decoded TEMP report from a BUFR file into strings." alt="" coords="673,2524,796,2550"/>
+<area shape="poly" title=" " alt="" coords="526,1213,541,1452,568,1857,586,2069,607,2260,630,2406,643,2456,656,2487,668,2502,685,2516,680,2516,665,2506,651,2490,638,2458,625,2407,601,2260,580,2070,562,1858,536,1453,526,1218"/>
+<area shape="poly" title=" " alt="" coords="699,305,693,297,697,287,711,281,735,279,760,281,775,289,770,292,759,286,734,284,712,286,700,291,698,296,704,304"/>
+<area shape="poly" title=" " alt="" coords="699,379,693,370,697,360,711,354,735,352,760,355,775,363,770,365,759,360,734,357,712,359,700,364,698,369,704,378"/>
+<area shape="poly" title=" " alt="" coords="699,452,693,443,697,434,711,427,735,425,760,428,775,436,770,438,759,433,734,431,712,433,700,437,698,443,704,451"/>
+<area shape="poly" title=" " alt="" coords="699,2157,693,2149,697,2139,711,2133,735,2131,760,2133,775,2142,770,2143,759,2138,734,2136,712,2138,700,2143,698,2148,704,2157"/>
+<area shape="rect" href="bufr2tac__mrproper_8c.html#ad61df10b35d34ae45a44d870fa0ae3f2" title="cleans a buoy_chunks struct" alt="" coords="890,1886,1032,1926"/>
+<area shape="poly" title=" " alt="" coords="737,2156,751,2114,775,2055,812,1992,835,1962,862,1936,878,1928,874,1931,865,1940,839,1966,817,1995,780,2057,756,2116,742,2158"/>
+<area shape="rect" href="bufr2tac__error_8c.html#ab52ce835237abc33899f7f78c8023f3f" title="Count the number of errors with a specific severity in the error stack." alt="" coords="884,518,1038,558"/>
+<area shape="poly" title=" " alt="" coords="734,2156,813,1227,822,893,835,687,846,611,853,585,861,569,872,560,869,565,866,572,858,587,852,613,841,687,828,893,818,1228,740,2157"/>
+<area shape="rect" href="bufr2tac__utils_8c.html#a514b99ab1edf4d466f60f0e243b8eb27" title="Converts the value of a descriptor to int." alt="" coords="888,1299,1034,1324"/>
+<area shape="poly" title=" " alt="" coords="733,2156,737,2005,744,1888,754,1757,770,1625,792,1503,806,1450,822,1402,841,1363,862,1334,876,1324,873,1328,866,1337,845,1366,827,1404,811,1451,798,1504,775,1626,759,1758,749,1888,743,2006,739,2158"/>
+<area shape="rect" href="bufr2tac__x01_8c.html#a5212280b7ff69cb2b4638650fc2ed238" title="Parse a expanded descriptor with X = 01 (Station identification)." alt="" coords="903,1975,1019,2000"/>
+<area shape="poly" title=" " alt="" coords="740,2156,758,2125,784,2086,820,2044,862,2009,890,1998,886,2002,865,2014,823,2048,789,2089,762,2128,745,2159"/>
+<area shape="rect" href="bufr2tac__x02_8c.html#aa3e7d18b6f44a1b874510fbfb1c4c43f" title="Parse a expanded descriptor with X = 02 (Instrumentation and station type)." alt="" coords="903,2048,1019,2074"/>
+<area shape="poly" title=" " alt="" coords="750,2155,799,2119,863,2082,890,2074,885,2078,865,2087,801,2123,754,2159"/>
+<area shape="rect" href="bufr2tac__x04_8c.html#ab71429be3c91886b9983d76af3054d50" title="Parse a expanded descriptor with X = 04 (Date and time)." alt="" coords="903,2121,1019,2147"/>
+<area shape="poly" title=" " alt="" coords="812,2155,889,2144,885,2147,814,2160"/>
+<area shape="rect" href="bufr2tac__x05_8c.html#a2ca6e5b32c6d7b123a39469139382b35" title="Parse a expanded descriptor with X = 05 (Latitude and bearings)." alt="" coords="903,2195,1019,2220"/>
+<area shape="poly" title=" " alt="" coords="812,2180,890,2194,885,2196,814,2186"/>
+<area shape="rect" href="bufr2tac__x06_8c.html#a8bc51328fe43e276b87edc62cb2a6091" title="Parse a expanded descriptor with X = 06 (Longitude)." alt="" coords="903,2268,1019,2294"/>
+<area shape="poly" title=" " alt="" coords="790,2181,817,2192,842,2211,865,2231,918,2260,912,2261,862,2235,838,2215,814,2196,791,2186"/>
+<area shape="rect" href="bufr2tac__x07_8c.html#a123bdaa7a4ea2ab50b54847ae8065539" title="Parse a expanded descriptor with X = 07 (Vertical position/depths)." alt="" coords="903,2341,1019,2367"/>
+<area shape="poly" title=" " alt="" coords="799,2181,817,2192,830,2206,837,2220,844,2248,849,2276,855,2290,866,2304,884,2320,907,2334,901,2335,881,2324,862,2308,850,2293,844,2278,838,2249,832,2222,826,2209,814,2196,800,2186"/>
+<area shape="rect" href="bufr2tac__x08_8c.html#a56107a0e63c3fe2a858f2fcac1faa603" title="Parse a expanded descriptor with X = 08 (Significance qualifiers)." alt="" coords="903,2415,1019,2440"/>
+<area shape="poly" title=" " alt="" coords="801,2181,818,2192,835,2216,843,2239,845,2262,844,2285,845,2331,851,2354,866,2378,882,2393,903,2407,898,2408,879,2398,862,2381,846,2356,839,2332,839,2285,840,2262,838,2240,830,2218,814,2196,802,2186"/>
+<area shape="rect" href="bufr2tac__x10_8c.html#a7f84d42cff21769067b73129d547bfb7" title="Parse a expanded descriptor with X = 10 (air pressure)." alt="" coords="903,2488,1019,2514"/>
+<area shape="poly" title=" " alt="" coords="802,2181,818,2192,840,2225,849,2258,849,2290,845,2321,841,2353,840,2385,847,2418,866,2451,881,2467,901,2481,896,2481,878,2471,862,2454,842,2419,835,2385,836,2353,840,2321,844,2289,844,2259,835,2228,814,2196,803,2186"/>
+<area shape="rect" href="bufr2tac__x11_8c.html#a5f491aa3de4795c7c9895598bccc9cac" title="Parse a expanded descriptor with X = 11 (wind)." alt="" coords="903,2561,1019,2587"/>
+<area shape="poly" title=" " alt="" coords="802,2181,818,2192,834,2214,845,2235,855,2276,853,2317,846,2358,838,2398,836,2439,843,2481,852,2503,866,2525,881,2540,901,2554,895,2554,877,2544,862,2528,847,2505,838,2483,830,2439,833,2397,841,2357,848,2317,849,2277,840,2237,829,2217,814,2196,803,2186"/>
+<area shape="rect" href="bufr2tac__x12_8c.html#acaeb71cc40a4327dfb0718f153a1e54b" title="Parse a expanded descriptor with X = 12 (temperature)." alt="" coords="903,2635,1019,2660"/>
+<area shape="poly" title=" " alt="" coords="803,2181,818,2192,837,2219,849,2244,857,2270,860,2295,857,2345,847,2394,836,2443,831,2493,833,2518,839,2544,850,2571,866,2598,881,2614,900,2628,895,2628,877,2618,862,2601,845,2573,834,2546,828,2519,826,2493,831,2442,842,2393,852,2344,855,2295,852,2271,844,2246,832,2221,814,2196,803,2186"/>
+<area shape="rect" href="bufr2tac__x13_8c.html#a59affd05179d1563c347cadfda3f37ee" title="Parse a expanded descriptor with X = 13 (precipitation and hydrology)." alt="" coords="903,2708,1019,2734"/>
+<area shape="poly" title=" " alt="" coords="803,2181,818,2192,840,2223,854,2254,863,2284,866,2314,861,2372,848,2430,834,2488,827,2547,828,2577,835,2608,847,2639,866,2671,880,2687,900,2701,895,2701,877,2691,862,2674,842,2641,830,2609,823,2578,821,2547,828,2487,843,2429,856,2371,861,2314,858,2285,849,2256,835,2226,814,2196,804,2186"/>
+<area shape="rect" href="bufr2tac__x14_8c.html#aa59c49c046ca85cf217b5b7b596cd3de" title="Parse a expanded descriptor with X = 14 (radiation)." alt="" coords="903,2781,1019,2807"/>
+<area shape="poly" title=" " alt="" coords="803,2181,818,2192,831,2214,840,2241,849,2306,849,2384,846,2468,841,2552,841,2630,848,2697,855,2723,866,2745,880,2760,900,2775,894,2774,877,2764,861,2748,850,2725,842,2698,835,2631,836,2552,840,2468,844,2384,844,2307,835,2242,826,2216,814,2196,804,2186"/>
+<area shape="rect" href="bufr2tac__x20_8c.html#a3e511adf37e273971ee1cf52081d7c99" title="Parse a expanded descriptor with X = 20 (observed phenomena)." alt="" coords="903,2855,1019,2880"/>
+<area shape="poly" title=" " alt="" coords="804,2181,818,2192,832,2217,842,2247,852,2321,851,2409,846,2504,840,2600,838,2688,845,2763,854,2794,866,2818,880,2833,899,2848,894,2847,877,2838,861,2821,849,2796,840,2764,833,2688,835,2599,841,2504,846,2409,846,2322,837,2248,827,2219,814,2196,804,2186"/>
+<area shape="rect" href="bufr2tac__x22_8c.html#a79e0f34b928b7b2787dc4e1c04cf3b8a" title="Parse a expanded descriptor with X = 22 (Oceanographic data)." alt="" coords="903,2928,1019,2954"/>
+<area shape="poly" title=" " alt="" coords="804,2181,818,2192,834,2220,845,2253,851,2292,855,2336,853,2435,846,2541,839,2647,836,2746,843,2830,852,2864,866,2891,880,2907,899,2921,894,2921,877,2911,861,2894,847,2866,838,2831,831,2746,834,2647,841,2540,848,2434,849,2337,846,2293,839,2254,829,2222,814,2196,804,2186"/>
+<area shape="rect" href="bufr2tac__x31_8c.html#af9e64e05c242fe7bad4fde88154c0414" title="Parse a expanded descriptor with X = 31 (Control/Replication factors)." alt="" coords="903,3001,1019,3027"/>
+<area shape="poly" title=" " alt="" coords="804,2181,818,2192,835,2222,847,2260,854,2303,858,2351,855,2460,847,2577,838,2695,834,2804,836,2853,841,2897,851,2934,866,2965,880,2980,899,2995,894,2994,877,2984,861,2968,846,2936,836,2898,831,2853,829,2804,832,2694,842,2577,850,2460,852,2352,849,2303,842,2261,830,2225,814,2196,804,2186"/>
+<area shape="rect" href="bufr2tac__x33_8c.html#a0ad440149952a9d101b58b13194bc433" title="Parse a expanded descriptor with X = 33 (Quality data)." alt="" coords="903,3075,1019,3100"/>
+<area shape="poly" title=" " alt="" coords="804,2181,818,2192,837,2225,850,2266,857,2313,860,2366,857,2485,847,2613,836,2742,832,2862,833,2916,839,2964,850,3005,866,3038,880,3054,899,3068,894,3067,876,3058,861,3041,845,3007,834,2965,828,2916,826,2862,831,2742,842,2613,852,2485,855,2367,852,2314,844,2267,832,2227,814,2196,804,2186"/>
+<area shape="rect" href="bufr2tac__buoy_8c.html#a1a369fad23de68a43b5cd34f9f1c6144" title="Sets YYGG from YYYYMMDDHHmm extended group." alt="" coords="864,3148,1058,3189"/>
+<area shape="poly" title=" " alt="" coords="804,2181,818,2192,838,2228,852,2272,861,2323,864,2381,861,2510,850,2649,838,2788,832,2918,833,2977,839,3029,850,3075,866,3111,877,3126,893,3141,888,3139,874,3130,861,3114,844,3076,834,3030,828,2977,826,2918,832,2788,844,2648,856,2509,859,2381,855,2324,847,2273,833,2230,814,2196,804,2186"/>
+<area shape="rect" href="bufr2tac__utils_8c.html#a45b7c1686a2c7798777c72386f9a5257" title="Sets the latitude and longitude of a report from the subset state." alt="" coords="887,607,1035,632"/>
+<area shape="poly" title=" " alt="" coords="734,2156,813,1227,823,930,837,747,847,681,854,658,862,643,875,634,872,638,866,646,859,660,852,682,842,748,829,931,818,1228,740,2157"/>
+<area shape="rect" href="bufr2tac__utils_8c.html#aaeb0b1348d967dccdf492c088172e36a" title="Parse the string YYYYMMDDHHmm[ss] and set a struct met_datetime." alt="" coords="867,680,1055,721"/>
+<area shape="poly" title=" " alt="" coords="734,2156,800,1393,861,732,866,730,863,734,866,734,805,1394,740,2157"/>
+<area shape="poly" title=" " alt="" coords="918,1885,916,1876,923,1867,938,1861,961,1859,985,1862,1001,1870,996,1871,984,1867,961,1864,939,1866,926,1871,921,1877,923,1886"/>
+<area shape="poly" title=" " alt="" coords="918,517,916,508,923,499,938,493,961,491,985,494,1001,501,996,503,984,499,961,496,939,498,926,503,921,509,923,517"/>
+<area shape="poly" title=" " alt="" coords="923,1299,916,1290,920,1280,936,1274,961,1272,988,1275,1004,1283,999,1285,987,1280,961,1277,937,1279,924,1284,921,1289,928,1298"/>
+<area shape="poly" title=" " alt="" coords="923,1974,916,1966,920,1956,936,1950,961,1948,988,1951,1004,1959,999,1961,987,1956,961,1953,937,1955,924,1960,921,1965,928,1974"/>
+<area shape="poly" title=" " alt="" coords="923,2048,916,2039,920,2030,936,2023,961,2021,988,2024,1004,2033,999,2034,987,2029,961,2027,937,2029,924,2033,921,2039,928,2048"/>
+<area shape="poly" title=" " alt="" coords="923,2121,916,2113,920,2103,936,2097,961,2095,988,2097,1004,2106,999,2107,987,2102,961,2100,937,2102,924,2107,921,2112,928,2121"/>
+<area shape="poly" title=" " alt="" coords="923,2194,916,2186,920,2176,936,2170,961,2168,988,2171,1004,2179,999,2180,987,2176,961,2173,937,2175,924,2180,921,2185,928,2194"/>
+<area shape="poly" title=" " alt="" coords="923,2267,916,2259,920,2250,936,2243,961,2241,988,2244,1004,2253,999,2254,987,2249,961,2247,937,2249,924,2253,921,2259,928,2268"/>
+<area shape="poly" title=" " alt="" coords="923,2341,916,2333,920,2323,936,2317,961,2315,988,2317,1004,2326,999,2327,987,2322,961,2320,937,2322,924,2327,921,2332,928,2341"/>
+<area shape="poly" title=" " alt="" coords="923,2414,916,2406,920,2396,936,2390,961,2388,988,2391,1004,2400,999,2400,987,2396,961,2393,937,2395,924,2400,921,2405,928,2415"/>
+<area shape="poly" title=" " alt="" coords="923,2487,916,2479,920,2470,936,2463,961,2461,988,2464,1004,2473,999,2474,987,2469,961,2467,937,2469,924,2473,921,2479,928,2488"/>
+<area shape="poly" title=" " alt="" coords="923,2561,916,2553,920,2543,936,2537,961,2535,988,2537,1004,2546,999,2547,987,2542,961,2540,937,2542,924,2547,921,2552,928,2561"/>
+<area shape="poly" title=" " alt="" coords="923,2634,916,2626,920,2616,936,2610,961,2608,988,2611,1004,2620,999,2620,987,2616,961,2613,937,2615,924,2620,921,2625,928,2635"/>
+<area shape="poly" title=" " alt="" coords="923,2707,916,2699,920,2690,936,2683,961,2681,988,2684,1004,2693,999,2693,987,2689,961,2687,937,2689,924,2693,921,2699,928,2708"/>
+<area shape="poly" title=" " alt="" coords="923,2780,916,2773,920,2763,936,2757,961,2755,988,2757,1004,2767,999,2767,987,2762,961,2760,937,2762,924,2767,921,2772,928,2782"/>
+<area shape="poly" title=" " alt="" coords="923,2854,916,2846,920,2836,936,2830,961,2828,988,2831,1004,2840,999,2840,987,2836,961,2833,937,2835,924,2840,921,2845,928,2855"/>
+<area shape="poly" title=" " alt="" coords="923,2927,916,2919,920,2910,936,2903,961,2901,988,2904,1004,2913,999,2913,987,2909,961,2907,937,2909,924,2913,921,2919,928,2928"/>
+<area shape="poly" title=" " alt="" coords="923,3000,916,2993,920,2983,936,2977,961,2975,988,2977,1004,2987,999,2986,987,2982,961,2980,937,2982,924,2987,921,2992,928,3002"/>
+<area shape="poly" title=" " alt="" coords="923,3073,916,3066,920,3056,936,3050,961,3048,988,3051,1004,3060,999,3060,987,3056,961,3053,937,3055,924,3060,921,3065,928,3075"/>
+<area shape="poly" title=" " alt="" coords="919,3146,916,3139,923,3129,938,3124,961,3122,985,3124,1001,3133,996,3132,984,3129,961,3127,939,3129,926,3134,921,3140,923,3149"/>
+<area shape="poly" title=" " alt="" coords="923,607,916,598,920,588,936,582,961,580,988,583,1004,591,999,593,987,588,961,585,937,587,924,592,921,597,928,606"/>
+<area shape="poly" title=" " alt="" coords="918,680,916,671,923,661,938,656,961,654,985,656,1001,664,996,666,984,661,961,659,939,661,926,666,921,672,923,680"/>
+<area shape="poly" title=" " alt="" coords="736,1189,801,850,839,659,861,569,872,561,869,565,866,571,844,660,806,851,741,1190"/>
+<area shape="poly" title=" " alt="" coords="762,1213,921,1290,916,1293,764,1218"/>
+<area shape="poly" title=" " alt="" coords="735,1188,788,902,826,735,845,676,862,643,875,635,872,639,866,646,850,678,832,737,794,903,741,1190"/>
+<area shape="poly" title=" " alt="" coords="733,1188,734,1111,738,1054,747,989,763,921,786,853,818,788,862,731,867,729,864,734,866,735,823,791,791,855,768,922,753,990,743,1054,739,1111,738,1189"/>
+<area shape="poly" title=" " alt="" coords="699,1189,693,1181,697,1171,711,1165,735,1163,760,1165,775,1174,770,1176,759,1170,734,1168,712,1170,700,1175,698,1180,704,1189"/>
+<area shape="rect" href="bufr2tac__mrproper_8c.html#ab50ce5893ccb248e2347b91792fc872c" title="cleans a climat_chunks struct" alt="" coords="887,843,1035,884"/>
+<area shape="poly" title=" " alt="" coords="735,1188,744,1135,766,1056,783,1012,804,969,830,929,862,894,874,886,871,890,865,897,834,932,808,972,788,1014,771,1057,750,1136,740,1190"/>
+<area shape="rect" href="bufr2tac__utils_8c.html#aadc8b85090056da9f7c2acf6fc318972" title="Check a structure metreport is not from future." alt="" coords="880,769,1042,795"/>
+<area shape="poly" title=" " alt="" coords="733,1188,737,1121,754,1018,770,961,792,905,823,852,862,806,870,801,867,806,866,809,827,855,797,907,775,963,759,1019,742,1122,738,1189"/>
+<area shape="rect" href="bufr2tac__x01_8c.html#ad365ebf101bf7efa3ee0dd058ec653c2" title="Parse a expanded descriptor with X = 01 (Station identification)." alt="" coords="899,932,1022,958"/>
+<area shape="poly" title=" " alt="" coords="736,1188,749,1145,774,1085,811,1021,835,992,862,967,886,955,883,959,865,971,838,996,815,1024,779,1088,754,1147,742,1190"/>
+<area shape="rect" href="bufr2tac__x02_8c.html#a90b4bad8753fa0bd538bdf4b15e54663" title="Parse a expanded descriptor with X = 02 (Instrumentation and station type)." alt="" coords="899,1005,1022,1031"/>
+<area shape="poly" title=" " alt="" coords="740,1188,757,1157,784,1117,820,1075,862,1040,886,1030,883,1034,865,1044,823,1079,789,1120,762,1160,745,1190"/>
+<area shape="rect" href="bufr2tac__x04_8c.html#aec556236b6d1220c5f6ae61a60003edf" title="Parse a expanded descriptor with X = 04 (Date and time)." alt="" coords="899,1079,1022,1104"/>
+<area shape="poly" title=" " alt="" coords="750,1187,798,1150,863,1113,886,1106,882,1110,865,1118,801,1155,754,1190"/>
+<area shape="rect" href="bufr2tac__x05_8c.html#a2bf37e46075ed3575573d8d399bc5d6f" title=" " alt="" coords="899,1152,1022,1178"/>
+<area shape="poly" title=" " alt="" coords="814,1187,886,1176,882,1179,818,1191"/>
+<area shape="rect" href="bufr2tac__x06_8c.html#af249a004d41215c0c4e4113aed497e72" title="Parse a expanded descriptor with X = 06 (Longitude)." alt="" coords="899,1225,1022,1251"/>
+<area shape="poly" title=" " alt="" coords="815,1213,886,1225,881,1227,817,1217"/>
+<area shape="rect" href="bufr2tac__x07_8c.html#a5d2d1bc8a721ccfe7b194efcb329e2bf" title="Parse a expanded descriptor with X = 07 (Vertical position/heights)." alt="" coords="899,1372,1022,1398"/>
+<area shape="poly" title=" " alt="" coords="745,1213,795,1270,829,1304,865,1335,915,1364,910,1366,862,1339,825,1308,791,1274,746,1218"/>
+<area shape="rect" href="bufr2tac__x08_8c.html#acdaddd14d402ad1adf458466820d28e6" title="Parse a expanded descriptor with X = 08 (Significance qualifiers)." alt="" coords="899,1445,1022,1471"/>
+<area shape="poly" title=" " alt="" coords="741,1213,760,1252,786,1303,821,1358,865,1408,886,1424,910,1438,905,1439,883,1428,862,1412,817,1361,781,1305,755,1254,741,1218"/>
+<area shape="rect" href="bufr2tac__x10_8c.html#a7526573f616e4ac29df1d948071527f2" title="Parse a expanded descriptor with X = 10 (air pressure)." alt="" coords="899,1519,1022,1544"/>
+<area shape="poly" title=" " alt="" coords="739,1212,753,1263,777,1333,814,1411,838,1448,866,1482,884,1497,907,1511,902,1513,881,1502,862,1485,834,1451,809,1414,772,1335,748,1264,738,1218"/>
+<area shape="rect" href="bufr2tac__x11_8c.html#aba60de9babe98cf06b30eb5453cd4924" title="Parse a expanded descriptor with X = 11 (wind)." alt="" coords="899,1592,1022,1618"/>
+<area shape="poly" title=" " alt="" coords="737,1213,748,1275,769,1364,786,1414,807,1464,833,1512,866,1555,883,1571,905,1584,900,1586,880,1575,862,1559,829,1515,802,1467,781,1416,764,1366,743,1276,737,1218"/>
+<area shape="rect" href="bufr2tac__x12_8c.html#a443ae060f9d3b3971de59f2a273e92d7" title="Parse a expanded descriptor with X = 12 (temperature)." alt="" coords="899,1665,1022,1691"/>
+<area shape="poly" title=" " alt="" coords="737,1213,744,1285,762,1394,778,1455,800,1517,829,1575,866,1628,883,1644,904,1658,899,1659,879,1648,862,1632,824,1578,795,1519,773,1457,756,1395,739,1286,736,1218"/>
+<area shape="rect" href="bufr2tac__x13_8c.html#aa1f317808223dc7cd89d48712acbe1ca" title="Parse a expanded descriptor with X = 13 (precipitation and hydrology)." alt="" coords="899,1739,1022,1764"/>
+<area shape="poly" title=" " alt="" coords="736,1213,740,1296,745,1356,754,1423,770,1496,792,1569,824,1639,866,1702,882,1717,903,1731,898,1732,879,1722,862,1705,819,1641,787,1571,764,1497,749,1424,739,1356,734,1296,735,1218"/>
+<area shape="rect" href="bufr2tac__x14_8c.html#af9c538cc020217b2b355d4f77e1e3ef5" title="Parse a expanded descriptor with X = 14 (radiation)." alt="" coords="899,1812,1022,1838"/>
+<area shape="poly" title=" " alt="" coords="738,1213,753,1322,779,1490,797,1578,817,1660,840,1728,866,1775,882,1791,902,1804,897,1806,878,1795,862,1778,835,1730,812,1662,791,1579,774,1491,748,1323,737,1218"/>
+<area shape="poly" title=" " alt="" coords="918,842,916,833,923,824,938,819,961,817,985,819,1001,827,996,829,984,824,961,822,939,824,926,828,921,834,923,843"/>
+<area shape="poly" title=" " alt="" coords="923,769,916,761,920,751,936,745,961,743,988,745,1004,754,999,756,987,750,961,748,937,750,924,755,921,760,928,769"/>
+<area shape="poly" title=" " alt="" coords="923,932,916,923,920,914,936,907,961,905,988,908,1004,916,999,918,987,913,961,911,937,913,924,917,921,923,928,931"/>
+<area shape="poly" title=" " alt="" coords="923,1005,916,997,920,987,936,981,961,979,988,981,1004,990,999,991,987,986,961,984,937,986,924,991,921,996,928,1005"/>
+<area shape="poly" title=" " alt="" coords="923,1079,916,1070,920,1060,936,1054,961,1052,988,1055,1004,1063,999,1065,987,1060,961,1057,937,1059,924,1064,921,1069,928,1078"/>
+<area shape="poly" title=" " alt="" coords="923,1152,916,1143,920,1134,936,1127,961,1125,988,1128,1004,1136,999,1138,987,1133,961,1131,937,1133,924,1137,921,1143,928,1151"/>
+<area shape="poly" title=" " alt="" coords="923,1225,916,1217,920,1207,936,1201,961,1199,988,1201,1004,1210,999,1211,987,1206,961,1204,937,1206,924,1211,921,1216,928,1225"/>
+<area shape="poly" title=" " alt="" coords="923,1372,916,1363,920,1354,936,1347,961,1345,988,1348,1004,1356,999,1358,987,1353,961,1351,937,1353,924,1357,921,1363,928,1371"/>
+<area shape="poly" title=" " alt="" coords="923,1445,916,1437,920,1427,936,1421,961,1419,988,1421,1004,1430,999,1431,987,1426,961,1424,937,1426,924,1431,921,1436,928,1445"/>
+<area shape="poly" title=" " alt="" coords="923,1519,916,1510,920,1500,936,1494,961,1492,988,1495,1004,1503,999,1505,987,1500,961,1497,937,1499,924,1504,921,1509,928,1518"/>
+<area shape="poly" title=" " alt="" coords="923,1592,916,1583,920,1574,936,1567,961,1565,988,1568,1004,1576,999,1578,987,1573,961,1571,937,1573,924,1577,921,1583,928,1591"/>
+<area shape="poly" title=" " alt="" coords="923,1665,916,1657,920,1647,936,1641,961,1639,988,1641,1004,1650,999,1651,987,1646,961,1644,937,1646,924,1651,921,1656,928,1665"/>
+<area shape="poly" title=" " alt="" coords="923,1738,916,1730,920,1720,936,1714,961,1712,988,1715,1004,1723,999,1725,987,1720,961,1717,937,1719,924,1724,921,1729,928,1738"/>
+<area shape="poly" title=" " alt="" coords="923,1812,916,1803,920,1794,936,1787,961,1785,988,1788,1004,1797,999,1798,987,1793,961,1791,937,1793,924,1797,921,1803,928,1811"/>
+<area shape="poly" title=" " alt="" coords="809,536,870,537,866,540,812,540"/>
+<area shape="poly" title=" " alt="" coords="773,549,817,564,912,600,908,602,815,569,776,554"/>
+<area shape="poly" title=" " alt="" coords="789,549,817,564,835,584,843,603,851,623,866,643,903,671,898,673,862,647,846,625,838,605,830,587,814,568,791,554"/>
+<area shape="poly" title=" " alt="" coords="699,525,693,517,697,507,711,501,735,499,760,501,775,510,770,512,759,506,734,504,712,506,700,511,698,516,704,524"/>
+<area shape="rect" href="bufr2tac__mrproper_8c.html#a68cdd964fb8f718949f54b4a35b73b95" title="cleans a pilot_chunks struct" alt="" coords="892,192,1030,233"/>
+<area shape="poly" title=" " alt="" coords="769,523,794,508,814,489,831,456,837,425,837,395,833,365,830,335,832,305,841,274,862,243,880,230,877,235,866,247,846,277,837,306,836,335,839,364,842,394,842,425,836,458,818,492,797,512,773,526"/>
+<area shape="rect" href="bufr2tac__temp_8c.html#a9d459f1fcbb047c9fe46b82687cb6fa5" title=" " alt="" coords="873,281,1048,307"/>
+<area shape="poly" title=" " alt="" coords="768,523,793,508,814,489,827,466,833,444,834,401,836,359,845,338,862,316,867,314,864,319,866,320,850,340,842,360,839,401,838,445,832,468,818,492,796,512,772,526"/>
+<area shape="rect" href="bufr2tac__utils_8c.html#a33c35ccdce20adbb231a544319ec7374" title="Get YYGG (day and hour) from a struct met_datetime." alt="" coords="879,355,1042,380"/>
+<area shape="poly" title=" " alt="" coords="765,523,791,508,814,488,829,463,835,439,843,415,862,391,872,386,868,390,866,395,847,417,840,440,834,465,818,492,794,512,769,526"/>
+<area shape="rect" href="bufr2tac__pilot_8c.html#a34e15d098b7067fc93eafa51acd4215f" title="Parses the sounding levels of a struct temp_raw_data to fill the four parts of a PILOT." alt="" coords="889,29,1033,55"/>
+<area shape="poly" title=" " alt="" coords="771,523,795,508,814,489,829,460,839,431,845,404,846,377,841,325,829,273,818,223,816,171,819,145,828,119,842,93,862,66,876,55,874,60,866,69,846,95,833,121,825,147,821,172,824,222,834,272,846,324,852,377,850,405,845,433,834,462,818,492,798,513,775,526"/>
+<area shape="rect" href="bufr2tac__pilot_8c.html#ad1513256cd2d70ce1346a3740cc47100" title="Sets the vertical wind shear (4vbvbvava) of the maximum wind levels of a PILOT." alt="" coords="888,103,1034,144"/>
+<area shape="poly" title=" " alt="" coords="770,523,794,508,813,489,835,444,842,402,839,361,832,320,826,280,825,240,835,198,862,155,876,144,873,149,866,159,840,200,830,240,831,280,838,320,845,360,847,402,840,446,818,492,798,513,774,526"/>
+<area shape="rect" href="bufr2tac__utils_8c.html#ac65a3dc3d586a6a3a7be7c7f6ca07445" title="Round a datetime to the nearest whole hour." alt="" coords="891,428,1030,469"/>
+<area shape="poly" title=" " alt="" coords="763,523,863,480,885,473,881,477,865,485,766,527"/>
+<area shape="poly" title=" " alt="" coords="918,192,916,183,923,173,938,168,961,166,985,168,1001,176,996,178,984,173,961,171,939,173,926,178,921,184,923,192"/>
+<area shape="poly" title=" " alt="" coords="923,281,916,273,920,263,936,257,961,255,988,257,1004,266,999,268,987,262,961,260,937,262,924,267,921,272,928,280"/>
+<area shape="poly" title=" " alt="" coords="923,355,916,346,920,336,936,330,961,328,988,331,1004,339,999,341,987,336,961,333,937,335,924,340,921,345,928,354"/>
+<area shape="poly" title=" " alt="" coords="923,29,916,21,920,11,936,5,961,3,988,5,1004,14,999,16,987,10,961,8,937,10,924,15,921,20,928,28"/>
+<area shape="poly" title=" " alt="" coords="918,102,916,93,923,84,938,79,961,77,985,79,1001,86,996,89,984,84,961,82,939,84,926,88,921,94,923,103"/>
+<area shape="poly" title=" " alt="" coords="918,428,916,419,923,409,938,404,961,402,985,404,1001,412,996,414,984,409,961,407,939,409,926,414,921,420,923,428"/>
+<area shape="poly" title=" " alt="" coords="744,728,813,639,834,601,844,585,862,568,872,564,869,568,865,572,849,588,839,604,818,642,749,731"/>
+<area shape="poly" title=" " alt="" coords="739,753,797,1022,835,1177,852,1232,866,1262,882,1277,903,1291,898,1293,879,1282,862,1265,847,1234,829,1178,791,1023,738,758"/>
+<area shape="poly" title=" " alt="" coords="747,727,796,685,828,662,862,642,882,636,879,640,865,647,831,667,799,689,752,730"/>
+<area shape="poly" title=" " alt="" coords="807,727,853,719,849,723,810,731"/>
+<area shape="poly" title=" " alt="" coords="810,753,872,765,867,767,812,758"/>
+<area shape="poly" title=" " alt="" coords="699,729,693,721,697,711,711,705,735,703,760,705,775,714,770,716,759,710,734,708,712,710,700,715,698,720,704,728"/>
+<area shape="poly" title=" " alt="" coords="771,600,863,568,884,562,880,566,865,573,775,604"/>
+<area shape="poly" title=" " alt="" coords="811,615,873,616,869,619,814,619"/>
+<area shape="poly" title=" " alt="" coords="770,626,893,673,888,676,772,631"/>
+<area shape="poly" title=" " alt="" coords="765,600,791,584,814,562,826,539,832,517,833,475,836,433,845,412,862,391,869,387,867,391,866,395,850,415,842,434,839,475,838,518,831,541,818,565,794,588,769,604"/>
+<area shape="poly" title=" " alt="" coords="761,600,788,583,814,562,828,541,836,520,844,500,862,480,879,471,876,475,865,484,849,503,841,522,833,543,818,565,791,587,765,604"/>
+<area shape="poly" title=" " alt="" coords="699,603,693,594,697,584,711,578,735,576,760,579,775,587,770,589,759,584,734,581,712,583,700,588,698,593,704,602"/>
+<area shape="poly" title=" " alt="" coords="699,2230,693,2222,697,2212,711,2206,735,2204,760,2207,775,2215,770,2216,759,2212,734,2209,712,2211,700,2216,698,2221,704,2230"/>
+<area shape="poly" title=" " alt="" coords="699,2304,693,2295,697,2286,711,2279,735,2277,760,2280,775,2289,770,2290,759,2285,734,2283,712,2285,700,2289,698,2295,704,2304"/>
+<area shape="poly" title=" " alt="" coords="699,2377,693,2369,697,2359,711,2353,735,2351,760,2353,775,2362,770,2363,759,2358,734,2356,712,2358,700,2363,698,2368,704,2377"/>
+<area shape="poly" title=" " alt="" coords="699,2450,693,2442,697,2432,711,2426,735,2424,760,2427,775,2435,770,2436,759,2432,734,2429,712,2431,700,2436,698,2441,704,2450"/>
+<area shape="poly" title=" " alt="" coords="699,2523,693,2515,697,2506,711,2499,735,2497,760,2500,775,2509,770,2510,759,2505,734,2503,712,2505,700,2509,698,2515,704,2524"/>
 </map>
 </div>
 <div class="dynheader">
@@ -523,14 +904,17 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="bufr2tac__sqparse_8c_af31d549edcbdec9368c7822be78ffbfc_icgraph.png" border="0" usemap="#abufr2tac__sqparse_8c_af31d549edcbdec9368c7822be78ffbfc_icgraph" loading="lazy" alt=""/></div>
 <map name="abufr2tac__sqparse_8c_af31d549edcbdec9368c7822be78ffbfc_icgraph" id="abufr2tac__sqparse_8c_af31d549edcbdec9368c7822be78ffbfc_icgraph">
-<area shape="rect" title="Try to find a descriptor in an array." alt="" coords="417,29,523,55"/>
-<area shape="poly" title=" " alt="" coords="500,14,491,10,470,8,451,10,441,15,439,20,444,30,439,28,433,21,437,11,450,5,470,3,492,5,505,15"/>
-<area shape="rect" href="bufr2tac__sqparse_8c.html#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="207,29,369,55"/>
-<area shape="poly" title=" " alt="" coords="398,42,369,45,369,40,404,42"/>
-<area shape="poly" title=" " alt="" coords="318,14,308,10,288,8,269,10,259,15,256,20,262,30,257,28,251,21,255,11,267,5,288,3,310,5,323,15"/>
+<area shape="rect" title="Try to find a descriptor in an array." alt="" coords="646,29,753,55"/>
+<area shape="poly" title=" " alt="" coords="729,14,720,10,699,8,680,10,670,15,668,20,673,30,669,28,663,21,666,11,679,5,700,3,722,5,734,15"/>
+<area shape="rect" href="bufr2tac__sqparse_8c.html#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="436,29,598,55"/>
+<area shape="poly" title=" " alt="" coords="628,42,599,45,599,40,633,42"/>
+<area shape="poly" title=" " alt="" coords="547,14,538,10,517,8,498,10,488,15,486,20,491,30,486,28,480,21,484,11,497,5,517,3,539,5,552,15"/>
+<area shape="rect" href="bufr2tac__sqparse_8c.html#a3c90889543ee6b5eed04e8694918f1e8" title="Gets the TAC of one of the observations of the subset just decoded by bufrdeco." alt="" coords="207,29,388,55"/>
+<area shape="poly" title=" " alt="" coords="418,42,389,45,388,40,423,42"/>
+<area shape="poly" title=" " alt="" coords="333,14,322,10,297,8,275,10,262,15,260,20,266,30,261,28,254,21,259,11,273,5,297,3,324,5,339,15"/>
 <area shape="rect" href="bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,29,159,55"/>
-<area shape="poly" title=" " alt="" coords="188,42,159,45,159,40,194,42"/>
-<area shape="poly" title=" " alt="" coords="116,15,106,10,82,8,60,10,49,15,46,20,52,29,47,29,41,21,45,11,59,5,82,3,107,5,122,15"/>
+<area shape="poly" title=" " alt="" coords="189,42,159,45,159,40,194,42"/>
+<area shape="poly" title=" " alt="" coords="118,15,107,10,82,8,59,10,47,15,44,20,51,29,46,29,39,21,43,11,58,5,82,3,108,5,123,14"/>
 </map>
 </div>
 
@@ -605,14 +989,17 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="bufr2tac__sqparse_8c_a1699ae101fbbf1a557d908b1e3aeab7e_icgraph.png" border="0" usemap="#abufr2tac__sqparse_8c_a1699ae101fbbf1a557d908b1e3aeab7e_icgraph" loading="lazy" alt=""/></div>
 <map name="abufr2tac__sqparse_8c_a1699ae101fbbf1a557d908b1e3aeab7e_icgraph" id="abufr2tac__sqparse_8c_a1699ae101fbbf1a557d908b1e3aeab7e_icgraph">
-<area shape="rect" title="Try to find a descriptor in an array between two limits." alt="" coords="417,29,572,55"/>
-<area shape="poly" title=" " alt="" coords="529,14,518,10,495,8,473,10,461,15,459,20,465,30,460,28,453,21,457,11,472,5,495,3,520,5,534,15"/>
-<area shape="rect" href="bufr2tac__sqparse_8c.html#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="207,29,369,55"/>
-<area shape="poly" title=" " alt="" coords="399,42,370,45,370,40,404,42"/>
-<area shape="poly" title=" " alt="" coords="322,14,312,10,288,8,266,10,255,15,252,20,258,30,253,28,247,21,251,11,265,5,288,3,313,5,327,15"/>
+<area shape="rect" title="Try to find a descriptor in an array between two limits." alt="" coords="646,29,802,55"/>
+<area shape="poly" title=" " alt="" coords="758,14,748,10,724,8,702,10,691,15,688,20,694,30,689,28,683,21,687,11,701,5,724,3,749,5,764,15"/>
+<area shape="rect" href="bufr2tac__sqparse_8c.html#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="436,29,598,55"/>
+<area shape="poly" title=" " alt="" coords="628,42,599,45,599,40,634,42"/>
+<area shape="poly" title=" " alt="" coords="552,14,541,10,517,8,495,10,484,15,481,20,487,30,482,28,476,21,480,11,494,5,517,3,543,5,557,15"/>
+<area shape="rect" href="bufr2tac__sqparse_8c.html#a3c90889543ee6b5eed04e8694918f1e8" title="Gets the TAC of one of the observations of the subset just decoded by bufrdeco." alt="" coords="207,29,388,55"/>
+<area shape="poly" title=" " alt="" coords="418,42,389,45,388,40,423,42"/>
+<area shape="poly" title=" " alt="" coords="333,14,322,10,297,8,275,10,262,15,260,20,266,30,261,28,254,21,259,11,273,5,297,3,324,5,339,15"/>
 <area shape="rect" href="bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,29,159,55"/>
-<area shape="poly" title=" " alt="" coords="188,42,159,45,159,40,194,42"/>
-<area shape="poly" title=" " alt="" coords="116,15,106,10,82,8,60,10,49,15,46,20,52,29,47,29,41,21,45,11,59,5,82,3,107,5,122,15"/>
+<area shape="poly" title=" " alt="" coords="189,42,159,45,159,40,194,42"/>
+<area shape="poly" title=" " alt="" coords="118,15,107,10,82,8,59,10,47,15,44,20,51,29,46,29,39,21,43,11,58,5,82,3,108,5,123,14"/>
 </map>
 </div>
 
@@ -878,9 +1265,9 @@ Here is the caller graph for this function:</div>
 <div class="ttc" id="astructbufr2tac__subset__state_html_a53550a71036112edc7f0f5af6063f3e6"><div class="ttname"><a href="structbufr2tac__subset__state.html#a53550a71036112edc7f0f5af6063f3e6">bufr2tac_subset_state::type_report</a></div><div class="ttdeci">char type_report[16]</div><div class="ttdef"><b>Definition</b> <a href="bufr2tac_8h_source.html#l00323">bufr2tac.h:323</a></div></div>
 <div class="ttc" id="astructbufr2tac__subset__state_html_a85cca343dce0dc12b012deb4aedabbaa"><div class="ttname"><a href="structbufr2tac__subset__state.html#a85cca343dce0dc12b012deb4aedabbaa">bufr2tac_subset_state::e</a></div><div class="ttdeci">struct bufr2tac_error_stack e</div><div class="ttdef"><b>Definition</b> <a href="bufr2tac_8h_source.html#l00324">bufr2tac.h:324</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufr2tac_8c_source.html#l00031">BUFR2TAC_DEBUG_LEVEL</a>, <a class="el" href="bufr2tac__error_8c_source.html#l00163">bufr2tac_print_error()</a>, <a class="el" href="bufr2tac_8h_source.html#l00286">bufr_subset_sequence_data</a>, <a class="el" href="bufr2tac_8h_source.html#l00324">bufr2tac_subset_state::e</a>, <a class="el" href="bufrdeco_8h_source.html#l00369">ERR_SIZE</a>, <a class="el" href="bufr2tac__sqparse_8c_source.html#l00034">find_descriptor()</a>, <a class="el" href="bufr2tac__sqparse_8c_source.html#l00054">find_descriptor_interval()</a>, <a class="el" href="bufr2tac__buoy_8c_source.html#l00076">parse_subset_as_buoy()</a>, <a class="el" href="bufr2tac__climat_8c_source.html#l00037">parse_subset_as_climat()</a>, <a class="el" href="bufr2tac__pilot_8c_source.html#l00122">parse_subset_as_pilot()</a>, <a class="el" href="bufr2tac__synop_8c_source.html#l00122">parse_subset_as_synop()</a>, <a class="el" href="bufr2tac__temp_8c_source.html#l00181">parse_subset_as_temp()</a>, <a class="el" href="bufr2tac__sqparse_8c_source.html#l00115">parse_subset_sequence()</a>, <a class="el" href="bufr2tac__print__buoy_8c_source.html#l00476">print_buoy_report()</a>, <a class="el" href="bufr2tac__print__climat_8c_source.html#l00723">print_climat_report()</a>, <a class="el" href="bufr2tac__print__pilot_8c_source.html#l00271">print_pilot_report()</a>, <a class="el" href="bufr2tac__print__synop_8c_source.html#l00888">print_synop_report()</a>, <a class="el" href="bufr2tac__print__temp_8c_source.html#l01087">print_temp_report()</a>, and <a class="el" href="bufr2tac_8h_source.html#l00323">bufr2tac_subset_state::type_report</a>.</p>
+<p class="reference">References <a class="el" href="bufr2tac_8c_source.html#l00031">BUFR2TAC_DEBUG_LEVEL</a>, <a class="el" href="bufr2tac__error_8c_source.html#l00163">bufr2tac_print_error()</a>, <a class="el" href="bufr2tac_8h_source.html#l00286">bufr_subset_sequence_data</a>, <a class="el" href="bufr2tac_8h_source.html#l00324">bufr2tac_subset_state::e</a>, <a class="el" href="bufrdeco_8h_source.html#l00375">ERR_SIZE</a>, <a class="el" href="bufr2tac__sqparse_8c_source.html#l00034">find_descriptor()</a>, <a class="el" href="bufr2tac__sqparse_8c_source.html#l00054">find_descriptor_interval()</a>, <a class="el" href="bufr2tac__buoy_8c_source.html#l00076">parse_subset_as_buoy()</a>, <a class="el" href="bufr2tac__climat_8c_source.html#l00037">parse_subset_as_climat()</a>, <a class="el" href="bufr2tac__pilot_8c_source.html#l00122">parse_subset_as_pilot()</a>, <a class="el" href="bufr2tac__synop_8c_source.html#l00122">parse_subset_as_synop()</a>, <a class="el" href="bufr2tac__temp_8c_source.html#l00181">parse_subset_as_temp()</a>, <a class="el" href="bufr2tac__sqparse_8c_source.html#l00115">parse_subset_sequence()</a>, <a class="el" href="bufr2tac__print__buoy_8c_source.html#l00476">print_buoy_report()</a>, <a class="el" href="bufr2tac__print__climat_8c_source.html#l00723">print_climat_report()</a>, <a class="el" href="bufr2tac__print__pilot_8c_source.html#l00271">print_pilot_report()</a>, <a class="el" href="bufr2tac__print__synop_8c_source.html#l00888">print_synop_report()</a>, <a class="el" href="bufr2tac__print__temp_8c_source.html#l01087">print_temp_report()</a>, and <a class="el" href="bufr2tac_8h_source.html#l00323">bufr2tac_subset_state::type_report</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufr2tac__sqparse_8c_source.html#l00319">bufr2tac_parse_subset()</a>, and <a class="el" href="bufr2tac__sqparse_8c_source.html#l00115">parse_subset_sequence()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufr2tac__sqparse_8c_source.html#l00407">bufr2tac_parse_observation()</a>, and <a class="el" href="bufr2tac__sqparse_8c_source.html#l00115">parse_subset_sequence()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1091,11 +1478,14 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="bufr2tac__sqparse_8c_a38c2068ccd7f8d8e964b3b5dfee765a8_icgraph.png" border="0" usemap="#abufr2tac__sqparse_8c_a38c2068ccd7f8d8e964b3b5dfee765a8_icgraph" loading="lazy" alt=""/></div>
 <map name="abufr2tac__sqparse_8c_a38c2068ccd7f8d8e964b3b5dfee765a8_icgraph" id="abufr2tac__sqparse_8c_a38c2068ccd7f8d8e964b3b5dfee765a8_icgraph">
-<area shape="rect" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="207,29,369,55"/>
-<area shape="poly" title=" " alt="" coords="322,14,312,10,288,8,266,10,255,15,252,20,258,30,253,28,247,21,251,11,265,5,288,3,313,5,327,15"/>
+<area shape="rect" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="436,29,598,55"/>
+<area shape="poly" title=" " alt="" coords="554,14,543,10,517,8,494,10,481,15,479,20,485,30,480,28,473,21,478,11,493,5,517,3,544,5,559,15"/>
+<area shape="rect" href="bufr2tac__sqparse_8c.html#a3c90889543ee6b5eed04e8694918f1e8" title="Gets the TAC of one of the observations of the subset just decoded by bufrdeco." alt="" coords="207,29,388,55"/>
+<area shape="poly" title=" " alt="" coords="418,42,389,45,388,40,423,42"/>
+<area shape="poly" title=" " alt="" coords="333,14,322,10,297,8,275,10,262,15,260,20,266,30,261,28,254,21,259,11,273,5,297,3,324,5,339,15"/>
 <area shape="rect" href="bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,29,159,55"/>
-<area shape="poly" title=" " alt="" coords="188,42,159,45,159,40,194,42"/>
-<area shape="poly" title=" " alt="" coords="116,15,106,10,82,8,60,10,49,15,46,20,52,29,47,29,41,21,45,11,59,5,82,3,107,5,122,15"/>
+<area shape="poly" title=" " alt="" coords="189,42,159,45,159,40,194,42"/>
+<area shape="poly" title=" " alt="" coords="118,15,107,10,82,8,59,10,47,15,44,20,51,29,46,29,39,21,43,11,58,5,82,3,108,5,123,14"/>
 </map>
 </div>
 

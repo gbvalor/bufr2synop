@@ -1,0 +1,7 @@
+<map id="bufr2tac_parse_observation" name="bufr2tac_parse_observation">
+<area shape="rect" id="Node000001" title="Gets the TAC of one of the observations of the subset just decoded by bufrdeco." alt="" coords="207,29,388,55"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="333,14,322,10,297,8,275,10,262,15,260,20,266,30,261,28,254,21,259,11,273,5,297,3,324,5,339,15"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,29,159,55"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="189,42,159,45,159,40,194,42"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="118,15,107,10,82,8,59,10,47,15,44,20,51,29,46,29,39,21,43,11,58,5,82,3,108,5,123,14"/>
+</map>

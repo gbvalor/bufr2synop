@@ -1,20 +1,23 @@
 <map id="hour_rounded" name="hour_rounded">
-<area shape="rect" id="Node000001" title="Get the rounded hour from a date, as GG (xx:30 is rounded to xx)." alt="" coords="785,67,884,92"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="859,51,851,48,834,45,819,47,810,52,809,58,813,68,808,65,803,58,806,48,817,42,834,40,853,43,864,52"/>
-<area shape="rect" id="Node000002" href="$bufr2tac__x12_8c.html#a7f1ed15f5027409b984c5b94b3538269" title="Parse a expanded descriptor with X = 12 (temperature)." alt="" coords="627,29,737,55"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="767,64,737,58,737,53,772,64"/>
-<area shape="rect" id="Node000006" href="$bufr2tac__x13_8c.html#a2647c457f4548120a3906acd6cb52eb8" title="Parse a expanded descriptor with X = 13 (precipitation and hydrology)." alt="" coords="627,103,737,128"/>
-<area shape="poly" id="edge10_Node000001_Node000006" title=" " alt="" coords="772,94,737,105,736,100,767,95"/>
-<area shape="poly" id="edge9_Node000002_Node000002" title=" " alt="" coords="706,14,699,10,682,8,666,10,658,15,656,20,661,30,656,28,651,21,654,11,665,5,682,3,701,5,712,15"/>
-<area shape="rect" id="Node000003" href="$bufr2tac__synop_8c.html#a3178eb404dc66ceccd7a08a3c719c2aa" title="parses a subset sequence as an Land fixed SYNOP FM&#45;12, SHIP FM&#45;13 or SYNOP&#45;mobil FM&#45;14 report" alt="" coords="417,67,579,92"/>
-<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="615,56,565,69,564,64,609,57"/>
-<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="528,51,519,48,498,45,479,47,469,52,466,57,472,67,467,65,461,58,465,48,477,42,498,40,520,43,533,52"/>
-<area shape="rect" id="Node000004" href="$bufr2tac__sqparse_8c.html#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="207,67,369,92"/>
-<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="399,80,370,82,369,77,404,79"/>
-<area shape="poly" id="edge8_Node000004_Node000004" title=" " alt="" coords="322,52,312,48,288,45,266,47,255,52,252,57,258,67,253,65,247,58,251,48,265,42,288,40,313,43,327,52"/>
-<area shape="rect" id="Node000005" href="$bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,67,159,92"/>
-<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="189,80,159,82,159,77,194,79"/>
-<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="116,52,106,48,82,45,60,47,49,52,46,57,52,66,47,67,41,58,45,48,59,42,82,40,107,43,122,52"/>
-<area shape="poly" id="edge11_Node000006_Node000003" title=" " alt="" coords="609,102,567,96,567,90,615,102"/>
-<area shape="poly" id="edge12_Node000006_Node000006" title=" " alt="" coords="706,87,699,84,682,81,666,83,658,88,656,94,660,104,656,101,651,94,654,84,665,78,682,76,701,79,712,88"/>
+<area shape="rect" id="Node000001" title="Get the rounded hour from a date, as GG (xx:30 is rounded to xx)." alt="" coords="1014,67,1113,92"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="1088,51,1080,48,1064,45,1048,47,1040,52,1038,58,1042,68,1037,65,1033,58,1036,48,1046,42,1064,40,1082,43,1093,52"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__x12_8c.html#a7f1ed15f5027409b984c5b94b3538269" title="Parse a expanded descriptor with X = 12 (temperature)." alt="" coords="857,29,966,55"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="996,64,966,58,966,53,1002,64"/>
+<area shape="rect" id="Node000007" href="$bufr2tac__x13_8c.html#a2647c457f4548120a3906acd6cb52eb8" title="Parse a expanded descriptor with X = 13 (precipitation and hydrology)." alt="" coords="857,103,966,128"/>
+<area shape="poly" id="edge12_Node000001_Node000007" title=" " alt="" coords="1002,94,967,105,966,100,996,95"/>
+<area shape="poly" id="edge11_Node000002_Node000002" title=" " alt="" coords="936,14,928,10,911,8,896,10,887,15,886,20,890,30,885,28,880,21,883,11,894,5,911,3,930,5,941,15"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__synop_8c.html#a3178eb404dc66ceccd7a08a3c719c2aa" title="parses a subset sequence as an Land fixed SYNOP FM&#45;12, SHIP FM&#45;13 or SYNOP&#45;mobil FM&#45;14 report" alt="" coords="646,67,809,92"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="844,56,794,69,793,63,839,57"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="758,51,748,48,727,45,708,47,698,52,696,57,701,67,696,65,690,58,694,48,707,42,728,40,750,43,763,52"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__sqparse_8c.html#a38c2068ccd7f8d8e964b3b5dfee765a8" title="Parse a sequence of expanded descriptors for a subset." alt="" coords="436,67,598,92"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="628,80,599,82,599,77,634,79"/>
+<area shape="poly" id="edge10_Node000004_Node000004" title=" " alt="" coords="552,51,541,48,517,45,495,47,483,52,480,57,487,67,482,65,475,58,479,48,494,42,517,40,543,43,558,52"/>
+<area shape="rect" id="Node000005" href="$bufr2tac__sqparse_8c.html#a3c90889543ee6b5eed04e8694918f1e8" title="Gets the TAC of one of the observations of the subset just decoded by bufrdeco." alt="" coords="207,67,388,92"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="418,80,389,82,388,77,423,79"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="333,52,322,48,297,45,275,47,262,52,260,57,266,67,261,65,254,58,259,48,273,42,297,40,324,43,339,52"/>
+<area shape="rect" id="Node000006" href="$bufr2tac__sqparse_8c.html#a6cdbddf4068553a6274bdabfcd68e2c1" title="Gets the TAC of the subset just decoded by bufrdeco." alt="" coords="5,67,159,92"/>
+<area shape="poly" id="edge8_Node000005_Node000006" title=" " alt="" coords="189,80,159,82,158,77,194,79"/>
+<area shape="poly" id="edge9_Node000006_Node000006" title=" " alt="" coords="118,52,107,48,82,45,59,47,47,52,44,57,51,66,46,67,39,58,43,48,58,42,82,40,108,43,123,51"/>
+<area shape="poly" id="edge13_Node000007_Node000003" title=" " alt="" coords="839,102,796,96,797,90,844,102"/>
+<area shape="poly" id="edge14_Node000007_Node000007" title=" " alt="" coords="936,87,928,84,911,81,896,83,887,88,886,94,890,104,885,101,880,94,883,84,894,78,911,76,930,79,941,88"/>
 </map>

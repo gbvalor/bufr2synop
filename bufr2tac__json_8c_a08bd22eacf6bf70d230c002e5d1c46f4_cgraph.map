@@ -4,4 +4,7 @@
 <area shape="rect" id="Node000002" href="$bufr2tac__json_8c.html#a24ba8af81ae3de6871c5234983bb9ab4" title="Prints a single alphanumeric report in JSON format." alt="" coords="131,29,271,55"/>
 <area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="83,40,118,42,112,43,83,45"/>
 <area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="174,28,169,21,172,11,183,5,201,3,220,5,231,15,226,14,218,10,201,8,185,10,176,15,174,20,179,30"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__json_8c.html#ac740c07600daa5b704b1e6e4487ef017" title="Prints the content of a json string, with &#39;&quot;&#39;, &#39;\&#39; and control characters escaped." alt="" coords="319,29,435,55"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="271,40,306,42,301,42,271,45"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="347,28,342,21,345,11,357,5,377,3,399,5,411,15,406,14,397,10,377,8,359,10,349,15,347,20,352,30"/>
 </map>
