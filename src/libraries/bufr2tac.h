@@ -468,6 +468,8 @@ BUFR2TAC_API int descriptor_to_integer(int* id, const struct bufr_descriptor* d)
 BUFR2TAC_API int parse_subset_sequence(struct metreport* m, struct bufr_subset_sequence_data* sq, struct bufr2tac_subset_state* st,
     const int* kdtlst, size_t nlst, const int* ksec1, char* err);
 
+BUFR2TAC_API int bufr2tac_count_observations(const struct bufrdeco* b);
+BUFR2TAC_API int bufr2tac_parse_observation(struct metreport* m, struct bufr2tac_subset_state* st, struct bufrdeco* b, int k, char* err);
 BUFR2TAC_API int bufr2tac_parse_subset(struct metreport* m, struct bufr2tac_subset_state* st, struct bufrdeco* b, char* err);
 
 BUFR2TAC_API int guess_gts_header(struct gts_header* h, const char* f);

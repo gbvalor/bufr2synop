@@ -418,20 +418,21 @@ int bufrtotac_read_args ( int _argc, char * _argv[] )
 }
 
 /*!
- * \fn int bufrtotac_parse_subset_sequence(struct metreport *m, struct bufr2tac_subset_state *st, struct bufrdeco *b, char *err)
+ * \fn int bufrtotac_parse_subset_sequence(struct metreport *m, struct bufr2tac_subset_state *st, struct bufrdeco *b, int k, char *err)
  * \brief Parse a BUFR subset sequence and convert to TAC format
  * \param [out] m pointer to struct \ref metreport where to store the parsed report
  * \param [in,out] st pointer to struct \ref bufr2tac_subset_state with parsing state
  * \param [in] b pointer to struct \ref bufrdeco with BUFR data
+ * \param [in] k index of the observation, 0 if the subset has only one
  * \param [out] err string buffer to write error messages
  * \return 0 if success, 1 otherwise
  * 
- * Sets the options of this run in the report and calls bufr2tac_parse_subset() of the library
+ * Sets the options of this run in the report and calls bufr2tac_parse_observation() of the library
  */
 int bufrtotac_parse_subset_sequence ( struct metreport *m, struct bufr2tac_subset_state *st,
-                                      struct bufrdeco *b, char *err )
+                                      struct bufrdeco *b, int k, char *err )
 {
-  // options of this run, kept by bufr2tac_parse_subset()
+  // options of this run, kept by bufr2tac_parse_observation()
   bufr2tac_clean_metreport( m );
   m->subset = SUBSET;
 
@@ -447,7 +448,7 @@ int bufrtotac_parse_subset_sequence ( struct metreport *m, struct bufr2tac_subse
       m->print_mask |= PRINT_BITMASK_SYNOP_STATION_PRESSURE;
   }
 
-  return bufr2tac_parse_subset ( m, st, b, err );
+  return bufr2tac_parse_observation ( m, st, b, k, err );
 }
 
 /*!

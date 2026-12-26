@@ -1,0 +1,4 @@
+# The same in JSON.
+INPUT=20261204001138_ISAX30_LOWM_040007_RRS.bufr
+ARGS="-j"
+GOLDEN=synop_observations.json

@@ -26,10 +26,15 @@ BUFR file
 `bufrtotac` (src/apps/bufrtotac.c) drives it: for each BUFR file it calls `bufrdeco_read_bufr()`,
 then for each subset `bufrdeco_get_target_subset_sequence_data()` (values of that subset) and
 `bufrtotac_parse_subset_sequence()` (bufrtotac_io.c, which sets the options of the run in the report
-and calls `bufr2tac_parse_subset()` of the library to get the TAC), and prints `REPORT` in the
+and calls `bufr2tac_parse_observation()` of the library to get the TAC), and prints `REPORT` in the
 chosen format. `bufr2tac_parse_subset()` is the entry point for any program that decodes with
 libbufrdeco: it turns the descriptors of Section 3 into integers, takes the data category and the
 international subcategory of Section 1 and calls `parse_subset_sequence()`.
+
+A subset is one observation, but a few BUFR (ISAX30 LOWM) have in it the observations of a station every
+10 minutes: the data of the station, a delayed replicator and a block with date for each one.
+`bufr2tac_count_observations()` tells how many there are and `bufr2tac_parse_observation()` gives the
+report of one, made with the data of the station and its block only. `bufr2tac_parse_subset()` gives the last.
 
 A good reading order: `bufrtotac.c` -> `bufrtotac_io.c` -> `bufr2tac_sqparse.c` -> `bufr2tac_synop.c` -> one handler,
 e.g. `bufr2tac_x12.c` (temperatures) -> `bufr2tac_print_synop.c`.
@@ -239,8 +244,7 @@ most significant one: surface is 131072, see `TEMP_POINT_MASK_*` in mettemp.h).
   (not expanded, with the names of the tables), its stations and the subset of each one. It does not go through the parsers of the reports: `bufr2tac_scan_subset()` reads the
   identifiers, date and position from the decoded data, so it works with any BUFR. It follows the same
   rules as the reports for the date of the buoys (0 08 021 = 25 and 26), but it gives the exact launch
-  time of a TEMP or PILOT, and all the stations and times of a subset that has several
-  (the report has only the last time).
+  time of a TEMP or PILOT, and all the stations and times of a subset that has several.
 
 The station names come from CCITT IA5 elements that are not always ASCII; `string_to_utf8()`
 turns them into valid UTF-8 when they are read, and the JSON and XML printers escape them.

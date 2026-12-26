@@ -155,6 +155,7 @@ FILE *OUT; /*!< Buffer to write to OUTPUTFILE */
 int main ( int argc, char *argv[] )
 {
   int first_subset, last_subset;
+  int iobs, nobs;
   char subset_id[32];
   struct bufrdeco_subset_sequence_data *seq;
   struct bufr2tac_inventory inventory;
@@ -327,46 +328,51 @@ int main ( int argc, char *argv[] )
 
           if ( ! NOTAC )
             {
-              // Here we perform the decode to TAC
-#ifdef DEBUG_TIME      
-              clk_start = clock ();
-#endif          
-              if ( BUFR.sec3.ndesc &&  bufrtotac_parse_subset_sequence ( &REPORT, &STATE, &BUFR, ERR ) )
+              // Almost always one. Some BUFR have in a subset several observations of a station
+              nobs = bufr2tac_count_observations ( &BUFR );
+              for ( iobs = 0; iobs == 0 || iobs < nobs; iobs++ )
                 {
-                  if ( DEBUG )
-                    fprintf ( stderr, "# %s\n", ERR );
-                }
+                  // Here we perform the decode to TAC
+#ifdef DEBUG_TIME      
+                  clk_start = clock ();
+#endif          
+                  if ( BUFR.sec3.ndesc &&  bufrtotac_parse_subset_sequence ( &REPORT, &STATE, &BUFR, iobs, ERR ) )
+                    {
+                      if ( DEBUG )
+                        fprintf ( stderr, "# %s\n", ERR );
+                    }
 #ifdef DEBUG_TIME        
-              clk_end = clock();  
-              print_timing (clk_start, clk_end, bufrtotac_parse_subset_sequence());
+                  clk_end = clock();
+                  print_timing (clk_start, clk_end, bufrtotac_parse_subset_sequence());
 #endif      
 
-              // And here print the results
-              if ( XML )
-                {
-                  print_xml ( OUT, &REPORT );
-                }
-              else if ( JSON )
-                {
-                  print_json ( OUT, &REPORT );
-                }
-              else if ( CSV )
-                {
-                  // one header line for all the output
-                  if ( CSV_HEADER == 0 )
+                  // And here print the results
+                  if ( XML )
                     {
-                      print_csv_header ( OUT );
-                      CSV_HEADER = 1;
+                      print_xml ( OUT, &REPORT );
                     }
-                  print_csv ( OUT, &REPORT );
-                }
-              else if ( HTML )
-                {
-                  print_html ( OUT, &REPORT );
-                }
-              else
-                {
-                  print_plain ( OUT, &REPORT );
+                  else if ( JSON )
+                    {
+                      print_json ( OUT, &REPORT );
+                    }
+                  else if ( CSV )
+                    {
+                      // one header line for all the output
+                      if ( CSV_HEADER == 0 )
+                        {
+                          print_csv_header ( OUT );
+                          CSV_HEADER = 1;
+                        }
+                      print_csv ( OUT, &REPORT );
+                    }
+                  else if ( HTML )
+                    {
+                      print_html ( OUT, &REPORT );
+                    }
+                  else
+                    {
+                      print_plain ( OUT, &REPORT );
+                    }
                 }
             }
         }

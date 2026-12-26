@@ -14,6 +14,10 @@ Not released yet
 - libbufr2tac: new functions bufr2tac_get_inventory(), bufr2tac_find_station(), print_json_inventory()
   and bufr2tac_free_inventory(). Nothing else changes in the library, so the programs that use it do
   not have to be built again.
+- When a subset has several observations of a station (ISAX30 LOWM and ISMG01 WMKK have one every 10 minutes), bufrtotac
+  gives a report for each one. Before there was only one report, with the last date and the temperature of
+  the first observation. bufr2tac_parse_subset() gives now the last observation with its own data, and
+  the new functions bufr2tac_count_observations() and bufr2tac_parse_observation() give all of them.
 - libbufrdeco: when a centre uses local tables, some descriptors of table B were lost: the first one of
   the local table, the WMO one after each descriptor that the local table replaces, and in some tables
   whole classes. The BUFR that use them could not be decoded. Since 0.36.0.

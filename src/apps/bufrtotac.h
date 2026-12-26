@@ -78,4 +78,4 @@ int bufrtotac_set_bufrdeco_bitmask(struct bufrdeco* b);
 int bufrtotac_read_args(int _argc, char* _argv[]);
 char* get_bufrfile_path(char* filename, char* fileoffset, char* err);
 int bufrtotac_parse_subset_sequence(struct metreport* m, struct bufr2tac_subset_state* st, struct bufrdeco* b,
-    char* err);
+    int k, char* err);

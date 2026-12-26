@@ -218,6 +218,9 @@ bufrtotac \-i file.bufr \-D 1
 .EE
 .RE
 .SH NOTES
+Each subset gives one report, except the ones that have several observations of a station, one after
+the other with their date: these give a report for each observation.
+.PP
 The GTS header (TTAAii CCCC YYGGgg BBB) is guessed from the name of the file when it has the
 form YYYYMMDDHHmmss_TTAAii_CCCC_YYGGgg[_BBB].bufr (or .bufr4), as the files written by
 .BR bufrnoaa (1).

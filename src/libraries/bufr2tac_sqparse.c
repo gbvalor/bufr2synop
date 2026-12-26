@@ -297,6 +297,70 @@ int parse_subset_sequence ( struct metreport *m, struct bufr_subset_sequence_dat
 }
 
 /*!
+  \fn static size_t find_observations(const struct bufrdeco_subset_sequence_data *sq, size_t *start, size_t *len)
+  \brief Finds the observations of a subset that has several ones of the same station
+  \param [in] sq Pointer to the data of the subset
+  \param [out] start Index of the first datum of the first observation
+  \param [out] len Amount of data of each observation
+  \return The amount of observations, 1 if the subset is not of this kind
+
+  LOWM sends in a subset the observations of a station every 10 minutes: the data of the station, a
+  delayed replicator, and a block for each observation that begins with its date. To be sure that it is
+  this and not other thing, the blocks have to fill the rest of the subset and to be all equal.
+*/
+static size_t find_observations ( const struct bufrdeco_subset_sequence_data *sq, size_t *start, size_t *len )
+{
+  size_t i, j, n;
+
+  *start = 0;
+  *len = sq->nd;
+  for ( i = 1; i < sq->nd; i++ )
+    {
+      if ( sq->sequence[i].desc.f == 0 && sq->sequence[i].desc.x == 4 && sq->sequence[i].desc.y == 1 )
+        break; // the first year
+    }
+  if ( i >= sq->nd || sq->sequence[i - 1].desc.f != 0 || sq->sequence[i - 1].desc.x != 31 ||
+       sq->sequence[i - 1].desc.y > 2 || ( sq->sequence[i - 1].mask & DESCRIPTOR_VALUE_MISSING ) ||
+       sq->sequence[i - 1].val < 2.0 )
+    return 1;
+
+  n = ( size_t ) sq->sequence[i - 1].val;
+  if ( ( sq->nd - i ) % n || ( sq->nd - i ) / n < 5 )
+    return 1;
+  *len = ( sq->nd - i ) / n;
+  for ( j = i; j < sq->nd; j++ )
+    {
+      const struct bufr_descriptor *d = &sq->sequence[j].desc, *d0 = &sq->sequence[i + ( j - i ) % *len].desc;
+
+      if ( d->f != d0->f || d->x != d0->x || d->y != d0->y ||
+           ( j - i < 5 && ( d->f != 0 || d->x != 4 || d->y != j - i + 1 ) ) ) // from the year to the minute
+        {
+          *len = sq->nd;
+          return 1;
+        }
+    }
+  *start = i;
+  return n;
+}
+
+/*!
+  \fn int bufr2tac_count_observations(const struct bufrdeco *b)
+  \brief Gives how many observations has the subset just decoded by bufrdeco
+  \param [in] b Pointer to the \ref bufrdeco with the subset already decoded
+  \return The amount of observations. It is 1 for almost all the BUFR, 0 if there is no data
+
+  Each one gives a report with bufr2tac_parse_observation()
+*/
+int bufr2tac_count_observations ( const struct bufrdeco *b )
+{
+  size_t start, len;
+
+  if ( b == NULL || b->seq.sequence == NULL || b->seq.nd == 0 )
+    return 0;
+  return ( int ) find_observations ( &b->seq, &start, &len );
+}
+
+/*!
   \fn int bufr2tac_parse_subset(struct metreport *m, struct bufr2tac_subset_state *st, struct bufrdeco *b, char *err)
   \brief Gets the TAC of the subset just decoded by bufrdeco
   \param [in,out] m Pointer to the \ref metreport where to set the report. The caller cleans it with
@@ -313,14 +377,39 @@ int parse_subset_sequence ( struct metreport *m, struct bufr_subset_sequence_dat
   unexpanded descriptors of Section 3 into integers FXXYYY and to give the data category and the
   international data subcategory of Section 1, and then calls parse_subset_sequence().
 
+  If the subset has several observations, the report is the one of the last. To get all of them see
+  bufr2tac_count_observations() and bufr2tac_parse_observation().
+
   The subcategory is the international one (Common Code Table C-13), not the local one: the choice of
   report type in parse_subset_sequence() compares it with the values of C-13.
 */
 int bufr2tac_parse_subset(struct metreport* m, struct bufr2tac_subset_state* st, struct bufrdeco* b, char* err)
 {
+  int n = bufr2tac_count_observations ( b );
+
+  return bufr2tac_parse_observation ( m, st, b, n > 0 ? n - 1 : 0, err );
+}
+
+/*!
+  \fn int bufr2tac_parse_observation(struct metreport *m, struct bufr2tac_subset_state *st, struct bufrdeco *b, int k, char *err)
+  \brief Gets the TAC of one of the observations of the subset just decoded by bufrdeco
+  \param [in,out] m Pointer to the \ref metreport where to set the report, as in bufr2tac_parse_subset().
+  It has to be cleaned before each observation
+  \param [out] st Pointer to the \ref bufr2tac_subset_state used while parsing (cleaned here)
+  \param [in] b Pointer to the \ref bufrdeco with the subset already decoded
+  \param [in] k Index of the observation, from 0 to bufr2tac_count_observations() - 1
+  \param [out] err String of at least ERR_SIZE chars where to write the error, if any
+  \return 0 if the observation gives a report, 1 otherwise (err says why)
+
+  The report is made only with the data of the station and the ones of this observation, so a value that is
+  missing in it is not taken from another one.
+*/
+int bufr2tac_parse_observation(struct metreport* m, struct bufr2tac_subset_state* st, struct bufrdeco* b, int k, char* err)
+{
+  struct bufrdeco_subset_sequence_data one, *sq;
   int ksec1[40]; // only elements 5 and 6 are used, the layout comes from the ECMWF bufrdc library
   int *kdtlst, res;
-  size_t i, nlst;
+  size_t i, nlst, nobs, start, len;
 
   if ( m == NULL || st == NULL || b == NULL || err == NULL )
     {
@@ -340,6 +429,31 @@ int bufr2tac_parse_subset(struct metreport* m, struct bufr2tac_subset_state* st,
       return 1;
     }
 
+  sq = &b->seq;
+  nobs = find_observations ( sq, &start, &len );
+  if ( k < 0 || ( size_t ) k >= nobs )
+    {
+      snprintf ( err, ERR_SIZE, "%s(): the subset has no observation %d", __func__, k );
+      free ( ( void * ) kdtlst );
+      return 1;
+    }
+  if ( nobs > 1 )
+    {
+      // the data of the station followed by the ones of this observation
+      one = b->seq;
+      one.nd = start + len;
+      one.dim = one.nd;
+      if ( ( one.sequence = ( struct bufr_atom_data * ) malloc ( one.nd * sizeof ( struct bufr_atom_data ) ) ) == NULL )
+        {
+          snprintf ( err, ERR_SIZE, "%s(): cannot alloc memory for the observation", __func__ );
+          free ( ( void * ) kdtlst );
+          return 1;
+        }
+      memcpy ( one.sequence, b->seq.sequence, start * sizeof ( struct bufr_atom_data ) );
+      memcpy ( one.sequence + start, b->seq.sequence + start + ( size_t ) k * len, len * sizeof ( struct bufr_atom_data ) );
+      sq = &one;
+    }
+
   // descriptors as integers FXXYYY, as the ECMWF library gave them
   for ( i = 0; i < nlst; i++ )
     {
@@ -351,7 +465,12 @@ int bufr2tac_parse_subset(struct metreport* m, struct bufr2tac_subset_state* st,
   ksec1[6] = b->sec1.subcategory;
 
   m->h = &b->header;
-  res = parse_subset_sequence ( m, &b->seq, st, kdtlst, nlst, ksec1, err );
+  res = parse_subset_sequence ( m, sq, st, kdtlst, nlst, ksec1, err );
+  if ( nobs > 1 )
+    {
+      free ( ( void * ) one.sequence );
+      st->a = st->a1 = NULL; // they pointed to the data just freed
+    }
   free ( ( void * ) kdtlst );
   return res;
 }

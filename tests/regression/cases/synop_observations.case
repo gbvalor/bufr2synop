@@ -1,0 +1,4 @@
+# A subset with the observations of a station every 10 minutes: a report for each one.
+INPUT=20261204001138_ISAX30_LOWM_040007_RRS.bufr
+ARGS=""
+GOLDEN=synop_observations.txt
