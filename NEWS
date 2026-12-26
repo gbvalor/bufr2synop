@@ -5,6 +5,12 @@ What changed in each version, newest first. The full record is the git history (
 version is a tag of the repository. "TAC" is the Traditional Alphanumeric Code of the reports
 (SYNOP, TEMP...), as described in the WMO Manual on Codes (WMO-No. 306).
 
+Not released yet
+----------------
+
+- libbufr2tac: a temperature at surface under -90 C is not taken: some stations send -98.1 C when they have
+  no data. The limit was -100 C, and it is still for the dew point.
+
 1.1.0 (2026-12-26)
 ------------------
 

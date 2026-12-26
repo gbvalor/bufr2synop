@@ -126,6 +126,7 @@ char* latlon_to_MMM(char* target, size_t lmax, double lat, double lon);
 char* kelvin_to_TTTT(char* target, size_t lmax, double T);
 
 char* kelvin_to_snTTT(char* target, size_t lmax, double T);
+char* dewpoint_to_snTdTdTd(char* target, size_t lmax, double Td);
 
 char* kelvin_to_snTT(char* target, size_t lmax, double T);
 

@@ -31,20 +31,16 @@
 #define check_temp_limits(_T) if ((_T) < BUFR2TAC_MIN_AIR_TEMPERATURE || (_T) > BUFR2TAC_MAX_AIR_TEMPERATURE) { return NULL; }
 
 /*!
-  \fn char * kelvin_to_snTTT ( char *target, size_t lmax, double T )
-  \brief Converts a kelvin temperature value into a snTTT string
+  \fn static char * kelvin_to_sn_tenths ( char *target, size_t lmax, double T )
+  \brief Writes a temperature as its sign (0, or 1 if negative) and the tenths of degree
   \param [out] target Pointer to string where result will be stored
   \param [in] lmax Maximum length of target buffer
-  \param [in] T Temperature in Kelvin
-  \return Pointer to target string, or NULL if out of valid range
+  \param [in] T Temperature in Kelvin, already checked
+  \return Pointer to target string
 */
-char * kelvin_to_snTTT ( char *target, size_t lmax, double T )
+static char * kelvin_to_sn_tenths ( char *target, size_t lmax, double T )
 {
   int ic;
-
-  // Check if the temperature is within valid limits. A value out of them is not guessed: a temperature
-  // in degrees Celsius sent as kelvin would give a false one
-  check_temp_limits(T);
 
   // tenths of degree (Celsius). 0.45 and not 0.5: a temperature given in tenths of kelvin, as 303.2 K for
   // 30.0 C (303.15 K), gives 30.05 C, that must be 30.0 C (patch of 22-Dec-2019 for India and Australia)
@@ -58,6 +54,41 @@ char * kelvin_to_snTTT ( char *target, size_t lmax, double T )
       snprintf ( target, lmax, "0%03d",  ic );
     }
   return target;
+}
+
+/*!
+  \fn char * kelvin_to_snTTT ( char *target, size_t lmax, double T )
+  \brief Converts a kelvin temperature value into a snTTT string
+  \param [out] target Pointer to string where result will be stored
+  \param [in] lmax Maximum length of target buffer
+  \param [in] T Temperature in Kelvin
+  \return Pointer to target string, or NULL if out of valid range
+*/
+char * kelvin_to_snTTT ( char *target, size_t lmax, double T )
+{
+  // Check if the temperature is within valid limits. A value out of them is not guessed: a temperature
+  // in degrees Celsius sent as kelvin would give a false one
+  check_temp_limits(T);
+
+  return kelvin_to_sn_tenths ( target, lmax, T );
+}
+
+/*!
+  \fn char * dewpoint_to_snTdTdTd ( char *target, size_t lmax, double Td )
+  \brief Converts a dew point in kelvin into a snTdTdTd string
+  \param [out] target Pointer to string where result will be stored
+  \param [in] lmax Maximum length of target buffer
+  \param [in] Td Dew point in Kelvin
+  \return Pointer to target string, or NULL if out of valid range
+
+  As kelvin_to_snTTT(), but in the dry air of the Antarctic the dew point can be lower than any temperature
+*/
+char * dewpoint_to_snTdTdTd ( char *target, size_t lmax, double Td )
+{
+  if ( Td < BUFR2TAC_MIN_DEWPOINT || Td > BUFR2TAC_MAX_AIR_TEMPERATURE )
+    return NULL;
+
+  return kelvin_to_sn_tenths ( target, lmax, Td );
 }
 
 /*!
@@ -310,7 +341,7 @@ int syn_parse_x12 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
     case 106: // 0 12 106 . Dewpoint temperature at 2 m
       if ( syn->s1.TdTdTd[0] == 0 )
         {
-          if ( kelvin_to_snTTT ( aux, sizeof(aux), s->val ) )
+          if ( dewpoint_to_snTdTdTd ( aux, sizeof(aux), s->val ) )
             {
               syn->s1.sn2[0] = aux[0];
               memcpy ( syn->s1.TdTdTd, aux + 1, 4 );
@@ -318,7 +349,7 @@ int syn_parse_x12 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
               syn->mask |= SYNOP_SEC1;
             }
           else if ( BUFR2TAC_DEBUG_LEVEL > 0 )
-            bufr2tac_set_error ( s, 1, "syn_parse_x12()->kelvin_to_snTTT()", "Unspected parse problem" );
+            bufr2tac_set_error ( s, 1, "syn_parse_x12()->dewpoint_to_snTdTdTd()", "Unspected parse problem" );
         }
       break;
 

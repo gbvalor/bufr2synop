@@ -113,6 +113,10 @@ static void test_kelvin_to_snTTT(void)
   CHECK_STR(kelvin_to_snTTT(b, sizeof(b), 303.2), "0300", "303.2 K is 30.0 C");
   CHECK_STR(kelvin_to_snTTT(b, sizeof(b), 263.2), "1100", "263.2 K is -10.0 C");
   CHECK(kelvin_to_snTTT(b, sizeof(b), 30.0) == NULL, "30 (degrees Celsius) rejected, not taken as 300 K");
+  CHECK_STR(kelvin_to_snTTT(b, sizeof(b), 183.95), "1892", "-89.2 C, the lowest measured");
+  CHECK(kelvin_to_snTTT(b, sizeof(b), 175.05) == NULL, "-98.1 C, sent by some stations when there is no data");
+  CHECK_STR(dewpoint_to_snTdTdTd(b, sizeof(b), 180.15), "1930", "a dew point of -93.0 C is possible");
+  CHECK(dewpoint_to_snTdTdTd(b, sizeof(b), 172.15) == NULL, "a dew point of -101 C");
 }
 
 /*
