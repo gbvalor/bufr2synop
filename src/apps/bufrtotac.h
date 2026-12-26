@@ -65,6 +65,9 @@ extern int PRINT_JSON_SEC3;
 extern int PRINT_JSON_EXPANDED_TREE;
 extern int LOCAL_TABLES;
 extern int PRINT_SYNOP_NON_MANDATORY_SEC1;
+extern int INVENTORY;
+extern char FIND_STATION[64];
+extern char FIND_DATIME[16];
 extern FILE* FL;
 extern FILE* OUT;
 

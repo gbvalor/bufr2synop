@@ -454,6 +454,10 @@ int temp_parse_x33(struct temp_chunks* t, struct bufr2tac_subset_state* s);
 */
 int bufr2tac_set_print_bitmask_from_metreport(const struct metreport *m);
 
+void print_json_string(FILE* f, const char* s);
+
+int bufr2tac_scan_subset(struct bufr2tac_inventory* v, const struct bufrdeco_subset_sequence_data* sq, int subset);
+
 // Global variables
 /*! Global debug level variable - Controls verbosity of debug output (0=none, higher=more verbose) */
 extern int BUFR2TAC_DEBUG_LEVEL;

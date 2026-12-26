@@ -24,12 +24,12 @@
 #include "bufr2tac_internal.h"
 
 /*!
-  \fn static void print_json_string ( FILE *f, const char *s )
+  \fn void print_json_string ( FILE *f, const char *s )
   \brief Prints the content of a json string, with '"', '\\' and control characters escaped
   \param [in] f File pointer to output stream
   \param [in] s String to print
 */
-static void print_json_string ( FILE *f, const char *s )
+void print_json_string ( FILE *f, const char *s )
 {
   for ( ; *s; s++ )
     {

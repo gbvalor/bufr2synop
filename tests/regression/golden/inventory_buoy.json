@@ -1,0 +1,15 @@
+{"inventory": {
+  "bufrfile": "tests/regression/inputs/20261204065947_ISMI03_EGRR_040600.bufr",
+  "gts_header": "ISMI03 EGRR 040600 BBB",
+  "category": 1,
+  "subsets": 2,
+  "complete": true,
+  "descriptors": [
+    {"descriptor": "315009", "name": "Sequence for the representation of data from drifting buoys"},
+    {"descriptor": "315010", "name": "First five Fourier components of the wave spectrum"}
+  ],
+  "stations": [
+    {"subset": 0, "index": "7810843", "name": "SIO Lagrangian Drifter Lab", "datetime": "202612040621", "latitude": 28.982370, "longitude": 178.396490},
+    {"subset": 1, "index": "7810838", "name": "SIO Lagrangian Drifter Lab", "datetime": "202612040621", "latitude": 37.928440, "longitude": -173.649410}
+  ]
+}}

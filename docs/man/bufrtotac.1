@@ -98,6 +98,20 @@ JSON: an object per subset, with the type, the file, the GTS header guessed from
 the date, the station (index, name, country, latitude, longitude and altitude) and the report.
 A subset with several parts gives an array of them.
 .TP
+.B \-l
+Inventory: instead of the reports, a JSON object per file with the descriptors of section 3 and their
+names, which say the kind of data, and the list of its stations. Each one has the
+subset and, when the BUFR gives them, the index, call sign, WIGOS identifier, name, date and position. The
+date of a TEMP or PILOT is the exact launch time, that the report rounds to the hour. It
+works also with the BUFR that give no report. "complete" is false when some subset could not be decoded
+and the list has only the ones before it.
+.TP
+.BI \-F " station" [, YYYYMMDDHHmm ]
+With
+.BR \-l ,
+list only this station and time. The station is its index, call sign or WIGOS identifier. The time can
+be cut: 2014101821 is any minute of that hour. The list is empty if the file does not have it.
+.TP
 .B \-c
 CSV: a header line, then one line per report with the columns TYPE, FILE, GTS_HEADER, DATETIME,
 INDEX, NAME, COUNTRY, LATITUDE, LONGITUDE, ALTITUDE and REPORT.

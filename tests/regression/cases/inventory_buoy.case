@@ -1,0 +1,4 @@
+# -l: buoys with the time of the last known position, which is not the time of observation, and WIGOS id.
+INPUT=20261204065947_ISMI03_EGRR_040600.bufr
+ARGS="-l"
+GOLDEN=inventory_buoy.json

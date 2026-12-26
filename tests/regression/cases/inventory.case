@@ -1,0 +1,4 @@
+# -l: list of the stations of a BUFR with several SYNOP.
+INPUT=20261005100824_ISCA01_LEMM_051000.bufr
+ARGS="-l"
+GOLDEN=inventory.json

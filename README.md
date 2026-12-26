@@ -140,6 +140,8 @@ The same report in JSON, with the station:
 Some more:
 
     bufrtotac -I list.txt -T -c -o reports.csv   # the files of a list, cache of tables, one CSV
+    bufrtotac -i file.bufr -l                    # its stations, with subset, date and position
+    bufrtotac -i file.bufr -l -F 03301,2014101821  # is this station and hour there?
     bufrtotac -i file.bufr -D 1                  # why some subsets give no report
     bufrtotac -i file.bufr -n -V                 # the BUFR itself, without TAC
     bufrdeco_json -i file.bufr -13 | jq          # sections 1 and 3 in JSON

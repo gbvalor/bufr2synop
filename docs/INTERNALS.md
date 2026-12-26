@@ -235,6 +235,12 @@ most significant one: surface is 131072, see `TEMP_POINT_MASK_*` in mettemp.h).
   the other two once, before and after. `tests/regression/run.sh` checks the xml goldens with
   `xmllint`.
 - **HTML**.
+- **Inventory** (`-l`, bufr2tac_inventory.c): a JSON object per file with the descriptors of Section 3
+  (not expanded, with the names of the tables), its stations and the subset of each one. It does not go through the parsers of the reports: `bufr2tac_scan_subset()` reads the
+  identifiers, date and position from the decoded data, so it works with any BUFR. It follows the same
+  rules as the reports for the date of the buoys (0 08 021 = 25 and 26), but it gives the exact launch
+  time of a TEMP or PILOT, and all the stations and times of a subset that has several
+  (the report has only the last time).
 
 The station names come from CCITT IA5 elements that are not always ASCII; `string_to_utf8()`
 turns them into valid UTF-8 when they are read, and the JSON and XML printers escape them.

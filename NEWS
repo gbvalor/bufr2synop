@@ -8,6 +8,12 @@ version is a tag of the repository. "TAC" is the Traditional Alphanumeric Code o
 Not released yet
 ----------------
 
+- bufrtotac: new option -l, that lists the stations of a BUFR in JSON with their subset, identifiers,
+  date and position, without making the reports, and the descriptors of Section 3 with their names. With -F station[,YYYYMMDDHHmm] it lists only that
+  station and time, to know if a BUFR has it and in which subset.
+- libbufr2tac: new functions bufr2tac_get_inventory(), bufr2tac_find_station(), print_json_inventory()
+  and bufr2tac_free_inventory(). Nothing else changes in the library, so the programs that use it do
+  not have to be built again.
 - libbufrdeco: when a centre uses local tables, some descriptors of table B were lost: the first one of
   the local table, the WMO one after each descriptor that the local table replaces, and in some tables
   whole classes. The BUFR that use them could not be decoded. Since 0.36.0.

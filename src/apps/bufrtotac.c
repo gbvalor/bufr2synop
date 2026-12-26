@@ -132,6 +132,9 @@ int PRINT_JSON_SEC3;
 int PRINT_JSON_EXPANDED_TREE;
 int LOCAL_TABLES; /*!< if != 0 then read and use local BUFR tables */
 int PRINT_SYNOP_NON_MANDATORY_SEC1; /*!< If == 1 then print non mandatory Synop Sec 1. 2snTdTdTd, 3PoPoPoPo and 4PPPP as 2//// 3//// 4//// if no data available */
+int INVENTORY; /*!< If == 1 then print the list of stations of the BUFR in json format, instead of the reports */
+char FIND_STATION[64]; /*!< Station to find in the inventory. Empty for all */
+char FIND_DATIME[16]; /*!< Date and time, or its beginning, to find in the inventory. Empty for all */
 
 FILE *FL; /*!< Buffer to read the list of files */
 FILE *OUT; /*!< Buffer to write to OUTPUTFILE */
@@ -154,10 +157,13 @@ int main ( int argc, char *argv[] )
   int first_subset, last_subset;
   char subset_id[32];
   struct bufrdeco_subset_sequence_data *seq;
+  struct bufr2tac_inventory inventory;
 
 
   if ( bufrtotac_read_args ( argc, argv ) < 0 )
     exit ( EXIT_FAILURE );
+
+  memset ( &inventory, 0, sizeof ( inventory ) );
 
   // init bufr struct
 #ifdef DEBUG_TIME      
@@ -181,7 +187,7 @@ int main ( int argc, char *argv[] )
   strcpy ( BUFR.bufrtables_dir, BUFRTABLES_DIR );
 
   // one xml document for all the files and subsets: a single root element, closed after the loop
-  if ( XML && ! NOTAC )
+  if ( XML && ! NOTAC && ! INVENTORY )
     print_xml_header ( OUT );
 
   /**** Big loop. a cycle per file. Get input filenames from LISTOFFILES[] ****/
@@ -270,6 +276,15 @@ int main ( int argc, char *argv[] )
       
       if ( VERBOSE )
         bufrdeco_print_tree ( &BUFR );
+
+      // Only the list of stations. If a subset fails, the ones before it are printed with "complete" false
+      if ( INVENTORY )
+        {
+          if ( bufr2tac_get_inventory ( &inventory, &BUFR, ERR ) && DEBUG )
+            fprintf ( stderr, "# %s\n", ERR );
+          print_json_inventory ( OUT, &inventory, &BUFR, FIND_STATION, FIND_DATIME );
+          goto fin;
+        }
 
       first_subset = FIRST_SUBSET;
       last_subset = LAST_SUBSET;
@@ -378,8 +393,9 @@ int main ( int argc, char *argv[] )
     } // End of big loop parsing files
 
   bufrdeco_close ( &BUFR );
+  bufr2tac_free_inventory ( &inventory );
 
-  if ( XML && ! NOTAC )
+  if ( XML && ! NOTAC && ! INVENTORY )
     print_xml_footer ( OUT );
 
   // Close the file if needed

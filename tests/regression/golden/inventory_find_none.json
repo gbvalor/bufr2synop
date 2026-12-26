@@ -1,0 +1,11 @@
+{"inventory": {
+  "bufrfile": "examples/20141018211119_ISIN03_EGRR_182100.bufr",
+  "gts_header": "ISIN03 EGRR 182100 BBB",
+  "category": 0,
+  "subsets": 58,
+  "complete": true,
+  "descriptors": [
+    {"descriptor": "307080", "name": "Sequence for representation of synoptic reports from a fixed land station suitable for SYNOP data"}
+  ],
+  "stations": []
+}}

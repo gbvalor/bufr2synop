@@ -40,6 +40,7 @@ void bufrtotac_print_usage ( void )
   printf ( "       -c. The output is in csv format\n" );
   printf ( "       -D debug level. 0 = No debug, 1 = Debug, 2 = Verbose debug (default = 0)\n" );
   printf ( "       -E. Print expanded tree in json format\n" );
+  printf ( "       -F station[,YYYYMMDDHHmm]. With -l, list only this station (index, call sign or WIGOS id) and time. The time can be cut, as YYYYMMDDHH or YYYYMMDD\n" );
   printf ( "       -G. Print latitude, logitude and altitude \n" );
   printf ( "       -g. Print WIGOS ID\n" );
   printf ( "       -h Print this help\n" );
@@ -48,6 +49,7 @@ void bufrtotac_print_usage ( void )
   printf ( "       -I list_of_files. Pathname of a file with the list of files to parse, one filename per line\n" );
   printf ( "       -j. The output is in json format\n" );
   printf ( "       -J. Output expanded subset SEC 4 data in json format\n");
+  printf ( "       -l. List the stations of the BUFR with their subset, date and position, in json format, instead of the reports\n" );
   printf ( "       -N. Do not use local tables\n" );
   printf ( "       -n. Do not try to decode to TAC, just parse BUFR report\n" );
   printf ( "       -o output. Pathname of output file. Default is standar output\n" );
@@ -157,6 +159,7 @@ void bufrtotac_print_version()
 int bufrtotac_read_args ( int _argc, char * _argv[] )
 {
   int iopt;
+  size_t i;
   char *c;
   char aux[128];
 
@@ -189,11 +192,14 @@ int bufrtotac_read_args ( int _argc, char * _argv[] )
   PRINT_JSON_EXPANDED_TREE = 0;
   LOCAL_TABLES = 1; // by default try to read and use local tables if needed
   PRINT_SYNOP_NON_MANDATORY_SEC1 = 0;
+  INVENTORY = 0;
+  FIND_STATION[0] = '\0';
+  FIND_DATIME[0] = '\0';
 
   /*
      Read input options
   */
-  while ( ( iopt = getopt ( _argc, _argv, "cD:Ehi:jJHI:Nnp:Po:S:st:TvgGVWRxX0123B:" ) ) !=-1 )
+  while ( ( iopt = getopt ( _argc, _argv, "cD:EF:hi:jJHI:lNnp:Po:S:st:TvgGVWRxX0123B:" ) ) !=-1 )
     switch ( iopt )
       {
       case 'i':
@@ -206,6 +212,25 @@ int bufrtotac_read_args ( int _argc, char * _argv[] )
         
       case 'E':
         PRINT_JSON_EXPANDED_TREE = 1;
+        break;
+
+      case 'l':
+        INVENTORY = 1;
+        break;
+
+      case 'F':
+        // station[,datetime], the station can be empty
+        c = strchr ( optarg, ',' );
+        i = c ? ( size_t ) ( c - optarg ) : strlen ( optarg );
+        if ( i >= sizeof ( FIND_STATION ) ||
+             ( c && ( strlen ( c + 1 ) > 12 || strspn ( c + 1, "0123456789" ) != strlen ( c + 1 ) ) ) )
+          {
+            // a wrong filter must not list all the stations
+            printf ( "read_args(): bad argument '%s' for option -F\n", optarg );
+            return -1;
+          }
+        snprintf ( FIND_STATION, sizeof ( FIND_STATION ), "%.*s", ( int ) i, optarg );
+        snprintf ( FIND_DATIME, sizeof ( FIND_DATIME ), "%s", c ? c + 1 : "" );
         break;
 
       case 'j':

@@ -1,0 +1,4 @@
+# -l with the local tables of a centre (EDZW): every element of Section 3 must have its name.
+INPUT=20261005092201_ISXD38_EDZW_050600_CCE_8ae6.bufr
+ARGS="-l"
+GOLDEN=inventory_local_tables.json

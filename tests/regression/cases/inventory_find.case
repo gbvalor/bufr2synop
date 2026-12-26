@@ -1,0 +1,4 @@
+# -l -F: only one station, by its index, and hour.
+INPUT=20141018211119_ISIN03_EGRR_182100.bufr
+ARGS="-l -F 03321,2014101821"
+GOLDEN=inventory_find.json

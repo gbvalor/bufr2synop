@@ -422,6 +422,32 @@ struct metreport {
     char alphanum4[REPORT_LENGTH]; /*!< The alphanumeric report, part 4 */
 };
 
+/*!
+   \struct bufr2tac_station
+   \brief A station of a BUFR, as given by bufr2tac_get_inventory()
+*/
+struct bufr2tac_station {
+    int subset; /*!< Index of the subset, the first one is 0 */
+    char index[16]; /*!< WMO index (IIiii) or buoy identifier (A1bwnnn), empty if not known */
+    char callsign[16]; /*!< Call sign of a ship or mobile station, empty if not known */
+    struct wigos_id wid; /*!< WIGOS id, with an empty local_id if not known */
+    char name[80]; /*!< Name of the station, empty if not known */
+    char datime[16]; /*!< Date and time (UTC) as YYYYMMDDHHmm, empty if not known */
+    double lat; /*!< Latitude in degrees. North positive. \ref MET_GEO_MISSING if unknown */
+    double lon; /*!< Longitude in degrees. East positive. \ref MET_GEO_MISSING if unknown */
+};
+
+/*!
+   \struct bufr2tac_inventory
+   \brief The stations of a BUFR
+*/
+struct bufr2tac_inventory {
+    size_t n; /*!< Number of stations in st */
+    size_t dim; /*!< Number of elements allocated in st */
+    int complete; /*!< If = 1 all the subsets were read */
+    struct bufr2tac_station* st; /*!< Array of stations, in the order of the subsets */
+};
+
 /* Functions definitions */
 
 BUFR2TAC_API char* bufr2tac_get_version(char* version, size_t dversion, char* build, size_t dbuild, char* builder, size_t dbuilder,
@@ -445,6 +471,17 @@ BUFR2TAC_API int parse_subset_sequence(struct metreport* m, struct bufr_subset_s
 BUFR2TAC_API int bufr2tac_parse_subset(struct metreport* m, struct bufr2tac_subset_state* st, struct bufrdeco* b, char* err);
 
 BUFR2TAC_API int guess_gts_header(struct gts_header* h, const char* f);
+
+// Inventory of a BUFR
+
+BUFR2TAC_API int bufr2tac_get_inventory(struct bufr2tac_inventory* v, struct bufrdeco* b, char* err);
+
+BUFR2TAC_API void bufr2tac_free_inventory(struct bufr2tac_inventory* v);
+
+BUFR2TAC_API int bufr2tac_find_station(const struct bufr2tac_inventory* v, const char* id, const char* datime, int first);
+
+BUFR2TAC_API int print_json_inventory(FILE* f, const struct bufr2tac_inventory* v, const struct bufrdeco* b, const char* id,
+    const char* datime);
 
 // Output format functions
 

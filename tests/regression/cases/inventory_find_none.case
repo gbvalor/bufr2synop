@@ -1,0 +1,4 @@
+# -l -F with a station that is in the BUFR but not at that hour: the list is empty.
+INPUT=20141018211119_ISIN03_EGRR_182100.bufr
+ARGS="-l -F 03321,2014101815"
+GOLDEN=inventory_find_none.json
