@@ -5,19 +5,20 @@ What changed in each version, newest first. The full record is the git history (
 version is a tag of the repository. "TAC" is the Traditional Alphanumeric Code of the reports
 (SYNOP, TEMP...), as described in the WMO Manual on Codes (WMO-No. 306).
 
-Not released yet
-----------------
+1.1.0 (2026-12-26)
+------------------
 
 - bufrtotac: new option -l, that lists the stations of a BUFR in JSON with their subset, identifiers,
-  date and position, without making the reports, and the descriptors of Section 3 with their names. With -F station[,YYYYMMDDHHmm] it lists only that
-  station and time, to know if a BUFR has it and in which subset.
+  date and position, without making the reports, and the descriptors of Section 3 with
+  their names. With -F station[,YYYYMMDDHHmm] it lists only that station and time, to know if a BUFR
+  has it and in which subset.
 - libbufr2tac: new functions bufr2tac_get_inventory(), bufr2tac_find_station(), print_json_inventory()
-  and bufr2tac_free_inventory(). Nothing else changes in the library, so the programs that use it do
-  not have to be built again.
-- When a subset has several observations of a station (ISAX30 LOWM and ISMG01 WMKK have one every 10 minutes), bufrtotac
-  gives a report for each one. Before there was only one report, with the last date and the temperature of
-  the first observation. bufr2tac_parse_subset() gives now the last observation with its own data, and
-  the new functions bufr2tac_count_observations() and bufr2tac_parse_observation() give all of them.
+  and bufr2tac_free_inventory(). The programs that use the libraries do not have to be built again.
+- When a subset has several observations of a station (ISAX30 LOWM and ISMG01 WMKK have one every 10
+  minutes), bufrtotac gives a report for each one. Before there was only one report, with the last date
+  and the temperature of the first observation. bufr2tac_parse_subset() gives now the last observation with
+  its own data, and the new functions bufr2tac_count_observations() and bufr2tac_parse_observation()
+  give all of them.
 - libbufrdeco: the biggest tables were cut. Since version 39 the last sequences of table D were not
   read (87 in version 46), nor the last descriptors of table B of version 46 with some local tables. The
   limits are now 4096 lines for table B and 16384 for table D.
