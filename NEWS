@@ -18,6 +18,9 @@ Not released yet
   gives a report for each one. Before there was only one report, with the last date and the temperature of
   the first observation. bufr2tac_parse_subset() gives now the last observation with its own data, and
   the new functions bufr2tac_count_observations() and bufr2tac_parse_observation() give all of them.
+- libbufrdeco: the biggest tables were cut. Since version 39 the last sequences of table D were not
+  read (87 in version 46), nor the last descriptors of table B of version 46 with some local tables. The
+  limits are now 4096 lines for table B and 16384 for table D.
 - libbufrdeco: when a centre uses local tables, some descriptors of table B were lost: the first one of
   the local table, the WMO one after each descriptor that the local table replaces, and in some tables
   whole classes. The BUFR that use them could not be decoded. Since 0.36.0.

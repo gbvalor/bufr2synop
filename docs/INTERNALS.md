@@ -51,6 +51,9 @@ each message.
   `bufr_read_tableB()` only restores the original values (`scale_ori`, `reference_ori`,
   `nbits_ori`), because operators 2 01, 2 02, 2 03 and 2 07 of the previous message may have
   changed them. Optionally a cache keeps several versions (`struct bufr_tables_cache`, `-T`).
+- `BUFR_MAXLINES_TABLE{B,C,D}` are the most lines that a table can have, the ones of WMO plus the local
+  ones; the rest are ignored. The lines of table B are in `bufr_tables.b_item`, at the end of the struct, to
+  keep the place of the other members for the programs already built.
 - The directory given with `-t` must end with `/`: the code appends file names to it as is.
 
 ### 2.2 Descriptor tree

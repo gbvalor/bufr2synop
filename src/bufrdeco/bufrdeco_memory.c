@@ -38,6 +38,7 @@ int bufrdeco_init_tables ( struct bufr_tables **t )
 
   if ( ( *t = ( struct bufr_tables * ) calloc ( 1, sizeof ( struct bufr_tables ) ) ) == NULL )
     return 1;
+  ( *t )->b.item = ( *t )->b_item;
   return 0;
 }
 

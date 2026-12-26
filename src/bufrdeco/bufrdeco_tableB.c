@@ -151,6 +151,8 @@ int bufr_read_tableB ( struct bufrdeco *b )
   memcpy ( caux, tb->path, sizeof (tb->path) );
   memcpy ( caux_local, tb->local_path, sizeof (tb->local_path) );
   memset ( tb, 0, sizeof ( struct bufr_tableB ) );
+  tb->item = b->tables->b_item;
+  memset ( tb->item, 0, sizeof ( b->tables->b_item ) );
   memcpy ( tb->path, caux, sizeof (tb->path) );
   memcpy ( tb->local_path, caux_local, sizeof (tb->local_path) );
 

@@ -109,7 +109,13 @@ extern "C" {
   \def BUFR_MAXLINES_TABLEB
   \brief The maximum expected lines in a Table B file
 */
-#define BUFR_MAXLINES_TABLEB (2048)
+#define BUFR_MAXLINES_TABLEB (4096)
+
+/*!
+  \def BUFR_TABLEB_RESERVED
+  \brief Bytes that the array of lines had inside struct \ref bufr_tableB when it was of 2048 lines
+*/
+#define BUFR_TABLEB_RESERVED (2048 * sizeof(struct bufr_tableB_decoded_item))
 
 /*!
   \def BUFR_MAXLINES_TABLEC
@@ -121,7 +127,7 @@ extern "C" {
   \def BUFR_MAXLINES_TABLED
   \brief The maximum expected lines in a Table D file
 */
-#define BUFR_MAXLINES_TABLED (8192)
+#define BUFR_MAXLINES_TABLED (16384)
 
 /*!
   \def MAXLINES_TABLEC
@@ -1000,7 +1006,10 @@ struct bufr_tableB {
     buf_t x_start[64]; /*!< Index in array \a item[] for first x. x_start[j] is index for first descriptor which x == j */
     buf_t num[64]; /*!< Amount of items for x. num[i] is the amount of items in array where x = i */
     uint8_t y_ref[64][256]; /*!< index for y since first x. x_ref[i][j] is index since x_start[i] where y == j */
-    struct bufr_tableB_decoded_item item[BUFR_MAXLINES_TABLEB]; /*!< Array with structs containing parsed lines readed from file */
+    union {
+        struct bufr_tableB_decoded_item* item; /*!< Array with the parsed lines readed from file, it points to member \a b_item of struct \ref bufr_tables */
+        char reserved[BUFR_TABLEB_RESERVED]; /*!< The array was here. It keeps the place of tables C and D for the programs already built. To remove when the soname changes */
+    };
 };
 
 /*!
@@ -1071,6 +1080,7 @@ struct bufr_tables {
     struct bufr_tableB b; /*!< Table B */
     struct bufr_tableC c; /*!< Table C */
     struct bufr_tableD d; /*!< Table D */
+    struct bufr_tableB_decoded_item b_item[BUFR_MAXLINES_TABLEB]; /*!< Lines of table B */
 };
 
 /*!
