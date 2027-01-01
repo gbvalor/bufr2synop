@@ -1040,6 +1040,11 @@ int climat_parse_x13 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
   switch ( s->a->desc.y )
     {
     case 4: // 0 13 004 . Mean vapor pressure in tenths of hectopascal
+      // eee are three digits
+      if ( s->val < 0.0 || s->val >= 9995.0 )
+        {
+          return 0;
+        }
       if ( s->is_normal == 0 )
         {
           snprintf ( c->s1.eee, sizeof(c->s1.eee), "%03d", ( int ) ( s->val * 0.1 + 0.5 ) );
@@ -1060,6 +1065,11 @@ int climat_parse_x13 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
       break;
 
     case 52: // 0 13 052 . Highest daily amount of precipitation
+      // RxRxRxRx are four digits, in tenths of mm
+      if ( precipitation_is_valid ( s->val ) == 0 || s->val >= 999.95 )
+        {
+          return 0;
+        }
       prec_to_RxRxRxRx ( c->s4.RxRxRxRx, sizeof(c->s4.RxRxRxRx), s->val );
       climat_day_of_occurrence ( c->s4.yr, sizeof(c->s4.yr), s );
       c->mask |= CLIMAT_SEC4;

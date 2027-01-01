@@ -24,6 +24,33 @@
 #include "bufr2tac_internal.h"
 
 /*!
+  \def MAX_TIME_DISPLACEMENT
+  \brief Largest time displacement taken, in seconds. About ten years, so the difference of two fits in an int
+*/
+#define MAX_TIME_DISPLACEMENT (315360000LL)
+
+/*!
+  \fn static void set_time_displacement ( struct bufr2tac_subset_state *s, int unit )
+  \brief Sets the latest time displacement, in seconds, from the value being parsed
+  \param [in,out] s Pointer to struct \ref bufr2tac_subset_state, with \a ival and \a itmask already set
+  \param [in] unit Seconds of the unit of \a ival
+
+  A displacement out of any sense, only possible in a wrong BUFR, is taken as missing: in seconds it may not fit
+  in an int.
+*/
+static void set_time_displacement ( struct bufr2tac_subset_state *s, int unit )
+{
+  long long int t = ( long long int ) s->ival * unit;
+
+  if ( t > MAX_TIME_DISPLACEMENT || t < -MAX_TIME_DISPLACEMENT )
+    {
+      s->itmask |= DESCRIPTOR_VALUE_MISSING;
+      t = 0;
+    }
+  s->itval = ( int ) t;
+}
+
+/*!
   \fn int time_period_duration ( const struct bufr2tac_subset_state *s )
   \brief Get time period duration in seconds from time displacement descriptors
   \param [in] s Pointer to struct \ref bufr2tac_subset_state
@@ -207,7 +234,7 @@ int syn_parse_x04 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       s->jtmask = s->itmask;
       s->k_itval = s->i;
       s->itmask = s->a->mask;
-      s->itval = s->ival * 86400;
+      set_time_displacement ( s, 86400 );
       break;
 
     case 24: // 0 04 024 .  Time period of displacement (hours)
@@ -226,7 +253,7 @@ int syn_parse_x04 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       s->jtmask = s->itmask;
       s->k_itval = s->i;
       s->itmask = s->a->mask;
-      s->itval = s->ival * 3600;
+      set_time_displacement ( s, 3600 );
       break;
 
     case 25: // 0 04 025  Time period of displacement (minutes)
@@ -245,7 +272,7 @@ int syn_parse_x04 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       s->jtmask = s->itmask;
       s->k_itval = s->i;
       s->itmask = s->a->mask;
-      s->itval = s->ival * 60;
+      set_time_displacement ( s, 60 );
       break;
 
     case 26: // 0 04 026 .  Time period of displacement (seconds)
@@ -264,7 +291,7 @@ int syn_parse_x04 ( struct synop_chunks *syn, struct bufr2tac_subset_state *s )
       s->jtmask = s->itmask;
       s->k_itval = s->i;
       s->itmask = s->a->mask;
-      s->itval = s->ival;
+      set_time_displacement ( s, 1 );
       break;
 
     default:
@@ -436,7 +463,7 @@ int buoy_parse_x04 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
       s->k_jtval = s->k_itval;
       s->jtval = s->itval;
       s->k_itval = s->i;
-      s->itval = s->ival * 86400;
+      set_time_displacement ( s, 86400 );
       break;
 
     case 24: // 0 04 024 . Time period of displacement (hours)
@@ -451,7 +478,7 @@ int buoy_parse_x04 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
       s->k_jtval = s->k_itval;
       s->jtval = s->itval;
       s->k_itval = s->i;
-      s->itval = s->ival * 3600;
+      set_time_displacement ( s, 3600 );
       break;
 
     case 25: // 0 04 025 . Time period of displacement (minutes)
@@ -466,7 +493,7 @@ int buoy_parse_x04 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
       s->k_jtval = s->k_itval;
       s->jtval = s->itval;
       s->k_itval = s->i;
-      s->itval = s->ival * 60;
+      set_time_displacement ( s, 60 );
       break;
 
     case 26: // 0 04 026 .  Time period of displacement (seconds)
@@ -481,7 +508,7 @@ int buoy_parse_x04 ( struct buoy_chunks *b, struct bufr2tac_subset_state *s )
       s->k_jtval = s->k_itval;
       s->jtval = s->itval;
       s->k_itval = s->i;
-      s->itval = s->ival;
+      set_time_displacement ( s, 1 );
       break;
 
     default:
@@ -562,7 +589,11 @@ int climat_parse_x04 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
           s->is_normal = 1;
           snprintf ( c->s2.YcYc, sizeof(c->s2.YcYc), "%02d", s->ival % 100 );
           // then we fill the begin from tatest descriptor
-          snprintf ( c->s2.YbYb, sizeof(c->s2.YbYb), "%02d", ( int ) s->a1->val % 100 );
+          // It may be missing, then it is given as //
+          if ( ( s->a1->mask & DESCRIPTOR_VALUE_MISSING ) == 0 )
+            {
+              snprintf ( c->s2.YbYb, sizeof(c->s2.YbYb), "%02d", abs ( bufr2tac_value_to_int ( s->a1->val ) % 100 ) );
+            }
         }
       else if ( c->e.YYYY[0] == '\0' )
         {
@@ -598,7 +629,7 @@ int climat_parse_x04 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
         }
       // more_days is the 0 08 053 just before this day, if any, not the one of a previous extreme. A missing
       // one (-1) is not more than one day
-      if ( s->a1->desc.x == 8 && s->a1->desc.y == 53 )
+      if ( s->a1 != NULL && s->a1->desc.x == 8 && s->a1->desc.y == 53 )
         {
           s->more_days = s->isq_val;
         }

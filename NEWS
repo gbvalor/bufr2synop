@@ -10,6 +10,14 @@ Not released yet
 
 - libbufr2tac: a temperature at surface under -90 C is not taken: some stations send -98.1 C when they have
   no data. The limit was -100 C, and it is still for the dew point.
+- libbufr2tac: a wrong CLIMAT could end the program with a segmentation fault, when the day (0 04 003) or the
+  highest or lowest daily mean temperature (0 12 152, 0 12 153) was the first descriptor of the subset, or
+  write a standard deviation of more than three digits over the next groups.
+- libbufr2tac: in CLIMAT, a standard deviation, a vapour pressure or a highest daily precipitation that does
+  not fit in its group is not taken, and a missing first year of the normal period is given as //.
+- libbufrdeco: in a wrong BUFR, a negative value of a code or flag table is taken as missing, and a
+  reference value that does not fit in 32 bits with 2 07 YYY in compressed data is an error.
+- tests: new fuzz test, tests/fuzz/fuzz.py, that decodes damaged copies of the test files. The CI runs it.
 
 1.1.0 (2026-12-26)
 ------------------

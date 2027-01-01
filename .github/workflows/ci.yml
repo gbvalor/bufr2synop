@@ -133,3 +133,7 @@ jobs:
 
       - name: Run regression suite
         run: tests/regression/run.sh
+
+      # damaged copies of the test files, always the same ones: none may crash or give a report
+      - name: Fuzz test
+        run: tests/fuzz/fuzz.py --files 8000 --jobs "$(nproc)"

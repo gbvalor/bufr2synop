@@ -65,6 +65,12 @@ what the code currently produces. A bug fix should come with a test that fails b
 tests/unit/run.sh
 ```
 
+## Fuzz testing
+
+`tests/fuzz/fuzz.py` decodes damaged copies of the test BUFR files: none may crash `bufrtotac`, hang
+it or give a sanitizer report. Use it with a build with the sanitizers, after changes in how the data
+are read or parsed. See `tests/fuzz/README.md`.
+
 ## Releasing a version
 
 - The version number is in three places that must stay in sync: `CMakeLists.txt`

@@ -777,21 +777,26 @@ int climat_parse_x12 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
       break;
 
     case 151: // 0 12 151 . Standard deviation of daily mean temperature
+      // ststst are three digits, in tenths of degree
+      if ( s->val < 0.0 || s->val >= 99.95 )
+        {
+          return 0;
+        }
       snprintf ( aux, sizeof(aux), "%03d", ( int ) ( s->val * 10.0 + 0.5 ) );
       if ( s->is_normal == 0 )
         {
-          strcpy ( c->s1.ststst, aux );
+          snprintf ( c->s1.ststst, sizeof(c->s1.ststst), "%.3s", aux );
           c->mask |= CLIMAT_SEC1;
         }
       else
         {
-          strcpy ( c->s2.ststst, aux );
+          snprintf ( c->s2.ststst, sizeof(c->s2.ststst), "%.3s", aux );
           c->mask |= CLIMAT_SEC2;
         }
       break;
 
     case 152: // 0 12 152 . Highest daily mean temperature
-      if ( s->a1->desc.x == 4 && s->a1->desc.y == 3 )
+      if ( s->a1 != NULL && s->a1->desc.x == 4 && s->a1->desc.y == 3 )
         {
           if ( kelvin_to_snTTT ( aux, sizeof(aux), s->val ) )
             {
@@ -808,7 +813,7 @@ int climat_parse_x12 ( struct climat_chunks *c, struct bufr2tac_subset_state *s 
       break;
 
     case 153: // 0 12 153 . Lowest daily mean temperature
-      if ( s->a1->desc.x == 4 && s->a1->desc.y == 3 )
+      if ( s->a1 != NULL && s->a1->desc.x == 4 && s->a1->desc.y == 3 )
         {
           if ( kelvin_to_snTTT ( aux, sizeof(aux), s->val ) )
             {

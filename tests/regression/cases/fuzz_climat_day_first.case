@@ -1,0 +1,5 @@
+# Damaged CLIMAT made by tests/fuzz: 0 04 003 is the first descriptor of a subset and the program
+# ended with a segmentation fault, looking at the descriptor before it. It has no valid report.
+INPUT=fuzz_climat_day_first.bufr
+ARGS=
+GOLDEN=fuzz_climat_day_first.tac

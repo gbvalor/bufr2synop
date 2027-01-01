@@ -22,6 +22,7 @@
  \brief file with the code to read table B data (code and flag tables)
  */
 #include "bufrdeco_internal.h"
+#include <strings.h>
 
 #define BUFR_TABLEB_CHANGED_BITS (1)
 #define BUFR_TABLEB_CHANGED_SCALE (2)
@@ -431,6 +432,7 @@ static int read_tableB_compressed ( struct bufrdeco_compressed_ref *r, struct bu
 {
   buf_t i;
   uint32_t ival;
+  int64_t ref;
   uint8_t has_data;
   struct bufr_tableB *tb;
 
@@ -535,7 +537,15 @@ static int read_tableB_compressed ( struct bufrdeco_compressed_ref *r, struct bu
       r->bits += b->state.added_bit_length;
       r->escale += b->state.added_scale;
       if ( b->state.factor_reference > 1 )
-        r->ref *= b->state.factor_reference; // 2 07 YYY
+        {
+          ref = ( int64_t ) r->ref * b->state.factor_reference; // 2 07 YYY
+          if ( ref > INT32_MAX || ref < INT32_MIN )
+            {
+              snprintf ( b->error, sizeof ( b->error ), "%s(): The reference value of '%s' with 2 07 YYY is too large\n", __func__, d->c );
+              return 1;
+            }
+          r->ref = ( int32_t ) ref;
+        }
     }
   r->bit0 = b->state.bit_offset; // Sets the reference offset to current state offset
   r->cref0[0] = '\0'; // default
@@ -668,7 +678,7 @@ static int read_tableB_val ( struct bufr_atom_data *a, struct bufrdeco *b, const
   int64_t raw = 0; // the number as it is in Section 4
   uint8_t has_data, has_data_high = 0;
   char text[256]; // 2 08 YYY allows up to 255 characters
-  int32_t /*escale = 0,*/ reference = 0;
+  int64_t /*escale = 0,*/ reference = 0; // 2 07 YYY can make it wider than 32 bits
   struct bufr_tableB *tb;
 
   bufrdeco_assert ( a != NULL && b != NULL && d != NULL );
@@ -844,6 +854,15 @@ static int read_tableB_val ( struct bufr_atom_data *a, struct bufrdeco *b, const
       else
         {
           a->val = ( double ) ( raw + reference ) * Exp10 ( ( double ) ( -a->escale ) );
+        }
+
+      // The values of code and flag tables are not negative. Only a wrong BUFR gives them, with another reference value
+      if ( ( a->val < 0.0 || a->val > ( double ) UINT32_MAX ) &&
+           ( strncasecmp ( a->unit, "CODE TABLE", 10 ) == 0 || strncasecmp ( a->unit, "FLAG", 4 ) == 0 ) )
+        {
+          a->val = MISSING_REAL;
+          a->mask |= DESCRIPTOR_VALUE_MISSING;
+          return 0;
         }
 
       if ( strstr ( a->unit, "CODE TABLE" ) == a->unit || strstr ( a->unit, "Code table" ) == a->unit )

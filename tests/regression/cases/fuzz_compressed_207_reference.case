@@ -1,0 +1,5 @@
+# Damaged compressed BUFR made by tests/fuzz: with 2 07 YYY the reference value does not fit in 32
+# bits. It was decoded with a wrong reference; now it is an error and there is no report.
+INPUT=fuzz_compressed_207_reference.bufr
+ARGS=
+GOLDEN=fuzz_compressed_207_reference.tac

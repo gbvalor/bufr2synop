@@ -22,6 +22,7 @@
  \brief This file has the code to deal with compressed bufr reports
 */
 #include "bufrdeco_internal.h"
+#include <strings.h>
 
 /*!
   \fn int bufrdeco_parse_compressed ( struct bufrdeco_compressed_data_references *r, struct bufrdeco *b )
@@ -1010,7 +1011,7 @@ int bufrdeco_get_atom_data_from_compressed_data_ref ( struct bufr_atom_data *a, 
   buf_t i, j, bit_offset, k;
   uint8_t has_data;
   uint32_t ival, ival0;
-  int32_t ivals;
+  int64_t ivals;
   char aux[8 * BUFR_TABLEB_NAME_LENGTH];
   struct bufr_tableB *tb;
   struct bufrdeco_bitmap *bitmap;
@@ -1202,7 +1203,7 @@ int bufrdeco_get_atom_data_from_compressed_data_ref ( struct bufr_atom_data *a, 
 
   if ( r->inc_bits == 0 )
     {
-      ivals = r->ref + ( int32_t ) r->ref0;
+      ivals = ( int64_t ) r->ref + r->ref0;
     }
   else
     {
@@ -1218,7 +1219,7 @@ int bufrdeco_get_atom_data_from_compressed_data_ref ( struct bufr_atom_data *a, 
 
       if ( has_data )
         {
-          ivals = r->ref + ( int32_t ) ( r->ref0 + ival0 );
+          ivals = ( int64_t ) r->ref + r->ref0 + ival0;
         }
       else
         {
@@ -1230,6 +1231,15 @@ int bufrdeco_get_atom_data_from_compressed_data_ref ( struct bufr_atom_data *a, 
 
   // Get a numeric number
   a->val = ( double ) ( ivals ) * Exp10 ( ( double ) ( - r->escale ) );
+
+  // The values of code and flag tables are not negative. Only a wrong BUFR gives them, with another reference value
+  if ( ( a->val < 0.0 || a->val > ( double ) UINT32_MAX ) &&
+       ( strncasecmp ( a->unit, "CODE TABLE", 10 ) == 0 || strncasecmp ( a->unit, "FLAG", 4 ) == 0 ) )
+    {
+      a->val = MISSING_REAL;
+      a->mask |= DESCRIPTOR_VALUE_MISSING;
+      return 0;
+    }
 
   if ( strstr ( a->unit, "CODE TABLE" ) == a->unit  || strstr ( a->unit, "Code table" ) == a->unit )
     {
