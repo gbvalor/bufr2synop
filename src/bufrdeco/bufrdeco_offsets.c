@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2013-2026 by Guillermo Ballester Valor                  *
+ *   Copyright (C) 2013-2027 by Guillermo Ballester Valor                  *
  *   gbv@ogimet.com                                                        *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
@@ -206,7 +206,7 @@ int bufr_write_subset_offset_bits ( FILE *f, const struct bufrdeco_subset_bit_of
  * \brief Write offset bit array for subsets in a non-compressed bufr
  * \param [in] f file pointer opened by caller
  * \param [out] off pointer to the struct \ref bufrdeco_subset_bit_offsets with the data to write into file
- * \return if success return 0, otherwise 1
+ * \return if success return 0, otherwise 1, and then \a off is empty
  */
 int bufr_read_subset_offset_bits ( FILE *f, struct bufrdeco_subset_bit_offsets *off )
 {
@@ -215,12 +215,17 @@ int bufr_read_subset_offset_bits ( FILE *f, struct bufrdeco_subset_bit_offsets *
   bufrdeco_assert (off != NULL && f != NULL );
 
   readed = fread ( & ( off->nr ), sizeof ( buf_t ), 1, f );
-  bufrdeco_assert_with_return_val ( readed == 1, 1 );
+  // the count comes from the file, it may be wrong
+  if ( readed == 1 && off->nr <= BUFR_MAX_SUBSETS )
+    {
+      readed = fread ( & ( off->ofs[0] ), sizeof ( buf_t ), off->nr, f );
+      if ( readed == off->nr )
+        return 0;
+    }
 
-  readed = fread ( & ( off->ofs[0] ), sizeof ( buf_t ), off->nr, f );
-  bufrdeco_assert_with_return_val ( readed == off->nr, 1 );
-
-  return 0;
+  // do not leave a part of the offsets
+  memset ( off, 0, sizeof ( struct bufrdeco_subset_bit_offsets ) );
+  return 1;
 }
 
 /*!

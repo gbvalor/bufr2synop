@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2013-2026 by Guillermo Ballester Valor                  *
+ *   Copyright (C) 2013-2027 by Guillermo Ballester Valor                  *
  *   gbv@ogimet.com                                                        *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
@@ -367,6 +367,11 @@ struct bufrdeco_subset_sequence_data* bufrdeco_get_target_subset_sequence_data(b
             }
         }
     } else if (nset > 0) {
+        if (nset >= BUFR_MAX_SUBSETS) {
+            snprintf(b->error, sizeof(b->error), "%s(): Cannot manage subset bit offset for subset %u. Consider increase BUFR_MAX_SUBSETS\n", __func__, nset);
+            return NULL;
+        }
+
         // In case of not compressed bufr, to parse a subset we need to know the bit offset of the subset data in sec4
         // There are only two ways to know that offset:
         //    1) Parse the data of all prior subsets from n = 0 to (nset - 1).

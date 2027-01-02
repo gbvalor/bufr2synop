@@ -11,6 +11,9 @@ cmake --build build_asan
 tests/fuzz/fuzz.py --bin build_asan/src/apps/bufrtotac --save /tmp/fuzz
 ```
 
+With clang (macOS) add `-fstrict-flex-arrays=3` to the flags: without it, an index out of an array that is
+the last member of its struct is not seen. gcc does not need it.
+
 The CI runs it in the job `sanitizers`, always with the same files. Before a release it is worth a
 longer run with other files: `--files 100000 --seed 2`, and `--jobs` for more processes.
 

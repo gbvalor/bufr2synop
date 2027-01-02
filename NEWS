@@ -21,6 +21,8 @@ Not released yet
   In SYNOP with associated fields (the British ones, ISAX01 EGRR) the reports after the first one lost data: wind,
   visibility, clouds. In bufrtotac -V, html and json, some notes (IS BITMAPED BY, BITMAP TO, RELATED TO) and
   meanings of code tables were false.
+- libbufrdeco: a file of bit offsets (bufrtotac -R) with a wrong count was written out of its array. And in a BUFR
+  not compressed with more than 2048 subsets, one offset was read out of it.
 - tests: new fuzz test, tests/fuzz/fuzz.py, that decodes damaged copies of the test files. The CI runs it.
 
 1.1.0 (2026-12-26)

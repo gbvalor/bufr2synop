@@ -1,0 +1,5 @@
+# Damaged BUFR made by tests/fuzz: not compressed, with 42240 subsets and only 2048 allowed. The bit
+# offset of the subset 2048 was read out of its array; only the sanitizers of gcc see it.
+INPUT=fuzz_subsets_over_limit.bufr
+ARGS=
+GOLDEN=fuzz_subsets_over_limit.tac
