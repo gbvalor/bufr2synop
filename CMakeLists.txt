@@ -1,7 +1,7 @@
 ###########################################################################
 #   Project: bufr2synop                                                   #
 #                                                                         #
-#   Copyright (C) 2016-2026 by Guillermo Ballester Valor                  #
+#   Copyright (C) 2016-2027 by Guillermo Ballester Valor                  #
 #   gbvalor@ogimet.com                                                    #
 #                                                                         #
 #   GNU General Public License v2 or above                                #
@@ -16,7 +16,7 @@ CMAKE_MINIMUM_REQUIRED (VERSION 3.10)
 cmake_policy(SET CMP0048 NEW)
 
 # Establecemos la version 
-project (bufr2synop LANGUAGES C VERSION 1.1.0)
+project (bufr2synop LANGUAGES C VERSION 1.1.1)
 
 # ABI version of libbufrdeco and libbufr2tac: the number in their soname (libbufrdeco.so.N). It does
 # not follow the version of the project. Raise it, here and in configure.ac, when a release breaks
