@@ -1,6 +1,6 @@
 /***************************************************************************
- *   Copyright (C) 2004-2026 by Guillermo Ballester Valor                  *
- *   gbv@oxixares.com                                                      *
+ *   Copyright (C) 2004-2027 by Guillermo Ballester Valor                  *
+ *   gbv@ogimet.com                                                        *
  *                                                                         *
  *   This file is part of Ogimet                                           *
  *                                                                         *
@@ -58,7 +58,8 @@ int read_args ( int _argc, char * _argv[] );
 void print_usage ( void );
 void print_version ( void );
 int bufr_is_selected ( const char *name );
-int date_mtime_from_stat ( char *date, struct stat *st );
+int date_mtime_from_stat ( char *date, const struct stat *st, int seconds );
+int write_bulletin ( const char *name, const unsigned char *bufr, size_t nb );
 int mtime_from_stat ( char *filename, const struct stat *st );
 
 

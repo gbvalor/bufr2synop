@@ -272,6 +272,8 @@ the usual column widths. A program reading the struct must check the bit, not co
 - `tests/check_exports.sh [build_dir]`: checks that each shared library exports exactly the
   functions marked in its public header (so that `-fvisibility=hidden` is not lost by a change in
   the build).
+- `tests/check_bufrnoaa.sh [build_dir]`: checks the names and the content of the files that
+  `bufrnoaa -f` writes.
 - Real data: a change to the TAC should be checked by running the old and the new `bufrtotac` on a
   large sample of real BUFR (one whole day, all hours, all types) and reading the reports that
   change; most mistakes only show with real data from many centres.

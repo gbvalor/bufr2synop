@@ -49,6 +49,9 @@ jobs:
       - name: Check exported symbols
         run: tests/check_exports.sh build0
 
+      - name: Check the files of bufrnoaa
+        run: tests/check_bufrnoaa.sh build0
+
       # the ABI version is set in CMakeLists.txt and in configure.ac: check they agree
       - name: Check the soname
         if: runner.os == 'Linux'
@@ -101,6 +104,9 @@ jobs:
       - name: Check exported symbols
         run: tests/check_exports.sh
 
+      - name: Check the files of bufrnoaa
+        run: tests/check_bufrnoaa.sh
+
   # Builds with AddressSanitizer (with LeakSanitizer) and UndefinedBehaviorSanitizer and runs all the
   # tests: a buffer overflow, a use after free, a leak or undefined behaviour while decoding the test
   # files fails the job, even when the TAC output is right. run.sh fails a case on any sanitizer
@@ -133,6 +139,9 @@ jobs:
 
       - name: Run regression suite
         run: tests/regression/run.sh
+
+      - name: Check the files of bufrnoaa
+        run: tests/check_bufrnoaa.sh
 
       # damaged copies of the test files, always the same ones: none may crash or give a report
       - name: Fuzz test

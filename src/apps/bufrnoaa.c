@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2013-2026 by Guillermo Ballester Valor                  *
+ *   Copyright (C) 2013-2027 by Guillermo Ballester Valor                  *
  *   gbv@ogimet.com                                                        *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
@@ -224,11 +224,11 @@ int main ( int argc, char *argv[] )
 {
   size_t nb = 0, nc, nx = 0, nbuf = 0, nsel = 0, nerr = 0, i, nh = 0, nw;
   FILE* ficin;
-  FILE* ficout = NULL;
   FILE* ficol = NULL;
   unsigned char b[5], header[256];
   unsigned int expected = 0;
-  char name[256], namex[512], namec[512];
+  char name[256], namec[512];
+  int status = EXIT_SUCCESS;
   struct timeval tini, tfin, tt;
 
   // Initial time
@@ -442,28 +442,9 @@ int main ( int argc, char *argv[] )
                           nsel++;
                           if ( INDIVIDUAL )
                             {
-                              // prefix with input file timestamp
-                              date_mtime_from_stat ( namex, &INSTAT );
-                              strcat ( namex,"_" );
-                              strcat ( namex, name );
-                              strcat ( namex, ".bufr" );
-                              if ( ( ficout = fopen ( namex, "w" ) ) == NULL )
-                                {
-                                  printf ( "Error: cannot open %s\n", name );
-                                  fclose ( ficin );
-                                  exit ( EXIT_FAILURE );
-                                }
-                              if ( ( nw = fwrite ( &BUFR[0], sizeof ( unsigned char ), nb, ficout ) ) != nb )
-                                {
-                                  printf ( "Error: Writen %zu bytes instead of %zu in %s file\n", nw, nb, namex );
-                                  fclose ( ficin );
-                                  fclose ( ficout );
-                                  exit ( EXIT_FAILURE );
-                                }
-                              // close an individual fileq
-                              fclose ( ficout );
-                              // change individual file timestamp
-                              mtime_from_stat ( namex, &INSTAT );
+                              // a wrong name does not stop the next bulletins
+                              if ( write_bulletin ( name, &BUFR[0], nb ) )
+                                status = EXIT_FAILURE;
                             }
                           if ( COLECT )
                             {
@@ -479,9 +460,9 @@ int main ( int argc, char *argv[] )
                               // then bufr message
                               if ( ( nw = fwrite ( &BUFR[0], sizeof ( unsigned char ), nb, ficol ) ) != nb )
                                 {
-                                  printf ( "%s: Error: Writen %zu bytes instead of %zu in %s file\n", OWN, nw, nb, namex );
+                                  printf ( "%s: Error: Writen %zu bytes instead of %zu in %s file\n", OWN, nw, nb, namec );
                                   fclose ( ficin );
-                                  fclose ( ficout );
+                                  fclose ( ficol );
                                   exit ( EXIT_FAILURE );
                                 }
                               // finally \r\r\n
@@ -489,9 +470,9 @@ int main ( int argc, char *argv[] )
                               {
                               if ( ( nw = fwrite ( &FINAL_SEP[0], sizeof ( char ), 3, ficol ) ) != 3 )
                                 {
-                                  printf ( "%s: Error: Writen %zu bytes instead of 3 chars separing messages in %s\n", OWN, nw, namex );
+                                  printf ( "%s: Error: Writen %zu bytes instead of 3 chars separing messages in %s\n", OWN, nw, namec );
                                   fclose ( ficin );
-                                  fclose ( ficout );
+                                  fclose ( ficol );
                                   exit ( EXIT_FAILURE );
                                 }
                               }
@@ -512,8 +493,12 @@ int main ( int argc, char *argv[] )
 
   if ( COLECT )
     {
-      if ( ficol != NULL )
-        fclose ( ficol );
+      // with a full disk the last bytes may fail here
+      if ( fclose ( ficol ) )
+        {
+          printf ( "%s: Error: cannot write %s\n", OWN, namec );
+          status = EXIT_FAILURE;
+        }
       // change archive file timestamp
       mtime_from_stat ( namec, &INSTAT );
     }
@@ -535,6 +520,6 @@ int main ( int argc, char *argv[] )
       else
         printf ( "\n" );
     }
-  exit ( EXIT_SUCCESS );
+  exit ( status );
 }
 

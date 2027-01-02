@@ -1,5 +1,5 @@
 .\" Manual page of bufrnoaa, part of bufr2synop (GPL-2.0-or-later)
-.TH BUFRNOAA 1 "2026-12-10" "bufr2synop" "User Commands"
+.TH BUFRNOAA 1 "2027-01-02" "bufr2synop" "User Commands"
 .SH NAME
 bufrnoaa \- list and extract the BUFR bulletins of a NOAA archive
 .SH SYNOPSIS
@@ -54,6 +54,9 @@ Write each selected bulletin to a file named
 where the first field is the time of the archive file. This is the name that
 .BR bufrtotac (1)
 uses to guess the GTS header. Each file gets the time of the archive.
+.IP
+When an archive has several different BUFR with the same header, the first one has the time of the
+archive in its name and each of the next ones a second more. The same BUFR repeated is written once.
 .TP
 .BI \-F " prefix"
 Write the selected bulletins to a new archive with the format of the NOAA one. Its name is

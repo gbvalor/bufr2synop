@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2013-2026 by Guillermo Ballester Valor                  *
+ *   Copyright (C) 2013-2027 by Guillermo Ballester Valor                  *
  *   gbv@ogimet.com                                                        *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
@@ -45,7 +45,8 @@ void print_usage ( void )
   printf ( "   -q Quiet: do not print the summary line at the end\n" );
   printf ( "   -f Extract selected reports and write them in files, one per bufr message, as \n" );
   printf ( "      example '20110601213442_ISIE06_SBBR_012100_RRB.bufr'. First field in name is input file timestamp \n" );
-  printf ( "      Other fields are from header\n" );
+  printf ( "      Other fields are from header. If several different reports have the same header, each one after the\n" );
+  printf ( "      first has a second more in that timestamp\n" );
   printf ( "   -F prefix. Builds an archive file with the same format as NOAA one but just with selected messages\n" );
   printf ( "      with option -T. Its name is prefix followed by the input name, as -F sel_ gives 'sel_sn.0000.bin'\n" );
   printf ( "      If no -F option no archive bin file is created.\n" );

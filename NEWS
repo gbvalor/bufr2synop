@@ -23,6 +23,10 @@ Not released yet
   meanings of code tables were false.
 - libbufrdeco: a file of bit offsets (bufrtotac -R) with a wrong count was written out of its array. And in a BUFR
   not compressed with more than 2048 subsets, one offset was read out of it.
+- bufrnoaa: with -f, the BUFR of an archive with the same header were written to the same file and only the last
+  one was left. Now each different one after the first has a second more in the time of its name.
+- bufrnoaa: with -f, a bulletin with a name not valid for a file, such as one with '/', ended the program and the
+  next ones were lost. And with -F and a full disk, the message of error had a wrong name or the program crashed.
 - tests: new fuzz test, tests/fuzz/fuzz.py, that decodes damaged copies of the test files. The CI runs it.
 
 1.1.0 (2026-12-26)
