@@ -1,0 +1,6 @@
+# British SYNOP (48 stations) with associated fields (2 04 YYY). In libbufrdeco the mark of associated
+# field of a subset was kept for the next one, and the data in its place were lost: visibility and
+# clouds of 03017 (47480 m, 8 oktas), wind of 03063 (280 degrees, 0.5 m/s).
+INPUT=20261204002715_ISAX01_EGRR_040000.bufr
+ARGS=
+GOLDEN=synop_associated_subsets.tac

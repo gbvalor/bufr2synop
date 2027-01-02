@@ -17,6 +17,10 @@ Not released yet
   not fit in its group is not taken, and a missing first year of the normal period is given as //.
 - libbufrdeco: in a wrong BUFR, a negative value of a code or flag table is taken as missing, and a
   reference value that does not fit in 32 bits with 2 07 YYY in compressed data is an error.
+- libbufrdeco: the decoded data kept marks of the subset or BUFR before them, as their memory was not cleaned.
+  In SYNOP with associated fields (the British ones, ISAX01 EGRR) the reports after the first one lost data: wind,
+  visibility, clouds. In bufrtotac -V, html and json, some notes (IS BITMAPED BY, BITMAP TO, RELATED TO) and
+  meanings of code tables were false.
 - tests: new fuzz test, tests/fuzz/fuzz.py, that decodes damaged copies of the test files. The CI runs it.
 
 1.1.0 (2026-12-26)

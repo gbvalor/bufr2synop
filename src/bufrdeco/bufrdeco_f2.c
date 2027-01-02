@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2013-2026 by Guillermo Ballester Valor                  *
+ *   Copyright (C) 2013-2027 by Guillermo Ballester Valor                  *
  *   gbv@ogimet.com                                                        *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
@@ -162,14 +162,8 @@ int bufrdeco_parse_f2_descriptor(struct bufrdeco_subset_sequence_data* s, const 
             bufrdeco_print_json_object_atom_data(b->out, a, 0, b, NULL);
         }
 
-        if (s->nd < (s->dim - 1)) {
-            (s->nd)++;
-        } else if (bufrdeco_increase_data_array(s) == 0) {
-            (s->nd)++;
-        } else {
-            snprintf(b->error, sizeof(b->error), "%s(): No more bufr_atom_data available. Check BUFR_NMAXSEQ\n", __func__);
+        if (bufrdeco_increase_subset_sequence_data_count(s, b))
             return 1;
-        }
         break;
 
     case 6:

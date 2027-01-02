@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2013-2026 by Guillermo Ballester Valor                  *
+ *   Copyright (C) 2013-2027 by Guillermo Ballester Valor                  *
  *   gbv@ogimet.com                                                        *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
@@ -1287,10 +1287,8 @@ int bufr_decode_subset_data_compressed ( struct bufrdeco_subset_sequence_data *s
     }
 
   // first some clean
-  if ( s->nd )
-    {
-      s->nd = 0;
-    }
+  if ( bufrdeco_clean_subset_sequence_data ( s ) )
+    return 1;
 
 
   // The subset index
@@ -1307,30 +1305,8 @@ int bufr_decode_subset_data_compressed ( struct bufrdeco_subset_sequence_data *s
       if ( bufrdeco_get_atom_data_from_compressed_data_ref ( & ( s->sequence[s->nd] ), & ( r->refs[i] ), b->state.subset, b ) )
         return 1;
 
-      if ( r->refs[i].is_associated == 0 )
-        {
-          if ( s->nd < ( s->dim - 1 ) )
-            ( s->nd ) ++;
-          else if ( bufrdeco_increase_data_array ( s ) == 0 )
-            ( s->nd ) ++;
-          else
-            {
-              snprintf ( b->error, sizeof ( b->error ), "%s(): No more bufr_atom_data available. Check BUFR_NMAXSEQ\n", __func__ );
-              return 1;
-            }
-        }
-      else
-        {
-          if ( s->nd < ( s->dim - 1 ) )
-            ( s->nd ) ++;
-          else if ( bufrdeco_increase_data_array ( s ) == 0 )
-            ( s->nd ) ++;
-          else
-            {
-              snprintf ( b->error, sizeof ( b->error ), "%s(): No more bufr_atom_data available. Check BUFR_NMAXSEQ\n", __func__ );
-              return 1;
-            }
-        }
+      if ( bufrdeco_increase_subset_sequence_data_count ( s, b ) )
+        return 1;
     }
   // json output, if asked, is printed by bufrdeco_decode_data_subset()
   return 0;

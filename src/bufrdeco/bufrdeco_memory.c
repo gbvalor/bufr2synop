@@ -1,5 +1,5 @@
 /***************************************************************************
- *   Copyright (C) 2013-2026 by Guillermo Ballester Valor                  *
+ *   Copyright (C) 2013-2027 by Guillermo Ballester Valor                  *
  *   gbv@ogimet.com                                                        *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
@@ -158,8 +158,9 @@ int bufrdeco_init_subset_sequence_data ( struct bufrdeco_subset_sequence_data *b
   \param [in,out] ba Pointer to struct \ref bufrdeco_subset_sequence_data to clean
   \return 0 if succeeded, 1 otherwise
 
-  For eficience, if sequence in the struct \ref bufrdeco_subset_sequence_data is allocated, just set the used
-  elements to zero. If is still no allocated memory for sequence inits the struct
+  For eficience, if sequence in the struct \ref bufrdeco_subset_sequence_data is allocated, just set the amount of
+  used elements to zero and clean the first one. The others are cleaned when they begin to be used, see
+  \ref bufrdeco_increase_subset_sequence_data_count. If is still no allocated memory for sequence inits the struct
 
 */
 int bufrdeco_clean_subset_sequence_data ( struct bufrdeco_subset_sequence_data *ba )
@@ -169,6 +170,7 @@ int bufrdeco_clean_subset_sequence_data ( struct bufrdeco_subset_sequence_data *
   if ( ba->sequence != NULL )
     {
       ba->nd = 0;
+      memset ( & ( ba->sequence[0] ), 0, sizeof ( struct bufr_atom_data ) );
       return 0;
     }
   else
@@ -206,20 +208,21 @@ int bufrdeco_free_subset_sequence_data ( struct bufrdeco_subset_sequence_data *b
 */
 int bufrdeco_increase_data_array ( struct bufrdeco_subset_sequence_data *d )
 {
+  struct bufr_atom_data *p;
+
   bufrdeco_assert ( d != NULL );
 
   if ( d->dim < ( BUFR_NMAXSEQ * 16 ) ) // check if reached the limit
     {
-      if ( ( d->sequence = ( struct bufr_atom_data * ) realloc ( ( void * ) d->sequence,
-                           d->dim * 2 * sizeof ( struct bufr_atom_data ) ) ) == NULL )
+      // if it fails, the array is still there and has to be freed later
+      if ( ( p = ( struct bufr_atom_data * ) realloc ( ( void * ) d->sequence,
+                 d->dim * 2 * sizeof ( struct bufr_atom_data ) ) ) == NULL )
         {
           return 1;
         }
-      else
-        {
-          d->dim *= 2;
-          return 0;
-        }
+      d->sequence = p;
+      d->dim *= 2;
+      return 0;
     }
   else
     {
@@ -229,7 +232,7 @@ int bufrdeco_increase_data_array ( struct bufrdeco_subset_sequence_data *d )
 
 /*!
  * \fn int bufrdeco_increase_subset_sequence_data_count ( struct bufrdeco_subset_sequence_data *d, struct bufrdeco *b )
- * \brief Increment the count of a struct \ref bufrdeco_subset_sequence_data
+ * \brief Increment the count of a struct \ref bufrdeco_subset_sequence_data and clean the next element to use
  * \param [in,out] d Pointer to the target struct
  * \param [in,out] b Pointer to the current active struct \ref bufrdeco
  *
@@ -237,19 +240,15 @@ int bufrdeco_increase_data_array ( struct bufrdeco_subset_sequence_data *d )
  */
 int bufrdeco_increase_subset_sequence_data_count ( struct bufrdeco_subset_sequence_data *d, struct bufrdeco *b )
 {
-  if ( d->nd < ( d->dim - 1 ) )
-    {
-      d->nd += 1;
-      return 0;
-    }
-  else if ( bufrdeco_increase_data_array ( d ) )
+  if ( d->nd >= ( d->dim - 1 ) && bufrdeco_increase_data_array ( d ) )
     {
       snprintf ( b->error, sizeof ( b->error ), "%s(): Reached limit. Consider increase BUFR_NMAXSEQ\n", __func__ );
       return 1;
     }
 
-  // increase now
+  // increase now. The new element may have data of a former subset or BUFR, or come from realloc()
   d->nd += 1;
+  memset ( & ( d->sequence[d->nd] ), 0, sizeof ( struct bufr_atom_data ) );
   return 0;
 }
 
@@ -270,6 +269,7 @@ int bufrdeco_init_compressed_data_references ( struct bufrdeco_compressed_data_r
   if ( rf->refs != NULL && rf->dim != 0 )
     {
       rf->nd = 0; // Here we set the used elements to 0 of dim
+      memset ( & ( rf->refs[0] ), 0, sizeof ( struct bufrdeco_compressed_ref ) );
     }
   else if ( rf->refs == NULL )
     {
@@ -332,20 +332,21 @@ int bufrdeco_free_compressed_data_references ( struct bufrdeco_compressed_data_r
 */
 int bufrdeco_increase_compressed_ref_array ( struct bufrdeco_compressed_data_references *r )
 {
+  struct bufrdeco_compressed_ref *p;
+
   bufrdeco_assert ( r != NULL );
 
   if ( r->dim < ( BUFR_NMAXSEQ * 16 ) ) // check if reached the limit
     {
-      if ( ( r->refs = ( struct bufrdeco_compressed_ref * ) realloc ( ( void * ) r->refs,
-                           r->dim * 2 * sizeof ( struct bufrdeco_compressed_ref ) ) ) == NULL )
+      // if it fails, the array is still there and has to be freed later
+      if ( ( p = ( struct bufrdeco_compressed_ref * ) realloc ( ( void * ) r->refs,
+                 r->dim * 2 * sizeof ( struct bufrdeco_compressed_ref ) ) ) == NULL )
         {
           return 1;
         }
-      else
-        {
-          r->dim *= 2;
-          return 0;
-        }
+      r->refs = p;
+      r->dim *= 2;
+      return 0;
     }
   else
     {
@@ -355,7 +356,7 @@ int bufrdeco_increase_compressed_ref_array ( struct bufrdeco_compressed_data_ref
 
 /*!
  * \fn int bufrdeco_increase_compressed_data_references_count ( struct bufrdeco_compressed_data_references *r, struct bufrdeco *b )
- * \brief Increment the count of a struct \ref bufrdeco_compressed_data_references
+ * \brief Increment the count of a struct \ref bufrdeco_compressed_data_references and clean the next element to use
  * \param [in,out] r Pointer to the target struct
  * \param [in,out] b Pointer to the current active struct \ref bufrdeco
  *
@@ -363,19 +364,15 @@ int bufrdeco_increase_compressed_ref_array ( struct bufrdeco_compressed_data_ref
  */
 int bufrdeco_increase_compressed_data_references_count ( struct bufrdeco_compressed_data_references *r, struct bufrdeco *b )
 {
-  if ( r->nd < ( r->dim - 1 ) )
-    {
-      r->nd += 1;
-      return 0;
-    }
-  else if ( bufrdeco_increase_compressed_ref_array ( r ) )
+  if ( r->nd >= ( r->dim - 1 ) && bufrdeco_increase_compressed_ref_array ( r ) )
     {
       snprintf ( b->error, sizeof ( b->error ), "%s(): Reached limit. Consider increase BUFR_NMAXSEQ\n", __func__ );
       return 1;
     }
 
-  // increase now
+  // increase now. The new element may have data of a former BUFR, or come from realloc()
   r->nd += 1;
+  memset ( & ( r->refs[r->nd] ), 0, sizeof ( struct bufrdeco_compressed_ref ) );
   return 0;
 }
 
@@ -537,20 +534,21 @@ int bufrdeco_init_subset_bitacora ( struct bufrdeco *b)
 */
 int bufrdeco_increase_decode_subset_bitacora_array ( struct bufrdeco_decode_subset_bitacora *dsb )
 {
+  struct bufrdeco_decode_subset_event *p;
+
   bufrdeco_assert ( dsb != NULL );
 
   if ( dsb->dim < ( BUFR_NMAXSEQ * 16 ) ) // check if reached the limit
     {
-      if ( ( dsb->event = ( struct bufrdeco_decode_subset_event * ) realloc ( ( void * ) dsb->event,
-                           dsb->dim * 2 * sizeof ( struct bufrdeco_decode_subset_event ) ) ) == NULL )
+      // if it fails, the array is still there and has to be freed later
+      if ( ( p = ( struct bufrdeco_decode_subset_event * ) realloc ( ( void * ) dsb->event,
+                 dsb->dim * 2 * sizeof ( struct bufrdeco_decode_subset_event ) ) ) == NULL )
         {
           return 1;
         }
-      else
-        {
-          dsb->dim *= 2;
-          return 0;
-        }
+      dsb->event = p;
+      dsb->dim *= 2;
+      return 0;
     }
   else
     {
