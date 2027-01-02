@@ -1,75 +1,75 @@
 <map id="bufrdeco_decode_replicated_subsequence" name="bufrdeco_decode_replicated_subsequence">
-<area shape="rect" id="Node000001" title="Decodes a replicated sequence." alt="" coords="5,287,189,328"/>
-<area shape="poly" id="edge11_Node000001_Node000001" title=" " alt="" coords="55,287,53,277,60,268,75,263,97,261,121,263,137,270,132,273,120,268,97,266,76,268,63,272,58,278,60,286"/>
-<area shape="rect" id="Node000002" href="$bufrdeco__memory_8c.html#a17020294307035821f5faac50f64741a" title=" " alt="" coords="478,87,616,128"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,285,167,238,200,213,235,192,292,166,352,146,465,119,461,123,353,151,294,171,238,197,203,218,171,242,120,288"/>
-<area shape="rect" id="Node000005" href="$bufrdeco__utils_8c.html#a2ea0ec1223259f004c824006340b4f10" title="Push a bitmap element in a bufrdeco_bitmap." alt="" coords="238,477,402,503"/>
-<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="119,326,173,376,238,432,287,468,282,469,235,436,170,380,120,331"/>
-<area shape="rect" id="Node000006" href="$bufrdeco__utils_8c.html#a6a8d6b7a085d9d59119b7315e54f60db" title="Check that the current bitmap has the element that a descriptor needs." alt="" coords="468,176,627,202"/>
-<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="125,285,175,254,236,226,290,211,347,200,454,190,450,193,348,206,292,216,238,231,178,258,129,288"/>
-<area shape="rect" id="Node000007" href="$bufrdeco__data_8c.html#ad6b9dc48304e90c83c458100dc5cc58c" title="decode the data from a subset in a recursive way" alt="" coords="237,287,403,328"/>
-<area shape="poly" id="edge12_Node000001_Node000007" title=" " alt="" coords="188,314,223,315,219,318,191,319"/>
-<area shape="rect" id="Node000008" href="$bufrdeco__memory_8c.html#addc50e4aee2af64d4cb91c799624f153" title="Increment the count of a struct bufrdeco_subset_sequence_data." alt="" coords="460,250,634,290"/>
-<area shape="poly" id="edge49_Node000001_Node000008" title=" " alt="" coords="136,285,184,264,236,249,290,242,344,241,448,250,443,253,344,246,290,247,237,254,185,269,140,288"/>
-<area shape="rect" id="Node000010" href="$bufrdeco__f2_8c.html#ad7171d66ecbadbd64360ee2aa51d7193" title="parse a descriptor with f = 2" alt="" coords="451,500,643,526"/>
-<area shape="poly" id="edge50_Node000001_Node000010" title=" " alt="" coords="148,326,404,438,509,492,504,493,402,443,148,331"/>
-<area shape="rect" id="Node000022" href="$bufrdeco__tableB_8c.html#ae106ad892cbfdadf39436ec3c9214298" title=" " alt="" coords="478,339,617,364"/>
-<area shape="poly" id="edge51_Node000001_Node000022" title=" " alt="" coords="176,326,237,337,355,347,464,351,460,354,354,352,236,342,178,331"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="504,86,502,77,509,68,524,63,547,61,572,63,588,71,583,72,570,68,547,66,525,68,512,72,507,78,510,87"/>
+<area shape="rect" id="Node000001" title="Decodes a replicated sequence." alt="" coords="5,323,189,364"/>
+<area shape="poly" id="edge11_Node000001_Node000001" title=" " alt="" coords="55,323,53,313,60,304,75,299,97,297,121,299,137,306,132,309,120,304,97,302,76,304,63,308,58,314,60,322"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__memory_8c.html#a17020294307035821f5faac50f64741a" title=" " alt="" coords="478,104,616,145"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,322,123,285,152,241,189,196,211,176,235,160,291,136,350,122,409,116,465,116,460,119,409,121,351,127,293,141,238,165,214,180,193,200,156,244,128,288,110,324"/>
+<area shape="rect" id="Node000005" href="$bufrdeco__utils_8c.html#a2ea0ec1223259f004c824006340b4f10" title="Push a bitmap element in a bufrdeco_bitmap." alt="" coords="238,199,402,224"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="121,321,172,281,235,241,266,228,263,232,238,246,176,286,125,324"/>
+<area shape="rect" id="Node000006" href="$bufrdeco__utils_8c.html#a6a8d6b7a085d9d59119b7315e54f60db" title="Check that the current bitmap has the element that a descriptor needs." alt="" coords="468,257,627,283"/>
+<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="138,321,185,301,236,285,291,275,348,269,454,266,450,269,348,274,292,280,237,290,186,306,141,324"/>
+<area shape="rect" id="Node000007" href="$bufrdeco__data_8c.html#ad6b9dc48304e90c83c458100dc5cc58c" title="decode the data from a subset in a recursive way" alt="" coords="237,323,403,364"/>
+<area shape="poly" id="edge12_Node000001_Node000007" title=" " alt="" coords="188,350,223,351,219,354,191,355"/>
+<area shape="rect" id="Node000008" href="$bufrdeco__memory_8c.html#addc50e4aee2af64d4cb91c799624f153" title="Increment the count of a struct bufrdeco_subset_sequence_data and clean the next element to use." alt="" coords="693,192,866,233"/>
+<area shape="poly" id="edge49_Node000001_Node000008" title=" " alt="" coords="156,362,258,388,320,399,386,406,453,406,520,397,584,377,642,345,653,335,660,323,666,298,672,271,678,258,689,244,698,240,694,244,693,248,683,261,677,273,671,299,665,325,658,338,645,350,586,382,521,402,453,411,385,411,319,405,257,394,158,367"/>
+<area shape="rect" id="Node000010" href="$bufrdeco__f2_8c.html#ad7171d66ecbadbd64360ee2aa51d7193" title="parse a descriptor with f = 2" alt="" coords="451,467,643,492"/>
+<area shape="poly" id="edge50_Node000001_Node000010" title=" " alt="" coords="129,362,180,391,238,417,338,446,438,465,433,468,337,451,236,422,177,395,130,367"/>
+<area shape="rect" id="Node000022" href="$bufrdeco__tableB_8c.html#ae106ad892cbfdadf39436ec3c9214298" title=" " alt="" coords="478,540,617,566"/>
+<area shape="poly" id="edge51_Node000001_Node000022" title=" " alt="" coords="116,362,169,414,202,441,238,464,294,490,353,510,465,539,460,541,351,516,292,495,235,469,199,445,165,417,117,367"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="504,103,502,95,509,85,524,80,547,78,572,80,588,88,583,90,570,85,547,83,525,85,512,90,507,96,510,104"/>
 <area shape="rect" id="Node000003" href="$bufrdeco__memory_8c.html#a435f8aa5d1c1fac5acff81e197e88b06" title="doubles the allocated space for a struct bufrdeco_decode_subset_bitacora whenever is posible" alt="" coords="691,103,868,144"/>
-<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="616,110,678,115,673,118,618,115"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="616,122,678,123,673,125,618,127"/>
 <area shape="rect" id="Node000004" href="$bufrdeco__print_8c.html#a9b08c1103995c2c210dacec0a3ac69fb" title=" " alt="" coords="708,29,851,55"/>
-<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="615,86,718,58,714,61,618,90"/>
-<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="740,102,738,93,745,84,759,79,780,77,802,79,817,87,811,88,800,84,779,82,760,84,748,88,744,94,746,103"/>
-<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="745,29,738,21,742,11,756,5,780,3,805,5,819,14,814,15,803,10,779,8,758,10,746,15,744,20,750,29"/>
-<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="282,477,276,469,280,459,295,453,320,451,347,453,362,462,357,463,346,458,320,456,296,458,284,463,281,468,288,477"/>
-<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="509,176,502,167,506,158,522,151,547,149,575,152,591,161,585,162,573,157,547,155,523,157,510,161,507,167,514,175"/>
-<area shape="poly" id="edge15_Node000007_Node000001" title=" " alt="" coords="234,300,206,301,203,296,238,297"/>
-<area shape="poly" id="edge13_Node000007_Node000002" title=" " alt="" coords="330,285,375,213,409,173,449,137,466,130,462,134,453,142,413,176,380,217,334,288"/>
-<area shape="poly" id="edge14_Node000007_Node000006" title=" " alt="" coords="342,285,390,248,450,212,470,205,466,209,452,217,393,252,346,289"/>
-<area shape="poly" id="edge16_Node000007_Node000007" title=" " alt="" coords="278,286,276,277,283,268,297,263,320,261,344,263,360,271,355,273,343,268,320,266,299,268,286,272,281,278,283,287"/>
-<area shape="poly" id="edge17_Node000007_Node000008" title=" " alt="" coords="402,292,447,285,443,288,405,296"/>
-<area shape="poly" id="edge21_Node000007_Node000010" title=" " alt="" coords="344,326,523,489,518,490,344,331"/>
-<area shape="poly" id="edge46_Node000007_Node000022" title=" " alt="" coords="403,321,464,334,460,336,404,326"/>
-<area shape="poly" id="edge20_Node000008_Node000008" title=" " alt="" coords="504,249,502,240,509,231,524,225,547,223,572,226,588,234,583,235,570,231,547,228,525,230,512,235,507,241,510,250"/>
-<area shape="rect" id="Node000009" href="$bufrdeco__memory_8c.html#a62790f7e23547e63cfb6946e8b8971e0" title="doubles the allocated space for a struct bufrdeco_subset_sequence_data whenever is posible" alt="" coords="700,224,859,265"/>
-<area shape="poly" id="edge18_Node000008_Node000009" title=" " alt="" coords="633,258,687,254,682,256,635,263"/>
-<area shape="poly" id="edge19_Node000009_Node000009" title=" " alt="" coords="740,223,738,215,745,206,759,200,780,198,802,200,817,208,811,209,800,205,779,203,760,205,748,210,744,216,745,225"/>
-<area shape="poly" id="edge28_Node000010_Node000009" title=" " alt="" coords="557,498,595,445,641,376,654,347,661,323,670,300,689,276,698,272,694,276,693,280,674,303,666,325,659,349,646,378,600,448,561,501"/>
-<area shape="poly" id="edge29_Node000010_Node000010" title=" " alt="" coords="509,499,502,491,506,482,522,475,547,473,575,476,591,485,585,486,573,481,547,479,523,481,510,485,507,491,514,500"/>
-<area shape="rect" id="Node000011" href="$bufrdeco__tableB_8c.html#ac34eeef64123eee230e1b1c3512ab1e6" title="Restores the original table B reference values, changed by operator 2 03 YYY." alt="" coords="710,834,849,874"/>
-<area shape="poly" id="edge22_Node000010_Node000011" title=" " alt="" coords="553,524,571,574,600,644,640,723,665,761,693,796,726,826,721,825,689,800,661,764,636,726,595,647,566,576,551,529"/>
-<area shape="rect" id="Node000012" href="$bufrdeco__memory_8c.html#a38f7dd296da40c3cc2ac80071f936f37" title="allocate bitmap" alt="" coords="695,923,864,948"/>
-<area shape="poly" id="edge24_Node000010_Node000012" title=" " alt="" coords="551,524,564,587,589,681,607,734,631,787,659,838,693,884,711,900,732,916,727,915,707,904,689,888,655,841,626,790,603,736,584,683,559,588,549,528"/>
-<area shape="rect" id="Node000013" href="$bufrdeco__tableB_8c.html#a3b9efa4dd362085b4f0d4ae4d0540b53" title="Check that the bits already read are inside Section 4." alt="" coords="709,314,850,354"/>
-<area shape="poly" id="edge26_Node000010_Node000013" title=" " alt="" coords="556,498,609,436,647,398,690,365,703,360,698,363,693,370,651,402,613,439,560,502"/>
-<area shape="rect" id="Node000014" href="$bufrdeco__memory_8c.html#a263226dd6fae8764f4824a78da79485c" title="pop a struct bufrdeco_associated_field into a struct bufrdeco_associated_field_stack" alt="" coords="695,403,864,444"/>
-<area shape="poly" id="edge30_Node000010_Node000014" title=" " alt="" coords="581,497,690,454,712,449,707,451,692,459,584,502"/>
-<area shape="rect" id="Node000015" href="$bufrdeco__json_8c.html#ae3b57b443597732e541c854931d96f8e" title=" " alt="" coords="712,492,847,533"/>
-<area shape="poly" id="edge32_Node000010_Node000015" title=" " alt="" coords="643,510,699,512,694,514,645,515"/>
-<area shape="rect" id="Node000019" href="$bufrdeco__json_8c.html#a158aa5bd5d71d3370fe6b9148bef7981" title="Print the comma &#39;,&#39; separator in an output." alt="" coords="712,582,847,622"/>
-<area shape="poly" id="edge40_Node000010_Node000019" title=" " alt="" coords="583,524,713,575,708,576,583,529"/>
-<area shape="rect" id="Node000020" href="$bufrdeco__memory_8c.html#a54ff0dacc11a6e0baf564b6d091aec2a" title=" " alt="" coords="691,671,868,712"/>
-<area shape="poly" id="edge42_Node000010_Node000020" title=" " alt="" coords="563,524,620,573,693,632,734,662,729,662,690,636,617,577,563,529"/>
-<area shape="rect" id="Node000021" href="$bufrdeco__utils_8c.html#a01acf8b7be269860c9a3228fa96bc4f8" title=" " alt="" coords="701,760,858,786"/>
-<area shape="poly" id="edge44_Node000010_Node000021" title=" " alt="" coords="556,524,607,614,646,670,693,721,736,753,731,752,690,726,642,673,602,616,554,529"/>
-<area shape="poly" id="edge23_Node000011_Node000011" title=" " alt="" coords="741,832,738,824,745,815,759,809,780,807,802,810,817,819,811,818,800,815,779,812,760,814,748,819,744,825,745,835"/>
-<area shape="poly" id="edge25_Node000012_Node000012" title=" " alt="" coords="745,921,738,914,742,904,756,898,780,896,805,899,819,908,814,907,803,904,779,901,758,903,746,908,744,913,750,923"/>
-<area shape="poly" id="edge27_Node000013_Node000013" title=" " alt="" coords="740,312,738,304,745,295,759,289,780,287,802,290,817,298,811,299,800,295,779,292,760,294,748,299,744,305,745,314"/>
-<area shape="poly" id="edge31_Node000014_Node000014" title=" " alt="" coords="740,402,738,393,745,384,759,379,780,377,802,379,817,387,811,388,800,384,779,382,760,384,748,388,744,394,745,403"/>
-<area shape="poly" id="edge35_Node000015_Node000015" title=" " alt="" coords="740,491,738,483,745,474,759,468,780,466,802,468,817,477,811,477,800,473,779,471,760,473,748,478,744,484,745,493"/>
-<area shape="rect" id="Node000016" href="$bufrdeco__utils_8c.html#ae2667eaa0605459867e88af6219e9592" title="Supress trailing blanks of a string." alt="" coords="924,419,1048,444"/>
-<area shape="poly" id="edge33_Node000015_Node000016" title=" " alt="" coords="829,489,915,454,935,449,931,451,917,459,831,494"/>
-<area shape="rect" id="Node000017" href="$bufrdeco__json_8c.html#ad8a40f3ee8d021b114f35d12190f0526" title=" " alt="" coords="916,492,1056,533"/>
-<area shape="poly" id="edge36_Node000015_Node000017" title=" " alt="" coords="846,510,902,512,897,513,848,515"/>
-<area shape="rect" id="Node000018" href="$bufrdeco__utils_8c.html#a4659b01cee4a157aae8bf1b4e540b155" title="gets a string with formatted value depending of scale" alt="" coords="916,582,1056,622"/>
-<area shape="poly" id="edge38_Node000015_Node000018" title=" " alt="" coords="837,531,869,544,932,575,927,575,867,549,837,536"/>
-<area shape="poly" id="edge34_Node000016_Node000016" title=" " alt="" coords="951,418,945,410,949,400,963,394,986,392,1011,395,1025,404,1020,404,1010,400,986,397,964,399,952,404,950,409,956,419"/>
-<area shape="poly" id="edge37_Node000017_Node000017" title=" " alt="" coords="947,491,945,483,951,474,965,468,986,466,1008,468,1023,477,1018,477,1007,473,986,471,966,473,954,478,950,484,952,493"/>
-<area shape="poly" id="edge39_Node000018_Node000018" title=" " alt="" coords="947,580,945,572,951,563,965,557,986,555,1008,558,1023,566,1018,566,1007,563,986,560,966,562,954,567,950,573,952,582"/>
-<area shape="poly" id="edge41_Node000019_Node000019" title=" " alt="" coords="741,580,738,572,745,563,759,557,780,555,802,558,817,566,811,566,800,563,779,560,760,562,748,567,744,573,745,582"/>
-<area shape="poly" id="edge43_Node000020_Node000020" title=" " alt="" coords="741,669,738,661,745,652,759,647,780,645,802,647,817,656,811,655,800,652,779,650,760,652,748,656,744,662,745,672"/>
-<area shape="poly" id="edge45_Node000021_Node000021" title=" " alt="" coords="745,759,738,751,742,742,756,735,780,733,805,736,819,746,814,745,803,741,779,739,758,741,746,745,744,751,750,760"/>
-<area shape="poly" id="edge47_Node000022_Node000013" title=" " alt="" coords="616,344,696,339,691,342,618,349"/>
-<area shape="poly" id="edge48_Node000022_Node000022" title=" " alt="" coords="509,338,502,330,506,320,522,314,547,312,575,315,591,323,585,324,573,320,547,317,523,319,510,324,507,329,514,338"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="595,102,690,65,717,58,713,61,692,70,598,106"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="739,102,737,93,743,84,758,79,780,77,803,79,818,87,813,88,802,84,779,82,759,84,747,88,742,94,744,103"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="743,29,737,21,741,11,755,5,780,3,806,5,821,14,816,15,804,10,779,8,757,10,744,15,742,20,748,29"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="282,199,276,190,280,180,295,174,320,172,347,175,362,183,357,185,346,180,320,177,296,179,284,184,281,189,288,198"/>
+<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="509,257,502,249,506,239,522,233,547,231,575,233,591,242,585,243,573,238,547,236,523,238,510,243,507,248,514,257"/>
+<area shape="poly" id="edge15_Node000007_Node000001" title=" " alt="" coords="234,336,206,337,203,332,238,333"/>
+<area shape="poly" id="edge13_Node000007_Node000002" title=" " alt="" coords="341,321,515,154,512,158,345,324"/>
+<area shape="poly" id="edge14_Node000007_Node000006" title=" " alt="" coords="383,320,492,287,488,290,386,325"/>
+<area shape="poly" id="edge16_Node000007_Node000007" title=" " alt="" coords="278,322,276,313,283,304,297,299,320,297,344,299,360,307,355,308,343,304,320,302,299,304,286,308,281,314,283,323"/>
+<area shape="poly" id="edge17_Node000007_Node000008" title=" " alt="" coords="403,343,459,340,520,332,583,317,642,293,657,282,666,270,675,257,690,244,703,239,698,242,693,248,679,261,670,273,661,286,645,298,585,322,521,337,459,345,405,348"/>
+<area shape="poly" id="edge21_Node000007_Node000010" title=" " alt="" coords="356,362,514,458,509,459,356,367"/>
+<area shape="poly" id="edge46_Node000007_Node000022" title=" " alt="" coords="334,362,383,430,416,468,453,503,500,533,494,533,449,507,412,472,379,433,333,367"/>
+<area shape="poly" id="edge20_Node000008_Node000008" title=" " alt="" coords="739,191,737,183,743,174,758,168,780,166,803,168,818,176,813,177,802,173,779,171,759,173,747,178,742,184,744,193"/>
+<area shape="rect" id="Node000009" href="$bufrdeco__memory_8c.html#a62790f7e23547e63cfb6946e8b8971e0" title="doubles the allocated space for a struct bufrdeco_subset_sequence_data whenever is posible" alt="" coords="916,192,1075,233"/>
+<area shape="poly" id="edge18_Node000008_Node000009" title=" " alt="" coords="865,210,902,212,897,214,867,215"/>
+<area shape="poly" id="edge19_Node000009_Node000009" title=" " alt="" coords="955,191,952,183,959,174,974,168,995,166,1019,168,1034,177,1029,177,1017,173,995,171,975,173,962,178,958,184,960,193"/>
+<area shape="poly" id="edge28_Node000010_Node000008" title=" " alt="" coords="580,464,613,445,641,418,654,395,661,373,662,331,665,289,673,267,689,244,692,245,696,241,693,248,678,269,670,290,668,331,666,374,659,397,645,421,616,449,583,468"/>
+<area shape="poly" id="edge29_Node000010_Node000010" title=" " alt="" coords="509,466,502,458,506,448,522,442,547,440,575,443,591,452,585,452,573,448,547,445,523,447,510,452,507,457,514,466"/>
+<area shape="rect" id="Node000011" href="$bufrdeco__tableB_8c.html#ac34eeef64123eee230e1b1c3512ab1e6" title="Restores the original table B reference values, changed by operator 2 03 YYY." alt="" coords="710,712,849,753"/>
+<area shape="poly" id="edge22_Node000010_Node000011" title=" " alt="" coords="629,490,645,502,662,523,671,545,674,587,675,630,680,652,693,675,722,704,717,703,689,678,676,654,669,631,668,587,666,546,658,526,641,505,629,496"/>
+<area shape="rect" id="Node000012" href="$bufrdeco__memory_8c.html#a38f7dd296da40c3cc2ac80071f936f37" title="allocate bitmap" alt="" coords="695,801,864,827"/>
+<area shape="poly" id="edge24_Node000010_Node000012" title=" " alt="" coords="630,490,645,502,668,534,678,567,679,599,675,631,670,663,669,695,675,729,694,763,709,779,728,794,723,793,705,783,689,766,670,730,664,696,665,662,669,630,673,599,673,568,663,537,641,505,630,495"/>
+<area shape="rect" id="Node000013" href="$bufrdeco__tableB_8c.html#a3b9efa4dd362085b4f0d4ae4d0540b53" title="Check that the bits already read are inside Section 4." alt="" coords="709,875,850,916"/>
+<area shape="poly" id="edge26_Node000010_Node000013" title=" " alt="" coords="631,490,645,502,662,523,673,544,685,585,684,626,677,666,670,707,666,749,673,792,694,838,720,867,715,866,689,841,667,794,661,749,664,707,672,665,679,625,679,586,669,546,657,526,641,505,630,496"/>
+<area shape="rect" id="Node000014" href="$bufrdeco__memory_8c.html#a263226dd6fae8764f4824a78da79485c" title="pop a struct bufrdeco_associated_field into a struct bufrdeco_associated_field_stack" alt="" coords="695,282,864,322"/>
+<area shape="poly" id="edge30_Node000010_Node000014" title=" " alt="" coords="576,464,609,444,641,418,656,396,664,375,672,355,689,334,699,330,695,333,693,337,677,357,669,377,661,398,645,421,612,448,579,468"/>
+<area shape="rect" id="Node000015" href="$bufrdeco__json_8c.html#ae3b57b443597732e541c854931d96f8e" title=" " alt="" coords="712,371,847,412"/>
+<area shape="poly" id="edge32_Node000010_Node000015" title=" " alt="" coords="582,464,712,416,707,419,585,469"/>
+<area shape="rect" id="Node000019" href="$bufrdeco__json_8c.html#a158aa5bd5d71d3370fe6b9148bef7981" title="Print the comma &#39;,&#39; separator in an output." alt="" coords="712,460,847,501"/>
+<area shape="poly" id="edge40_Node000010_Node000019" title=" " alt="" coords="643,477,699,480,694,481,645,483"/>
+<area shape="rect" id="Node000020" href="$bufrdeco__memory_8c.html#a54ff0dacc11a6e0baf564b6d091aec2a" title=" " alt="" coords="691,550,868,590"/>
+<area shape="poly" id="edge42_Node000010_Node000020" title=" " alt="" coords="609,490,644,501,730,542,725,542,642,506,610,496"/>
+<area shape="rect" id="Node000021" href="$bufrdeco__utils_8c.html#a01acf8b7be269860c9a3228fa96bc4f8" title=" " alt="" coords="701,639,858,664"/>
+<area shape="poly" id="edge44_Node000010_Node000021" title=" " alt="" coords="626,490,645,502,664,526,672,550,678,575,693,600,712,616,733,631,728,631,708,620,689,604,673,577,666,552,660,528,642,505,626,496"/>
+<area shape="poly" id="edge23_Node000011_Node000011" title=" " alt="" coords="739,711,737,703,743,694,758,688,780,686,803,688,818,697,813,697,802,693,779,691,759,693,747,698,742,704,744,713"/>
+<area shape="poly" id="edge25_Node000012_Node000012" title=" " alt="" coords="743,800,737,793,741,783,755,777,780,775,806,777,821,787,816,786,804,782,779,780,757,782,744,787,742,792,748,802"/>
+<area shape="poly" id="edge27_Node000013_Node000013" title=" " alt="" coords="739,873,737,865,743,856,758,851,780,849,803,851,818,860,813,859,802,856,779,854,759,856,747,860,742,866,743,876"/>
+<area shape="poly" id="edge31_Node000014_Node000014" title=" " alt="" coords="739,280,737,272,743,263,758,257,780,255,803,258,818,266,813,267,802,263,779,260,759,262,747,267,742,273,744,282"/>
+<area shape="poly" id="edge35_Node000015_Node000015" title=" " alt="" coords="739,370,737,361,743,352,758,347,780,345,803,347,818,355,813,356,802,352,779,350,759,352,747,356,742,362,744,371"/>
+<area shape="rect" id="Node000016" href="$bufrdeco__utils_8c.html#ae2667eaa0605459867e88af6219e9592" title="Supress trailing blanks of a string." alt="" coords="933,297,1058,323"/>
+<area shape="poly" id="edge33_Node000015_Node000016" title=" " alt="" coords="827,368,915,333,939,327,934,329,917,338,830,373"/>
+<area shape="rect" id="Node000017" href="$bufrdeco__json_8c.html#ad8a40f3ee8d021b114f35d12190f0526" title=" " alt="" coords="925,371,1066,412"/>
+<area shape="poly" id="edge36_Node000015_Node000017" title=" " alt="" coords="846,389,912,391,907,392,848,394"/>
+<area shape="rect" id="Node000018" href="$bufrdeco__utils_8c.html#a4659b01cee4a157aae8bf1b4e540b155" title="gets a string with formatted value depending of scale" alt="" coords="926,460,1065,501"/>
+<area shape="poly" id="edge38_Node000015_Node000018" title=" " alt="" coords="836,410,869,422,938,454,933,454,867,427,837,415"/>
+<area shape="poly" id="edge34_Node000016_Node000016" title=" " alt="" coords="959,297,952,289,957,279,971,273,995,271,1022,273,1037,282,1031,283,1020,278,995,276,973,278,960,283,958,288,964,297"/>
+<area shape="poly" id="edge37_Node000017_Node000017" title=" " alt="" coords="955,369,952,361,959,352,974,347,995,345,1019,347,1034,355,1029,356,1017,352,995,350,975,352,962,356,958,362,960,372"/>
+<area shape="poly" id="edge39_Node000018_Node000018" title=" " alt="" coords="955,459,952,451,959,442,974,436,995,434,1019,436,1034,445,1029,445,1017,441,995,439,975,441,962,446,958,452,959,461"/>
+<area shape="poly" id="edge41_Node000019_Node000019" title=" " alt="" coords="739,459,737,451,743,442,758,436,780,434,803,436,818,445,813,445,802,441,779,439,759,441,747,446,742,452,744,461"/>
+<area shape="poly" id="edge43_Node000020_Node000020" title=" " alt="" coords="739,548,737,540,743,531,758,525,780,523,803,526,818,534,813,534,802,531,779,528,759,530,747,535,742,541,744,550"/>
+<area shape="poly" id="edge45_Node000021_Node000021" title=" " alt="" coords="743,638,737,630,741,620,755,614,780,612,806,615,821,624,816,624,804,620,779,617,757,619,744,624,742,629,748,639"/>
+<area shape="poly" id="edge47_Node000022_Node000013" title=" " alt="" coords="553,564,571,614,599,685,640,764,665,803,693,838,726,867,721,866,689,841,661,806,636,767,595,687,566,616,551,569"/>
+<area shape="poly" id="edge48_Node000022_Node000022" title=" " alt="" coords="509,539,502,531,506,522,522,515,547,513,575,516,591,525,585,525,573,521,547,519,523,521,510,525,507,531,514,540"/>
 </map>

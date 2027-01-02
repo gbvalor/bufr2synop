@@ -1,7 +1,9 @@
 <map id="src/bufrdeco/bufrdeco_compressed.c" name="src/bufrdeco/bufrdeco_compressed.c">
-<area shape="rect" id="Node000001" title="This file has the code to deal with compressed bufr reports." alt="" coords="319,5,466,46"/>
+<area shape="rect" id="Node000001" title="This file has the code to deal with compressed bufr reports." alt="" coords="382,5,529,46"/>
 <area shape="rect" id="Node000002" href="$bufrdeco__internal_8h.html" title="Declarations shared by the source files of libbufrdeco, not part of its API." alt="" coords="327,94,458,120"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="394,44,395,80,390,77,391,49"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="442,45,414,84,410,80,438,48"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="482,94,554,120"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="472,44,502,82,497,81,470,49"/>
 <area shape="rect" id="Node000003" href="$bufrdeco_8h.html" title="Include header file for bufrdeco library." alt="" coords="352,168,434,193"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="395,118,395,153,391,150,391,122"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="5,241,74,267"/>

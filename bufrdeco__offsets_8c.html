@@ -19,7 +19,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">bufr2synop<span id="projectnumber">&#160;1.1.0</span>
+   <div id="projectname">bufr2synop<span id="projectnumber">&#160;1.1.1</span>
    </div>
   </td>
  </tr>
@@ -162,7 +162,7 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>if success return 0, otherwise 1 </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>if success return 0, otherwise 1, and then <em class="arg">off</em> is empty </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="bufrdeco__offsets_8c_source.html#l00211">211</a> of file <a class="el" href="bufrdeco__offsets_8c_source.html">bufrdeco_offsets.c</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  212</span>{</div>
@@ -171,22 +171,28 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">  215</span>  <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a> (off != NULL &amp;&amp; f != NULL );</div>
 <div class="line"><span class="lineno">  216</span> </div>
 <div class="line"><span class="lineno">  217</span>  readed = fread ( &amp; ( off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a> ), sizeof ( <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> ), 1, f );</div>
-<div class="line"><span class="lineno">  218</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( readed == 1, 1 );</div>
-<div class="line"><span class="lineno">  219</span> </div>
-<div class="line"><span class="lineno">  220</span>  readed = fread ( &amp; ( off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#adbb90d2df5124e1fd9eb4fd5ae261fe1">ofs</a>[0] ), sizeof ( <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> ), off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a>, f );</div>
-<div class="line"><span class="lineno">  221</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( readed == off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a>, 1 );</div>
-<div class="line"><span class="lineno">  222</span> </div>
-<div class="line"><span class="lineno">  223</span>  <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  224</span>}</div>
+<div class="line"><span class="lineno">  218</span>  <span class="comment">// the count comes from the file, it may be wrong</span></div>
+<div class="line"><span class="lineno">  219</span>  <span class="keywordflow">if</span> ( readed == 1 &amp;&amp; off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a> &lt;= <a class="code hl_define" href="bufrdeco_8h.html#aa42f2d940720efa4a3b81922e4f35624">BUFR_MAX_SUBSETS</a> )</div>
+<div class="line"><span class="lineno">  220</span>    {</div>
+<div class="line"><span class="lineno">  221</span>      readed = fread ( &amp; ( off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#adbb90d2df5124e1fd9eb4fd5ae261fe1">ofs</a>[0] ), sizeof ( <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> ), off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a>, f );</div>
+<div class="line"><span class="lineno">  222</span>      <span class="keywordflow">if</span> ( readed == off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a> )</div>
+<div class="line"><span class="lineno">  223</span>        <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  224</span>    }</div>
+<div class="line"><span class="lineno">  225</span> </div>
+<div class="line"><span class="lineno">  226</span>  <span class="comment">// do not leave a part of the offsets</span></div>
+<div class="line"><span class="lineno">  227</span>  memset ( off, 0, <span class="keyword">sizeof</span> ( <span class="keyword">struct</span> <a class="code hl_struct" href="structbufrdeco__subset__bit__offsets.html">bufrdeco_subset_bit_offsets</a> ) );</div>
+<div class="line"><span class="lineno">  228</span>  <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  229</span>}</div>
 <div class="ttc" id="abufrdeco_8h_html_a142902ec0ad75f8ae60946f7e3065f42"><div class="ttname"><a href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a></div><div class="ttdeci">#define bufrdeco_assert(__my_expr__)</div><div class="ttdoc">Check a expression and exit if it fails.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00423">bufrdeco.h:423</a></div></div>
-<div class="ttc" id="abufrdeco_8h_html_a7867baabc50a595b9d3e4853b76011ad"><div class="ttname"><a href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a></div><div class="ttdeci">#define bufrdeco_assert_with_return_val(__my_expr__, __returnval__)</div><div class="ttdoc">Check a expression and returns a given value if it fails.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00436">bufrdeco.h:436</a></div></div>
+<div class="ttc" id="abufrdeco_8h_html_aa42f2d940720efa4a3b81922e4f35624"><div class="ttname"><a href="bufrdeco_8h.html#aa42f2d940720efa4a3b81922e4f35624">BUFR_MAX_SUBSETS</a></div><div class="ttdeci">#define BUFR_MAX_SUBSETS</div><div class="ttdoc">Max number of subsets in the array off bitoffset subset marks the bufrdeco library can manage.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00268">bufrdeco.h:268</a></div></div>
 <div class="ttc" id="abufrdeco_8h_html_af6877a6452e15016fe0769da9ecc0aff"><div class="ttname"><a href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a></div><div class="ttdeci">uint32_t buf_t</div><div class="ttdoc">Type to set offsets and dimension of arrays or counters used in bufrdeco.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00386">bufrdeco.h:386</a></div></div>
+<div class="ttc" id="astructbufrdeco__subset__bit__offsets_html"><div class="ttname"><a href="structbufrdeco__subset__bit__offsets.html">bufrdeco_subset_bit_offsets</a></div><div class="ttdoc">Array of offset in bits for every subset in a non-compressed bufr. Offset is counted in bits from the...</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00834">bufrdeco.h:834</a></div></div>
 <div class="ttc" id="astructbufrdeco__subset__bit__offsets_html_a09cf11534812d8549acc202420c738f2"><div class="ttname"><a href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">bufrdeco_subset_bit_offsets::nr</a></div><div class="ttdeci">buf_t nr</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00835">bufrdeco.h:835</a></div></div>
 <div class="ttc" id="astructbufrdeco__subset__bit__offsets_html_adbb90d2df5124e1fd9eb4fd5ae261fe1"><div class="ttname"><a href="structbufrdeco__subset__bit__offsets.html#adbb90d2df5124e1fd9eb4fd5ae261fe1">bufrdeco_subset_bit_offsets::ofs</a></div><div class="ttdeci">buf_t ofs[BUFR_MAX_SUBSETS]</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00836">bufrdeco.h:836</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco__offsets_8c_source.html#l00211">bufr_read_subset_offset_bits()</a>, <a class="el" href="bufrdeco_8h_source.html#l00423">bufrdeco_assert</a>, <a class="el" href="bufrdeco_8h_source.html#l00436">bufrdeco_assert_with_return_val</a>, <a class="el" href="bufrdeco_8h_source.html#l00835">bufrdeco_subset_bit_offsets::nr</a>, and <a class="el" href="bufrdeco_8h_source.html#l00836">bufrdeco_subset_bit_offsets::ofs</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00268">BUFR_MAX_SUBSETS</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00211">bufr_read_subset_offset_bits()</a>, <a class="el" href="bufrdeco_8h_source.html#l00423">bufrdeco_assert</a>, <a class="el" href="bufrdeco_8h_source.html#l00835">bufrdeco_subset_bit_offsets::nr</a>, and <a class="el" href="bufrdeco_8h_source.html#l00836">bufrdeco_subset_bit_offsets::ofs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__offsets_8c_source.html#l00211">bufr_read_subset_offset_bits()</a>, and <a class="el" href="bufrdeco__offsets_8c_source.html#l00518">bufrdeco_read_subset_offset_bits()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__offsets_8c_source.html#l00211">bufr_read_subset_offset_bits()</a>, and <a class="el" href="bufrdeco__offsets_8c_source.html#l00523">bufrdeco_read_subset_offset_bits()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -247,32 +253,32 @@ Here is the caller graph for this function:</div>
 <dl class="section return"><dt>Returns</dt><dd>0 on success, 1 if the buffer is invalid, incomplete or inconsistent with <a class="el" href="bufrdeco_8h.html#aa42f2d940720efa4a3b81922e4f35624" title="BUFR_MAX_SUBSETS">BUFR_MAX_SUBSETS</a></dd></dl>
 <p>This function expects the same native-endian layout produced by <a class="el" href="bufrdeco_8h.html#ab82502161f66b813942f05211cc8ad42" title="bufr_write_subset_offset_bits_to_buffer">bufr_write_subset_offset_bits_to_buffer</a> and by the historical file writer <a class="el" href="bufrdeco_8h.html#ac1f8d1eef2cbbbc4d0cadb113f9ac6d7" title="bufr_write_subset_offset_bits">bufr_write_subset_offset_bits</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco__offsets_8c_source.html#l00293">293</a> of file <a class="el" href="bufrdeco__offsets_8c_source.html">bufrdeco_offsets.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  295</span>{</div>
-<div class="line"><span class="lineno">  296</span>  <span class="keywordtype">size_t</span> need;</div>
-<div class="line"><span class="lineno">  297</span> </div>
-<div class="line"><span class="lineno">  298</span>  <span class="comment">// Validate input parameters</span></div>
-<div class="line"><span class="lineno">  299</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( buffer != NULL &amp;&amp; off != NULL, 1 );</div>
-<div class="line"><span class="lineno">  300</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( buffer_size &gt;= <span class="keyword">sizeof</span> ( <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> ), 1 );</div>
-<div class="line"><span class="lineno">  301</span> </div>
-<div class="line"><span class="lineno">  302</span>  <span class="comment">// Copy the count and offsets from the buffer</span></div>
-<div class="line"><span class="lineno">  303</span>  memcpy ( &amp;( off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a> ), buffer, sizeof ( <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> ) );</div>
-<div class="line"><span class="lineno">  304</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a> &lt;= <a class="code hl_define" href="bufrdeco_8h.html#aa42f2d940720efa4a3b81922e4f35624">BUFR_MAX_SUBSETS</a>, 1 );</div>
-<div class="line"><span class="lineno">  305</span> </div>
-<div class="line"><span class="lineno">  306</span>  <span class="comment">// Calculate the required size and check if the buffer contains enough data</span></div>
-<div class="line"><span class="lineno">  307</span>  need = <a class="code hl_function" href="bufrdeco_8h.html#a86793d87a9e97ac720e0cb7b27b2e9eb">bufr_subset_offset_bits_binary_size</a> ( off );</div>
-<div class="line"><span class="lineno">  308</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( need &gt; 0u &amp;&amp; buffer_size &gt;= need, 1 );</div>
-<div class="line"><span class="lineno">  309</span> </div>
-<div class="line"><span class="lineno">  310</span>  <span class="comment">// Copy the offsets from the buffer</span></div>
-<div class="line"><span class="lineno">  311</span>  memcpy ( &amp;( off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#adbb90d2df5124e1fd9eb4fd5ae261fe1">ofs</a>[0] ), buffer + sizeof ( <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> ), ( <span class="keywordtype">size_t</span> ) off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a> * sizeof ( <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> ) );</div>
-<div class="line"><span class="lineno">  312</span>  <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  313</span>}</div>
-<div class="ttc" id="abufrdeco_8h_html_a86793d87a9e97ac720e0cb7b27b2e9eb"><div class="ttname"><a href="bufrdeco_8h.html#a86793d87a9e97ac720e0cb7b27b2e9eb">bufr_subset_offset_bits_binary_size</a></div><div class="ttdeci">BUFRDECO_API size_t bufr_subset_offset_bits_binary_size(const struct bufrdeco_subset_bit_offsets *off)</div><div class="ttdoc">Return the number of bytes needed to store a bufrdeco_subset_bit_offsets in binary form.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__offsets_8c_source.html#l00235">bufrdeco_offsets.c:235</a></div></div>
-<div class="ttc" id="abufrdeco_8h_html_aa42f2d940720efa4a3b81922e4f35624"><div class="ttname"><a href="bufrdeco_8h.html#aa42f2d940720efa4a3b81922e4f35624">BUFR_MAX_SUBSETS</a></div><div class="ttdeci">#define BUFR_MAX_SUBSETS</div><div class="ttdoc">Max number of subsets in the array off bitoffset subset marks the bufrdeco library can manage.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00268">bufrdeco.h:268</a></div></div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco__offsets_8c_source.html#l00298">298</a> of file <a class="el" href="bufrdeco__offsets_8c_source.html">bufrdeco_offsets.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  300</span>{</div>
+<div class="line"><span class="lineno">  301</span>  <span class="keywordtype">size_t</span> need;</div>
+<div class="line"><span class="lineno">  302</span> </div>
+<div class="line"><span class="lineno">  303</span>  <span class="comment">// Validate input parameters</span></div>
+<div class="line"><span class="lineno">  304</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( buffer != NULL &amp;&amp; off != NULL, 1 );</div>
+<div class="line"><span class="lineno">  305</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( buffer_size &gt;= <span class="keyword">sizeof</span> ( <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> ), 1 );</div>
+<div class="line"><span class="lineno">  306</span> </div>
+<div class="line"><span class="lineno">  307</span>  <span class="comment">// Copy the count and offsets from the buffer</span></div>
+<div class="line"><span class="lineno">  308</span>  memcpy ( &amp;( off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a> ), buffer, sizeof ( <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> ) );</div>
+<div class="line"><span class="lineno">  309</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a> &lt;= <a class="code hl_define" href="bufrdeco_8h.html#aa42f2d940720efa4a3b81922e4f35624">BUFR_MAX_SUBSETS</a>, 1 );</div>
+<div class="line"><span class="lineno">  310</span> </div>
+<div class="line"><span class="lineno">  311</span>  <span class="comment">// Calculate the required size and check if the buffer contains enough data</span></div>
+<div class="line"><span class="lineno">  312</span>  need = <a class="code hl_function" href="bufrdeco_8h.html#a86793d87a9e97ac720e0cb7b27b2e9eb">bufr_subset_offset_bits_binary_size</a> ( off );</div>
+<div class="line"><span class="lineno">  313</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( need &gt; 0u &amp;&amp; buffer_size &gt;= need, 1 );</div>
+<div class="line"><span class="lineno">  314</span> </div>
+<div class="line"><span class="lineno">  315</span>  <span class="comment">// Copy the offsets from the buffer</span></div>
+<div class="line"><span class="lineno">  316</span>  memcpy ( &amp;( off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#adbb90d2df5124e1fd9eb4fd5ae261fe1">ofs</a>[0] ), buffer + sizeof ( <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> ), ( <span class="keywordtype">size_t</span> ) off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a> * sizeof ( <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> ) );</div>
+<div class="line"><span class="lineno">  317</span>  <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  318</span>}</div>
+<div class="ttc" id="abufrdeco_8h_html_a7867baabc50a595b9d3e4853b76011ad"><div class="ttname"><a href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a></div><div class="ttdeci">#define bufrdeco_assert_with_return_val(__my_expr__, __returnval__)</div><div class="ttdoc">Check a expression and returns a given value if it fails.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l00436">bufrdeco.h:436</a></div></div>
+<div class="ttc" id="abufrdeco_8h_html_a86793d87a9e97ac720e0cb7b27b2e9eb"><div class="ttname"><a href="bufrdeco_8h.html#a86793d87a9e97ac720e0cb7b27b2e9eb">bufr_subset_offset_bits_binary_size</a></div><div class="ttdeci">BUFRDECO_API size_t bufr_subset_offset_bits_binary_size(const struct bufrdeco_subset_bit_offsets *off)</div><div class="ttdoc">Return the number of bytes needed to store a bufrdeco_subset_bit_offsets in binary form.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__offsets_8c_source.html#l00240">bufrdeco_offsets.c:240</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00268">BUFR_MAX_SUBSETS</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00293">bufr_read_subset_offset_bits_from_buffer()</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00235">bufr_subset_offset_bits_binary_size()</a>, <a class="el" href="bufrdeco_8h_source.html#l00436">bufrdeco_assert_with_return_val</a>, <a class="el" href="bufrdeco_8h_source.html#l00835">bufrdeco_subset_bit_offsets::nr</a>, and <a class="el" href="bufrdeco_8h_source.html#l00836">bufrdeco_subset_bit_offsets::ofs</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00268">BUFR_MAX_SUBSETS</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00298">bufr_read_subset_offset_bits_from_buffer()</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00240">bufr_subset_offset_bits_binary_size()</a>, <a class="el" href="bufrdeco_8h_source.html#l00436">bufrdeco_assert_with_return_val</a>, <a class="el" href="bufrdeco_8h_source.html#l00835">bufrdeco_subset_bit_offsets::nr</a>, and <a class="el" href="bufrdeco_8h_source.html#l00836">bufrdeco_subset_bit_offsets::ofs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__offsets_8c_source.html#l00293">bufr_read_subset_offset_bits_from_buffer()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__offsets_8c_source.html#l00298">bufr_read_subset_offset_bits_from_buffer()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -334,34 +340,34 @@ Here is the caller graph for this function:</div>
 </ol>
 <p>This allows reading both legacy files written in native (LE on x86) byte order by <a class="el" href="bufrdeco_8h.html#ac1f8d1eef2cbbbc4d0cadb113f9ac6d7" title="bufr_write_subset_offset_bits">bufr_write_subset_offset_bits</a> and portable files written by <a class="el" href="bufrdeco_8h.html#a8f27b028f17369aa4372223f6275a99b" title="bufr_write_subset_offset_bits_be">bufr_write_subset_offset_bits_be</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco__offsets_8c_source.html#l00460">460</a> of file <a class="el" href="bufrdeco__offsets_8c_source.html">bufrdeco_offsets.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  461</span>{</div>
-<div class="line"><span class="lineno">  462</span>  <span class="keywordtype">long</span> file_size;</div>
-<div class="line"><span class="lineno">  463</span> </div>
-<div class="line"><span class="lineno">  464</span>  <span class="comment">// The maximum size needed to read the subset offset bits is when nr == BUFR_MAX_SUBSETS, which is 4 + 4*BUFR_MAX_SUBSETS bytes</span></div>
-<div class="line"><span class="lineno">  465</span>  uint8_t buffer[ 4 * ( 1 + <a class="code hl_define" href="bufrdeco_8h.html#aa42f2d940720efa4a3b81922e4f35624">BUFR_MAX_SUBSETS</a> )];</div>
-<div class="line"><span class="lineno">  466</span> </div>
-<div class="line"><span class="lineno">  467</span>  <span class="comment">// Validate input parameters</span></div>
-<div class="line"><span class="lineno">  468</span>  <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a> (off != NULL &amp;&amp; f != NULL );</div>
-<div class="line"><span class="lineno">  469</span> </div>
-<div class="line"><span class="lineno">  470</span>  <span class="comment">// Read the file size</span></div>
-<div class="line"><span class="lineno">  471</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( bufr_get_file_size ( f, &amp;file_size ) == 0, 1 );</div>
-<div class="line"><span class="lineno">  472</span>  <span class="comment">// Validate that the file size is within the expected range for subset offset bits data</span></div>
-<div class="line"><span class="lineno">  473</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( file_size &gt;= 4 &amp;&amp; ( <span class="keywordtype">size_t</span> ) file_size &lt;= <span class="keyword">sizeof</span> ( buffer ), 1 );</div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco__offsets_8c_source.html#l00465">465</a> of file <a class="el" href="bufrdeco__offsets_8c_source.html">bufrdeco_offsets.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  466</span>{</div>
+<div class="line"><span class="lineno">  467</span>  <span class="keywordtype">long</span> file_size;</div>
+<div class="line"><span class="lineno">  468</span> </div>
+<div class="line"><span class="lineno">  469</span>  <span class="comment">// The maximum size needed to read the subset offset bits is when nr == BUFR_MAX_SUBSETS, which is 4 + 4*BUFR_MAX_SUBSETS bytes</span></div>
+<div class="line"><span class="lineno">  470</span>  uint8_t buffer[ 4 * ( 1 + <a class="code hl_define" href="bufrdeco_8h.html#aa42f2d940720efa4a3b81922e4f35624">BUFR_MAX_SUBSETS</a> )];</div>
+<div class="line"><span class="lineno">  471</span> </div>
+<div class="line"><span class="lineno">  472</span>  <span class="comment">// Validate input parameters</span></div>
+<div class="line"><span class="lineno">  473</span>  <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a> (off != NULL &amp;&amp; f != NULL );</div>
 <div class="line"><span class="lineno">  474</span> </div>
-<div class="line"><span class="lineno">  475</span>  <span class="comment">// Read the data from the file</span></div>
-<div class="line"><span class="lineno">  476</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( fseek ( f, 0L, SEEK_SET ) == 0, 1 );</div>
-<div class="line"><span class="lineno">  477</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( fread ( buffer, 1, ( <span class="keywordtype">size_t</span> ) file_size, f ) == ( <span class="keywordtype">size_t</span> ) file_size, 1 );</div>
-<div class="line"><span class="lineno">  478</span>  <span class="comment">// Parse the buffer to fill the struct, auto-detecting the format</span></div>
-<div class="line"><span class="lineno">  479</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( <a class="code hl_function" href="bufrdeco_8h.html#ae5f1c3b68b211219f09b751953883f6d">bufr_read_subset_offset_bits_universal_from_buffer</a> ( buffer, ( <span class="keywordtype">size_t</span> ) file_size, off ) == 0, 1 );</div>
-<div class="line"><span class="lineno">  480</span> </div>
-<div class="line"><span class="lineno">  481</span>  <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  482</span>}</div>
-<div class="ttc" id="abufrdeco_8h_html_ae5f1c3b68b211219f09b751953883f6d"><div class="ttname"><a href="bufrdeco_8h.html#ae5f1c3b68b211219f09b751953883f6d">bufr_read_subset_offset_bits_universal_from_buffer</a></div><div class="ttdeci">BUFRDECO_API int bufr_read_subset_offset_bits_universal_from_buffer(const uint8_t *buffer, size_t buffer_size, struct bufrdeco_subset_bit_offsets *off)</div><div class="ttdoc">Read a bufrdeco_subset_bit_offsets from a binary buffer, auto-detecting big-endian or legacy native l...</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__offsets_8c_source.html#l00375">bufrdeco_offsets.c:375</a></div></div>
+<div class="line"><span class="lineno">  475</span>  <span class="comment">// Read the file size</span></div>
+<div class="line"><span class="lineno">  476</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( bufr_get_file_size ( f, &amp;file_size ) == 0, 1 );</div>
+<div class="line"><span class="lineno">  477</span>  <span class="comment">// Validate that the file size is within the expected range for subset offset bits data</span></div>
+<div class="line"><span class="lineno">  478</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( file_size &gt;= 4 &amp;&amp; ( <span class="keywordtype">size_t</span> ) file_size &lt;= <span class="keyword">sizeof</span> ( buffer ), 1 );</div>
+<div class="line"><span class="lineno">  479</span> </div>
+<div class="line"><span class="lineno">  480</span>  <span class="comment">// Read the data from the file</span></div>
+<div class="line"><span class="lineno">  481</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( fseek ( f, 0L, SEEK_SET ) == 0, 1 );</div>
+<div class="line"><span class="lineno">  482</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( fread ( buffer, 1, ( <span class="keywordtype">size_t</span> ) file_size, f ) == ( <span class="keywordtype">size_t</span> ) file_size, 1 );</div>
+<div class="line"><span class="lineno">  483</span>  <span class="comment">// Parse the buffer to fill the struct, auto-detecting the format</span></div>
+<div class="line"><span class="lineno">  484</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( <a class="code hl_function" href="bufrdeco_8h.html#ae5f1c3b68b211219f09b751953883f6d">bufr_read_subset_offset_bits_universal_from_buffer</a> ( buffer, ( <span class="keywordtype">size_t</span> ) file_size, off ) == 0, 1 );</div>
+<div class="line"><span class="lineno">  485</span> </div>
+<div class="line"><span class="lineno">  486</span>  <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  487</span>}</div>
+<div class="ttc" id="abufrdeco_8h_html_ae5f1c3b68b211219f09b751953883f6d"><div class="ttname"><a href="bufrdeco_8h.html#ae5f1c3b68b211219f09b751953883f6d">bufr_read_subset_offset_bits_universal_from_buffer</a></div><div class="ttdeci">BUFRDECO_API int bufr_read_subset_offset_bits_universal_from_buffer(const uint8_t *buffer, size_t buffer_size, struct bufrdeco_subset_bit_offsets *off)</div><div class="ttdoc">Read a bufrdeco_subset_bit_offsets from a binary buffer, auto-detecting big-endian or legacy native l...</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__offsets_8c_source.html#l00380">bufrdeco_offsets.c:380</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00268">BUFR_MAX_SUBSETS</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00460">bufr_read_subset_offset_bits_universal()</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00375">bufr_read_subset_offset_bits_universal_from_buffer()</a>, <a class="el" href="bufrdeco_8h_source.html#l00423">bufrdeco_assert</a>, and <a class="el" href="bufrdeco_8h_source.html#l00436">bufrdeco_assert_with_return_val</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00268">BUFR_MAX_SUBSETS</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00465">bufr_read_subset_offset_bits_universal()</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00380">bufr_read_subset_offset_bits_universal_from_buffer()</a>, <a class="el" href="bufrdeco_8h_source.html#l00423">bufrdeco_assert</a>, and <a class="el" href="bufrdeco_8h_source.html#l00436">bufrdeco_assert_with_return_val</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__offsets_8c_source.html#l00460">bufr_read_subset_offset_bits_universal()</a>, and <a class="el" href="bufrdeco__offsets_8c_source.html#l00588">bufrdeco_read_subset_offset_bits_universal()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__offsets_8c_source.html#l00465">bufr_read_subset_offset_bits_universal()</a>, and <a class="el" href="bufrdeco__offsets_8c_source.html#l00593">bufrdeco_read_subset_offset_bits_universal()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -425,45 +431,45 @@ Here is the caller graph for this function:</div>
 <dl class="section return"><dt>Returns</dt><dd>0 on success, 1 if the format cannot be determined or the buffer is inconsistent</dd></dl>
 <p>The detection heuristic is the same as in <a class="el" href="bufrdeco_8h.html#a4e6df9d8167f3c8188543b34217ea4f9" title="bufr_read_subset_offset_bits_universal()">bufr_read_subset_offset_bits_universal()</a>: the first 4 bytes are interpreted as both BE and LE, constrained by <a class="el" href="bufrdeco_8h.html#aa42f2d940720efa4a3b81922e4f35624" title="BUFR_MAX_SUBSETS">BUFR_MAX_SUBSETS</a>, and ambiguous cases are resolved using the exact expected total buffer size. If both interpretations remain valid, BE is preferred. </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco__offsets_8c_source.html#l00375">375</a> of file <a class="el" href="bufrdeco__offsets_8c_source.html">bufrdeco_offsets.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  377</span>{</div>
-<div class="line"><span class="lineno">  378</span>  uint32_t nr;</div>
-<div class="line"><span class="lineno">  379</span>  <span class="keywordtype">int</span> format_be;</div>
-<div class="line"><span class="lineno">  380</span>  <span class="keyword">const</span> uint8_t *p;</div>
-<div class="line"><span class="lineno">  381</span>  <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> i;</div>
-<div class="line"><span class="lineno">  382</span> </div>
-<div class="line"><span class="lineno">  383</span>  <span class="comment">// Validate input parameters</span></div>
-<div class="line"><span class="lineno">  384</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( buffer != NULL &amp;&amp; off != NULL, 1 );</div>
-<div class="line"><span class="lineno">  385</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( bufr_subset_offset_bits_get_format ( buffer, buffer_size, &amp;nr, &amp;format_be ) == 0, 1 );</div>
-<div class="line"><span class="lineno">  386</span> </div>
-<div class="line"><span class="lineno">  387</span>  <span class="comment">// Copy the count and offsets from the buffer</span></div>
-<div class="line"><span class="lineno">  388</span>  off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a> = nr;</div>
-<div class="line"><span class="lineno">  389</span>  p = buffer + 4;</div>
-<div class="line"><span class="lineno">  390</span> </div>
-<div class="line"><span class="lineno">  391</span>  <span class="comment">// Read each offset according to the detected format</span></div>
-<div class="line"><span class="lineno">  392</span>  <span class="keywordflow">if</span> ( format_be )</div>
-<div class="line"><span class="lineno">  393</span>    {</div>
-<div class="line"><span class="lineno">  394</span>      <span class="keywordflow">for</span> ( i = 0; i &lt; off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a>; i++ )</div>
-<div class="line"><span class="lineno">  395</span>        {</div>
-<div class="line"><span class="lineno">  396</span>          off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#adbb90d2df5124e1fd9eb4fd5ae261fe1">ofs</a>[i] = bufr_u32_from_be_bytes ( p );</div>
-<div class="line"><span class="lineno">  397</span>          p += 4;</div>
-<div class="line"><span class="lineno">  398</span>        }</div>
-<div class="line"><span class="lineno">  399</span>    }</div>
-<div class="line"><span class="lineno">  400</span>  <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">  401</span>    {</div>
-<div class="line"><span class="lineno">  402</span>      <span class="keywordflow">for</span> ( i = 0; i &lt; off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a>; i++ )</div>
-<div class="line"><span class="lineno">  403</span>        {</div>
-<div class="line"><span class="lineno">  404</span>          off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#adbb90d2df5124e1fd9eb4fd5ae261fe1">ofs</a>[i] = bufr_u32_from_le_bytes ( p );</div>
-<div class="line"><span class="lineno">  405</span>          p += 4;</div>
-<div class="line"><span class="lineno">  406</span>        }</div>
-<div class="line"><span class="lineno">  407</span>    }</div>
-<div class="line"><span class="lineno">  408</span> </div>
-<div class="line"><span class="lineno">  409</span>  <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  410</span>}</div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco__offsets_8c_source.html#l00380">380</a> of file <a class="el" href="bufrdeco__offsets_8c_source.html">bufrdeco_offsets.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  382</span>{</div>
+<div class="line"><span class="lineno">  383</span>  uint32_t nr;</div>
+<div class="line"><span class="lineno">  384</span>  <span class="keywordtype">int</span> format_be;</div>
+<div class="line"><span class="lineno">  385</span>  <span class="keyword">const</span> uint8_t *p;</div>
+<div class="line"><span class="lineno">  386</span>  <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> i;</div>
+<div class="line"><span class="lineno">  387</span> </div>
+<div class="line"><span class="lineno">  388</span>  <span class="comment">// Validate input parameters</span></div>
+<div class="line"><span class="lineno">  389</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( buffer != NULL &amp;&amp; off != NULL, 1 );</div>
+<div class="line"><span class="lineno">  390</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( bufr_subset_offset_bits_get_format ( buffer, buffer_size, &amp;nr, &amp;format_be ) == 0, 1 );</div>
+<div class="line"><span class="lineno">  391</span> </div>
+<div class="line"><span class="lineno">  392</span>  <span class="comment">// Copy the count and offsets from the buffer</span></div>
+<div class="line"><span class="lineno">  393</span>  off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a> = nr;</div>
+<div class="line"><span class="lineno">  394</span>  p = buffer + 4;</div>
+<div class="line"><span class="lineno">  395</span> </div>
+<div class="line"><span class="lineno">  396</span>  <span class="comment">// Read each offset according to the detected format</span></div>
+<div class="line"><span class="lineno">  397</span>  <span class="keywordflow">if</span> ( format_be )</div>
+<div class="line"><span class="lineno">  398</span>    {</div>
+<div class="line"><span class="lineno">  399</span>      <span class="keywordflow">for</span> ( i = 0; i &lt; off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a>; i++ )</div>
+<div class="line"><span class="lineno">  400</span>        {</div>
+<div class="line"><span class="lineno">  401</span>          off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#adbb90d2df5124e1fd9eb4fd5ae261fe1">ofs</a>[i] = bufr_u32_from_be_bytes ( p );</div>
+<div class="line"><span class="lineno">  402</span>          p += 4;</div>
+<div class="line"><span class="lineno">  403</span>        }</div>
+<div class="line"><span class="lineno">  404</span>    }</div>
+<div class="line"><span class="lineno">  405</span>  <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">  406</span>    {</div>
+<div class="line"><span class="lineno">  407</span>      <span class="keywordflow">for</span> ( i = 0; i &lt; off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a>; i++ )</div>
+<div class="line"><span class="lineno">  408</span>        {</div>
+<div class="line"><span class="lineno">  409</span>          off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#adbb90d2df5124e1fd9eb4fd5ae261fe1">ofs</a>[i] = bufr_u32_from_le_bytes ( p );</div>
+<div class="line"><span class="lineno">  410</span>          p += 4;</div>
+<div class="line"><span class="lineno">  411</span>        }</div>
+<div class="line"><span class="lineno">  412</span>    }</div>
+<div class="line"><span class="lineno">  413</span> </div>
+<div class="line"><span class="lineno">  414</span>  <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  415</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco__offsets_8c_source.html#l00375">bufr_read_subset_offset_bits_universal_from_buffer()</a>, <a class="el" href="bufrdeco_8h_source.html#l00436">bufrdeco_assert_with_return_val</a>, <a class="el" href="bufrdeco_8h_source.html#l00835">bufrdeco_subset_bit_offsets::nr</a>, and <a class="el" href="bufrdeco_8h_source.html#l00836">bufrdeco_subset_bit_offsets::ofs</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco__offsets_8c_source.html#l00380">bufr_read_subset_offset_bits_universal_from_buffer()</a>, <a class="el" href="bufrdeco_8h_source.html#l00436">bufrdeco_assert_with_return_val</a>, <a class="el" href="bufrdeco_8h_source.html#l00835">bufrdeco_subset_bit_offsets::nr</a>, and <a class="el" href="bufrdeco_8h_source.html#l00836">bufrdeco_subset_bit_offsets::ofs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__offsets_8c_source.html#l00460">bufr_read_subset_offset_bits_universal()</a>, and <a class="el" href="bufrdeco__offsets_8c_source.html#l00375">bufr_read_subset_offset_bits_universal_from_buffer()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__offsets_8c_source.html#l00465">bufr_read_subset_offset_bits_universal()</a>, and <a class="el" href="bufrdeco__offsets_8c_source.html#l00380">bufr_read_subset_offset_bits_universal_from_buffer()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -516,19 +522,19 @@ Here is the caller graph for this function:</div>
 <dl class="section return"><dt>Returns</dt><dd>Number of bytes required, or 0 if <em class="arg">off</em> is NULL or <em class="arg">off-&gt;nr</em> exceeds <a class="el" href="bufrdeco_8h.html#aa42f2d940720efa4a3b81922e4f35624" title="BUFR_MAX_SUBSETS">BUFR_MAX_SUBSETS</a></dd></dl>
 <p>The returned size is valid for both the legacy native-endian format and the portable big-endian format, because both store one uint32_t count followed by <em class="arg">nr</em> uint32_t offsets. </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco__offsets_8c_source.html#l00235">235</a> of file <a class="el" href="bufrdeco__offsets_8c_source.html">bufrdeco_offsets.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  236</span>{</div>
-<div class="line"><span class="lineno">  237</span>  <span class="comment">// Validate input parameters</span></div>
-<div class="line"><span class="lineno">  238</span>  <span class="keywordflow">if</span> ( off == NULL || off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a> &gt; <a class="code hl_define" href="bufrdeco_8h.html#aa42f2d940720efa4a3b81922e4f35624">BUFR_MAX_SUBSETS</a> )</div>
-<div class="line"><span class="lineno">  239</span>    <span class="keywordflow">return</span> 0u;</div>
-<div class="line"><span class="lineno">  240</span> </div>
-<div class="line"><span class="lineno">  241</span>  <span class="comment">// The size is 4 bytes for the count plus 4 bytes for each offset</span></div>
-<div class="line"><span class="lineno">  242</span>  <span class="keywordflow">return</span> bufr_subset_offset_bits_size_from_nr ( off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a> );</div>
-<div class="line"><span class="lineno">  243</span>}</div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco__offsets_8c_source.html#l00240">240</a> of file <a class="el" href="bufrdeco__offsets_8c_source.html">bufrdeco_offsets.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  241</span>{</div>
+<div class="line"><span class="lineno">  242</span>  <span class="comment">// Validate input parameters</span></div>
+<div class="line"><span class="lineno">  243</span>  <span class="keywordflow">if</span> ( off == NULL || off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a> &gt; <a class="code hl_define" href="bufrdeco_8h.html#aa42f2d940720efa4a3b81922e4f35624">BUFR_MAX_SUBSETS</a> )</div>
+<div class="line"><span class="lineno">  244</span>    <span class="keywordflow">return</span> 0u;</div>
+<div class="line"><span class="lineno">  245</span> </div>
+<div class="line"><span class="lineno">  246</span>  <span class="comment">// The size is 4 bytes for the count plus 4 bytes for each offset</span></div>
+<div class="line"><span class="lineno">  247</span>  <span class="keywordflow">return</span> bufr_subset_offset_bits_size_from_nr ( off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a> );</div>
+<div class="line"><span class="lineno">  248</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00268">BUFR_MAX_SUBSETS</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00235">bufr_subset_offset_bits_binary_size()</a>, and <a class="el" href="bufrdeco_8h_source.html#l00835">bufrdeco_subset_bit_offsets::nr</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00268">BUFR_MAX_SUBSETS</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00240">bufr_subset_offset_bits_binary_size()</a>, and <a class="el" href="bufrdeco_8h_source.html#l00835">bufrdeco_subset_bit_offsets::nr</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__offsets_8c_source.html#l00293">bufr_read_subset_offset_bits_from_buffer()</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00235">bufr_subset_offset_bits_binary_size()</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00328">bufr_write_subset_offset_bits_be_to_buffer()</a>, and <a class="el" href="bufrdeco__offsets_8c_source.html#l00258">bufr_write_subset_offset_bits_to_buffer()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__offsets_8c_source.html#l00298">bufr_read_subset_offset_bits_from_buffer()</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00240">bufr_subset_offset_bits_binary_size()</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00333">bufr_write_subset_offset_bits_be_to_buffer()</a>, and <a class="el" href="bufrdeco__offsets_8c_source.html#l00263">bufr_write_subset_offset_bits_to_buffer()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -601,7 +607,7 @@ Here is the caller graph for this function:</div>
 </div><!-- fragment -->
 <p class="reference">References <a class="el" href="bufrdeco__offsets_8c_source.html#l00189">bufr_write_subset_offset_bits()</a>, <a class="el" href="bufrdeco_8h_source.html#l00423">bufrdeco_assert</a>, <a class="el" href="bufrdeco_8h_source.html#l00436">bufrdeco_assert_with_return_val</a>, <a class="el" href="bufrdeco_8h_source.html#l00835">bufrdeco_subset_bit_offsets::nr</a>, and <a class="el" href="bufrdeco_8h_source.html#l00836">bufrdeco_subset_bit_offsets::ofs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__offsets_8c_source.html#l00189">bufr_write_subset_offset_bits()</a>, and <a class="el" href="bufrdeco__offsets_8c_source.html#l00491">bufrdeco_write_subset_offset_bits()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__offsets_8c_source.html#l00189">bufr_write_subset_offset_bits()</a>, and <a class="el" href="bufrdeco__offsets_8c_source.html#l00496">bufrdeco_write_subset_offset_bits()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -656,27 +662,27 @@ Here is the caller graph for this function:</div>
 <dl class="section return"><dt>Returns</dt><dd>0 on success, 1 on any write error or if off-&gt;nr exceeds <a class="el" href="bufrdeco_8h.html#aa42f2d940720efa4a3b81922e4f35624" title="BUFR_MAX_SUBSETS">BUFR_MAX_SUBSETS</a></dd></dl>
 <p>The format written is: one uint32_t (BE) with the count <em class="arg">nr</em>, followed by <em class="arg">nr</em> uint32_t (BE) values with the individual bit offsets. This format is independent of the host byte order and can be read back on any architecture with <a class="el" href="bufrdeco_8h.html#a4e6df9d8167f3c8188543b34217ea4f9" title="bufr_read_subset_offset_bits_universal">bufr_read_subset_offset_bits_universal</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco__offsets_8c_source.html#l00423">423</a> of file <a class="el" href="bufrdeco__offsets_8c_source.html">bufrdeco_offsets.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  424</span>{</div>
-<div class="line"><span class="lineno">  425</span>  uint8_t buffer[ 4 * ( 1 + <a class="code hl_define" href="bufrdeco_8h.html#aa42f2d940720efa4a3b81922e4f35624">BUFR_MAX_SUBSETS</a> )];</div>
-<div class="line"><span class="lineno">  426</span>  <span class="keywordtype">size_t</span> used_size;</div>
-<div class="line"><span class="lineno">  427</span> </div>
-<div class="line"><span class="lineno">  428</span>  <span class="comment">// Validate input parameters</span></div>
-<div class="line"><span class="lineno">  429</span>  <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a> (off != NULL &amp;&amp; f != NULL );</div>
-<div class="line"><span class="lineno">  430</span> </div>
-<div class="line"><span class="lineno">  431</span>  <span class="comment">// Write the data to the buffer in big-endian format</span></div>
-<div class="line"><span class="lineno">  432</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( <a class="code hl_function" href="bufrdeco_8h.html#ab5bb245d8c8ba29e7ce7446fe703ddda">bufr_write_subset_offset_bits_be_to_buffer</a> ( buffer, <span class="keyword">sizeof</span> ( buffer ), &amp;used_size, off ) == 0, 1 );</div>
-<div class="line"><span class="lineno">  433</span> </div>
-<div class="line"><span class="lineno">  434</span>  <span class="comment">// Write the buffer to the file</span></div>
-<div class="line"><span class="lineno">  435</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( fwrite ( buffer, 1, used_size, f ) == used_size, 1 );</div>
-<div class="line"><span class="lineno">  436</span> </div>
-<div class="line"><span class="lineno">  437</span>  <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  438</span>}</div>
-<div class="ttc" id="abufrdeco_8h_html_ab5bb245d8c8ba29e7ce7446fe703ddda"><div class="ttname"><a href="bufrdeco_8h.html#ab5bb245d8c8ba29e7ce7446fe703ddda">bufr_write_subset_offset_bits_be_to_buffer</a></div><div class="ttdeci">BUFRDECO_API int bufr_write_subset_offset_bits_be_to_buffer(uint8_t *buffer, size_t buffer_size, size_t *used_size, const struct bufrdeco_subset_bit_offsets *off)</div><div class="ttdoc">Write a bufrdeco_subset_bit_offsets to a caller-provided binary buffer in portable big-endian format.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__offsets_8c_source.html#l00328">bufrdeco_offsets.c:328</a></div></div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco__offsets_8c_source.html#l00428">428</a> of file <a class="el" href="bufrdeco__offsets_8c_source.html">bufrdeco_offsets.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  429</span>{</div>
+<div class="line"><span class="lineno">  430</span>  uint8_t buffer[ 4 * ( 1 + <a class="code hl_define" href="bufrdeco_8h.html#aa42f2d940720efa4a3b81922e4f35624">BUFR_MAX_SUBSETS</a> )];</div>
+<div class="line"><span class="lineno">  431</span>  <span class="keywordtype">size_t</span> used_size;</div>
+<div class="line"><span class="lineno">  432</span> </div>
+<div class="line"><span class="lineno">  433</span>  <span class="comment">// Validate input parameters</span></div>
+<div class="line"><span class="lineno">  434</span>  <a class="code hl_define" href="bufrdeco_8h.html#a142902ec0ad75f8ae60946f7e3065f42">bufrdeco_assert</a> (off != NULL &amp;&amp; f != NULL );</div>
+<div class="line"><span class="lineno">  435</span> </div>
+<div class="line"><span class="lineno">  436</span>  <span class="comment">// Write the data to the buffer in big-endian format</span></div>
+<div class="line"><span class="lineno">  437</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( <a class="code hl_function" href="bufrdeco_8h.html#ab5bb245d8c8ba29e7ce7446fe703ddda">bufr_write_subset_offset_bits_be_to_buffer</a> ( buffer, <span class="keyword">sizeof</span> ( buffer ), &amp;used_size, off ) == 0, 1 );</div>
+<div class="line"><span class="lineno">  438</span> </div>
+<div class="line"><span class="lineno">  439</span>  <span class="comment">// Write the buffer to the file</span></div>
+<div class="line"><span class="lineno">  440</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( fwrite ( buffer, 1, used_size, f ) == used_size, 1 );</div>
+<div class="line"><span class="lineno">  441</span> </div>
+<div class="line"><span class="lineno">  442</span>  <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  443</span>}</div>
+<div class="ttc" id="abufrdeco_8h_html_ab5bb245d8c8ba29e7ce7446fe703ddda"><div class="ttname"><a href="bufrdeco_8h.html#ab5bb245d8c8ba29e7ce7446fe703ddda">bufr_write_subset_offset_bits_be_to_buffer</a></div><div class="ttdeci">BUFRDECO_API int bufr_write_subset_offset_bits_be_to_buffer(uint8_t *buffer, size_t buffer_size, size_t *used_size, const struct bufrdeco_subset_bit_offsets *off)</div><div class="ttdoc">Write a bufrdeco_subset_bit_offsets to a caller-provided binary buffer in portable big-endian format.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__offsets_8c_source.html#l00333">bufrdeco_offsets.c:333</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00268">BUFR_MAX_SUBSETS</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00423">bufr_write_subset_offset_bits_be()</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00328">bufr_write_subset_offset_bits_be_to_buffer()</a>, <a class="el" href="bufrdeco_8h_source.html#l00423">bufrdeco_assert</a>, and <a class="el" href="bufrdeco_8h_source.html#l00436">bufrdeco_assert_with_return_val</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00268">BUFR_MAX_SUBSETS</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00428">bufr_write_subset_offset_bits_be()</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00333">bufr_write_subset_offset_bits_be_to_buffer()</a>, <a class="el" href="bufrdeco_8h_source.html#l00423">bufrdeco_assert</a>, and <a class="el" href="bufrdeco_8h_source.html#l00436">bufrdeco_assert_with_return_val</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__offsets_8c_source.html#l00423">bufr_write_subset_offset_bits_be()</a>, and <a class="el" href="bufrdeco__offsets_8c_source.html#l00555">bufrdeco_write_subset_offset_bits_be()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__offsets_8c_source.html#l00428">bufr_write_subset_offset_bits_be()</a>, and <a class="el" href="bufrdeco__offsets_8c_source.html#l00560">bufrdeco_write_subset_offset_bits_be()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -749,42 +755,42 @@ Here is the caller graph for this function:</div>
 <dl class="section return"><dt>Returns</dt><dd>0 on success, 1 if arguments are invalid or the buffer is too small</dd></dl>
 <p>The resulting buffer can be stored in a binary blob and later decoded on any architecture with <a class="el" href="bufrdeco_8h.html#ae5f1c3b68b211219f09b751953883f6d" title="bufr_read_subset_offset_bits_universal_from_buffer">bufr_read_subset_offset_bits_universal_from_buffer</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco__offsets_8c_source.html#l00328">328</a> of file <a class="el" href="bufrdeco__offsets_8c_source.html">bufrdeco_offsets.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  330</span>{</div>
-<div class="line"><span class="lineno">  331</span>  <span class="keywordtype">size_t</span> need;</div>
-<div class="line"><span class="lineno">  332</span>  uint8_t *p;</div>
-<div class="line"><span class="lineno">  333</span>  <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> i;</div>
-<div class="line"><span class="lineno">  334</span> </div>
-<div class="line"><span class="lineno">  335</span>  <span class="comment">// Validate input parameters</span></div>
-<div class="line"><span class="lineno">  336</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( buffer != NULL &amp;&amp; off != NULL, 1 );</div>
-<div class="line"><span class="lineno">  337</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a> &lt;= <a class="code hl_define" href="bufrdeco_8h.html#aa42f2d940720efa4a3b81922e4f35624">BUFR_MAX_SUBSETS</a>, 1 );</div>
-<div class="line"><span class="lineno">  338</span> </div>
-<div class="line"><span class="lineno">  339</span>  <span class="comment">// Calculate the required size and check if the buffer is large enough</span></div>
-<div class="line"><span class="lineno">  340</span>  need = <a class="code hl_function" href="bufrdeco_8h.html#a86793d87a9e97ac720e0cb7b27b2e9eb">bufr_subset_offset_bits_binary_size</a> ( off );</div>
-<div class="line"><span class="lineno">  341</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( need &gt; 0u &amp;&amp; buffer_size &gt;= need, 1 );</div>
-<div class="line"><span class="lineno">  342</span> </div>
-<div class="line"><span class="lineno">  343</span>  <span class="comment">// Write the count and offsets to the buffer in big-endian format</span></div>
-<div class="line"><span class="lineno">  344</span>  p = buffer;</div>
-<div class="line"><span class="lineno">  345</span>  bufr_u32_to_be_bytes ( off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a>, p );</div>
-<div class="line"><span class="lineno">  346</span>  p += 4;</div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco__offsets_8c_source.html#l00333">333</a> of file <a class="el" href="bufrdeco__offsets_8c_source.html">bufrdeco_offsets.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  335</span>{</div>
+<div class="line"><span class="lineno">  336</span>  <span class="keywordtype">size_t</span> need;</div>
+<div class="line"><span class="lineno">  337</span>  uint8_t *p;</div>
+<div class="line"><span class="lineno">  338</span>  <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> i;</div>
+<div class="line"><span class="lineno">  339</span> </div>
+<div class="line"><span class="lineno">  340</span>  <span class="comment">// Validate input parameters</span></div>
+<div class="line"><span class="lineno">  341</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( buffer != NULL &amp;&amp; off != NULL, 1 );</div>
+<div class="line"><span class="lineno">  342</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a> &lt;= <a class="code hl_define" href="bufrdeco_8h.html#aa42f2d940720efa4a3b81922e4f35624">BUFR_MAX_SUBSETS</a>, 1 );</div>
+<div class="line"><span class="lineno">  343</span> </div>
+<div class="line"><span class="lineno">  344</span>  <span class="comment">// Calculate the required size and check if the buffer is large enough</span></div>
+<div class="line"><span class="lineno">  345</span>  need = <a class="code hl_function" href="bufrdeco_8h.html#a86793d87a9e97ac720e0cb7b27b2e9eb">bufr_subset_offset_bits_binary_size</a> ( off );</div>
+<div class="line"><span class="lineno">  346</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( need &gt; 0u &amp;&amp; buffer_size &gt;= need, 1 );</div>
 <div class="line"><span class="lineno">  347</span> </div>
-<div class="line"><span class="lineno">  348</span>  <span class="comment">// Write each offset in big-endian format</span></div>
-<div class="line"><span class="lineno">  349</span>  <span class="keywordflow">for</span> ( i = 0; i &lt; off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a>; i++ )</div>
-<div class="line"><span class="lineno">  350</span>    {</div>
-<div class="line"><span class="lineno">  351</span>      bufr_u32_to_be_bytes ( off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#adbb90d2df5124e1fd9eb4fd5ae261fe1">ofs</a>[i], p );</div>
-<div class="line"><span class="lineno">  352</span>      p += 4;</div>
-<div class="line"><span class="lineno">  353</span>    }</div>
-<div class="line"><span class="lineno">  354</span> </div>
-<div class="line"><span class="lineno">  355</span>  <span class="comment">// Set the used size if requested  </span></div>
-<div class="line"><span class="lineno">  356</span>  <span class="keywordflow">if</span> ( used_size != NULL )</div>
-<div class="line"><span class="lineno">  357</span>    *used_size = need;</div>
-<div class="line"><span class="lineno">  358</span> </div>
-<div class="line"><span class="lineno">  359</span>  <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  360</span>}</div>
+<div class="line"><span class="lineno">  348</span>  <span class="comment">// Write the count and offsets to the buffer in big-endian format</span></div>
+<div class="line"><span class="lineno">  349</span>  p = buffer;</div>
+<div class="line"><span class="lineno">  350</span>  bufr_u32_to_be_bytes ( off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a>, p );</div>
+<div class="line"><span class="lineno">  351</span>  p += 4;</div>
+<div class="line"><span class="lineno">  352</span> </div>
+<div class="line"><span class="lineno">  353</span>  <span class="comment">// Write each offset in big-endian format</span></div>
+<div class="line"><span class="lineno">  354</span>  <span class="keywordflow">for</span> ( i = 0; i &lt; off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a>; i++ )</div>
+<div class="line"><span class="lineno">  355</span>    {</div>
+<div class="line"><span class="lineno">  356</span>      bufr_u32_to_be_bytes ( off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#adbb90d2df5124e1fd9eb4fd5ae261fe1">ofs</a>[i], p );</div>
+<div class="line"><span class="lineno">  357</span>      p += 4;</div>
+<div class="line"><span class="lineno">  358</span>    }</div>
+<div class="line"><span class="lineno">  359</span> </div>
+<div class="line"><span class="lineno">  360</span>  <span class="comment">// Set the used size if requested  </span></div>
+<div class="line"><span class="lineno">  361</span>  <span class="keywordflow">if</span> ( used_size != NULL )</div>
+<div class="line"><span class="lineno">  362</span>    *used_size = need;</div>
+<div class="line"><span class="lineno">  363</span> </div>
+<div class="line"><span class="lineno">  364</span>  <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  365</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00268">BUFR_MAX_SUBSETS</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00235">bufr_subset_offset_bits_binary_size()</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00328">bufr_write_subset_offset_bits_be_to_buffer()</a>, <a class="el" href="bufrdeco_8h_source.html#l00436">bufrdeco_assert_with_return_val</a>, <a class="el" href="bufrdeco_8h_source.html#l00835">bufrdeco_subset_bit_offsets::nr</a>, and <a class="el" href="bufrdeco_8h_source.html#l00836">bufrdeco_subset_bit_offsets::ofs</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00268">BUFR_MAX_SUBSETS</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00240">bufr_subset_offset_bits_binary_size()</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00333">bufr_write_subset_offset_bits_be_to_buffer()</a>, <a class="el" href="bufrdeco_8h_source.html#l00436">bufrdeco_assert_with_return_val</a>, <a class="el" href="bufrdeco_8h_source.html#l00835">bufrdeco_subset_bit_offsets::nr</a>, and <a class="el" href="bufrdeco_8h_source.html#l00836">bufrdeco_subset_bit_offsets::ofs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__offsets_8c_source.html#l00423">bufr_write_subset_offset_bits_be()</a>, and <a class="el" href="bufrdeco__offsets_8c_source.html#l00328">bufr_write_subset_offset_bits_be_to_buffer()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__offsets_8c_source.html#l00428">bufr_write_subset_offset_bits_be()</a>, and <a class="el" href="bufrdeco__offsets_8c_source.html#l00333">bufr_write_subset_offset_bits_be_to_buffer()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -857,31 +863,31 @@ Here is the caller graph for this function:</div>
 <dl class="section return"><dt>Returns</dt><dd>0 on success, 1 if arguments are invalid or the buffer is too small</dd></dl>
 <p>This function preserves the historical layout used by <a class="el" href="bufrdeco_8h.html#ac1f8d1eef2cbbbc4d0cadb113f9ac6d7" title="bufr_write_subset_offset_bits">bufr_write_subset_offset_bits</a>, so the resulting bytes depend on the host byte order. It is intended for compatibility with existing persisted data. </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco__offsets_8c_source.html#l00258">258</a> of file <a class="el" href="bufrdeco__offsets_8c_source.html">bufrdeco_offsets.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  260</span>{</div>
-<div class="line"><span class="lineno">  261</span> </div>
-<div class="line"><span class="lineno">  262</span>  <span class="comment">// Validate input parameters</span></div>
-<div class="line"><span class="lineno">  263</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( buffer != NULL &amp;&amp; off != NULL, 1 );</div>
-<div class="line"><span class="lineno">  264</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a> &lt;= <a class="code hl_define" href="bufrdeco_8h.html#aa42f2d940720efa4a3b81922e4f35624">BUFR_MAX_SUBSETS</a>, 1 );</div>
-<div class="line"><span class="lineno">  265</span> </div>
-<div class="line"><span class="lineno">  266</span>  <span class="comment">// Calculate the required size and check if the buffer is large enough</span></div>
-<div class="line"><span class="lineno">  267</span>  <span class="keywordtype">size_t</span> need = <a class="code hl_function" href="bufrdeco_8h.html#a86793d87a9e97ac720e0cb7b27b2e9eb">bufr_subset_offset_bits_binary_size</a> ( off );</div>
-<div class="line"><span class="lineno">  268</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( need &gt; 0 &amp;&amp; buffer_size &gt;= need, 1 );</div>
-<div class="line"><span class="lineno">  269</span> </div>
-<div class="line"><span class="lineno">  270</span>  <span class="comment">// Copy the count and offsets to the buffer</span></div>
-<div class="line"><span class="lineno">  271</span>  memcpy ( buffer, &amp;( off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a> ), sizeof ( <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> ) );</div>
-<div class="line"><span class="lineno">  272</span>  memcpy ( buffer + <span class="keyword">sizeof</span> ( <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> ), &amp;( off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#adbb90d2df5124e1fd9eb4fd5ae261fe1">ofs</a>[0] ), ( <span class="keywordtype">size_t</span> ) off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a> * sizeof ( <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> ) );</div>
-<div class="line"><span class="lineno">  273</span> </div>
-<div class="line"><span class="lineno">  274</span>  <span class="comment">// Set the used size if requested</span></div>
-<div class="line"><span class="lineno">  275</span>  <span class="keywordflow">if</span> ( used_size != NULL )</div>
-<div class="line"><span class="lineno">  276</span>    *used_size = need;</div>
-<div class="line"><span class="lineno">  277</span> </div>
-<div class="line"><span class="lineno">  278</span>  <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  279</span>}</div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco__offsets_8c_source.html#l00263">263</a> of file <a class="el" href="bufrdeco__offsets_8c_source.html">bufrdeco_offsets.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  265</span>{</div>
+<div class="line"><span class="lineno">  266</span> </div>
+<div class="line"><span class="lineno">  267</span>  <span class="comment">// Validate input parameters</span></div>
+<div class="line"><span class="lineno">  268</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( buffer != NULL &amp;&amp; off != NULL, 1 );</div>
+<div class="line"><span class="lineno">  269</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a> &lt;= <a class="code hl_define" href="bufrdeco_8h.html#aa42f2d940720efa4a3b81922e4f35624">BUFR_MAX_SUBSETS</a>, 1 );</div>
+<div class="line"><span class="lineno">  270</span> </div>
+<div class="line"><span class="lineno">  271</span>  <span class="comment">// Calculate the required size and check if the buffer is large enough</span></div>
+<div class="line"><span class="lineno">  272</span>  <span class="keywordtype">size_t</span> need = <a class="code hl_function" href="bufrdeco_8h.html#a86793d87a9e97ac720e0cb7b27b2e9eb">bufr_subset_offset_bits_binary_size</a> ( off );</div>
+<div class="line"><span class="lineno">  273</span>  <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a> ( need &gt; 0 &amp;&amp; buffer_size &gt;= need, 1 );</div>
+<div class="line"><span class="lineno">  274</span> </div>
+<div class="line"><span class="lineno">  275</span>  <span class="comment">// Copy the count and offsets to the buffer</span></div>
+<div class="line"><span class="lineno">  276</span>  memcpy ( buffer, &amp;( off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a> ), sizeof ( <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> ) );</div>
+<div class="line"><span class="lineno">  277</span>  memcpy ( buffer + <span class="keyword">sizeof</span> ( <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> ), &amp;( off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#adbb90d2df5124e1fd9eb4fd5ae261fe1">ofs</a>[0] ), ( <span class="keywordtype">size_t</span> ) off-&gt;<a class="code hl_variable" href="structbufrdeco__subset__bit__offsets.html#a09cf11534812d8549acc202420c738f2">nr</a> * sizeof ( <a class="code hl_typedef" href="bufrdeco_8h.html#af6877a6452e15016fe0769da9ecc0aff">buf_t</a> ) );</div>
+<div class="line"><span class="lineno">  278</span> </div>
+<div class="line"><span class="lineno">  279</span>  <span class="comment">// Set the used size if requested</span></div>
+<div class="line"><span class="lineno">  280</span>  <span class="keywordflow">if</span> ( used_size != NULL )</div>
+<div class="line"><span class="lineno">  281</span>    *used_size = need;</div>
+<div class="line"><span class="lineno">  282</span> </div>
+<div class="line"><span class="lineno">  283</span>  <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  284</span>}</div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00268">BUFR_MAX_SUBSETS</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00235">bufr_subset_offset_bits_binary_size()</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00258">bufr_write_subset_offset_bits_to_buffer()</a>, <a class="el" href="bufrdeco_8h_source.html#l00436">bufrdeco_assert_with_return_val</a>, <a class="el" href="bufrdeco_8h_source.html#l00835">bufrdeco_subset_bit_offsets::nr</a>, and <a class="el" href="bufrdeco_8h_source.html#l00836">bufrdeco_subset_bit_offsets::ofs</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco_8h_source.html#l00268">BUFR_MAX_SUBSETS</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00240">bufr_subset_offset_bits_binary_size()</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00263">bufr_write_subset_offset_bits_to_buffer()</a>, <a class="el" href="bufrdeco_8h_source.html#l00436">bufrdeco_assert_with_return_val</a>, <a class="el" href="bufrdeco_8h_source.html#l00835">bufrdeco_subset_bit_offsets::nr</a>, and <a class="el" href="bufrdeco_8h_source.html#l00836">bufrdeco_subset_bit_offsets::ofs</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__offsets_8c_source.html#l00258">bufr_write_subset_offset_bits_to_buffer()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__offsets_8c_source.html#l00263">bufr_write_subset_offset_bits_to_buffer()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -935,37 +941,37 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>1 if problem, 0 otherwise </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco__offsets_8c_source.html#l00518">518</a> of file <a class="el" href="bufrdeco__offsets_8c_source.html">bufrdeco_offsets.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  519</span>{</div>
-<div class="line"><span class="lineno">  520</span>    <span class="keyword">struct </span>stat st;</div>
-<div class="line"><span class="lineno">  521</span>    FILE* f;</div>
-<div class="line"><span class="lineno">  522</span> </div>
-<div class="line"><span class="lineno">  523</span>    <span class="comment">// assert nice args</span></div>
-<div class="line"><span class="lineno">  524</span>    <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a>(b != NULL &amp;&amp; filename != NULL, 1);</div>
-<div class="line"><span class="lineno">  525</span> </div>
-<div class="line"><span class="lineno">  526</span>    <span class="comment">// silently return if cannot stat the file</span></div>
-<div class="line"><span class="lineno">  527</span>    <span class="keywordflow">if</span> (stat(filename, &amp;st) &lt; 0) {</div>
-<div class="line"><span class="lineno">  528</span>        <span class="keywordflow">return</span> 1;</div>
-<div class="line"><span class="lineno">  529</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco__offsets_8c_source.html#l00523">523</a> of file <a class="el" href="bufrdeco__offsets_8c_source.html">bufrdeco_offsets.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  524</span>{</div>
+<div class="line"><span class="lineno">  525</span>    <span class="keyword">struct </span>stat st;</div>
+<div class="line"><span class="lineno">  526</span>    FILE* f;</div>
+<div class="line"><span class="lineno">  527</span> </div>
+<div class="line"><span class="lineno">  528</span>    <span class="comment">// assert nice args</span></div>
+<div class="line"><span class="lineno">  529</span>    <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a>(b != NULL &amp;&amp; filename != NULL, 1);</div>
 <div class="line"><span class="lineno">  530</span> </div>
-<div class="line"><span class="lineno">  531</span>    <span class="comment">// open the file</span></div>
-<div class="line"><span class="lineno">  532</span>    f = fopen(filename, <span class="stringliteral">&quot;r&quot;</span>);</div>
-<div class="line"><span class="lineno">  533</span>    <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a>(f != NULL, 1);</div>
-<div class="line"><span class="lineno">  534</span> </div>
-<div class="line"><span class="lineno">  535</span>    <span class="comment">// Read the offsets</span></div>
-<div class="line"><span class="lineno">  536</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="bufrdeco_8h.html#a29ebeb6536ed06557f334935b9cb71eb">bufr_read_subset_offset_bits</a>(f, &amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a9b3eff19e02659f516800b6abe0e718c">offsets</a>))) {</div>
-<div class="line"><span class="lineno">  537</span>        fclose(f);</div>
-<div class="line"><span class="lineno">  538</span>        <span class="keywordflow">return</span> 1;</div>
-<div class="line"><span class="lineno">  539</span>    }</div>
-<div class="line"><span class="lineno">  540</span>    fclose(f);</div>
-<div class="line"><span class="lineno">  541</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  542</span>}</div>
+<div class="line"><span class="lineno">  531</span>    <span class="comment">// silently return if cannot stat the file</span></div>
+<div class="line"><span class="lineno">  532</span>    <span class="keywordflow">if</span> (stat(filename, &amp;st) &lt; 0) {</div>
+<div class="line"><span class="lineno">  533</span>        <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  534</span>    }</div>
+<div class="line"><span class="lineno">  535</span> </div>
+<div class="line"><span class="lineno">  536</span>    <span class="comment">// open the file</span></div>
+<div class="line"><span class="lineno">  537</span>    f = fopen(filename, <span class="stringliteral">&quot;r&quot;</span>);</div>
+<div class="line"><span class="lineno">  538</span>    <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a>(f != NULL, 1);</div>
+<div class="line"><span class="lineno">  539</span> </div>
+<div class="line"><span class="lineno">  540</span>    <span class="comment">// Read the offsets</span></div>
+<div class="line"><span class="lineno">  541</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="bufrdeco_8h.html#a29ebeb6536ed06557f334935b9cb71eb">bufr_read_subset_offset_bits</a>(f, &amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a9b3eff19e02659f516800b6abe0e718c">offsets</a>))) {</div>
+<div class="line"><span class="lineno">  542</span>        fclose(f);</div>
+<div class="line"><span class="lineno">  543</span>        <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  544</span>    }</div>
+<div class="line"><span class="lineno">  545</span>    fclose(f);</div>
+<div class="line"><span class="lineno">  546</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  547</span>}</div>
 <div class="ttc" id="abufrdeco_8h_html_a29ebeb6536ed06557f334935b9cb71eb"><div class="ttname"><a href="bufrdeco_8h.html#a29ebeb6536ed06557f334935b9cb71eb">bufr_read_subset_offset_bits</a></div><div class="ttdeci">BUFRDECO_API int bufr_read_subset_offset_bits(FILE *f, struct bufrdeco_subset_bit_offsets *off)</div><div class="ttdoc">Write offset bit array for subsets in a non-compressed bufr.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__offsets_8c_source.html#l00211">bufrdeco_offsets.c:211</a></div></div>
 <div class="ttc" id="astructbufrdeco_html_a9b3eff19e02659f516800b6abe0e718c"><div class="ttname"><a href="structbufrdeco.html#a9b3eff19e02659f516800b6abe0e718c">bufrdeco::offsets</a></div><div class="ttdeci">struct bufrdeco_subset_bit_offsets offsets</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco_8h_source.html#l01120">bufrdeco.h:1120</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco__offsets_8c_source.html#l00211">bufr_read_subset_offset_bits()</a>, <a class="el" href="bufrdeco_8h_source.html#l00436">bufrdeco_assert_with_return_val</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00518">bufrdeco_read_subset_offset_bits()</a>, and <a class="el" href="bufrdeco_8h_source.html#l01120">bufrdeco::offsets</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco__offsets_8c_source.html#l00211">bufr_read_subset_offset_bits()</a>, <a class="el" href="bufrdeco_8h_source.html#l00436">bufrdeco_assert_with_return_val</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00523">bufrdeco_read_subset_offset_bits()</a>, and <a class="el" href="bufrdeco_8h_source.html#l01120">bufrdeco::offsets</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__offsets_8c_source.html#l00518">bufrdeco_read_subset_offset_bits()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__offsets_8c_source.html#l00523">bufrdeco_read_subset_offset_bits()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1020,33 +1026,33 @@ Here is the caller graph for this function:</div>
 <dl class="section return"><dt>Returns</dt><dd>0 on success, 1 if the file does not exist, cannot be opened, the format is unrecognisable, or a read error occurs</dd></dl>
 <p>This is the high-level wrapper around <a class="el" href="bufrdeco_8h.html#a4e6df9d8167f3c8188543b34217ea4f9" title="bufr_read_subset_offset_bits_universal">bufr_read_subset_offset_bits_universal</a>. It transparently handles files created by both the legacy <a class="el" href="bufrdeco_8h.html#a93023a79366964e6dd770eb8f58d41df" title="bufrdeco_write_subset_offset_bits">bufrdeco_write_subset_offset_bits</a> (native endian) and the portable <a class="el" href="bufrdeco_8h.html#a6d194fac98bc9297685adbc07e44cac5" title="bufrdeco_write_subset_offset_bits_be">bufrdeco_write_subset_offset_bits_be</a> (big-endian). The detection heuristic uses <a class="el" href="bufrdeco_8h.html#aa42f2d940720efa4a3b81922e4f35624" title="BUFR_MAX_SUBSETS">BUFR_MAX_SUBSETS</a> as the upper bound for the count field and compares the expected file size against the actual file size to resolve ambiguous cases. </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco__offsets_8c_source.html#l00588">588</a> of file <a class="el" href="bufrdeco__offsets_8c_source.html">bufrdeco_offsets.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  589</span>{</div>
-<div class="line"><span class="lineno">  590</span>    <span class="keyword">struct </span>stat st;</div>
-<div class="line"><span class="lineno">  591</span>    FILE* f;</div>
-<div class="line"><span class="lineno">  592</span> </div>
-<div class="line"><span class="lineno">  593</span>    <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a>(b != NULL &amp;&amp; filename != NULL, 1);</div>
-<div class="line"><span class="lineno">  594</span> </div>
-<div class="line"><span class="lineno">  595</span>    <span class="keywordflow">if</span> (stat(filename, &amp;st) &lt; 0) {</div>
-<div class="line"><span class="lineno">  596</span>        <span class="keywordflow">return</span> 1;</div>
-<div class="line"><span class="lineno">  597</span>    }</div>
-<div class="line"><span class="lineno">  598</span> </div>
-<div class="line"><span class="lineno">  599</span>    f = fopen(filename, <span class="stringliteral">&quot;rb&quot;</span>);</div>
-<div class="line"><span class="lineno">  600</span>    <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a>(f != NULL, 1);</div>
-<div class="line"><span class="lineno">  601</span> </div>
-<div class="line"><span class="lineno">  602</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="bufrdeco_8h.html#a4e6df9d8167f3c8188543b34217ea4f9">bufr_read_subset_offset_bits_universal</a>(f, &amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a9b3eff19e02659f516800b6abe0e718c">offsets</a>))) {</div>
-<div class="line"><span class="lineno">  603</span>        fclose(f);</div>
-<div class="line"><span class="lineno">  604</span>        <span class="keywordflow">return</span> 1;</div>
-<div class="line"><span class="lineno">  605</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco__offsets_8c_source.html#l00593">593</a> of file <a class="el" href="bufrdeco__offsets_8c_source.html">bufrdeco_offsets.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  594</span>{</div>
+<div class="line"><span class="lineno">  595</span>    <span class="keyword">struct </span>stat st;</div>
+<div class="line"><span class="lineno">  596</span>    FILE* f;</div>
+<div class="line"><span class="lineno">  597</span> </div>
+<div class="line"><span class="lineno">  598</span>    <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a>(b != NULL &amp;&amp; filename != NULL, 1);</div>
+<div class="line"><span class="lineno">  599</span> </div>
+<div class="line"><span class="lineno">  600</span>    <span class="keywordflow">if</span> (stat(filename, &amp;st) &lt; 0) {</div>
+<div class="line"><span class="lineno">  601</span>        <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  602</span>    }</div>
+<div class="line"><span class="lineno">  603</span> </div>
+<div class="line"><span class="lineno">  604</span>    f = fopen(filename, <span class="stringliteral">&quot;rb&quot;</span>);</div>
+<div class="line"><span class="lineno">  605</span>    <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a>(f != NULL, 1);</div>
 <div class="line"><span class="lineno">  606</span> </div>
-<div class="line"><span class="lineno">  607</span>    fclose(f);</div>
-<div class="line"><span class="lineno">  608</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  609</span>}</div>
-<div class="ttc" id="abufrdeco_8h_html_a4e6df9d8167f3c8188543b34217ea4f9"><div class="ttname"><a href="bufrdeco_8h.html#a4e6df9d8167f3c8188543b34217ea4f9">bufr_read_subset_offset_bits_universal</a></div><div class="ttdeci">BUFRDECO_API int bufr_read_subset_offset_bits_universal(FILE *f, struct bufrdeco_subset_bit_offsets *off)</div><div class="ttdoc">Read a struct bufrdeco_subset_bit_offsets from a file, auto-detecting the byte order.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__offsets_8c_source.html#l00460">bufrdeco_offsets.c:460</a></div></div>
+<div class="line"><span class="lineno">  607</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="bufrdeco_8h.html#a4e6df9d8167f3c8188543b34217ea4f9">bufr_read_subset_offset_bits_universal</a>(f, &amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a9b3eff19e02659f516800b6abe0e718c">offsets</a>))) {</div>
+<div class="line"><span class="lineno">  608</span>        fclose(f);</div>
+<div class="line"><span class="lineno">  609</span>        <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  610</span>    }</div>
+<div class="line"><span class="lineno">  611</span> </div>
+<div class="line"><span class="lineno">  612</span>    fclose(f);</div>
+<div class="line"><span class="lineno">  613</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  614</span>}</div>
+<div class="ttc" id="abufrdeco_8h_html_a4e6df9d8167f3c8188543b34217ea4f9"><div class="ttname"><a href="bufrdeco_8h.html#a4e6df9d8167f3c8188543b34217ea4f9">bufr_read_subset_offset_bits_universal</a></div><div class="ttdeci">BUFRDECO_API int bufr_read_subset_offset_bits_universal(FILE *f, struct bufrdeco_subset_bit_offsets *off)</div><div class="ttdoc">Read a struct bufrdeco_subset_bit_offsets from a file, auto-detecting the byte order.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__offsets_8c_source.html#l00465">bufrdeco_offsets.c:465</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco__offsets_8c_source.html#l00460">bufr_read_subset_offset_bits_universal()</a>, <a class="el" href="bufrdeco_8h_source.html#l00436">bufrdeco_assert_with_return_val</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00588">bufrdeco_read_subset_offset_bits_universal()</a>, and <a class="el" href="bufrdeco_8h_source.html#l01120">bufrdeco::offsets</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco__offsets_8c_source.html#l00465">bufr_read_subset_offset_bits_universal()</a>, <a class="el" href="bufrdeco_8h_source.html#l00436">bufrdeco_assert_with_return_val</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00593">bufrdeco_read_subset_offset_bits_universal()</a>, and <a class="el" href="bufrdeco_8h_source.html#l01120">bufrdeco::offsets</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__offsets_8c_source.html#l00588">bufrdeco_read_subset_offset_bits_universal()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__offsets_8c_source.html#l00593">bufrdeco_read_subset_offset_bits_universal()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1093,30 +1099,30 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco__offsets_8c_source.html#l00491">491</a> of file <a class="el" href="bufrdeco__offsets_8c_source.html">bufrdeco_offsets.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  492</span>{</div>
-<div class="line"><span class="lineno">  493</span>    FILE* f;</div>
-<div class="line"><span class="lineno">  494</span> </div>
-<div class="line"><span class="lineno">  495</span>    <span class="comment">// assert nice args</span></div>
-<div class="line"><span class="lineno">  496</span>    <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a>(b != NULL &amp;&amp; filename != NULL, 1);</div>
-<div class="line"><span class="lineno">  497</span> </div>
-<div class="line"><span class="lineno">  498</span>    <span class="comment">// open the file</span></div>
-<div class="line"><span class="lineno">  499</span>    f = fopen(filename, <span class="stringliteral">&quot;w&quot;</span>);</div>
-<div class="line"><span class="lineno">  500</span>    <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a>(f != NULL, 1);</div>
-<div class="line"><span class="lineno">  501</span> </div>
-<div class="line"><span class="lineno">  502</span>    <span class="comment">// Read the offsets</span></div>
-<div class="line"><span class="lineno">  503</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="bufrdeco_8h.html#ac1f8d1eef2cbbbc4d0cadb113f9ac6d7">bufr_write_subset_offset_bits</a>(f, &amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a9b3eff19e02659f516800b6abe0e718c">offsets</a>))) {</div>
-<div class="line"><span class="lineno">  504</span>        fclose(f);</div>
-<div class="line"><span class="lineno">  505</span>        <span class="keywordflow">return</span> 1;</div>
-<div class="line"><span class="lineno">  506</span>    }</div>
-<div class="line"><span class="lineno">  507</span>    fclose(f);</div>
-<div class="line"><span class="lineno">  508</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  509</span>}</div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco__offsets_8c_source.html#l00496">496</a> of file <a class="el" href="bufrdeco__offsets_8c_source.html">bufrdeco_offsets.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  497</span>{</div>
+<div class="line"><span class="lineno">  498</span>    FILE* f;</div>
+<div class="line"><span class="lineno">  499</span> </div>
+<div class="line"><span class="lineno">  500</span>    <span class="comment">// assert nice args</span></div>
+<div class="line"><span class="lineno">  501</span>    <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a>(b != NULL &amp;&amp; filename != NULL, 1);</div>
+<div class="line"><span class="lineno">  502</span> </div>
+<div class="line"><span class="lineno">  503</span>    <span class="comment">// open the file</span></div>
+<div class="line"><span class="lineno">  504</span>    f = fopen(filename, <span class="stringliteral">&quot;w&quot;</span>);</div>
+<div class="line"><span class="lineno">  505</span>    <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a>(f != NULL, 1);</div>
+<div class="line"><span class="lineno">  506</span> </div>
+<div class="line"><span class="lineno">  507</span>    <span class="comment">// Read the offsets</span></div>
+<div class="line"><span class="lineno">  508</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="bufrdeco_8h.html#ac1f8d1eef2cbbbc4d0cadb113f9ac6d7">bufr_write_subset_offset_bits</a>(f, &amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a9b3eff19e02659f516800b6abe0e718c">offsets</a>))) {</div>
+<div class="line"><span class="lineno">  509</span>        fclose(f);</div>
+<div class="line"><span class="lineno">  510</span>        <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  511</span>    }</div>
+<div class="line"><span class="lineno">  512</span>    fclose(f);</div>
+<div class="line"><span class="lineno">  513</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  514</span>}</div>
 <div class="ttc" id="abufrdeco_8h_html_ac1f8d1eef2cbbbc4d0cadb113f9ac6d7"><div class="ttname"><a href="bufrdeco_8h.html#ac1f8d1eef2cbbbc4d0cadb113f9ac6d7">bufr_write_subset_offset_bits</a></div><div class="ttdeci">BUFRDECO_API int bufr_write_subset_offset_bits(FILE *f, const struct bufrdeco_subset_bit_offsets *off)</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__offsets_8c_source.html#l00189">bufrdeco_offsets.c:189</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco__offsets_8c_source.html#l00189">bufr_write_subset_offset_bits()</a>, <a class="el" href="bufrdeco_8h_source.html#l00436">bufrdeco_assert_with_return_val</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00491">bufrdeco_write_subset_offset_bits()</a>, and <a class="el" href="bufrdeco_8h_source.html#l01120">bufrdeco::offsets</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco__offsets_8c_source.html#l00189">bufr_write_subset_offset_bits()</a>, <a class="el" href="bufrdeco_8h_source.html#l00436">bufrdeco_assert_with_return_val</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00496">bufrdeco_write_subset_offset_bits()</a>, and <a class="el" href="bufrdeco_8h_source.html#l01120">bufrdeco::offsets</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__offsets_8c_source.html#l00491">bufrdeco_write_subset_offset_bits()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__offsets_8c_source.html#l00496">bufrdeco_write_subset_offset_bits()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1171,28 +1177,28 @@ Here is the caller graph for this function:</div>
 <dl class="section return"><dt>Returns</dt><dd>0 on success, 1 if the file cannot be opened or a write error occurs</dd></dl>
 <p>This is the high-level wrapper around <a class="el" href="bufrdeco_8h.html#a8f27b028f17369aa4372223f6275a99b" title="bufr_write_subset_offset_bits_be">bufr_write_subset_offset_bits_be</a>. The file produced is portable across architectures and can be read back with <a class="el" href="bufrdeco_8h.html#a5d5078fcd03203ec0463c108f311d554" title="bufrdeco_read_subset_offset_bits_universal">bufrdeco_read_subset_offset_bits_universal</a> or <a class="el" href="bufrdeco_8h.html#aeb5f0e04322c5ea85ca920d0232b5918" title="bufrdeco_read_subset_offset_bits">bufrdeco_read_subset_offset_bits</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="bufrdeco__offsets_8c_source.html#l00555">555</a> of file <a class="el" href="bufrdeco__offsets_8c_source.html">bufrdeco_offsets.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  556</span>{</div>
-<div class="line"><span class="lineno">  557</span>    FILE* f;</div>
-<div class="line"><span class="lineno">  558</span> </div>
-<div class="line"><span class="lineno">  559</span>    <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a>(b != NULL &amp;&amp; filename != NULL, 1);</div>
-<div class="line"><span class="lineno">  560</span> </div>
-<div class="line"><span class="lineno">  561</span>    f = fopen(filename, <span class="stringliteral">&quot;wb&quot;</span>);</div>
-<div class="line"><span class="lineno">  562</span>    <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a>(f != NULL, 1);</div>
+<p class="definition">Definition at line <a class="el" href="bufrdeco__offsets_8c_source.html#l00560">560</a> of file <a class="el" href="bufrdeco__offsets_8c_source.html">bufrdeco_offsets.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  561</span>{</div>
+<div class="line"><span class="lineno">  562</span>    FILE* f;</div>
 <div class="line"><span class="lineno">  563</span> </div>
-<div class="line"><span class="lineno">  564</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="bufrdeco_8h.html#a8f27b028f17369aa4372223f6275a99b">bufr_write_subset_offset_bits_be</a>(f, &amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a9b3eff19e02659f516800b6abe0e718c">offsets</a>))) {</div>
-<div class="line"><span class="lineno">  565</span>        fclose(f);</div>
-<div class="line"><span class="lineno">  566</span>        <span class="keywordflow">return</span> 1;</div>
-<div class="line"><span class="lineno">  567</span>    }</div>
+<div class="line"><span class="lineno">  564</span>    <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a>(b != NULL &amp;&amp; filename != NULL, 1);</div>
+<div class="line"><span class="lineno">  565</span> </div>
+<div class="line"><span class="lineno">  566</span>    f = fopen(filename, <span class="stringliteral">&quot;wb&quot;</span>);</div>
+<div class="line"><span class="lineno">  567</span>    <a class="code hl_define" href="bufrdeco_8h.html#a7867baabc50a595b9d3e4853b76011ad">bufrdeco_assert_with_return_val</a>(f != NULL, 1);</div>
 <div class="line"><span class="lineno">  568</span> </div>
-<div class="line"><span class="lineno">  569</span>    fclose(f);</div>
-<div class="line"><span class="lineno">  570</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  571</span>}</div>
-<div class="ttc" id="abufrdeco_8h_html_a8f27b028f17369aa4372223f6275a99b"><div class="ttname"><a href="bufrdeco_8h.html#a8f27b028f17369aa4372223f6275a99b">bufr_write_subset_offset_bits_be</a></div><div class="ttdeci">BUFRDECO_API int bufr_write_subset_offset_bits_be(FILE *f, const struct bufrdeco_subset_bit_offsets *off)</div><div class="ttdoc">Write a struct bufrdeco_subset_bit_offsets to a file in portable big-endian format.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__offsets_8c_source.html#l00423">bufrdeco_offsets.c:423</a></div></div>
+<div class="line"><span class="lineno">  569</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="bufrdeco_8h.html#a8f27b028f17369aa4372223f6275a99b">bufr_write_subset_offset_bits_be</a>(f, &amp;(b-&gt;<a class="code hl_variable" href="structbufrdeco.html#a9b3eff19e02659f516800b6abe0e718c">offsets</a>))) {</div>
+<div class="line"><span class="lineno">  570</span>        fclose(f);</div>
+<div class="line"><span class="lineno">  571</span>        <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  572</span>    }</div>
+<div class="line"><span class="lineno">  573</span> </div>
+<div class="line"><span class="lineno">  574</span>    fclose(f);</div>
+<div class="line"><span class="lineno">  575</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  576</span>}</div>
+<div class="ttc" id="abufrdeco_8h_html_a8f27b028f17369aa4372223f6275a99b"><div class="ttname"><a href="bufrdeco_8h.html#a8f27b028f17369aa4372223f6275a99b">bufr_write_subset_offset_bits_be</a></div><div class="ttdeci">BUFRDECO_API int bufr_write_subset_offset_bits_be(FILE *f, const struct bufrdeco_subset_bit_offsets *off)</div><div class="ttdoc">Write a struct bufrdeco_subset_bit_offsets to a file in portable big-endian format.</div><div class="ttdef"><b>Definition</b> <a href="bufrdeco__offsets_8c_source.html#l00428">bufrdeco_offsets.c:428</a></div></div>
 </div><!-- fragment -->
-<p class="reference">References <a class="el" href="bufrdeco__offsets_8c_source.html#l00423">bufr_write_subset_offset_bits_be()</a>, <a class="el" href="bufrdeco_8h_source.html#l00436">bufrdeco_assert_with_return_val</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00555">bufrdeco_write_subset_offset_bits_be()</a>, and <a class="el" href="bufrdeco_8h_source.html#l01120">bufrdeco::offsets</a>.</p>
+<p class="reference">References <a class="el" href="bufrdeco__offsets_8c_source.html#l00428">bufr_write_subset_offset_bits_be()</a>, <a class="el" href="bufrdeco_8h_source.html#l00436">bufrdeco_assert_with_return_val</a>, <a class="el" href="bufrdeco__offsets_8c_source.html#l00560">bufrdeco_write_subset_offset_bits_be()</a>, and <a class="el" href="bufrdeco_8h_source.html#l01120">bufrdeco::offsets</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="bufrdeco__offsets_8c_source.html#l00555">bufrdeco_write_subset_offset_bits_be()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="bufrdeco__offsets_8c_source.html#l00560">bufrdeco_write_subset_offset_bits_be()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

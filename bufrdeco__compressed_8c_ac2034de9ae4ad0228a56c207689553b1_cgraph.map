@@ -7,7 +7,7 @@
 <area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="187,683,506,760,503,764,187,688"/>
 <area shape="rect" id="Node000006" href="$bufrdeco__compressed_8c.html#a12eb30c4bdf4d68d2839d15dacbcf647" title="decodes a replicated subsequence" alt="" coords="242,619,425,659"/>
 <area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="193,661,229,658,224,661,195,665"/>
-<area shape="rect" id="Node000008" href="$bufrdeco__memory_8c.html#ac8828eb4ae2ec405691fe7b178526bfb" title="Increment the count of a struct bufrdeco_compressed_data_references." alt="" coords="727,825,933,866"/>
+<area shape="rect" id="Node000008" href="$bufrdeco__memory_8c.html#ac8828eb4ae2ec405691fe7b178526bfb" title="Increment the count of a struct bufrdeco_compressed_data_references and clean the next element to use..." alt="" coords="727,825,933,866"/>
 <area shape="poly" id="edge51_Node000001_Node000008" title=" " alt="" coords="130,682,182,714,243,745,302,766,364,785,490,812,609,829,714,841,709,841,608,834,489,817,363,790,301,771,241,749,180,719,131,688"/>
 <area shape="rect" id="Node000010" href="$bufrdeco__f2_8c.html#a995fbc664903f38e5ddb916067aec107" title="parse a descriptor with f = 2 in case of compressed bufr" alt="" coords="473,488,679,513"/>
 <area shape="poly" id="edge53_Node000001_Node000010" title=" " alt="" coords="129,642,180,610,241,581,301,559,363,541,481,515,477,518,365,546,303,564,243,585,183,615,133,646"/>

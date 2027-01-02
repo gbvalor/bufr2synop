@@ -1,7 +1,7 @@
 <map id="bufrdeco_increase_compressed_ref_array" name="bufrdeco_increase_compressed_ref_array">
 <area shape="rect" id="Node000001" title="doubles the allocated space for a struct bufrdeco_compressed_data_references whenever is posible" alt="" coords="2019,56,2225,97"/>
 <area shape="poly" id="edge25_Node000001_Node000001" title=" " alt="" coords="2162,40,2148,37,2122,35,2098,37,2083,42,2077,47,2079,57,2075,54,2072,46,2080,37,2097,32,2122,30,2149,32,2167,41"/>
-<area shape="rect" id="Node000002" href="$bufrdeco__memory_8c.html#ac8828eb4ae2ec405691fe7b178526bfb" title="Increment the count of a struct bufrdeco_compressed_data_references." alt="" coords="1766,56,1971,97"/>
+<area shape="rect" id="Node000002" href="$bufrdeco__memory_8c.html#ac8828eb4ae2ec405691fe7b178526bfb" title="Increment the count of a struct bufrdeco_compressed_data_references and clean the next element to use..." alt="" coords="1766,56,1971,97"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2001,77,1972,79,1972,74,2006,77"/>
 <area shape="poly" id="edge19_Node000002_Node000002" title=" " alt="" coords="1909,40,1895,37,1869,35,1844,37,1830,42,1824,47,1826,57,1822,54,1819,46,1827,37,1843,32,1869,30,1896,32,1914,41"/>
 <area shape="rect" id="Node000003" href="$bufrdeco__compressed_8c.html#a12eb30c4bdf4d68d2839d15dacbcf647" title="decodes a replicated subsequence" alt="" coords="1280,80,1464,121"/>

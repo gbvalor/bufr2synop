@@ -11,7 +11,7 @@
 <area shape="poly" id="edge11_Node000001_Node000007" title=" " alt="" coords="123,421,181,378,219,353,259,333,281,326,277,329,261,337,221,358,184,382,127,425"/>
 <area shape="rect" id="Node000008" href="$bufrdeco__tableB_8c.html#a3b9efa4dd362085b4f0d4ae4d0540b53" title="Check that the bits already read are inside Section 4." alt="" coords="292,371,433,411"/>
 <area shape="poly" id="edge13_Node000001_Node000008" title=" " alt="" coords="183,421,278,404,275,408,186,425"/>
-<area shape="rect" id="Node000009" href="$bufrdeco__memory_8c.html#ac8828eb4ae2ec405691fe7b178526bfb" title="Increment the count of a struct bufrdeco_compressed_data_references." alt="" coords="260,460,465,501"/>
+<area shape="rect" id="Node000009" href="$bufrdeco__memory_8c.html#ac8828eb4ae2ec405691fe7b178526bfb" title="Increment the count of a struct bufrdeco_compressed_data_references and clean the next element to use..." alt="" coords="260,460,465,501"/>
 <area shape="poly" id="edge15_Node000001_Node000009" title=" " alt="" coords="186,447,247,459,242,461,187,452"/>
 <area shape="rect" id="Node000011" href="$bufrdeco__memory_8c.html#a263226dd6fae8764f4824a78da79485c" title="pop a struct bufrdeco_associated_field into a struct bufrdeco_associated_field_stack" alt="" coords="278,549,447,590"/>
 <area shape="poly" id="edge20_Node000001_Node000011" title=" " alt="" coords="135,447,311,540,306,543,135,452"/>

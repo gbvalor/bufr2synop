@@ -7,7 +7,7 @@
 <area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="110,717,160,802,197,852,238,898,263,917,290,935,284,935,260,921,235,901,192,855,156,805,108,722"/>
 <area shape="rect" id="Node000006" href="$bufrdeco__utils_8c.html#a6a8d6b7a085d9d59119b7315e54f60db" title="Check that the current bitmap has the element that a descriptor needs." alt="" coords="496,817,656,843"/>
 <area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="174,716,514,811,510,815,174,722"/>
-<area shape="rect" id="Node000007" href="$bufrdeco__memory_8c.html#ac8828eb4ae2ec405691fe7b178526bfb" title="Increment the count of a struct bufrdeco_compressed_data_references." alt="" coords="727,911,933,952"/>
+<area shape="rect" id="Node000007" href="$bufrdeco__memory_8c.html#ac8828eb4ae2ec405691fe7b178526bfb" title="Increment the count of a struct bufrdeco_compressed_data_references and clean the next element to use..." alt="" coords="727,911,933,952"/>
 <area shape="poly" id="edge12_Node000001_Node000007" title=" " alt="" coords="123,716,175,754,238,790,360,838,487,873,608,899,714,918,709,918,607,904,486,878,359,843,236,795,172,759,123,722"/>
 <area shape="rect" id="Node000009" href="$bufrdeco__compressed_8c.html#ac2034de9ae4ad0228a56c207689553b1" title="Parse recursively the compressed data in a bufr report to get references where to get data for every ..." alt="" coords="237,678,425,718"/>
 <area shape="poly" id="edge16_Node000001_Node000009" title=" " alt="" coords="188,705,223,706,219,708,190,709"/>

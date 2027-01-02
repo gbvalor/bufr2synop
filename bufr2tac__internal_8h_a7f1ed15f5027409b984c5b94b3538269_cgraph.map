@@ -1,28 +1,31 @@
 <map id="syn_parse_x12" name="syn_parse_x12">
-<area shape="rect" id="Node000001" title="Parse a expanded descriptor with X = 12 (temperature)." alt="" coords="5,249,115,275"/>
-<area shape="poly" id="edge13_Node000001_Node000001" title=" " alt="" coords="30,250,25,241,28,231,40,225,60,223,81,225,93,233,88,235,79,230,60,228,42,230,32,235,30,240,35,248"/>
-<area shape="rect" id="Node000002" href="$bufr2tac__error_8c.html#a32f7d78d407d64299ac7cfe49964913c" title="Set an error with descriptor context information." alt="" coords="170,29,296,55"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="62,248,73,212,92,163,121,110,140,86,161,64,168,61,165,65,164,68,144,89,126,113,97,165,78,214,67,250"/>
-<area shape="rect" id="Node000004" href="$bufr2tac__x04_8c.html#a992a96c0233c176bd69b4fc0599b54a7" title="Get the rounded hour from a date, as GG (xx:30 is rounded to xx)." alt="" coords="184,103,283,128"/>
-<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="67,247,103,194,130,164,161,137,172,133,168,137,164,142,134,168,107,198,71,250"/>
-<area shape="rect" id="Node000005" href="$bufr2tac__x12_8c.html#a9ced8f040317aebd158f4769f6842595" title="Converts a kelvin temperature value into a snTT string." alt="" coords="178,176,288,202"/>
-<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="85,247,162,210,178,206,175,209,164,215,88,251"/>
-<area shape="rect" id="Node000006" href="$bufr2tac__x12_8c.html#abe38b5d72d5ac2e6041b1fdcd56d78c0" title="Converts a kelvin temperature value into a snTTT string." alt="" coords="174,249,292,275"/>
-<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="114,260,161,261,157,264,116,265"/>
-<area shape="rect" id="Node000007" href="$bufr2tac__x12_8c.html#abe9258bb67a9178f3a72720a39c1afac" title="Converts a kelvin temperature value into a TT string." alt="" coords="185,323,282,348"/>
-<area shape="poly" id="edge11_Node000001_Node000007" title=" " alt="" coords="92,273,189,315,185,318,93,278"/>
-<area shape="rect" id="Node000008" href="$bufr2tac__x12_8c.html#a0ed88783749117fa47a02ec6ff798b41" title="Sets dT (code table 0822) from a temperature change." alt="" coords="164,396,303,437"/>
-<area shape="poly" id="edge14_Node000001_Node000008" title=" " alt="" coords="75,273,164,359,196,386,191,387,161,363,73,278"/>
-<area shape="rect" id="Node000009" href="$bufr2tac__x04_8c.html#a5a91ea656fb1c45933b0534c59f431a7" title="Get time period duration in seconds from time displacement descriptors." alt="" coords="163,485,304,511"/>
-<area shape="poly" id="edge16_Node000001_Node000009" title=" " alt="" coords="67,273,103,352,131,401,165,447,198,477,193,476,161,451,126,404,98,355,65,278"/>
-<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="204,29,198,21,202,11,214,5,233,3,254,5,267,13,262,15,253,10,233,8,215,10,206,15,204,20,209,29"/>
-<area shape="rect" id="Node000003" href="$bufr2tac__error_8c.html#a9ff8ce1ee14e61f46f19deb4d4a473ee" title="Push an error onto the error stack." alt="" coords="352,29,488,55"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="296,40,339,41,334,44,298,45"/>
-<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="388,29,383,21,386,11,399,5,420,3,443,5,456,14,451,15,441,10,420,8,401,10,390,15,388,20,394,29"/>
-<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="204,102,198,94,202,84,214,78,233,76,254,79,267,87,262,88,253,84,233,81,215,83,206,88,204,93,209,102"/>
-<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="204,176,198,167,202,158,214,152,233,149,254,152,267,160,262,161,253,157,233,155,215,157,206,161,204,167,209,176"/>
-<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="204,249,198,241,202,231,214,225,233,223,254,225,267,234,261,235,253,230,233,228,215,230,206,235,204,240,209,249"/>
-<area shape="poly" id="edge12_Node000007_Node000007" title=" " alt="" coords="204,322,198,314,202,304,214,298,233,296,254,299,267,307,261,308,253,304,233,301,215,303,206,308,204,313,209,323"/>
-<area shape="poly" id="edge15_Node000008_Node000008" title=" " alt="" coords="200,395,198,387,204,378,216,372,233,370,252,372,265,381,260,381,251,377,233,375,217,377,207,382,204,388,205,397"/>
-<area shape="poly" id="edge17_Node000009_Node000009" title=" " alt="" coords="204,484,198,477,202,467,214,461,233,459,254,461,267,471,261,470,253,466,233,464,215,466,206,471,204,476,209,486"/>
+<area shape="rect" id="Node000001" title="Parse a expanded descriptor with X = 12 (temperature)." alt="" coords="5,287,115,312"/>
+<area shape="poly" id="edge15_Node000001_Node000001" title=" " alt="" coords="29,287,23,278,27,268,40,262,60,260,82,263,95,270,90,273,80,268,60,265,41,267,31,272,29,277,34,286"/>
+<area shape="rect" id="Node000002" href="$bufr2tac__error_8c.html#a32f7d78d407d64299ac7cfe49964913c" title="Set an error with descriptor context information." alt="" coords="178,29,304,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="61,286,69,243,87,184,116,120,137,90,161,64,167,61,164,66,165,68,141,94,121,123,92,186,74,244,66,287"/>
+<area shape="rect" id="Node000004" href="$bufr2tac__x12_8c.html#a72a3367f47373cb2ecd7dd8b18af3e2a" title="Converts a dew point in kelvin into a snTdTdTd string." alt="" coords="163,103,320,128"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="64,285,76,255,97,215,125,173,161,137,169,134,166,138,164,142,129,177,101,218,81,257,69,287"/>
+<area shape="rect" id="Node000005" href="$bufr2tac__x04_8c.html#a992a96c0233c176bd69b4fc0599b54a7" title="Get the rounded hour from a date, as GG (xx:30 is rounded to xx)." alt="" coords="192,176,291,202"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="71,285,109,248,161,211,179,204,175,208,164,215,113,252,75,288"/>
+<area shape="rect" id="Node000006" href="$bufr2tac__x12_8c.html#a9ced8f040317aebd158f4769f6842595" title="Converts a kelvin temperature value into a snTT string." alt="" coords="186,249,296,275"/>
+<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="113,286,173,275,169,278,116,291"/>
+<area shape="rect" id="Node000007" href="$bufr2tac__x12_8c.html#abe38b5d72d5ac2e6041b1fdcd56d78c0" title="Converts a kelvin temperature value into a snTTT string." alt="" coords="182,323,300,348"/>
+<area shape="poly" id="edge11_Node000001_Node000007" title=" " alt="" coords="114,308,169,319,165,322,116,313"/>
+<area shape="rect" id="Node000008" href="$bufr2tac__x12_8c.html#abe9258bb67a9178f3a72720a39c1afac" title="Converts a kelvin temperature value into a TT string." alt="" coords="193,396,290,422"/>
+<area shape="poly" id="edge13_Node000001_Node000008" title=" " alt="" coords="83,310,208,386,203,389,83,316"/>
+<area shape="rect" id="Node000009" href="$bufr2tac__x12_8c.html#a0ed88783749117fa47a02ec6ff798b41" title="Sets dT (code table 0822) from a temperature change." alt="" coords="172,470,311,510"/>
+<area shape="poly" id="edge16_Node000001_Node000009" title=" " alt="" coords="70,310,109,367,165,432,197,460,192,461,161,436,105,370,69,315"/>
+<area shape="rect" id="Node000010" href="$bufr2tac__x04_8c.html#a5a91ea656fb1c45933b0534c59f431a7" title="Get time period duration in seconds from time displacement descriptors." alt="" coords="171,559,312,584"/>
+<area shape="poly" id="edge18_Node000001_Node000010" title=" " alt="" coords="65,310,78,350,98,405,126,465,165,520,200,551,195,551,161,524,122,468,93,407,73,352,64,315"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="210,29,205,21,208,11,221,5,241,3,263,5,276,13,271,15,262,10,241,8,222,10,212,15,210,20,216,29"/>
+<area shape="rect" id="Node000003" href="$bufr2tac__error_8c.html#a9ff8ce1ee14e61f46f19deb4d4a473ee" title="Push an error onto the error stack." alt="" coords="368,29,504,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="304,40,355,41,350,44,306,45"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="403,29,397,21,401,11,414,5,436,3,460,5,474,14,468,15,459,10,436,8,416,10,405,15,402,20,408,29"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="210,103,205,94,208,84,221,78,241,76,263,79,276,87,271,88,262,84,241,81,222,83,212,88,210,93,216,102"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="210,176,205,167,208,158,221,152,241,149,263,152,276,160,271,162,262,157,241,155,222,157,212,161,210,167,216,175"/>
+<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="210,249,205,241,208,231,221,225,241,223,263,225,276,234,271,235,262,230,241,228,222,230,212,235,210,240,216,249"/>
+<area shape="poly" id="edge12_Node000007_Node000007" title=" " alt="" coords="210,322,205,314,208,304,221,298,241,296,263,299,276,307,271,308,262,304,241,301,222,303,212,308,210,313,216,322"/>
+<area shape="poly" id="edge14_Node000008_Node000008" title=" " alt="" coords="210,395,205,387,208,378,221,372,241,369,263,372,276,381,271,381,262,377,241,375,222,377,212,381,210,387,216,396"/>
+<area shape="poly" id="edge17_Node000009_Node000009" title=" " alt="" coords="207,468,205,460,211,451,223,445,241,443,261,446,274,454,269,454,260,451,241,448,224,450,214,455,210,461,212,470"/>
+<area shape="poly" id="edge19_Node000010_Node000010" title=" " alt="" coords="210,557,205,550,208,540,221,534,241,532,263,535,276,544,271,543,262,540,241,537,222,539,212,544,210,549,215,559"/>
 </map>
